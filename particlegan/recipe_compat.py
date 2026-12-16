@@ -22,6 +22,7 @@ SEARCH_RECIPE_DEFAULTS = {
     "placement_directions": 128, "placement_bins": 8192, "placement_inner_steps": 2,
     "placement_sliced_step": 1.0, "placement_radial_step": 1.0, "placement_anchors": 64,
     "placement_radial_scale": 2.0, "placement_shifts": 5, "placement_normalization": "variance",
+    "placement_lr": 0.0, "placement_lr_floor": 1.0,
     "optimizer_smoothing": 0.0,
     "optimizer_convolution": "none",
     "optimizer_convolution_rule": "polar",

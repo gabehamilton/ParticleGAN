@@ -213,6 +213,11 @@ class Recipe:
     # "variance": divide by the seen variance; "residual": additionally by the
     # detached RMS residual over seen std, so the gradient scale stays stationary.
     placement_normalization: str = "variance"
+    # 0: the term joins the base generator loss. >0: the term is minimized by its own
+    # Adam(placement_lr) step over G and the prior codes after the base generator step,
+    # annealed by learning_rate_scale(lr_anneal_start, placement_lr_floor).
+    placement_lr: float = 0.0
+    placement_lr_floor: float = 1.0
     # AMSGrad for every recipe optimizer (G, prior and critic). Intended for a
     # G/D LR that stays high: the Adam step then shrinks with the gradient at
     # equilibrium instead of creeping up as the second moment decays. The
@@ -867,7 +872,8 @@ class Recipe:
             raise ValueError(f"kappa_radial must be finite and positive, got {self.kappa_radial}")
         if type(self.kinetic_transport_projections) is not int or self.kinetic_transport_projections < 1:
             raise ValueError("kinetic_transport_projections must be a positive integer")
-        for key in ("placement_weight", "placement_sliced_step", "placement_radial_step", "placement_radial_scale"):
+        for key in ("placement_weight", "placement_sliced_step", "placement_radial_step", "placement_radial_scale",
+                    "placement_lr"):
             value = getattr(self, key)
             if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
                 raise ValueError(f"{key} must be finite and nonnegative")
@@ -880,6 +886,8 @@ class Recipe:
             raise ValueError("placement_bins must be a multiple of 4 and at least 8")
         if self.placement_normalization not in ("variance", "residual"):
             raise ValueError("placement_normalization must be variance or residual")
+        if not 0 <= self.placement_lr_floor <= 1:
+            raise ValueError("placement_lr_floor must be in [0, 1]")
         if self.placement_radial_scale <= 0:
             raise ValueError("placement_radial_scale must be positive")
         if self.placement_weight and self.continuous_policy is not None:
@@ -3803,6 +3811,9 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
         "res_anneal": {"placement_normalization": "residual", "lr_anneal_start": .2, "lr_floor": .01,
                        "network_lr_floor": .01},
         "var_anneal": {"lr_anneal_start": .2, "lr_floor": .01, "network_lr_floor": .01},
+        "adam": {"placement_lr": 1e-3},
+        "adam_anneal": {"placement_lr": 1e-3, "placement_lr_floor": .01},
+        "adam3e3_anneal": {"placement_lr": 3e-3, "placement_lr_floor": .01},
     }.items():
         presets[f"t4_nash_v3_placement_{_name}"] = {**presets["t4_nash_v3_placement"], **_delta}
     presets["unified"] = {

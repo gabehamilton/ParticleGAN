@@ -10,7 +10,7 @@ from torch import nn
 
 from .particle_prior import MoGParticlePrior, ParticlePrior
 from .priors import unwrap_prior
-from .recipes import Recipe, learning_rate_scales
+from .recipes import Recipe, learning_rate_scale, learning_rate_scales
 from .policy import UpdatePolicy, _state_to_device, _validate_optimizer_state, input_noise_std as input_noise_std, output_noise_std
 
 _VALID_TRAINING_PRECISIONS = ("float32", "bf16_channels_last")
@@ -824,13 +824,19 @@ class GANTrainer:
                 inner_steps=recipe.placement_inner_steps, sliced_step=recipe.placement_sliced_step,
                 radial_step=recipe.placement_radial_step, anchors=recipe.placement_anchors,
                 radial_scale=recipe.placement_radial_scale, shifts=recipe.placement_shifts, seed=seed + 10)
+        self._placement_opt = None
+        if recipe.placement_weight and recipe.placement_lr:
+            self._placement_opt = torch.optim.Adam(self._placement_params(), lr=recipe.placement_lr)
+
+    def _placement_params(self):
+        return list(self.G.parameters()) + [p for p in unwrap_prior(self.prior).parameters() if p.requires_grad]
 
     def _placement_loss(self, real, real_g, noise, indices):
         """Recipe-owned placement term over the first placement rows (MoG: component means)."""
         base = unwrap_prior(self.prior)
         count = len(base.z) if self.recipe.placement_rows == 0 else min(self.recipe.placement_rows, len(base.z))
         codes = (base.means() if type(base) is MoGParticlePrior else base.z)[:count]
-        if base.z.requires_grad:
+        if base.z.requires_grad and self._placement_opt is None:
             # The term generates every placed row in this generator phase.
             rows = torch.arange(count, device=indices.device)
             self.policy.observe_sampled_rows(torch.cat((indices.reshape(-1), rows)))
@@ -841,6 +847,21 @@ class GANTrainer:
         if self.recipe.placement_normalization == "residual":
             scale = math.sqrt(scale) * squared.detach().mean().sqrt().clamp_min(1e-12)
         return self.recipe.placement_weight * squared.mean() / scale
+
+    def _placement_step(self, grads):
+        """Own Adam step with gradients taken before the base step; base gradients are left untouched."""
+        params = self._placement_params()
+        saved = [p.grad for p in params]
+        total = self.max_steps if self.max_steps is not None else self.recipe.total_steps
+        scale = learning_rate_scale(self.completed_steps, total, self.recipe.lr_anneal_start,
+                                    self.recipe.placement_lr_floor)
+        for group in self._placement_opt.param_groups:
+            group["lr"] = self.recipe.placement_lr * scale
+        for p, g in zip(params, grads):
+            p.grad = g
+        self._placement_opt.step()
+        for p, g in zip(params, saved):
+            p.grad = g
 
     @property
     def latent_damping(self):
@@ -1114,7 +1135,7 @@ class GANTrainer:
         ):
             self.G.train()
             latent, indices = self._sample_training_prior(len(real))
-            placement = None
+            placement = placement_grads = None
             use_unified_v20_pb = False
             if recipe.prior_regularizer == "unified_v20" and recipe.t1_pullback_weight > 0.0:
                 from ._unified_v20 import should_use_unified_v20_pullback
@@ -1536,8 +1557,11 @@ class GANTrainer:
                     loss_g = loss_g + transport_local
                 if self._placement is not None:
                     placement = self._placement_loss(real, real_g, noise, indices)
-                    aux_terms.append(placement)
-                    loss_g = loss_g + placement
+                    if self._placement_opt is None:
+                        aux_terms.append(placement)
+                        loss_g = loss_g + placement
+                    else:
+                        placement_grads = torch.autograd.grad(placement, self._placement_params(), allow_unused=True)
                 simplex_loss = None
                 if use_simplex and recipe.effective_critic_formulation == "wfr_core" and hasattr(self.loss, "transport"):
                     raw_base = unwrap_prior(self.prior).z
@@ -1633,6 +1657,8 @@ class GANTrainer:
                     loss_gan=loss_gan.detach(), loss_critic=(loss_d - penalty).detach())
                 self.opt_g.step()
                 self.policy.after_generator_step()
+                if self._placement_opt is not None:
+                    self._placement_step(placement_grads)
         if self._placement is not None and placement is None:
             raise RuntimeError("placement is wired only in the generic generator phase; this recipe took another path")
         self.policy.finish_step()
@@ -1752,6 +1778,7 @@ class GANTrainer:
             **({"gradient_response": self._gradient_response.state_dict()}
                if self._gradient_response is not None else {}),
             **({"placement": self._placement.state_dict()} if self._placement is not None else {}),
+            **({"placement_optimizer": self._placement_opt.state_dict()} if self._placement_opt is not None else {}),
         })
 
     def _check_checkpoint_boundary(self):
@@ -1908,6 +1935,8 @@ class GANTrainer:
             self.row_evidence.check_state(state["row_evidence"])
         if self._placement is not None:
             self._placement.check_state(state["placement"])
+        if self._placement_opt is not None:
+            torch.optim.Adam(self._placement_params()).load_state_dict(state["placement_optimizer"])
         if self.policy.surprise is not None:
             deepcopy(self.policy.surprise).load_state_dict(_state_to_device(state["surprise"], self.device))
         if self.policy.loss_surprise is not None and "loss_surprise" in state:
@@ -1958,6 +1987,8 @@ class GANTrainer:
             self.row_evidence.load_state_dict(state["row_evidence"])
         if self._placement is not None:
             self._placement.load_state_dict(state["placement"])
+        if self._placement_opt is not None:
+            self._placement_opt.load_state_dict(state["placement_optimizer"])
         if self.policy.surprise is not None:
             self.policy.surprise.load_state_dict(_state_to_device(state["surprise"], self.device))
         if self.policy.loss_surprise is not None:
