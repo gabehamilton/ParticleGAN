@@ -31,8 +31,8 @@ import math
 import torch
 
 SCHEMA = 1
-# Compute cap for the mean-shift iterations only (a strided memory subsample);
-# the final in-ball distance quantiles always use the whole memory.
+# Compute cap for all but the last mean-shift iteration (a strided memory
+# subsample); the last iteration and the in-ball distance quantiles use the whole memory.
 MEAN_SHIFT_ROWS = 16384
 
 
@@ -147,10 +147,13 @@ class PlacementTable:
         y_sq = Y.square().sum(1)
         stride = max(1, self.count // MEAN_SHIFT_ROWS)
         Ys, ys_sq = Y[::stride], y_sq[::stride]
-        for _ in range(self.shifts):
-            d2 = c.square().sum(1, keepdim=True) + ys_sq[None] - 2 * c @ Ys.T
+        for step in range(self.shifts):
+            # All but the last mean-shift iteration use the strided subsample; the
+            # last one takes the in-ball mean of the whole memory.
+            Yi, yi_sq = (Y, y_sq) if step == self.shifts - 1 else (Ys, ys_sq)
+            d2 = c.square().sum(1, keepdim=True) + yi_sq[None] - 2 * c @ Yi.T
             inb = (d2 < rho * rho).to(Y.dtype)
-            c = inb @ Ys / inb.sum(1, keepdim=True).clamp_min(1)
+            c = inb @ Yi / inb.sum(1, keepdim=True).clamp_min(1)
         d2 = (c.square().sum(1, keepdim=True) + y_sq[None] - 2 * c @ Y.T).clamp_min(0)
         idx = (d2.sqrt() * (self.bins / rho)).floor().long().clamp(max=self.bins)
         offs = torch.arange(self.anchors)[:, None] * (self.bins + 1)
