@@ -3797,15 +3797,12 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
         "routing_temperature": 0.25, "ucd_weight": 0.02,
     }
     # Declared delta vs t4_nash_v3: the recipe-owned placement target table
-    # (particlegan/placement.py), every other field inherited unchanged.
-    presets["t4_nash_v3_placement"] = {**presets["t4_nash_v3"], "placement_weight": 1000.0}
-    # DEV-ONLY variants (diagnostic dev loop; removed before any Forge declaration).
-    for _name, _delta in {
-        "f4_1e2": {"placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 4},
-        "f16_1e2": {"placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 16},
-        "f16_3e3": {"placement_lr": 3e-3, "placement_lr_floor": .01, "placement_fit_steps": 16},
-    }.items():
-        presets[f"t4_nash_v3_placement_{_name}"] = {**presets["t4_nash_v3_placement"], **_delta}
+    # (particlegan/placement.py) fitted by its own annealed Adam after the base G step
+    # (the base's thermal settling otherwise freezes the term); every other field inherited.
+    presets["t4_nash_v3_placement"] = {
+        **presets["t4_nash_v3"], "placement_weight": 1000.0, "placement_lr": 1e-2,
+        "placement_lr_floor": .01, "placement_fit_steps": 16,
+    }
     presets["unified"] = {
         **presets["bcap"],
         "critic_formulation": "unified",

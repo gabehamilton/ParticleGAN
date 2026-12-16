@@ -18,8 +18,10 @@ first ``rows`` prior rows (MoG: component means). The object
        ``radial_scale`` x Scott bandwidth of the memory). Inside each ball the
        atoms, ranked by distance to the anchor, move along their rays to the
        in-ball data's midpoint distance quantiles (``radial_step``).
-3. returns ``T``; the trainer adds ``weight * mean_k |G(c_k) - T_k|^2 / s^2``
-   (``s^2`` = per-coordinate variance of the memory) to the generator loss.
+3. returns ``T``. The trainer's term is ``weight * mean_k |G(c_k) - T_k|^2 / s^2``
+   (``s^2`` = per-coordinate variance of the memory). With ``placement_lr == 0`` it
+   joins the base generator loss; otherwise, after the base generator step, its own
+   annealed Adam takes ``placement_fit_steps`` iterations on it (G and prior codes).
 
 No labels, target law, mode count or task scale enters. In one dimension the
 single-direction sliced step is already exact midpoint-quantile placement, so
