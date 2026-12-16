@@ -831,25 +831,30 @@ class GANTrainer:
     def _placement_params(self):
         return list(self.G.parameters()) + [p for p in unwrap_prior(self.prior).parameters() if p.requires_grad]
 
-    def _placement_loss(self, real, real_g, noise, indices):
-        """Recipe-owned placement term over the first placement rows (MoG: component means)."""
+    def _placement_codes(self):
+        """The placed rows: the first placement_rows prior rows (MoG: component means)."""
         base = unwrap_prior(self.prior)
         count = len(base.z) if self.recipe.placement_rows == 0 else min(self.recipe.placement_rows, len(base.z))
-        codes = (base.means() if type(base) is MoGParticlePrior else base.z)[:count]
-        if base.z.requires_grad and self._placement_opt is None:
+        return base, (base.means() if type(base) is MoGParticlePrior else base.z)[:count]
+
+    def _placement_error(self, generated, target):
+        return self.recipe.placement_weight * (generated - target).square().sum(1).mean() / self._placement.variance()
+
+    def _placement_loss(self, real, real_g, noise, indices):
+        """placement_lr == 0: the table term joins the base generator loss."""
+        base, codes = self._placement_codes()
+        if base.z.requires_grad:
             # The term generates every placed row in this generator phase.
-            rows = torch.arange(count, device=indices.device)
+            rows = torch.arange(len(codes), device=indices.device)
             self.policy.observe_sampled_rows(torch.cat((indices.reshape(-1), rows)))
         generated = self._postprocess(self.prior, self._generate(self.G, codes, 0.0, noise)).flatten(1)
         target = self._placement.update([real] if real_g is real else [real, real_g], generated.detach())
-        squared = (generated - target).square().sum(1)
-        scale = self._placement.variance()
-        if self.recipe.placement_normalization == "residual":
-            scale = math.sqrt(scale) * squared.detach().mean().sqrt().clamp_min(1e-12)
-        return self.recipe.placement_weight * squared.mean() / scale
+        return self._placement_error(generated, target)
 
-    def _placement_step(self, grads):
-        """Own Adam step with gradients taken before the base step; base gradients are left untouched."""
+    def _placement_fit(self, real, real_g):
+        """placement_lr > 0: after the base generator step, placement_fit_steps Adam iterations
+        on the table term (table moved once per update). G's forward is called directly so the
+        base recipe's instrumentation hooks on G do not observe the fit; base gradients are kept."""
         params = self._placement_params()
         saved = [p.grad for p in params]
         total = self.max_steps if self.max_steps is not None else self.recipe.total_steps
@@ -857,11 +862,20 @@ class GANTrainer:
                                     self.recipe.placement_lr_floor)
         for group in self._placement_opt.param_groups:
             group["lr"] = self.recipe.placement_lr * scale
-        for p, g in zip(params, grads):
-            p.grad = g
-        self._placement_opt.step()
+        target = first = None
+        for _ in range(self.recipe.placement_fit_steps):
+            _, codes = self._placement_codes()
+            generated = self._postprocess(self.prior, self.G.forward(codes)).flatten(1)
+            if target is None:
+                target = self._placement.update([real] if real_g is real else [real, real_g], generated.detach())
+            loss = self._placement_error(generated, target)
+            first = loss.detach() if first is None else first
+            for p, g in zip(params, torch.autograd.grad(loss, params, allow_unused=True)):
+                p.grad = g
+            self._placement_opt.step()
         for p, g in zip(params, saved):
             p.grad = g
+        return first
 
     @property
     def latent_damping(self):
@@ -1135,7 +1149,7 @@ class GANTrainer:
         ):
             self.G.train()
             latent, indices = self._sample_training_prior(len(real))
-            placement = placement_grads = None
+            placement = None
             use_unified_v20_pb = False
             if recipe.prior_regularizer == "unified_v20" and recipe.t1_pullback_weight > 0.0:
                 from ._unified_v20 import should_use_unified_v20_pullback
@@ -1555,13 +1569,10 @@ class GANTrainer:
                     loss_g = loss_g + transport
                 if recipe.kinetic_transport_local_weight:
                     loss_g = loss_g + transport_local
-                if self._placement is not None:
+                if self._placement is not None and self._placement_opt is None:
                     placement = self._placement_loss(real, real_g, noise, indices)
-                    if self._placement_opt is None:
-                        aux_terms.append(placement)
-                        loss_g = loss_g + placement
-                    else:
-                        placement_grads = torch.autograd.grad(placement, self._placement_params(), allow_unused=True)
+                    aux_terms.append(placement)
+                    loss_g = loss_g + placement
                 simplex_loss = None
                 if use_simplex and recipe.effective_critic_formulation == "wfr_core" and hasattr(self.loss, "transport"):
                     raw_base = unwrap_prior(self.prior).z
@@ -1658,7 +1669,7 @@ class GANTrainer:
                 self.opt_g.step()
                 self.policy.after_generator_step()
                 if self._placement_opt is not None:
-                    self._placement_step(placement_grads)
+                    placement = self._placement_fit(real, real_g)
         if self._placement is not None and placement is None:
             raise RuntimeError("placement is wired only in the generic generator phase; this recipe took another path")
         self.policy.finish_step()

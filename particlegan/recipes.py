@@ -210,14 +210,12 @@ class Recipe:
     placement_anchors: int = 64
     placement_radial_scale: float = 2.0
     placement_shifts: int = 5
-    # "variance": divide by the seen variance; "residual": additionally by the
-    # detached RMS residual over seen std, so the gradient scale stays stationary.
-    placement_normalization: str = "variance"
-    # 0: the term joins the base generator loss. >0: the term is minimized by its own
-    # Adam(placement_lr) step over G and the prior codes after the base generator step,
-    # annealed by learning_rate_scale(lr_anneal_start, placement_lr_floor).
+    # 0: the term joins the base generator loss. >0: after the base generator step the term
+    # is minimized by placement_fit_steps iterations of its own Adam(placement_lr) over G and
+    # the prior codes, annealed by learning_rate_scale(lr_anneal_start, placement_lr_floor).
     placement_lr: float = 0.0
     placement_lr_floor: float = 1.0
+    placement_fit_steps: int = 1
     # AMSGrad for every recipe optimizer (G, prior and critic). Intended for a
     # G/D LR that stays high: the Adam step then shrinks with the gradient at
     # equilibrium instead of creeping up as the second moment decays. The
@@ -878,14 +876,12 @@ class Recipe:
             if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
                 raise ValueError(f"{key} must be finite and nonnegative")
         for key in ("placement_rows", "placement_memory", "placement_directions", "placement_bins",
-                    "placement_inner_steps", "placement_anchors", "placement_shifts"):
+                    "placement_inner_steps", "placement_anchors", "placement_shifts", "placement_fit_steps"):
             value = getattr(self, key)
             if type(value) is not int or value < (0 if key in ("placement_rows", "placement_shifts") else 1):
                 raise ValueError(f"{key} must be a {'nonnegative' if key in ('placement_rows', 'placement_shifts') else 'positive'} integer")
         if self.placement_bins % 4 or self.placement_bins < 8:
             raise ValueError("placement_bins must be a multiple of 4 and at least 8")
-        if self.placement_normalization not in ("variance", "residual"):
-            raise ValueError("placement_normalization must be variance or residual")
         if not 0 <= self.placement_lr_floor <= 1:
             raise ValueError("placement_lr_floor must be in [0, 1]")
         if self.placement_radial_scale <= 0:
@@ -3805,18 +3801,9 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
     presets["t4_nash_v3_placement"] = {**presets["t4_nash_v3"], "placement_weight": 1000.0}
     # DEV-ONLY variants (diagnostic dev loop; removed before any Forge declaration).
     for _name, _delta in {
-        "w100": {"placement_weight": 100.0},
-        "w10000": {"placement_weight": 10000.0},
-        "res": {"placement_normalization": "residual"},
-        "res_anneal": {"placement_normalization": "residual", "lr_anneal_start": .2, "lr_floor": .01,
-                       "network_lr_floor": .01},
-        "var_anneal": {"lr_anneal_start": .2, "lr_floor": .01, "network_lr_floor": .01},
-        "adam": {"placement_lr": 1e-3},
-        "adam_anneal": {"placement_lr": 1e-3, "placement_lr_floor": .01},
-        "adam3e3_anneal": {"placement_lr": 3e-3, "placement_lr_floor": .01},
-        "adam1e2_anneal": {"placement_lr": 1e-2, "placement_lr_floor": .01},
-        "adam3e3_s3": {"placement_lr": 3e-3, "placement_lr_floor": .01, "lr_anneal_start": .3},
-        "adam3e3_f001": {"placement_lr": 3e-3, "placement_lr_floor": .001},
+        "f4_1e2": {"placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 4},
+        "f16_1e2": {"placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 16},
+        "f16_3e3": {"placement_lr": 3e-3, "placement_lr_floor": .01, "placement_fit_steps": 16},
     }.items():
         presets[f"t4_nash_v3_placement_{_name}"] = {**presets["t4_nash_v3_placement"], **_delta}
     presets["unified"] = {

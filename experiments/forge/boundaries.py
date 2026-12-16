@@ -58,7 +58,7 @@ TECHNIQUE_RECIPE_FIELDS = frozenset({
     "critic_step_mode", "bispf_shape_gates", "bispf_gate_overrides", "prior_code_law", "generator_gradient_response",
     "rhbi_self_coupling", "rhbi_rapidity_screening", "rhbi_scale_log_odds", "rhbi_conditional_fibre", "rhbi_akt_horizon", "rhbi_akt_mode", "rhbi_settle_mode", "rhbi_cond_ot_mode", "rhbi_simplex_macro_settle", "rhbi_simplex_curve_settle", "rhbi_ae_coord_whiten", "rhbi_support_completion",
     "t1c_multiscale_horizon", "t1c_cond_drift_deconflict",
-    "rgdt_conformal_horizon", "placement_normalization",
+    "rgdt_conformal_horizon",
 })
 HYPERPARAMETER_RECIPE_FIELDS = TUNABLE_FIELDS | {
     "conditional_energy_weight", "conditional_energy_samples",
@@ -67,6 +67,7 @@ HYPERPARAMETER_RECIPE_FIELDS = TUNABLE_FIELDS | {
     "placement_rows", "placement_memory", "placement_directions", "placement_bins",
     "placement_inner_steps", "placement_sliced_step", "placement_radial_step",
     "placement_anchors", "placement_radial_scale", "placement_shifts", "placement_lr", "placement_lr_floor",
+    "placement_fit_steps",
     "ucd_weight", "alpha_bar", "ema_decay", "network_lr_horizon_cap",
     "reg_anchor_min_decay", "reg_anchor_weight", "d_guard_ratio", "d_guard_min_steps",
     "latent_damping_max_rate", "direct_particle_betas", "input_noise_std",
