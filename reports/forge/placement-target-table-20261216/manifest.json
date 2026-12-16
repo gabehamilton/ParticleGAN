@@ -1,0 +1,17 @@
+{
+ "anchor_commit": "5e53bb2355d2c8033d5b95e4d521c22ac563a1a1",
+ "receipts": [
+  "g1d-receipt.json",
+  "ring8-receipt.json"
+ ],
+ "schema": "placement-target-table-report-manifest-v1",
+ "sha256": {
+  "README.md": "285da1fc54808906964b9ae85a31b19651dee66ebcfbe86c41a9a08cc70b46af",
+  "anchors.json": "7b26920138b83229de11e1af84a29f5ecc78f38b090adf2086ecaf1915c30c64",
+  "evidence.json": "44866953c4ff84c5f1fab617cb29af9baedba7ad251b651c962dd0580c9315bb",
+  "g1d-goal.gif": "15aeea3eb5400aaef383429a1493489e6ad90750a29383102dcf7c14e58d6474",
+  "g1d-receipt.json": "99cef21610ee627464913b1d3669cbf6aef8f040f254d666dc66ea9338790aef",
+  "ring8-goal.gif": "d20c671ceb89dd824e31fa935fa72dd5506e71465edbc49915c1c529292747e4",
+  "ring8-receipt.json": "5a08f1659216dffd5083c75570fcd511651d558ce8291913f79b33a3f5920b00"
+ }
+}

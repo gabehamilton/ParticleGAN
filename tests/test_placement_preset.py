@@ -1,4 +1,5 @@
 """t4_nash_v3_placement preset identity and flag-off identity against master 0.18.1 (03ab6ad13)."""
+import hashlib
 import json
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ from placement_support import CANDIDATES, HOSTS, PRESET, UPDATES, snapshot
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = Path(__file__).with_name("fixtures") / "placement" / "flag_off_0181.json"
 BASE = "03ab6ad137bbc519f9ebe3217d55690718a15888"
+REGENERATED = {"reports/forge/EXPERIMENT_MEMORY.md", "reports/forge/compilation.json"}  # forge compile output
 DELTA = {"placement_weight": 1000.0, "placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 16}
 
 
@@ -43,6 +45,20 @@ def test_flag_off_identity_matches_master_0181_fixture():
     assert actual["trainers"] == expected["trainers"]
 
 
+def test_published_receipts_match_their_manifest_and_recipe():
+    report = ROOT / "reports/forge/placement-target-table-20261216"
+    manifest = json.loads((report / "manifest.json").read_text())
+    for name, digest in manifest["sha256"].items():
+        assert hashlib.sha256((report / name).read_bytes()).hexdigest() == digest, name
+    for name in manifest["receipts"]:
+        receipt = json.loads((report / name).read_text())
+        assert receipt["recipe"]["name"] == PRESET
+        assert {key: receipt["recipe"][key] for key in DELTA} == DELTA
+        assert receipt["source"]["commit"] == manifest["anchor_commit"] and receipt["seed"] == 0
+        gif = name.replace("receipt.json", "goal.gif")  # the actual-training GIF this receipt produced
+        assert receipt["artifacts"]["goal.gif"]["sha256"] == manifest["sha256"][gif]
+
+
 def test_no_historical_report_is_modified():
     if shutil.which("git") is None or not (ROOT / ".git").exists():
         pytest.skip("git checkout unavailable")
@@ -52,5 +68,5 @@ def test_no_historical_report_is_modified():
     changed = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-status", BASE, "--", "reports/"],
                              capture_output=True, text=True, check=True).stdout.splitlines()
     rewritten = [line for line in changed if not line.startswith("A\t")
-                 and line.split("\t")[-1] not in {"reports/forge/problems.md"}]
+                 and line.split("\t")[-1] not in REGENERATED]
     assert rewritten == []
