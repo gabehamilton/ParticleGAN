@@ -37,7 +37,7 @@
    "terminal_passes": 5,
    "v1_e": 0.543559,
    "verdict": "PASS",
-   "wall_seconds": 25
+   "wall_seconds": 24
   },
   {
    "all_equal": true,
@@ -56,7 +56,7 @@
    "terminal_passes": 5,
    "v1_e": 0.285814,
    "verdict": "PASS",
-   "wall_seconds": 33
+   "wall_seconds": 32
   },
   {
    "all_equal": true,
@@ -75,7 +75,7 @@
    "terminal_passes": 5,
    "v1_e": 0.388444,
    "verdict": "PASS",
-   "wall_seconds": 33
+   "wall_seconds": 31
   },
   {
    "all_equal": true,
@@ -94,7 +94,7 @@
    "terminal_passes": 0,
    "v1_e": 6.969795,
    "verdict": "FAIL",
-   "wall_seconds": 42
+   "wall_seconds": 43
   },
   {
    "all_equal": true,
@@ -113,7 +113,7 @@
    "terminal_passes": 0,
    "v1_e": 4.156003,
    "verdict": "FAIL",
-   "wall_seconds": 47
+   "wall_seconds": 48
   },
   {
    "all_equal": true,
@@ -132,7 +132,7 @@
    "terminal_passes": 5,
    "v1_e": 0.620812,
    "verdict": "PASS",
-   "wall_seconds": 278
+   "wall_seconds": 295
   },
   {
    "all_equal": true,
@@ -151,12 +151,17 @@
    "terminal_passes": 0,
    "v1_e": 10.544924,
    "verdict": "FAIL",
-   "wall_seconds": 55
+   "wall_seconds": 56
   }
  ],
  "backend": "cpu",
- "commit": "5e53bb2355d2c8033d5b95e4d521c22ac563a1a1",
+ "commit": "9b040938d6ab8fe5b0be3148fc9a5e09bcca30b5",
  "diagnostic": true,
+ "previous_run": {
+  "all_equal": true,
+  "commit": "5e53bb235",
+  "note": "same 8 cells before recipe_compat.py was restored; also 8/8 equal"
+ },
  "schema": "placement-numerics-freeze-anchors-v1",
  "scope": "Numerics-freeze anchors for the placement capability build: t4_nash_v3_placement must reproduce design B's dev cells at 389cb886d; t4_nash_v3, minimal and unified_v20 must reproduce the v3 competent-baseline cells at master 0.18.1 (03ab6ad13). Per-check hashes: ring8 exact-tap table_sha256, g1d raw-draws draws_sha256. Verdicts are dev-loop diagnostics on selection-contaminated tasks, not v4 selection evidence.",
  "seed": 0,

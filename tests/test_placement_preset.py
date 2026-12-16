@@ -46,19 +46,17 @@ def test_flag_off_identity_matches_master_0181_fixture():
 
 
 def test_published_receipts_match_their_manifest_and_recipe():
-    report = ROOT / "reports/forge/placement-target-table-20261216"
-    manifest = json.loads((report / "manifest.json").read_text())
+    manifest = json.loads((ROOT / "reports/forge/placement-target-table-20261216/manifest.json").read_text())
     for name, digest in manifest["sha256"].items():
-        assert hashlib.sha256((report / name).read_bytes()).hexdigest() == digest, name
-    for name in manifest["receipts"]:
-        receipt = json.loads((report / name).read_text())
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
+    for name, gif in manifest["receipts"].items():  # receipt -> the actual-training GIF it produced
+        receipt = json.loads((ROOT / name).read_text())
         assert receipt["recipe"]["name"] == PRESET
         assert {key: receipt["recipe"][key] for key in DELTA} == DELTA
         served = ("ema_decay", "serve_average", "particle_birth_death", "continuous_policy", "lr_anneal_start")
         assert [receipt["recipe"][key] for key in served] == [0, 0, False, None, .6]
         assert receipt["source"]["commit"] == manifest["anchor_commit"] and receipt["seed"] == 0
-        gif = name.replace("receipt.json", "goal.gif")  # the actual-training GIF this receipt produced
-        assert receipt["artifacts"]["goal.gif"]["sha256"] == manifest["sha256"][gif]
+        assert receipt["verdict"] == "PASS" and receipt["artifacts"]["goal.gif"]["sha256"] == manifest["sha256"][gif]
 
 
 def test_no_historical_report_is_modified():

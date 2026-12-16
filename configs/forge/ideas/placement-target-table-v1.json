@@ -2,7 +2,6 @@
   "api_changes": [
     "particlegan/placement.py",
     "particlegan/recipes.py",
-    "particlegan/recipe_compat.py",
     "particlegan/training.py",
     "experiments/forge/api.py",
     "experiments/forge/boundaries.py",

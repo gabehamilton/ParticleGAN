@@ -200,14 +200,14 @@
   },
   "completed_updates": 1000,
   "default_protocol_complete": true,
-  "elapsed_seconds": 18.201805874938145,
+  "elapsed_seconds": 19.763693458167836,
   "failed_bounds": [],
   "gif_frames": 9,
   "historical_results_changed": false,
   "metric_passed": true,
   "observations": [
     {
-      "elapsed_seconds": 0.4789022500626743,
+      "elapsed_seconds": 0.463050666032359,
       "failed_bounds": [
         "cdf_ks <= 0.05",
         "mean_error_sigma <= 0.2",
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "elapsed_seconds": 1.3952977498993278,
+      "elapsed_seconds": 1.4498682501725852,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.028844218240226982,
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "elapsed_seconds": 2.1554675409570336,
+      "elapsed_seconds": 2.3474267080891877,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.023329460134865698,
@@ -484,7 +484,7 @@
       ]
     },
     {
-      "elapsed_seconds": 2.8542036248836666,
+      "elapsed_seconds": 3.1700466251932085,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01733448153175121,
@@ -575,7 +575,7 @@
       ]
     },
     {
-      "elapsed_seconds": 3.616263041039929,
+      "elapsed_seconds": 3.9044617500621825,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.0200101952176589,
@@ -666,7 +666,7 @@
       ]
     },
     {
-      "elapsed_seconds": 4.3754423330537975,
+      "elapsed_seconds": 4.658497041091323,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01882135465866064,
@@ -757,7 +757,7 @@
       ]
     },
     {
-      "elapsed_seconds": 5.072785707889125,
+      "elapsed_seconds": 5.420729916077107,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.017608027230899048,
@@ -848,7 +848,7 @@
       ]
     },
     {
-      "elapsed_seconds": 5.784934582887217,
+      "elapsed_seconds": 6.152751125162467,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01555581075874235,
@@ -939,7 +939,7 @@
       ]
     },
     {
-      "elapsed_seconds": 6.509227124974132,
+      "elapsed_seconds": 6.883514125132933,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.016883490047085337,
@@ -1030,7 +1030,7 @@
       ]
     },
     {
-      "elapsed_seconds": 7.199477666057646,
+      "elapsed_seconds": 7.6019246249925345,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01648210619381385,
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "elapsed_seconds": 7.922460708068684,
+      "elapsed_seconds": 8.353434707969427,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.014294610791665052,
@@ -1212,7 +1212,7 @@
       ]
     },
     {
-      "elapsed_seconds": 8.64584825001657,
+      "elapsed_seconds": 9.252029583090916,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01505114304391919,
@@ -1303,7 +1303,7 @@
       ]
     },
     {
-      "elapsed_seconds": 9.42048016609624,
+      "elapsed_seconds": 10.015823041088879,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01615337387441862,
@@ -1394,7 +1394,7 @@
       ]
     },
     {
-      "elapsed_seconds": 10.147411790909246,
+      "elapsed_seconds": 10.807471000123769,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.023608804162783326,
@@ -1485,7 +1485,7 @@
       ]
     },
     {
-      "elapsed_seconds": 10.878213874995708,
+      "elapsed_seconds": 11.674496875144541,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.012970481753299845,
@@ -1576,7 +1576,7 @@
       ]
     },
     {
-      "elapsed_seconds": 11.58424395788461,
+      "elapsed_seconds": 12.601573999971151,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.011909069268104866,
@@ -1667,7 +1667,7 @@
       ]
     },
     {
-      "elapsed_seconds": 12.323358291061595,
+      "elapsed_seconds": 13.481385416118428,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.019783408314250517,
@@ -1758,7 +1758,7 @@
       ]
     },
     {
-      "elapsed_seconds": 13.078343875007704,
+      "elapsed_seconds": 14.349307833006606,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.018940699579666265,
@@ -1849,7 +1849,7 @@
       ]
     },
     {
-      "elapsed_seconds": 13.820958666037768,
+      "elapsed_seconds": 15.127681625075638,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.015223004305242593,
@@ -1940,7 +1940,7 @@
       ]
     },
     {
-      "elapsed_seconds": 14.553935332922265,
+      "elapsed_seconds": 15.876080833142623,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.014823093923199693,
@@ -2031,7 +2031,7 @@
       ]
     },
     {
-      "elapsed_seconds": 15.272740832995623,
+      "elapsed_seconds": 16.647134291008115,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.014654857181755077,
@@ -2122,7 +2122,7 @@
       ]
     },
     {
-      "elapsed_seconds": 16.027601666050032,
+      "elapsed_seconds": 17.4814571661409,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01566357287484732,
@@ -2213,7 +2213,7 @@
       ]
     },
     {
-      "elapsed_seconds": 16.781214958056808,
+      "elapsed_seconds": 18.24252525018528,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.01458564797863593,
@@ -2304,7 +2304,7 @@
       ]
     },
     {
-      "elapsed_seconds": 17.49213658296503,
+      "elapsed_seconds": 19.001384375151247,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.015627079435038826,
@@ -2395,7 +2395,7 @@
       ]
     },
     {
-      "elapsed_seconds": 18.20170162501745,
+      "elapsed_seconds": 19.76363654108718,
       "failed_bounds": [],
       "metrics": {
         "cdf_ks": 0.015456683797452686,
@@ -2676,7 +2676,7 @@
   "schema": "particlegan_api_toy_run_v1",
   "seed": 0,
   "source": {
-    "commit": "5e53bb2355d2c8033d5b95e4d521c22ac563a1a1",
+    "commit": "9b040938d6ab8fe5b0be3148fc9a5e09bcca30b5",
     "files_sha256": {
       "benchmarks/__init__.py": "5b3d047f10122eef719de3126e7424b671376d0c1b4392208a5f487f15eed0f7",
       "benchmarks/cifar_toy/__init__.py": "abc1f4434dea4961dd9d3b7842003c13ff658556c60cfcfe390d02898f66cc2d",
@@ -3073,9 +3073,9 @@
       "particlegan/policy.py": "fbf889d59bbf6c986b9e7dbc277cc1a058b5878867b882a2a1e28b6b0ab9e6c7",
       "particlegan/population_continuity.py": "e13da3fda91b07d5d560bc44749ebd72a80a2df3c31d8cecf1900ecbd93d8939",
       "particlegan/priors.py": "89739214bd2f3d5ba0801616a34b7c3ebc6a17677c0ee90f7bbc4b7620c172e6",
-      "particlegan/recipe_compat.py": "fd300fb66d21316905232d2b18ac1b04e6475be46f0e53af653fa64d02c7c2cb",
+      "particlegan/recipe_compat.py": "5095a3f60a3928eccb20c945fcbd06a75ddec4151520a3cc837c8857cef41b78",
       "particlegan/recipe_schedules.py": "8ab9d074f42054d27b5c538da61823b404a4375f79f3f6b5dfbb3e650f97c9a1",
-      "particlegan/recipes.py": "07c84d5b1ac111680acf8f8d78465015d0c3e8b21861dc0e8d6de84960e8798c",
+      "particlegan/recipes.py": "d846961d07814bb432c2bb5bac5c0345e57be87c9d270fe5eb4ea5ee355ac72c",
       "particlegan/rhbi.py": "db50df2d15bb106cefb680be49d84a06bdec68683bef205bb4ccc81c9505b9c8",
       "particlegan/routing.py": "6f13c070446ce8a963f115d8aaeea85fb37491aebd8ad564c8155f7c775aa2c8",
       "particlegan/row_evidence.py": "f5814ed469089c74c9d9cbc21ffd1f72c102a409b9fe1591e8230e42427b04c2",

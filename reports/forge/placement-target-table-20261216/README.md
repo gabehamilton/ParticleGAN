@@ -9,9 +9,10 @@ Capability: `t4_nash_v3_placement` = `t4_nash_v3` + the opt-in recipe-owned plac
 Status: **declared, not qualified.** The Tier-1 screen of the study has not run. Nothing here is
 qualification evidence or a board entry.
 
-## Numerics-freeze anchors (diagnostic, CPU, seed 0, torch 2.15.0, commit `5e53bb235`)
+## Numerics-freeze anchors (diagnostic, CPU, seed 0, torch 2.15.0, final code commit `9b040938d`)
 
-All 8 cells reproduce their references hash-for-hash, 25/25 checks each ([anchors.json](anchors.json)):
+All 8 cells reproduce their references hash-for-hash, 25/25 checks each ([anchors.json](anchors.json)). An
+earlier run at `5e53bb235` was also 8/8 equal:
 
 | Task | Recipe | Reference | Hashes equal | Dev-loop verdict |
 | --- | --- | --- | --- | --- |
@@ -23,8 +24,10 @@ All 8 cells reproduce their references hash-for-hash, 25/25 checks each ([anchor
 The verdicts are dev-loop diagnostics on tasks the configuration was selected on (15 ring8 + 3 g1d
 configurations, seed 0). They are not v4 selection evidence and do not replace any recorded result.
 Receipts and actual-training GIFs of the two placement cells:
-[ring8 receipt](ring8-receipt.json), [ring8 GIF](ring8-goal.gif), [g1d receipt](g1d-receipt.json),
-[g1d GIF](g1d-goal.gif). [manifest.json](manifest.json) binds every file by sha256.
+[ring8 receipt](ring8-receipt.json), [ring8 GIF](../../../docs/media/placement-target-table/ring8-goal.gif),
+[g1d receipt](g1d-receipt.json), [g1d GIF](../../../docs/media/placement-target-table/g1d-goal.gif)
+(GIFs live under `docs/media`: `reports/` bans new binaries). [manifest.json](manifest.json) binds every file by
+sha256.
 
 ## Known weaknesses (declared, not tuned away)
 
