@@ -62,7 +62,7 @@ def test_recipes_import_order_and_default_preserved_in_fresh_process():
         "assert fields['critic_formulation'] == 't4_nash_v3'\n"
         "assert fields['optimizer_family'] == 'formulation'\n"
         "assert fields['reg_arm'] is None\n"
-        "assert len(fields) == 179\n"
+        "assert len(fields) == 194\n"
     )
     proc = subprocess.run(
         [sys.executable, "-I", "-c", code],
