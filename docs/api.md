@@ -1392,6 +1392,7 @@ for the full set and the [changelog](../CHANGELOG.md) for past defaults.
 | `ka2` | [KA2](ka2.md) with an averaged critic, adaptive penalty and latent-row damping |
 | `halloween` | TensorFlow-v1 Adam and least-squares labels `(-1, 1, 1)` |
 | `e22`, `e22_routed` | [E22 policies](#e22-policies) with independent particles or a caller-owned conditional routing loop |
+| `t4_nash_v3_placement` | `t4_nash_v3` plus the opt-in [placement target table](#placement-target-table); `GANTrainer` only |
 
 **BISPF checkpoint compatibility.** Current checkpoints store transport
 residual and data-scale moving averages and the exact thermal scale.
@@ -1415,6 +1416,52 @@ The [independent guide](e22.md) and [routed guide](e22_routed.md) define the
 respective evidence, ownership, lifecycle and serving contracts. `GANTrainer`
 supports the independent formulation; routed observations belong to the
 caller-owned loop.
+
+### Placement target table
+
+`placement_weight > 0` turns on a recipe-owned seen-data target table
+([`particlegan/placement.py`](../particlegan/placement.py)). Defaults are inert
+and omitted from `Recipe.to_dict`. Fields:
+`placement_weight` (0 = off), `placement_rows` (first prior rows covered, 0 = all),
+`placement_memory` (FIFO of real rows, 524288), `placement_directions` (128),
+`placement_bins` (8192), `placement_inner_steps` (2), `placement_sliced_step` (1.0),
+`placement_radial_step` (1.0), `placement_anchors` (64), `placement_radial_scale` (2.0),
+`placement_shifts` (5 mean-shift iterations), `placement_shift_rows` (16384; all but the
+last mean-shift iteration use a memory subsample of stride `max(1, count // placement_shift_rows)`),
+`placement_lr` (0 = loss mode, the term joins the base generator loss; > 0 = fit mode),
+`placement_lr_floor` (1.0) and `placement_fit_steps` (1).
+
+`t4_nash_v3_placement` = `t4_nash_v3` + `{placement_weight: 1000.0, placement_lr: 1e-2,
+placement_lr_floor: .01, placement_fit_steps: 16}`. Declared delta vs `t4_nash_v3`:
+
+1. Recipe-owned seen-data store (all-seen directional histograms, FIFO of the last 524288 real rows, moments) fed
+   only by each update's critic batch and, when distinct, generator batch.
+2. Recipe-owned target table T, one row per prior row (MoG: per kernel centre), moved twice per update by sliced
+   midpoint-quantile matching and, for output dim >= 2, a local radial quantile step around mean-shifted anchors.
+3. After the base generator step: 16 Adam(.9, .999) iterations on `1000 * mean_k |G(c_k) - T_k|^2 / s^2` over all G
+   parameters and trainable prior rows, lr 1e-2, cosine to .01 after `lr_anneal_start` (.6) of `total_steps`.
+4. The fit is outside the base thermal, trust-band and peak-RMS controllers, evaluates `G.forward` on the clean
+   fp32 map (the served function; no training autocast, no top-level G hooks), and does not report its row moves to
+   `policy.observe_sampled_rows`.
+5. One new RNG stream (anchor draws, `seed + 10`). Optimizer-step budget per update: base + 16.
+
+Nothing else differs. Placement executes only inside `GANTrainer.step`, in the
+generic generator phase (`Recipe.generic_generator_phase`): recipes whose
+`prior_regularizer` owns the generator phase with `t1_pullback_weight > 0`, a
+`continuous_policy`, or a manipulated prior are refused at construction, and
+`Recipe.make_optimizers` refuses a caller-owned loop. The anchor stream is a
+dedicated CPU generator (`GANTrainer(..., placement_generator=...)`, default
+`seed + 10`) and must not alias the global or another trainer stream. The table,
+store and anchor generator are checkpointed in `state_dict()["placement"]`, the fit Adam in
+`state_dict()["placement_optimizer"]`;
+an incompatible or partial packet is rejected. Step results add `placement_rows`,
+`placement_anchors_used` and `placement_wrapped`. Serving is unchanged: the table
+is a training target, never sampled.
+
+Scope: measured on CPU only, on vector `ParticlePrior`/`MoGParticlePrior` table
+hosts, under a stationary data law, with `placement_memory` at least the number
+of rows seen in the measured budget. A non-stationary law or a wrapped FIFO is
+outside the measured scope; the selection was tuned on ring8/g1d seed 0.
 
 ### Components that change a loop
 
