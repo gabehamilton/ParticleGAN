@@ -15,7 +15,9 @@ first ``rows`` prior rows (MoG: component means). The object
    (b) outputs of dimension >= 2 only: a local radial quantile step. Anchors
        drawn from the memory by the placement stream are moved to local data
        means by flat-kernel mean shift (``shifts`` iterations, ball radius =
-       ``radial_scale`` x Scott bandwidth of the memory). Inside each ball the
+       ``radial_scale`` x Scott bandwidth of the memory; all but the last
+       iteration use a memory subsample of stride ``max(1, count // shift_rows)``,
+       the last one the whole memory). Inside each ball the
        atoms, ranked by distance to the anchor, move along their rays to the
        in-ball data's midpoint distance quantiles (``radial_step``).
 3. returns ``T``. The trainer's term is ``weight * mean_k |G(c_k) - T_k|^2 / s^2``
@@ -33,9 +35,6 @@ import math
 import torch
 
 SCHEMA = 1
-# Compute cap for all but the last mean-shift iteration (a strided memory
-# subsample); the last iteration and the in-ball distance quantiles use the whole memory.
-MEAN_SHIFT_ROWS = 16384
 
 
 def _frame(dim, count, dtype):
@@ -68,17 +67,20 @@ class PlacementTable:
     """Checkpointed placement state; see the module docstring."""
 
     def __init__(self, *, rows, memory, directions, bins, inner_steps, sliced_step, radial_step,
-                 anchors, radial_scale, shifts, seed):
+                 anchors, radial_scale, shifts, shift_rows, generator):
+        if not isinstance(generator, torch.Generator) or generator.device.type != "cpu":
+            raise ValueError("the placement stream must be a CPU torch.Generator")
         self.rows, self.capacity, self.directions, self.bins = rows, memory, directions, bins
         self.inner_steps, self.sliced_step, self.radial_step = inner_steps, sliced_step, radial_step
-        self.anchors, self.radial_scale, self.shifts = anchors, radial_scale, shifts
-        self.generator = torch.Generator().manual_seed(seed)
+        self.anchors, self.radial_scale, self.shifts, self.shift_rows = anchors, radial_scale, shifts, shift_rows
+        self.generator = generator
         self.table = None          # (rows, dim) float64 target table
         self.memory = None         # (capacity, dim) float32 FIFO of seen rows
         self.count = self.cursor = 0
         self.frame = self.lo = self.width = self.hist = None
         self.moments = None        # float64 [n, sum (dim), sum of squares (dim)]
         self.last_residual = float("nan")
+        self.last_anchors_used = 0  # telemetry: anchors that moved rows in the last radial pass
 
     # ---------------------------------------------------------------- data
     def _start(self, data, current):
@@ -147,7 +149,7 @@ class PlacementTable:
         seeds = torch.randint(self.count, (self.anchors,), generator=self.generator)
         c = Y[seeds].clone()
         y_sq = Y.square().sum(1)
-        stride = max(1, self.count // MEAN_SHIFT_ROWS)
+        stride = max(1, self.count // self.shift_rows)
         Ys, ys_sq = Y[::stride], y_sq[::stride]
         for step in range(self.shifts):
             # All but the last mean-shift iteration use the strided subsample; the
@@ -167,10 +169,12 @@ class PlacementTable:
         cnt = torch.zeros(len(T), dtype=torch.float64)
         width = torch.full((1,), rho / self.bins, dtype=torch.float64)
         zero = torch.zeros(1, dtype=torch.float64)
+        used = 0
         for a in range(self.anchors):
             sel = torch.nonzero(dX[a] < rho).flatten()
             if len(sel) == 0 or hist[a].sum() < len(sel):
                 continue
+            used += 1
             dx = dX[a, sel]
             lev = (dx.argsort().argsort().to(torch.float64) + .5) / len(sel)
             q = _hist_quantile(hist[a:a + 1], zero, width, lev[None])[0]
@@ -181,6 +185,12 @@ class PlacementTable:
         T = T.clone()
         T[has] += self.radial_step * disp[has] / cnt[has, None]
         self.table = T
+        self.last_anchors_used = used
+
+    @property
+    def wrapped(self):
+        """True once more rows were seen than the FIFO holds (the radial step then sees a window)."""
+        return self.moments is not None and int(self.moments[0]) > self.capacity
 
     @torch.no_grad()
     def update(self, batches, current):
@@ -191,6 +201,7 @@ class PlacementTable:
         if current.flatten(1).shape != self.table.shape:
             raise ValueError("placement rows/dimension changed after activation")
         self._push(data)
+        self.last_anchors_used = 0
         for _ in range(self.inner_steps):
             if self.sliced_step:
                 self._sliced()
@@ -209,24 +220,36 @@ class PlacementTable:
                     "frame": self.frame.clone(), "lo": self.lo.clone(), "width": self.width.clone(),
                     "hist": self.hist.clone(), "moments": self.moments.clone()} if active else {})}
 
-    def check_state(self, state):
+    def check_state(self, state, *, rows=None):
+        """Validate a checkpoint without mutating; ``rows`` is the trainer's placed row count."""
         keys = {"schema", "generator", "count", "cursor"}
         full = keys | {"table", "memory", "frame", "lo", "width", "hist", "moments"}
         if not isinstance(state, dict) or set(state) not in (keys, full) or state["schema"] != SCHEMA:
             raise ValueError("invalid placement checkpoint state")
         count, cursor = state["count"], state["cursor"]
         if type(count) is not int or type(cursor) is not int or not 0 <= cursor < max(1, self.capacity) \
-                or not 0 <= count <= self.capacity:
+                or not 0 <= count <= self.capacity or (count < self.capacity and cursor != count):
             raise ValueError("invalid placement memory cursor")
+        if not isinstance(state["generator"], torch.Tensor):
+            raise ValueError("invalid placement stream state")
         torch.Generator().set_state(state["generator"])
-        if set(state) == full:
-            T, hist = state["table"], state["hist"]
-            if (T.ndim != 2 or hist.shape[1] != self.bins
-                    or len(state["memory"]) != count or state["memory"].shape[1:] != T.shape[1:]
-                    or not all(torch.isfinite(state[k]).all() for k in ("table", "lo", "width", "hist", "moments"))):
-                raise ValueError("invalid placement checkpoint tensors")
-        elif count or cursor:
-            raise ValueError("inactive placement checkpoint cannot hold seen rows")
+        if set(state) != full:
+            if count or cursor:
+                raise ValueError("inactive placement checkpoint cannot hold seen rows")
+            return
+        if not all(isinstance(state[k], torch.Tensor) for k in full - keys):
+            raise ValueError("invalid placement checkpoint tensors")
+        T = state["table"]
+        dim = T.shape[1] if T.ndim == 2 else 0
+        lines = 1 if dim == 1 else self.directions
+        shapes = {"table": (len(T), dim), "memory": (count, dim), "frame": (dim, lines), "lo": (lines,),
+                  "width": (lines,), "hist": (lines, self.bins), "moments": (1 + 2 * dim,)}
+        if (T.ndim != 2 or dim < 1 or (rows is not None and len(T) != rows)
+                or any(tuple(state[k].shape) != shape for k, shape in shapes.items())
+                or any(state[k].dtype != (torch.float32 if k == "memory" else torch.float64) for k in shapes)
+                or not all(torch.isfinite(state[k]).all() for k in shapes)
+                or bool((state["width"] <= 0).any()) or int(state["moments"][0]) < count):
+            raise ValueError("invalid placement checkpoint tensors")
 
     def load_state_dict(self, state):
         self.check_state(state)

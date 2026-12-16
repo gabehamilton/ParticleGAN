@@ -67,7 +67,8 @@ def test_placement_target_reaches_seen_midpoint_quantiles_in_one_dimension():
     from particlegan.placement import PlacementTable
 
     table = PlacementTable(rows=0, memory=4096, directions=1, bins=4096, inner_steps=1, sliced_step=1.0,
-                           radial_step=1.0, anchors=4, radial_scale=2.0, shifts=1, seed=0)
+                           radial_step=1.0, anchors=4, radial_scale=2.0, shifts=1, shift_rows=16384,
+                           generator=torch.Generator().manual_seed(0))
     data = torch.linspace(-1, 1, 2001, dtype=torch.float64)[:, None]
     target = table.update([data], torch.zeros(8, 1))
     expected = torch.quantile(data[:, 0], (torch.arange(8, dtype=torch.float64) + .5) / 8)

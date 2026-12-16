@@ -66,6 +66,14 @@ except (ImportError, ValueError):
 # Promote a registered trainer preset here; model-family factories inherit it.
 DEFAULT_RECIPE = "unified_v20"
 
+# prior_regularizer values whose pullback step (when t1_pullback_weight > 0) GANTrainer.step
+# may dispatch instead of its generic generator phase (training.py); kept in sync by a test.
+OWN_GENERATOR_PHASE_REGULARIZERS = frozenset({
+    "unified", "unified_v4", "unified_v11", "unified_v15", "unified_v16", "unified_v17", "unified_v18",
+    "unified_v19", "unified_v20", "axiom", "axiom_v7", "minimal", "r4_no_pullback_iso",
+    "r4_no_coalesce_ltv", "r4_no_chart_laguerre", "r4_no_sat_probe", "t4_arch", "t1_pullback",
+})
+
 
 def _reject_table_storage_owners(table, tensors):
     """A frozen sampled table needs storage independent of mutable owners."""
@@ -198,7 +206,10 @@ class Recipe:
     # Opt-in recipe-owned seen-data placement target table (particlegan/placement.py):
     # weight * mean_k |G(c_k) - T_k|^2 / seen variance over the first placement_rows
     # prior rows (0 = all). T moves by sliced midpoint-quantile matching against all
-    # seen rows plus, for outputs of dimension >= 2, a local radial quantile step.
+    # seen rows plus, for outputs of dimension >= 2, a local radial quantile step
+    # around mean-shifted anchors (all but the last mean-shift iteration use a memory
+    # subsample of stride max(1, count // placement_shift_rows)). Generic generator
+    # phase only (see generic_generator_phase); executed by GANTrainer only.
     placement_weight: float = 0.0
     placement_rows: int = 0
     placement_memory: int = 524288
@@ -210,6 +221,7 @@ class Recipe:
     placement_anchors: int = 64
     placement_radial_scale: float = 2.0
     placement_shifts: int = 5
+    placement_shift_rows: int = 16384
     # 0: the term joins the base generator loss. >0: after the base generator step the term
     # is minimized by placement_fit_steps iterations of its own Adam(placement_lr) over G and
     # the prior codes, annealed by learning_rate_scale(lr_anneal_start, placement_lr_floor).
@@ -876,7 +888,8 @@ class Recipe:
             if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
                 raise ValueError(f"{key} must be finite and nonnegative")
         for key in ("placement_rows", "placement_memory", "placement_directions", "placement_bins",
-                    "placement_inner_steps", "placement_anchors", "placement_shifts", "placement_fit_steps"):
+                    "placement_inner_steps", "placement_anchors", "placement_shifts", "placement_shift_rows",
+                    "placement_fit_steps"):
             value = getattr(self, key)
             if type(value) is not int or value < (0 if key in ("placement_rows", "placement_shifts") else 1):
                 raise ValueError(f"{key} must be a {'nonnegative' if key in ('placement_rows', 'placement_shifts') else 'positive'} integer")
@@ -888,6 +901,10 @@ class Recipe:
             raise ValueError("placement_radial_scale must be positive")
         if self.placement_weight and self.continuous_policy is not None:
             raise ValueError("placement places clean table rows; it does not support a continuous_policy")
+        if self.placement_weight and not self.generic_generator_phase:
+            raise ValueError("placement is wired only into GANTrainer's generic generator phase; "
+                             f"prior_regularizer {self.prior_regularizer!r} with t1_pullback_weight > 0 "
+                             "dispatches its own generator step")
         if type(self.amsgrad) is not bool:
             raise ValueError("amsgrad must be a boolean")
         for key in ("critic_r1_real", "critic_payoff_damping"):
@@ -2516,6 +2533,12 @@ class Recipe:
         return BISPFGates.from_overrides(self.bispf_shape_gates, self.bispf_gate_overrides)
 
     @property
+    def generic_generator_phase(self):
+        """Static form of GANTrainer's generator-phase dispatch: False when a pullback
+        regularizer (t1_pullback_weight > 0) may replace the generic generator step."""
+        return not (self.t1_pullback_weight > 0.0 and self.prior_regularizer in OWN_GENERATOR_PHASE_REGULARIZERS)
+
+    @property
     def effective_critic_formulation(self):
         """Explicit legacy arms retain their K3P optimizer and penalty family."""
         if self.critic_formulation in ("bcap", "bispf", "empf", "rhbi", "t1_coupling", "t2_secant", "rgdt", "t4_nash", "t4_nash_v3", "unified", "unified_v4", "unified_v11", "unified_v15", "unified_v16", "unified_v17", "unified_v18", "unified_v19", "unified_v20", "r4_autograd_critic", "cond_fiber", "minimal", "axiom", "axiom_v7", "wfr_core"):
@@ -2950,7 +2973,7 @@ class Recipe:
 
     def make_optimizers(self, generator, discriminator, prior=None, *, encoder=None, ema_critic=None,
                         require_latent_damping=False, separate_encoder_groups=False,
-                        ka2_trust_mode="compound", **adam_kwargs):
+                        ka2_trust_mode="compound", placement_owner=False, **adam_kwargs):
         """Return ``(opt_g, opt_d)`` selected by ``optimizer_family``.
 
         ``ka2_trust_mode`` reaches only the critic optimizer
@@ -2980,6 +3003,10 @@ class Recipe:
         Parameters are used as supplied; initialize fresh networks first (e.g.
         ``particlegan.init.deterministic_orthogonal_``).
 
+        A recipe with ``placement_weight > 0`` is executed only by ``GANTrainer``
+        (which passes ``placement_owner=True``); a caller-owned loop would drop the
+        placement capability silently, so it is refused here.
+
         ``opt_g.prior_mechanisms`` records prior capabilities and resolved A2
         status. Nonstandardized MoG locations are row-local and support A2;
         standardized reads do not. ``require_latent_damping=True`` rejects an
@@ -2993,6 +3020,9 @@ class Recipe:
         from .capabilities import prior_mechanisms
         if type(separate_encoder_groups) is not bool:
             raise TypeError("separate_encoder_groups must be a boolean")
+        if self.placement_weight and placement_owner is not True:
+            raise ValueError("placement_weight > 0 executes only inside GANTrainer.step; "
+                             "a caller-owned training loop cannot apply the placement capability")
         if prior is not None:
             self._validate_frozen_prior_ownership(prior, generator, discriminator, encoder, ema_critic)
             self.apply_prior_policy(prior)

@@ -664,7 +664,7 @@ class GANTrainer:
                  latent_generator=None, penalty_generator=None,
                  noise_generator=None, input_noise_generator=None,
                  prior_noise_generator=None, eval_generator=None, model_generator=None,
-                 require_latent_damping=None, max_steps=None,
+                 placement_generator=None, require_latent_damping=None, max_steps=None,
                  optimizer_options=None, penalty_options=None, serial_backward=True,
                  row_evidence_statistic="sphericity", serve_after_step=True):
         if not isinstance(recipe, Recipe):
@@ -752,7 +752,8 @@ class GANTrainer:
         ema_critic = None if recipe.effective_critic_formulation in ("bispf", "empf", "rhbi", "t1_coupling", "t2_secant", "rgdt", "t4_nash", "t4_nash_v3", "unified", "unified_v4", "unified_v11", "unified_v15", "unified_v16", "unified_v17", "unified_v18", "unified_v19", "unified_v20", "r4_autograd_critic", "cond_fiber", "minimal", "axiom", "axiom_v7", "wfr_core") else deepcopy(self.D)
         self.opt_g, self.opt_d = recipe.make_optimizers(
             self.G, self.D, self.prior, ema_critic=ema_critic,
-            require_latent_damping=require_latent_damping, **self.optimizer_options)
+            require_latent_damping=require_latent_damping, **self.optimizer_options,
+            **({"placement_owner": True} if recipe.placement_weight else {}))
         self.prior_mechanisms = self.opt_g.prior_mechanisms
         self._gradient_response = None
         if getattr(recipe, "generator_gradient_response", "none") != "none":
@@ -814,16 +815,25 @@ class GANTrainer:
         self._postprocesses = bool(getattr(self.prior, "postprocesses_generated", False))
         self._prior_penalty = bool(getattr(self.prior, "has_regularizer", False))
         self._placement = None
+        if placement_generator is not None and not recipe.placement_weight:
+            raise ValueError("placement_generator requires placement_weight > 0")
         if recipe.placement_weight:
             if self.prior is not base_prior:
                 raise ValueError("placement requires an unmanipulated ParticlePrior or MoGParticlePrior")
+            # One CPU stream (anchor draws only), seed + 10 unless the caller binds a named stream.
+            if placement_generator is None:
+                placement_generator = torch.Generator().manual_seed(seed + 10)
+            if placement_generator.device.type != "cpu" or placement_generator is torch.default_generator or any(
+                    placement_generator is getattr(self, name) for name in self._STREAMS):
+                raise ValueError("placement_generator must be a separate CPU stream")
             from .placement import PlacementTable
             self._placement = PlacementTable(
                 rows=recipe.placement_rows, memory=recipe.placement_memory,
                 directions=recipe.placement_directions, bins=recipe.placement_bins,
                 inner_steps=recipe.placement_inner_steps, sliced_step=recipe.placement_sliced_step,
                 radial_step=recipe.placement_radial_step, anchors=recipe.placement_anchors,
-                radial_scale=recipe.placement_radial_scale, shifts=recipe.placement_shifts, seed=seed + 10)
+                radial_scale=recipe.placement_radial_scale, shifts=recipe.placement_shifts,
+                shift_rows=recipe.placement_shift_rows, generator=placement_generator)
         self._placement_opt = None
         if recipe.placement_weight and recipe.placement_lr:
             self._placement_opt = torch.optim.Adam(self._placement_params(), lr=recipe.placement_lr)
@@ -1688,6 +1698,10 @@ class GANTrainer:
             result["kinetic_transport_local"] = transport_local.detach()
         if placement is not None:
             result["placement"] = placement.detach()
+            # Telemetry for semantic controls; read-only, no numerics.
+            result["placement_rows"] = len(self._placement.table)
+            result["placement_anchors_used"] = self._placement.last_anchors_used
+            result["placement_wrapped"] = self._placement.wrapped
         if simplex_loss is not None:
             result["rhbi_simplex"] = simplex_loss.detach()
         if collect_stats:
@@ -1945,7 +1959,7 @@ class GANTrainer:
         if self.row_evidence is not None:
             self.row_evidence.check_state(state["row_evidence"])
         if self._placement is not None:
-            self._placement.check_state(state["placement"])
+            self._placement.check_state(state["placement"], rows=len(self._placement_codes()[1]))
         if self._placement_opt is not None:
             torch.optim.Adam(self._placement_params()).load_state_dict(state["placement_optimizer"])
         if self.policy.surprise is not None:
