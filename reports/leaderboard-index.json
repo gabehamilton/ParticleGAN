@@ -339,7 +339,7 @@
     {
       "goal": "competent-native-baseline",
       "current": "reports/forge/competent-baseline-v3-20261215/leaderboard.md",
-      "description": "Policy v3 competent native baseline selection on master 0.18.1 at seed 0 (exact ring8 acquire + robust gaussian1d gating; H1 confirmation); result NO_COMPETENT. Toy-audit identities outside the Forge board."
+      "description": "Whether any master 0.18.1 recipe preset is a competent native baseline at seed 0: none is (NO_COMPETENT); the ring8 identities sit outside the Forge board."
     }
   ],
   "not_leaderboards": [
