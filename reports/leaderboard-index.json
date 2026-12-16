@@ -335,6 +335,11 @@
       "goal": "misgan-bispf-research-v1",
       "current": "reports/forge/misgan-bispf/LEADERBOARD.md",
       "description": "Scoped four-mode MisGAN recovery and neural imputation study; original 100-mode tasks stay separate."
+    },
+    {
+      "goal": "competent-native-baseline",
+      "current": "reports/forge/competent-baseline-v3-20261215/leaderboard.md",
+      "description": "Policy v3 competent native baseline selection on master 0.18.1 at seed 0 (exact ring8 acquire + robust gaussian1d gating; H1 confirmation); result NO_COMPETENT. Toy-audit identities outside the Forge board."
     }
   ],
   "not_leaderboards": [

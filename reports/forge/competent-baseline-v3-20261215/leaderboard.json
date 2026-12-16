@@ -1,0 +1,6846 @@
+{
+ "schema": "leaderboard_competent_native_baseline_v3",
+ "current": true,
+ "generated_by": "v3/lib/board_v3.py",
+ "records": "selection/records.json",
+ "records_sha256": "dd0423ea31762721f66e9e0f92e25d19a5a27fbbb677ae100356507e95563136",
+ "master_commit": "03ab6ad13",
+ "identities": {
+  "api-gaussian1d-acquisition-v3": {
+   "card_path": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/api-gaussian1d-acquisition-v3.json",
+   "card_sha256": "1d3acd79726defb2f7ecad29e23b6fd8d8ca218aa7d2a29b278d2f22197e02ea",
+   "card_state": "ADMITTED",
+   "card_state_reason": "",
+   "cohort": "continuous",
+   "role": "gating"
+  },
+  "api-line3-shapes-exact": {
+   "card_path": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/api-line3-shapes-exact.json",
+   "card_sha256": "28401dfbf8b3a098e0283a325cac083e9a3e82401d3e34cab53fdaa1bc757d05",
+   "card_state": "ADMITTED",
+   "card_state_reason": "",
+   "cohort": "atoms",
+   "role": "confirmation stage"
+  },
+  "api-ring8-acquire-exact": {
+   "card_path": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/api-ring8-acquire-exact.json",
+   "card_sha256": "379a0b39f4f47ef3e4402fd76670f88188af139a1b9e524e4edbf5ade39a030b",
+   "card_state": "ADMITTED",
+   "card_state_reason": "",
+   "cohort": "atoms",
+   "role": "gating"
+  },
+  "api-ring8-hold-exact": {
+   "card_path": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/api-ring8-hold-exact.json",
+   "card_sha256": "8f20b213b110da0005990f8947518bce8cb5ca5c52887f9531cf26753a05c130",
+   "card_state": "ADMITTED",
+   "card_state_reason": "",
+   "cohort": "atoms",
+   "role": "stability (non-gating)"
+  }
+ },
+ "manifest": {
+  "path": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/manifest.json",
+  "sha256": "d3de3d705e9b308eab75634538e2bf35c914dcb31f351039794017369f530ec0"
+ },
+ "scope": "D7 scope: exact verdicts cover the pure-atom served cohort only, measured through the output-only tap with the recipe named explicitly; ring8 ids are toy-audit identities outside the Forge board; gaussian1d stays sampled with n frozen and its robust pass is a competent-baseline rule with no Forge parity; H1 is a competent-baseline confirmation stage, never a Forge holdout.",
+ "scope_ineligible": {
+  "by_configuration": {
+   "DV12/latent perturbation": 2,
+   "routed row control": 1
+  },
+  "candidates": {
+   "atlas": "DV12/latent perturbation (continuous_policy='dv12')",
+   "e22": "DV12/latent perturbation (continuous_policy='dv12')",
+   "e22_routed": "routed row control (row_policy='routed_paired'), master refused to build the host"
+  },
+  "count": 3,
+  "of": 38,
+  "other_gating": {
+   "atlas": {
+    "api-gaussian1d-acquisition-v3": "ERROR"
+   },
+   "e22": {
+    "api-gaussian1d-acquisition-v3": "ERROR"
+   },
+   "e22_routed": {
+    "api-gaussian1d-acquisition-v3": "ERROR"
+   }
+  },
+  "rule": "INELIGIBLE (candidate level): a BLOCKED gating pure-atom cell whose pin failure is a declared served-law configuration (DV12/latent perturbation, routed row control, non-particle prior, output postprocessing) is outside the cohort: excluded from the competence determination and listed in the scope line, never FAIL and never undetermined. A runtime pin failure (membership, served state, serve call) stays BLOCKED and leaves competence undetermined."
+ },
+ "scope_ineligible_text": "INELIGIBLE candidates (BLOCKED on a declared served-law configuration: outside the pure-atom served cohort, excluded from the competence determination, never FAIL, never undetermined): 3 of 38 (by configuration: DV12/latent perturbation 2, routed row control 1): atlas (DV12/latent perturbation (continuous_policy='dv12'); other gating: g1d ERROR (not counted)); e22 (DV12/latent perturbation (continuous_policy='dv12'); other gating: g1d ERROR (not counted)); e22_routed (routed row control (row_policy='routed_paired'), master refused to build the host; other gating: g1d ERROR (not counted)).",
+ "candidate_set": {
+  "count": 38,
+  "extra": [],
+  "manifest": {
+   "entry": "v3/declarations/step-B/candidates.json",
+   "path": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/step-B/manifest.json",
+   "sha256": "62e06d752f7770c900464d9a99e95299489f1c848b35fbe8904332c1d6816144",
+   "sha256_file": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/step-B/manifest.sha256"
+  },
+  "missing": [],
+  "path": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/step-B/candidates.json",
+  "reason": null,
+  "rule": "the field is the frozen candidate set (declarations/step-B/candidates.json, bound by path and sha256 to the step-B manifest.json beside it, itself bound by manifest.sha256): a frozen candidate with no cell is undetermined (competence not determined); a scored candidate outside the frozen set is not a candidate: shown on the board, never selectable and not counted by the selection (it neither blocks NO_COMPETENT nor makes the selection UNDETERMINED); no bound frozen set (missing file, missing or unverified manifest) -> no selection (BLOCKED)",
+  "scored": 38,
+  "sha256": "09a2b8693441c09277d02f069b709eb15f1f67aa12e2de50002162f6c2afa17a",
+  "status": "BOUND"
+ },
+ "candidate_set_text": "frozen `/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/declarations/step-B/candidates.json` sha256 `09a2b8693441c092` (manifest entry `v3/declarations/step-B/candidates.json` verified): 38 candidates, 38 with cells.",
+ "integrity": [],
+ "integrity_text": "no INVALID cell.",
+ "uncertainty": "seed-0 training path; uncertainty is within-window movement (atoms) / eval draws (continuous)",
+ "headline": "no competent native baseline on master 0.18.1 at seed 0",
+ "selection": {
+  "competent": [],
+  "default_recipe": "unified_v20",
+  "eligible": 35,
+  "h1": "not run: no selection (H1 stays untouched)",
+  "headline": "no competent native baseline on master 0.18.1 at seed 0",
+  "ineligible": [
+   "atlas",
+   "e22",
+   "e22_routed"
+  ],
+  "ineligible_reasons": {
+   "atlas": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+   "e22": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+   "e22_routed": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR"
+  },
+  "ineligible_rule": "INELIGIBLE (candidate level): a BLOCKED gating pure-atom cell whose pin failure is a declared served-law configuration (DV12/latent perturbation, routed row control, non-particle prior, output postprocessing) is outside the cohort: excluded from the competence determination and listed in the scope line, never FAIL and never undetermined. A runtime pin failure (membership, served state, serve call) stays BLOCKED and leaves competence undetermined.",
+  "rule": "competent -> undominated -> min max_t v1 -> DEFAULT_RECIPE -> name",
+  "selected": null,
+  "status": "NO_COMPETENT"
+ },
+ "board": [
+  {
+   "candidate": "t4_arch",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.131931337173284
+     ],
+     [
+      0.0,
+      4.490605083295107
+     ]
+    ],
+    "binding_gate": "min_cov_eigen>=",
+    "candidate": "t4_arch",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "t4_arch",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     4.490605083295107
+    ],
+    "v1_e": 4.490605083295107,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.4358646001016785
+     ],
+     [
+      0.0,
+      1.6917301900801094
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "t4_arch",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "t4_arch",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.7171068708713917
+       ],
+       [
+        0.0,
+        1.3487606051306105
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.426339674483285
+       ],
+       [
+        0.0,
+        1.6917301900801094
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.7009995213978969
+       ],
+       [
+        0.0,
+        1.318869161587313
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.3854407751521916
+       ],
+       [
+        0.0,
+        1.660115116278238
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.4358646001016785
+       ],
+       [
+        0.0,
+        1.227498377044858
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 1,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.574489921334617
+    ],
+    "v1_e": 1.574489921334617,
+    "v1_step": 875,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "t4_arch",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "t4_nash_v3",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.1560006644071725
+     ],
+     [
+      0.0,
+      4.156003154043239
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "t4_nash_v3",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "t4_nash_v3",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     4.156003154043239
+    ],
+    "v1_e": 4.156003154043239,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.11244010358206533
+     ],
+     [
+      0.0,
+      0.9037539793653798
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "t4_nash_v3",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "t4_nash_v3",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.992142153417877,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.30409464643137046
+       ],
+       [
+        0.0,
+        0.9037539793653798
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2608186424962325
+       ],
+       [
+        0.0,
+        0.880162908788296
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.1790467735214896
+       ],
+       [
+        0.0,
+        0.8107075602509131
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.11244010358206533
+       ],
+       [
+        0.0,
+        0.7486140725585206
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.15659804616352818
+       ],
+       [
+        0.0,
+        0.8044018549229283
+       ]
+      ]
+     ],
+     "rate": 0.9934705882352941,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16889,
+     "trials": 17000,
+     "upper": 0.9946256695755162
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.5435589735245814
+    ],
+    "v1_e": 0.5435589735245814,
+    "v1_step": 834,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "t4_nash_v3",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v11",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.017653743883927
+     ],
+     [
+      0.0,
+      8.417648403262396
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "unified_v11",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v11",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     8.417648403262396
+    ],
+    "v1_e": 8.417648403262396,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.20593938861854355
+     ],
+     [
+      0.0,
+      0.8628788925064491
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v11",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v11",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9955917064828755,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.2059693531378586
+       ],
+       [
+        0.0,
+        0.8623105234177485
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2059643472283245
+       ],
+       [
+        0.0,
+        0.8624116543016646
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.20593938861854355
+       ],
+       [
+        0.0,
+        0.8624782992899515
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.20619586667014228
+       ],
+       [
+        0.0,
+        0.8627543022600741
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.20630248658296052
+       ],
+       [
+        0.0,
+        0.8628788925064491
+       ]
+      ]
+     ],
+     "rate": 0.9965882352941177,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16942,
+     "trials": 17000,
+     "upper": 0.997408315522958
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.4291582954308362
+    ],
+    "v1_e": 0.4291582954308362,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v11",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v14",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.216173911091033
+     ],
+     [
+      0.0,
+      4.481447275331243
+     ]
+    ],
+    "binding_gate": "max_radial_ks<=",
+    "candidate": "unified_v14",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v14",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     4.481447275331243
+    ],
+    "v1_e": 4.481447275331243,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.19780244002932856
+     ],
+     [
+      0.0,
+      0.8056290477191866
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v14",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v14",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9976204144559562,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.19792832613264316
+       ],
+       [
+        0.0,
+        0.804928058454009
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.1979981010825559
+       ],
+       [
+        0.0,
+        0.805072128485635
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.19795824297974857
+       ],
+       [
+        0.0,
+        0.8052555015533576
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.1978215858242022
+       ],
+       [
+        0.0,
+        0.8054518819842729
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.19780244002932856
+       ],
+       [
+        0.0,
+        0.8056290477191866
+       ]
+      ]
+     ],
+     "rate": 0.9983529411764706,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16972,
+     "trials": 17000,
+     "upper": 0.9989052710036971
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.2594281520061378
+    ],
+    "v1_e": 0.2594281520061378,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v14",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v16",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.840952011409896
+     ],
+     [
+      0.0,
+      4.841290623427828
+     ]
+    ],
+    "binding_gate": "min_cov_eigen>=",
+    "candidate": "unified_v16",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v16",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     4.841290623427828
+    ],
+    "v1_e": 4.841290623427828,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.18256001376932257
+     ],
+     [
+      0.0,
+      0.8253287305413924
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v16",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v16",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9971378268908924,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.18260126890531153
+       ],
+       [
+        0.0,
+        0.824653262985625
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.18256001376932257
+       ],
+       [
+        0.0,
+        0.8247794756781804
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.18267685905915115
+       ],
+       [
+        0.0,
+        0.8249478556574766
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.18268681645554552
+       ],
+       [
+        0.0,
+        0.8250723991826376
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.18278210059125982
+       ],
+       [
+        0.0,
+        0.8253287305413924
+       ]
+      ]
+     ],
+     "rate": 0.9979411764705882,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16965,
+     "trials": 17000,
+     "upper": 0.9985655478804696
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.3244218414654335
+    ],
+    "v1_e": 0.3244218414654335,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v16",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v17",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.840952011409896
+     ],
+     [
+      0.0,
+      4.841290623427828
+     ]
+    ],
+    "binding_gate": "min_cov_eigen>=",
+    "candidate": "unified_v17",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v17",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     4.841290623427828
+    ],
+    "v1_e": 4.841290623427828,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.18240304337834606
+     ],
+     [
+      0.0,
+      0.8272909380836596
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v17",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v17",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9970012575451865,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.18240304337834606
+       ],
+       [
+        0.0,
+        0.8266442473478903
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.1824518395335118
+       ],
+       [
+        0.0,
+        0.8267687413667428
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.18251857594923643
+       ],
+       [
+        0.0,
+        0.8269249833448966
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.182580206234216
+       ],
+       [
+        0.0,
+        0.8270363344849759
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.18272588319813368
+       ],
+       [
+        0.0,
+        0.8272909380836596
+       ]
+      ]
+     ],
+     "rate": 0.9978235294117647,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16963,
+     "trials": 17000,
+     "upper": 0.9984671151086699
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.31797827662993455
+    ],
+    "v1_e": 0.31797827662993455,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v17",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v18",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.106861348780592
+     ],
+     [
+      0.0,
+      6.191582559341736
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "unified_v18",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v18",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     6.191582559341736
+    ],
+    "v1_e": 6.191582559341736,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.6111966585298314
+     ],
+     [
+      0.0,
+      1.1918732077571863
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v18",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v18",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.7305494365629753,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.6126217517785446
+       ],
+       [
+        0.0,
+        1.1918732077571863
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.612310721383069
+       ],
+       [
+        0.0,
+        1.1915609204527533
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6118433252333905
+       ],
+       [
+        0.0,
+        1.191108044135681
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6115382319280913
+       ],
+       [
+        0.0,
+        1.1908069147987432
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6111966585298314
+       ],
+       [
+        0.0,
+        1.1904649298105308
+       ]
+      ]
+     ],
+     "rate": 0.7372352941176471,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 12533,
+     "trials": 17000,
+     "upper": 0.7438399028944818
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.8544868256268104
+    ],
+    "v1_e": 0.8544868256268104,
+    "v1_step": 834,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "unified_v18",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v4",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 0
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.1646809055932765
+     ],
+     [
+      0.0,
+      8.489464021776087
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "unified_v4",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v4",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     8.489464021776087
+    ],
+    "v1_e": 8.489464021776087,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.22118883473621576
+     ],
+     [
+      0.0,
+      0.8494689017566036
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v4",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v4",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9966619337633189,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.22123301521449965
+       ],
+       [
+        0.0,
+        0.8493368694477543
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.22123881725033984
+       ],
+       [
+        0.0,
+        0.8494171272116988
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.22120735476092415
+       ],
+       [
+        0.0,
+        0.8493852823387772
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.22118883473621576
+       ],
+       [
+        0.0,
+        0.849451840171185
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2212054395638122
+       ],
+       [
+        0.0,
+        0.8494689017566036
+       ]
+      ]
+     ],
+     "rate": 0.9975294117647059,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16958,
+     "trials": 17000,
+     "upper": 0.9982188548952662
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.4455982190754857
+    ],
+    "v1_e": 0.4455982190754857,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v4",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "minimal",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 1
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      6.911887814903776
+     ],
+     [
+      0.0,
+      6.969795229892367
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "minimal",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "minimal",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     6.969795229892367
+    ],
+    "v1_e": 6.969795229892367,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.16686229718411108
+     ],
+     [
+      0.0,
+      1.3050441118031066
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "minimal",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "minimal",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.04068158109458401,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.8269733460732573
+       ],
+       [
+        0.0,
+        1.3050441118031066
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.5978443440189879
+       ],
+       [
+        0.0,
+        1.0302025069935168
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.16686229718411108
+       ],
+       [
+        0.0,
+        0.8415376386058765
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.702766110381319
+       ],
+       [
+        0.0,
+        1.1758111223311931
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.49711163281475973
+       ],
+       [
+        0.0,
+        1.0809848465671001
+       ]
+      ]
+     ],
+     "rate": 0.04370588235294118,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 743,
+     "trials": 17000,
+     "upper": 0.04688750433113121
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 4,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.068032387051757
+    ],
+    "v1_e": 1.068032387051757,
+    "v1_step": 834,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "minimal",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v12",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 1
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.059919303158001
+     ],
+     [
+      0.0,
+      8.62596197752281
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "unified_v12",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v12",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     8.62596197752281
+    ],
+    "v1_e": 8.62596197752281,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.2302722823941455
+     ],
+     [
+      0.0,
+      0.8954946669175361
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v12",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v12",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9928500381496307,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.23030402642843453
+       ],
+       [
+        0.0,
+        0.8950695719600473
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2302998953667861
+       ],
+       [
+        0.0,
+        0.8951540376652014
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.23029098095906958
+       ],
+       [
+        0.0,
+        0.8952598150619269
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.230279892283583
+       ],
+       [
+        0.0,
+        0.8953629036523325
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2302722823941455
+       ],
+       [
+        0.0,
+        0.8954946669175361
+       ]
+      ]
+     ],
+     "rate": 0.9941176470588236,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16900,
+     "trials": 17000,
+     "upper": 0.9952113956559403
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.3098601837822503
+    ],
+    "v1_e": 0.3098601837822503,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v12",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v13",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 1
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.059919303158001
+     ],
+     [
+      0.0,
+      8.62596197752281
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "unified_v13",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v13",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     8.62596197752281
+    ],
+    "v1_e": 8.62596197752281,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.2302722823941455
+     ],
+     [
+      0.0,
+      0.8954946669175361
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v13",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v13",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9928500381496307,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.23030402642843453
+       ],
+       [
+        0.0,
+        0.8950695719600473
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2302998953667861
+       ],
+       [
+        0.0,
+        0.8951540376652014
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.23029098095906958
+       ],
+       [
+        0.0,
+        0.8952598150619269
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.230279892283583
+       ],
+       [
+        0.0,
+        0.8953629036523325
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2302722823941455
+       ],
+       [
+        0.0,
+        0.8954946669175361
+       ]
+      ]
+     ],
+     "rate": 0.9941176470588236,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16900,
+     "trials": 17000,
+     "upper": 0.9952113956559403
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.3098601837822503
+    ],
+    "v1_e": 0.3098601837822503,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v13",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v15",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 1
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.561623312833255
+     ],
+     [
+      0.0,
+      4.792336088051549
+     ]
+    ],
+    "binding_gate": "min_cov_eigen>=",
+    "candidate": "unified_v15",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v15",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     4.792336088051549
+    ],
+    "v1_e": 4.792336088051549,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.25176815748765796
+     ],
+     [
+      0.0,
+      0.9689050511779567
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "unified_v15",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v15",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9815018569982513,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.25176815748765796
+       ],
+       [
+        0.0,
+        0.9335281465216551
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.25421923157123844
+       ],
+       [
+        0.0,
+        0.9330586250198291
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.26138477272959915
+       ],
+       [
+        0.0,
+        0.9327500325405365
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.26770924585286193
+       ],
+       [
+        0.0,
+        0.9505674801084725
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2752955436857199
+       ],
+       [
+        0.0,
+        0.9689050511779567
+       ]
+      ]
+     ],
+     "rate": 0.9835294117647059,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16720,
+     "trials": 17000,
+     "upper": 0.9853890065761225
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.42830772442732123
+    ],
+    "v1_e": 0.42830772442732123,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v15",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v19",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 1
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.341535936239518
+     ],
+     [
+      0.0,
+      4.342211849886366
+     ]
+    ],
+    "binding_gate": "min_cov_eigen>=",
+    "candidate": "unified_v19",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v19",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     4.342211849886366
+    ],
+    "v1_e": 4.342211849886366,
+    "v1_step": 1200,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.24085838795869832
+     ],
+     [
+      0.0,
+      0.9692327132122602
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "unified_v19",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v19",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9811910979148565,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.24100732665917202
+       ],
+       [
+        0.0,
+        0.9692327132122602
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.24095083642369333
+       ],
+       [
+        0.0,
+        0.9691536184285001
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.24089947768242678
+       ],
+       [
+        0.0,
+        0.9690648669237214
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.24085838795869832
+       ],
+       [
+        0.0,
+        0.968976757396423
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.24090974973407864
+       ],
+       [
+        0.0,
+        0.9690292595642457
+       ]
+      ]
+     ],
+     "rate": 0.9832352941176471,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16715,
+     "trials": 17000,
+     "upper": 0.9851116610744799
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.45632351557275586
+    ],
+    "v1_e": 0.45632351557275586,
+    "v1_step": 834,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v19",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified_v20",
+   "default_recipe": true,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 1
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      10.54442933194273
+     ],
+     [
+      0.0,
+      10.544924013535702
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "unified_v20",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified_v20",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     10.544924013535702
+    ],
+    "v1_e": 10.544924013535702,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.2246453580151477
+     ],
+     [
+      0.0,
+      0.9254350478592258
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified_v20",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified_v20",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9896539850551768,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.2246453580151477
+       ],
+       [
+        0.0,
+        0.9250777859738951
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.22469958005576696
+       ],
+       [
+        0.0,
+        0.9250912444227913
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.22469321356448638
+       ],
+       [
+        0.0,
+        0.9251405048148293
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.22468357786729662
+       ],
+       [
+        0.0,
+        0.9252857876885445
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2247252590839712
+       ],
+       [
+        0.0,
+        0.9254350478592258
+       ]
+      ]
+     ],
+     "rate": 0.9911764705882353,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16850,
+     "trials": 17000,
+     "upper": 0.9925271355596537
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.3884437349247781
+    ],
+    "v1_e": 0.3884437349247781,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified_v20",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "axiom",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      8.54834346797492
+     ],
+     [
+      0.0,
+      11.584941775933146
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "axiom",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "axiom",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     11.584941775933146
+    ],
+    "v1_e": 11.584941775933146,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.9367832639245548
+     ],
+     [
+      0.0,
+      1.2221143383579667
+     ]
+    ],
+    "binding_gate": "cdf_ks<=",
+    "candidate": "axiom",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "axiom",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.10752749394521242,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ]
+     ],
+     "rate": 0.11223529411764706,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 1908,
+     "trials": 17000,
+     "upper": 0.1170762019908179
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.0922883694947105
+    ],
+    "v1_e": 1.0922883694947105,
+    "v1_step": 834,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "axiom",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "axiom_v6",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      8.54834346797492
+     ],
+     [
+      0.0,
+      11.584941775933146
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "axiom_v6",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "axiom_v6",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     11.584941775933146
+    ],
+    "v1_e": 11.584941775933146,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.9367832639245548
+     ],
+     [
+      0.0,
+      1.2221143383579667
+     ]
+    ],
+    "binding_gate": "cdf_ks<=",
+    "candidate": "axiom_v6",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "axiom_v6",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.10752749394521242,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9367832639245548
+       ],
+       [
+        0.0,
+        1.2221143383579667
+       ]
+      ]
+     ],
+     "rate": 0.11223529411764706,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 1908,
+     "trials": 17000,
+     "upper": 0.1170762019908179
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.0922883694947105
+    ],
+    "v1_e": 1.0922883694947105,
+    "v1_step": 834,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "axiom_v6",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "axiom_v7",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      5.499549139177984
+     ],
+     [
+      0.0,
+      15.282840237996766
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "axiom_v7",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "axiom_v7",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     15.282840237996766
+    ],
+    "v1_e": 15.282840237996766,
+    "v1_step": 1200,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.3126545021558633
+     ],
+     [
+      0.0,
+      0.9050592924465398
+     ]
+    ],
+    "binding_gate": "cdf_ks<=",
+    "candidate": "axiom_v7",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "axiom_v7",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9946692790495169,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.3129033717013936
+       ],
+       [
+        0.0,
+        0.9050029870598013
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3129631772228352
+       ],
+       [
+        0.0,
+        0.904909135448854
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.31273158369142734
+       ],
+       [
+        0.0,
+        0.9049904741833621
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3129090128560512
+       ],
+       [
+        0.0,
+        0.9047589486856461
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3126545021558633
+       ],
+       [
+        0.0,
+        0.9050592924465398
+       ]
+      ]
+     ],
+     "rate": 0.995764705882353,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16928,
+     "trials": 17000,
+     "upper": 0.9966847119299773
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.5406702100568915
+    ],
+    "v1_e": 0.5406702100568915,
+    "v1_step": 1000,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "axiom_v7",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "bispf_optimized",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.940328516800862
+     ],
+     [
+      0.0,
+      6.95603953832309
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "bispf_optimized",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "bispf_optimized",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     6.95603953832309
+    ],
+    "v1_e": 6.95603953832309,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.9418600528304809
+     ],
+     [
+      0.0,
+      3.670754448549033
+     ]
+    ],
+    "binding_gate": "std_ratio<=",
+    "candidate": "bispf_optimized",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "bispf_optimized",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.9418600528304809
+       ],
+       [
+        0.0,
+        1.4046325614741668
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.2728390283379787
+       ],
+       [
+        0.0,
+        1.5984887269462713
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.1892388159607674
+       ],
+       [
+        0.0,
+        2.2719633452086807
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.862647664496946
+       ],
+       [
+        0.0,
+        3.670754448549033
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.781680004969136
+       ],
+       [
+        0.0,
+        3.6307632715591027
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     3.2744352729428754
+    ],
+    "v1_e": 3.2744352729428754,
+    "v1_step": 959,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "bispf_optimized",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "cond_fiber",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      14.803647114863754
+     ],
+     [
+      0.0,
+      14.804069958464176
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "cond_fiber",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "cond_fiber",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     14.804069958464176
+    ],
+    "v1_e": 14.804069958464176,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.3730228512971873
+     ],
+     [
+      0.0,
+      1.005634059600263
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "cond_fiber",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "cond_fiber",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9698992967205181,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.37314327635567035
+       ],
+       [
+        0.0,
+        1.005540473573441
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3730886828562026
+       ],
+       [
+        0.0,
+        1.0054949408144587
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3730228512971873
+       ],
+       [
+        0.0,
+        1.005493614742549
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.37302343881329014
+       ],
+       [
+        0.0,
+        1.005634059600263
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.37304087250603607
+       ],
+       [
+        0.0,
+        1.005613269130283
+       ]
+      ]
+     ],
+     "rate": 0.9724705882352941,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16532,
+     "trials": 17000,
+     "upper": 0.9748784783741195
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.6467090341309212
+    ],
+    "v1_e": 0.6467090341309212,
+    "v1_step": 834,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "cond_fiber",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "ka2",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      19.95571643704102
+     ],
+     [
+      0.0,
+      20.18627174095243
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "ka2",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "ka2",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     20.18627174095243
+    ],
+    "v1_e": 20.18627174095243,
+    "v1_step": 1200,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.2565694930393339
+     ],
+     [
+      0.0,
+      1.891423541122776
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "ka2",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "ka2",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        1.582610924540465
+       ],
+       [
+        0.0,
+        1.7912566125907112
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.7102344758028012
+       ],
+       [
+        0.0,
+        1.891423541122776
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2785094039159426
+       ],
+       [
+        0.0,
+        1.0703527128770747
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.7424865274229014
+       ],
+       [
+        0.0,
+        1.3465271552777387
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2565694930393339
+       ],
+       [
+        0.0,
+        1.0620645949145715
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 2,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.8054991035195715
+    ],
+    "v1_e": 1.8054991035195715,
+    "v1_step": 875,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "ka2",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "rhbi_optimized",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      13.897003201984505
+     ],
+     [
+      0.0,
+      14.620251470112969
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "rhbi_optimized",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "rhbi_optimized",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     14.620251470112969
+    ],
+    "v1_e": 14.620251470112969,
+    "v1_step": 1200,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.34075453704893144
+     ],
+     [
+      0.0,
+      1.02177973385732
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "rhbi_optimized",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "rhbi_optimized",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9627378157643179,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.3408914438328588
+       ],
+       [
+        0.0,
+        1.02177973385732
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3408519494925265
+       ],
+       [
+        0.0,
+        1.0217320544676673
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3407856543970023
+       ],
+       [
+        0.0,
+        1.0216738438508817
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.34079810097880114
+       ],
+       [
+        0.0,
+        1.0216669467799029
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.34075453704893144
+       ],
+       [
+        0.0,
+        1.021601273066422
+       ]
+      ]
+     ],
+     "rate": 0.9655882352941176,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16415,
+     "trials": 17000,
+     "upper": 0.968277887845586
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.5544438048679902
+    ],
+    "v1_e": 0.5544438048679902,
+    "v1_step": 834,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "rhbi_optimized",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "unified",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      14.803647114863754
+     ],
+     [
+      0.0,
+      14.804069958464176
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "unified",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "unified",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     14.804069958464176
+    ],
+    "v1_e": 14.804069958464176,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.3730228512971873
+     ],
+     [
+      0.0,
+      1.005634059600263
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "unified",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "unified",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9698992967205181,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.37314327635567035
+       ],
+       [
+        0.0,
+        1.005540473573441
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3730886828562026
+       ],
+       [
+        0.0,
+        1.0054949408144587
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3730228512971873
+       ],
+       [
+        0.0,
+        1.005493614742549
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.37302343881329014
+       ],
+       [
+        0.0,
+        1.005634059600263
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.37304087250603607
+       ],
+       [
+        0.0,
+        1.005613269130283
+       ]
+      ]
+     ],
+     "rate": 0.9724705882352941,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16532,
+     "trials": 17000,
+     "upper": 0.9748784783741195
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.6467090341309212
+    ],
+    "v1_e": 0.6467090341309212,
+    "v1_step": 834,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "unified",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "wfr_core",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 2
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      4.316500868017096
+     ],
+     [
+      0.0,
+      9.574930207999815
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "wfr_core",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "wfr_core",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     9.574930207999815
+    ],
+    "v1_e": 9.574930207999815,
+    "v1_step": 1100,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.2774825315163661
+     ],
+     [
+      0.0,
+      1.6437206451441542
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "wfr_core",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "wfr_core",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.45912896341717313
+       ],
+       [
+        0.0,
+        1.018197833673213
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.7999007790191787
+       ],
+       [
+        0.0,
+        1.3764752232573514
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.9490926606524028
+       ],
+       [
+        0.0,
+        1.4390990403433952
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.2774825315163661
+       ],
+       [
+        0.0,
+        0.9367346071301794
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.3282976594537488
+       ],
+       [
+        0.0,
+        1.6437206451441542
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 2,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.4998447505562602
+    ],
+    "v1_e": 1.4998447505562602,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "wfr_core",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "k3p",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 3
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      18.572815676154377
+     ],
+     [
+      0.0,
+      20.093074099554702
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "k3p",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "k3p",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     20.093074099554702
+    ],
+    "v1_e": 20.093074099554702,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.33753460720478906
+     ],
+     [
+      0.0,
+      1.924037805513608
+     ]
+    ],
+    "binding_gate": "mean_error_sigma<=",
+    "candidate": "k3p",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "k3p",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        1.7619617704684545
+       ],
+       [
+        0.0,
+        1.924037805513608
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.728621854460807
+       ],
+       [
+        0.0,
+        1.9028865702005373
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6513029691296337
+       ],
+       [
+        0.0,
+        1.2986031701852603
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.0327597763869505
+       ],
+       [
+        0.0,
+        1.4663589282993512
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.33753460720478906
+       ],
+       [
+        0.0,
+        1.2051944433705488
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 1,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.8466473168179118
+    ],
+    "v1_e": 1.8466473168179118,
+    "v1_step": 834,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "k3p",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "rgdt",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 3
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      14.812593666673589
+     ],
+     [
+      0.0,
+      16.426071252841872
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "rgdt",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "rgdt",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     16.426071252841872
+    ],
+    "v1_e": 16.426071252841872,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.6303460187980512
+     ],
+     [
+      0.0,
+      1.4206819319505073
+     ]
+    ],
+    "binding_gate": "std_ratio<=",
+    "candidate": "rgdt",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "rgdt",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.582090554394258,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.6305349578339369
+       ],
+       [
+        0.0,
+        1.4206819319505073
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6305417820195764
+       ],
+       [
+        0.0,
+        1.4206047752438862
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6304239085626319
+       ],
+       [
+        0.0,
+        1.4204752157062746
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.630398955439366
+       ],
+       [
+        0.0,
+        1.4204398372547984
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6303460187980512
+       ],
+       [
+        0.0,
+        1.420346230379376
+       ]
+      ]
+     ],
+     "rate": 0.5895294117647059,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 10022,
+     "trials": 17000,
+     "upper": 0.5969376257812511
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.944168550033045
+    ],
+    "v1_e": 0.944168550033045,
+    "v1_step": 834,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "rgdt",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "t1_coupling",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 3
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      15.494025535118997
+     ],
+     [
+      0.0,
+      15.49442242372544
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "t1_coupling",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "t1_coupling",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     15.49442242372544
+    ],
+    "v1_e": 15.49442242372544,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.38871352852381014
+     ],
+     [
+      0.0,
+      1.0172968126753998
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "t1_coupling",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "t1_coupling",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.9645709073288167,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.3887423866238486
+       ],
+       [
+        0.0,
+        1.0172968126753998
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.38876162472907083
+       ],
+       [
+        0.0,
+        1.0172401679860894
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.38871352852381014
+       ],
+       [
+        0.0,
+        1.0171562297964054
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.388762143931575
+       ],
+       [
+        0.0,
+        1.0172052066939934
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.3887414470197743
+       ],
+       [
+        0.0,
+        1.0171925889778588
+       ]
+      ]
+     ],
+     "rate": 0.9673529411764706,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16445,
+     "trials": 17000,
+     "upper": 0.9699735411014364
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.6444367465146374
+    ],
+    "v1_e": 0.6444367465146374,
+    "v1_step": 834,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "t1_coupling",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "t1_prior",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 3
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      6.864117086195386
+     ],
+     [
+      0.0,
+      7.615693586653499
+     ]
+    ],
+    "binding_gate": "min_cov_eigen>=",
+    "candidate": "t1_prior",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "t1_prior",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     7.615693586653499
+    ],
+    "v1_e": 7.615693586653499,
+    "v1_step": 1150,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      1.6769925432040655
+     ],
+     [
+      0.0,
+      12.31343681502602
+     ]
+    ],
+    "binding_gate": "std_ratio<=",
+    "candidate": "t1_prior",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "t1_prior",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        6.313387112054755
+       ],
+       [
+        0.0,
+        7.530957752171119
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.6769925432040655
+       ],
+       [
+        0.0,
+        2.516323837483071
+       ]
+      ],
+      [
+       [
+        0.0,
+        3.8506623558027404
+       ],
+       [
+        0.0,
+        4.607434767580067
+       ]
+      ],
+      [
+       [
+        0.0,
+        11.514055638016877
+       ],
+       [
+        0.0,
+        12.31343681502602
+       ]
+      ],
+      [
+       [
+        0.0,
+        7.948002403957816
+       ],
+       [
+        0.0,
+        9.04039078637241
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     11.92178122521568
+    ],
+    "v1_e": 11.92178122521568,
+    "v1_step": 959,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "t1_prior",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "t2_secant",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 3
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      11.110141678660037
+     ],
+     [
+      0.0,
+      17.158201696548634
+     ]
+    ],
+    "binding_gate": "min_cov_eigen>=",
+    "candidate": "t2_secant",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "t2_secant",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     17.158201696548634
+    ],
+    "v1_e": 17.158201696548634,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      1.0820016514069322
+     ],
+     [
+      0.0,
+      2.1663429569647006
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "t2_secant",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "t2_secant",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        1.0820016514069322
+       ],
+       [
+        0.0,
+        1.4766569789519919
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.2383873556955944
+       ],
+       [
+        0.0,
+        1.919623060003386
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.5030258455924244
+       ],
+       [
+        0.0,
+        1.7390693637667223
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.5078440195225982
+       ],
+       [
+        0.0,
+        2.1663429569647006
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.2090639047085538
+       ],
+       [
+        0.0,
+        1.561932527561522
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.8287542758168178
+    ],
+    "v1_e": 1.8287542758168178,
+    "v1_step": 959,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "t2_secant",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "t4_nash",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "PASS",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact",
+   "pareto": {
+    "group": 0,
+    "layer": 3
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      16.64702831097831
+     ],
+     [
+      0.0,
+      16.96234205735367
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "t4_nash",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "t4_nash",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     16.96234205735367
+    ],
+    "v1_e": 16.96234205735367,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.4151783731090591
+     ],
+     [
+      0.0,
+      0.9290943578995438
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "t4_nash",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": true,
+    "observed_verdict": "PASS",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "t4_nash",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.991373309093387,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.41994649742396384
+       ],
+       [
+        0.0,
+        0.9290943578995438
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.41797462872993546
+       ],
+       [
+        0.0,
+        0.9284528191578985
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.4166339123933799
+       ],
+       [
+        0.0,
+        0.9279603746511198
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.4161173091349867
+       ],
+       [
+        0.0,
+        0.9275835675422975
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.4151783731090591
+       ],
+       [
+        0.0,
+        0.9271581848449113
+       ]
+      ]
+     ],
+     "rate": 0.992764705882353,
+     "robust": true,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 16877,
+     "trials": 17000,
+     "upper": 0.9939832579350056
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 5,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     0.5500270162836524
+    ],
+    "v1_e": 0.5500270162836524,
+    "v1_step": 834,
+    "verdict": "PASS"
+   },
+   "r8h": {
+    "candidate": "t4_nash",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "bcap",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 4
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      15.525067018718776
+     ],
+     [
+      0.0,
+      16.406188686249525
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "bcap",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "bcap",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     16.406188686249525
+    ],
+    "v1_e": 16.406188686249525,
+    "v1_step": 1200,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.8500898254298983
+     ],
+     [
+      0.0,
+      3.7490934473317363
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "bcap",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "bcap",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.8500898254298983
+       ],
+       [
+        0.0,
+        1.516196297118545
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.7821726685052888
+       ],
+       [
+        0.0,
+        1.8896968555581455
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.1556113103336485
+       ],
+       [
+        0.0,
+        2.7135187703168517
+       ]
+      ],
+      [
+       [
+        0.0,
+        3.045933754957348
+       ],
+       [
+        0.0,
+        3.7490934473317363
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.117553609364969
+       ],
+       [
+        0.0,
+        2.205576648638228
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     3.3888411226551782
+    ],
+    "v1_e": 3.3888411226551782,
+    "v1_step": 959,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "bcap",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "bispf",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 4
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      15.74289126204173
+     ],
+     [
+      0.0,
+      16.14936259291329
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "bispf",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "bispf",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     16.14936259291329
+    ],
+    "v1_e": 16.14936259291329,
+    "v1_step": 1200,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      2.0328321340836903
+     ],
+     [
+      0.0,
+      7.445250766806422
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "bispf",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "bispf",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        2.0328321340836903
+       ],
+       [
+        0.0,
+        2.60781287696228
+       ]
+      ],
+      [
+       [
+        0.0,
+        4.894707410425495
+       ],
+       [
+        0.0,
+        5.634872445393996
+       ]
+      ],
+      [
+       [
+        0.0,
+        6.836964752649557
+       ],
+       [
+        0.0,
+        7.445250766806422
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.1650412216659722
+       ],
+       [
+        0.0,
+        2.2498139503425802
+       ]
+      ],
+      [
+       [
+        0.0,
+        3.372390177049774
+       ],
+       [
+        0.0,
+        4.134380925528759
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     7.136151312809647
+    ],
+    "v1_e": 7.136151312809647,
+    "v1_step": 917,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "bispf",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "empf",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 4
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      19.26965027928795
+     ],
+     [
+      0.0,
+      19.949345191699745
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "empf",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "empf",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     19.949345191699745
+    ],
+    "v1_e": 19.949345191699745,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      0.612992286019448
+     ],
+     [
+      0.0,
+      1.3444014412701668
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "empf",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "empf",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.4786367182992195,
+     "per_check": [
+      [
+       [
+        0.0,
+        0.612992286019448
+       ],
+       [
+        0.0,
+        1.2529461274827156
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6617391859993235
+       ],
+       [
+        0.0,
+        1.3047829955816925
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6438381602282879
+       ],
+       [
+        0.0,
+        1.2959106684782074
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6635303871602628
+       ],
+       [
+        0.0,
+        1.3150731596945942
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.6964954062097833
+       ],
+       [
+        0.0,
+        1.3444014412701668
+       ]
+      ]
+     ],
+     "rate": 0.4861764705882353,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 8265,
+     "trials": 17000,
+     "upper": 0.49372095388505316
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 4,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     1.0042271531566531
+    ],
+    "v1_e": 1.0042271531566531,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "empf",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "rhbi",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 4
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      15.58773740235606
+     ],
+     [
+      0.0,
+      16.265396698656048
+     ]
+    ],
+    "binding_gate": "max_cov_eigen<=",
+    "candidate": "rhbi",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "rhbi",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     0.0,
+     16.265396698656048
+    ],
+    "v1_e": 16.265396698656048,
+    "v1_step": 1200,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      1.409074064066364
+     ],
+     [
+      0.0,
+      4.0069580585543445
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "rhbi",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "rhbi",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        1.9246402375330143
+       ],
+       [
+        0.0,
+        2.0521978116741426
+       ]
+      ],
+      [
+       [
+        0.0,
+        3.282318266973028
+       ],
+       [
+        0.0,
+        4.0069580585543445
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.409074064066364
+       ],
+       [
+        0.0,
+        1.6725470391014523
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.4692171179883404
+       ],
+       [
+        0.0,
+        2.5226234177477194
+       ]
+      ],
+      [
+       [
+        0.0,
+        1.8978757178886019
+       ],
+       [
+        0.0,
+        2.6464044657402908
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     3.635639513243918
+    ],
+    "v1_e": 3.635639513243918,
+    "v1_step": 875,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "rhbi",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "bcap_adam",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 5
+   },
+   "r8a": {
+    "U": [
+     [
+      0.0,
+      20.60370801638759
+     ],
+     [
+      1.0,
+      3.0,
+      21.808553920506377
+     ]
+    ],
+    "binding_gate": "modes==8",
+    "candidate": "bcap_adam",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "bcap_adam",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     1.0,
+     3.0,
+     21.808553920506377
+    ],
+    "v1_e": 21.808553920506377,
+    "v1_step": 1050,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      2.213904236560386
+     ],
+     [
+      0.0,
+      5.469637264607513
+     ]
+    ],
+    "binding_gate": "std_ratio>=",
+    "candidate": "bcap_adam",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "bcap_adam",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        4.77476952870987
+       ],
+       [
+        0.0,
+        5.383026148804177
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.8047805862501294
+       ],
+       [
+        0.0,
+        3.4448471113796417
+       ]
+      ],
+      [
+       [
+        0.0,
+        3.9263391815910635
+       ],
+       [
+        0.0,
+        4.525167185024849
+       ]
+      ],
+      [
+       [
+        0.0,
+        2.213904236560386
+       ],
+       [
+        0.0,
+        2.2899092691984686
+       ]
+      ],
+      [
+       [
+        0.0,
+        4.829823752021508
+       ],
+       [
+        0.0,
+        5.469637264607513
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     5.149076886874537
+    ],
+    "v1_e": 5.149076886874537,
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "bcap_adam",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['structural: modes==8 (value 7)', '1-hq <= 0.490234', 'mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "halloween",
+   "default_recipe": false,
+   "served_cohort": [
+    "g1d: law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "r8a: law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+   ],
+   "labels": {
+    "api-ring8-acquire-exact": "FAIL",
+    "api-gaussian1d-acquisition-v3": "FAIL",
+    "api-ring8-hold-exact": "PREREQ_FAIL"
+   },
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3",
+   "pareto": {
+    "group": 0,
+    "layer": 6
+   },
+   "r8a": {
+    "U": [
+     [
+      1.0,
+      6.0,
+      "inf"
+     ],
+     [
+      1.0,
+      6.0,
+      "inf"
+     ]
+    ],
+    "binding_gate": "modes==8",
+    "candidate": "halloween",
+    "cohort": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast",
+    "identity": "api-ring8-acquire-exact",
+    "kind": "exact",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "receipt_present": true,
+    "recipe_name": "halloween",
+    "served_sources": [
+     "fast"
+    ],
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "tables_verified": 24,
+    "tap": {
+     "master_commit": "03ab6ad13",
+     "tap_source_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef"
+    },
+    "terminal_passes": 0,
+    "terminal_steps": [
+     1000,
+     1050,
+     1100,
+     1150,
+     1200
+    ],
+    "uncertainty": "within-window movement (exact)",
+    "v1": [
+     1.0,
+     6.0,
+     "inf"
+    ],
+    "v1_e": "inf",
+    "v1_step": 1000,
+    "verdict": "FAIL"
+   },
+   "g1d": {
+    "U": [
+     [
+      0.0,
+      4.786732391623938
+     ],
+     [
+      0.0,
+      11.25566880637829
+     ]
+    ],
+    "binding_gate": "std_ratio<=",
+    "candidate": "halloween",
+    "cohort": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "kind": "sampled",
+    "law_source": "card",
+    "metric_steps_source": "receipt protocol.metric_evaluation_steps (24 post-update checks, verified)",
+    "observed_sustained": false,
+    "observed_verdict": "FAIL",
+    "receipt_metric_mismatches": [],
+    "receipt_present": true,
+    "recipe_name": "halloween",
+    "robust": {
+     "bar": "observed sustained PASS and CP95 LCB >= 0.9",
+     "interval": "per-check 2.5/97.5 percentile order statistics of the bootstrap key (per-comparison marginal, no all-pairs Bonferroni)",
+     "label": "competent-baseline rule (no Forge parity)",
+     "level": 0.95,
+     "lower": 0.0,
+     "per_check": [
+      [
+       [
+        0.0,
+        9.90541870460689
+       ],
+       [
+        0.0,
+        11.25566880637829
+       ]
+      ],
+      [
+       [
+        0.0,
+        5.458019498919401
+       ],
+       [
+        0.0,
+        7.013292110202979
+       ]
+      ],
+      [
+       [
+        0.0,
+        4.786732391623938
+       ],
+       [
+        0.0,
+        6.479540428209315
+       ]
+      ],
+      [
+       [
+        0.0,
+        4.891780483756713
+       ],
+       [
+        0.0,
+        6.69492097592516
+       ]
+      ],
+      [
+       [
+        0.0,
+        5.666834022646779
+       ],
+       [
+        0.0,
+        7.4498562738932135
+       ]
+      ]
+     ],
+     "rate": 0.0,
+     "robust": false,
+     "scheme": "replicate b: numpy.random.default_rng([seed, b]).integers(0, N, N); one index vector for all 5 checks",
+     "seed": 110000,
+     "successes": 0,
+     "trials": 17000,
+     "upper": 0.0002169693678070261
+    },
+    "shas_verified": 3,
+    "status": "COMPLETE",
+    "terminal_passes": 0,
+    "terminal_steps": [
+     834,
+     875,
+     917,
+     959,
+     1000
+    ],
+    "uncertainty": "eval-draw resampling of the stored terminal draws (this seed-0 training path)",
+    "v1": [
+     0.0,
+     10.587933622962835
+    ],
+    "v1_e": 10.587933622962835,
+    "v1_step": 834,
+    "verdict": "FAIL"
+   },
+   "r8h": {
+    "candidate": "halloween",
+    "identity": "api-ring8-hold-exact",
+    "reason": "exact acquisition joint gate failed at update 1200: ['structural: modes==8 (value 2)', '1-hq <= 0.490234', 'mass_tv <= 0.0449219', 'min_cov_eigen >= 0.662058', 'max_cov_eigen <= 1.38716', 'max_radial_ks <= 0.0365733']",
+    "status": "PREREQ_FAIL"
+   }
+  },
+  {
+   "candidate": "atlas",
+   "default_recipe": false,
+   "served_cohort": [],
+   "labels": {
+    "api-ring8-acquire-exact": "BLOCKED (ineligible: DV12/latent perturbation (continuous_policy='dv12'))",
+    "api-gaussian1d-acquisition-v3": "ERROR",
+    "api-ring8-hold-exact": "BLOCKED (ineligible: DV12/latent perturbation (continuous_policy='dv12'))"
+   },
+   "competent": "INELIGIBLE",
+   "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+   "pareto": null,
+   "r8a": {
+    "blocked_at_first_check": true,
+    "blocked_pin_classes": [
+     [
+      "config",
+      "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+     ]
+    ],
+    "blocked_source": "tap_pin",
+    "candidate": "atlas",
+    "config_categories": [
+     "dv12"
+    ],
+    "eligibility": "INELIGIBLE",
+    "eligibility_reason": "INELIGIBLE: BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')) implied by the master declaration of 'atlas' (BLOCKED at the first check); outside the pure-atom cohort (excluded from the competence determination; never FAIL, never undetermined)",
+    "identity": "api-ring8-acquire-exact",
+    "ineligible_short": "DV12/latent perturbation (continuous_policy='dv12')",
+    "prefix": false,
+    "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+    "recipe_declaration": {
+     "continuous_policy": "dv12",
+     "prior_code_law": "table",
+     "prior_kind": "particles",
+     "row_policy": "independent"
+    },
+    "recipe_implied": [
+     "dv12"
+    ],
+    "status": "BLOCKED"
+   },
+   "g1d": {
+    "candidate": "atlas",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "reason": "API execution or metric error: ValueError: particle_birth_death requires prior_kind='particles' (a trainable table)",
+    "status": "ERROR"
+   },
+   "r8h": {
+    "blocked_at_first_check": true,
+    "blocked_pin_classes": [
+     [
+      "config",
+      "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+     ]
+    ],
+    "blocked_source": "tap_pin",
+    "candidate": "atlas",
+    "config_categories": [
+     "dv12"
+    ],
+    "eligibility": "INELIGIBLE",
+    "eligibility_reason": "INELIGIBLE: BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')) implied by the master declaration of 'atlas' (BLOCKED at the first check); outside the pure-atom cohort (excluded from the competence determination; never FAIL, never undetermined)",
+    "identity": "api-ring8-hold-exact",
+    "ineligible_short": "DV12/latent perturbation (continuous_policy='dv12')",
+    "prefix": false,
+    "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+    "recipe_declaration": {
+     "continuous_policy": "dv12",
+     "prior_code_law": "table",
+     "prior_kind": "particles",
+     "row_policy": "independent"
+    },
+    "recipe_implied": [
+     "dv12"
+    ],
+    "status": "BLOCKED"
+   }
+  },
+  {
+   "candidate": "e22",
+   "default_recipe": false,
+   "served_cohort": [],
+   "labels": {
+    "api-ring8-acquire-exact": "BLOCKED (ineligible: DV12/latent perturbation (continuous_policy='dv12'))",
+    "api-gaussian1d-acquisition-v3": "ERROR",
+    "api-ring8-hold-exact": "BLOCKED (ineligible: DV12/latent perturbation (continuous_policy='dv12'))"
+   },
+   "competent": "INELIGIBLE",
+   "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+   "pareto": null,
+   "r8a": {
+    "blocked_at_first_check": true,
+    "blocked_pin_classes": [
+     [
+      "config",
+      "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+     ]
+    ],
+    "blocked_source": "tap_pin",
+    "candidate": "e22",
+    "config_categories": [
+     "dv12"
+    ],
+    "eligibility": "INELIGIBLE",
+    "eligibility_reason": "INELIGIBLE: BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')) implied by the master declaration of 'e22' (BLOCKED at the first check); outside the pure-atom cohort (excluded from the competence determination; never FAIL, never undetermined)",
+    "identity": "api-ring8-acquire-exact",
+    "ineligible_short": "DV12/latent perturbation (continuous_policy='dv12')",
+    "prefix": false,
+    "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+    "recipe_declaration": {
+     "continuous_policy": "dv12",
+     "prior_code_law": "table",
+     "prior_kind": "particles",
+     "row_policy": "independent"
+    },
+    "recipe_implied": [
+     "dv12"
+    ],
+    "status": "BLOCKED"
+   },
+   "g1d": {
+    "candidate": "e22",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "reason": "API execution or metric error: ValueError: particle_birth_death requires prior_kind='particles' (a trainable table)",
+    "status": "ERROR"
+   },
+   "r8h": {
+    "blocked_at_first_check": true,
+    "blocked_pin_classes": [
+     [
+      "config",
+      "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+     ]
+    ],
+    "blocked_source": "tap_pin",
+    "candidate": "e22",
+    "config_categories": [
+     "dv12"
+    ],
+    "eligibility": "INELIGIBLE",
+    "eligibility_reason": "INELIGIBLE: BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')) implied by the master declaration of 'e22' (BLOCKED at the first check); outside the pure-atom cohort (excluded from the competence determination; never FAIL, never undetermined)",
+    "identity": "api-ring8-hold-exact",
+    "ineligible_short": "DV12/latent perturbation (continuous_policy='dv12')",
+    "prefix": false,
+    "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+    "recipe_declaration": {
+     "continuous_policy": "dv12",
+     "prior_code_law": "table",
+     "prior_kind": "particles",
+     "row_policy": "independent"
+    },
+    "recipe_implied": [
+     "dv12"
+    ],
+    "status": "BLOCKED"
+   }
+  },
+  {
+   "candidate": "e22_routed",
+   "default_recipe": false,
+   "served_cohort": [],
+   "labels": {
+    "api-ring8-acquire-exact": "BLOCKED (ineligible: routed row control (row_policy='routed_paired'), master refused to build the host)",
+    "api-gaussian1d-acquisition-v3": "ERROR",
+    "api-ring8-hold-exact": "BLOCKED (ineligible: routed row control (row_policy='routed_paired'), master refused to build the host)"
+   },
+   "competent": "INELIGIBLE",
+   "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+   "pareto": null,
+   "r8a": {
+    "blocked_at_first_check": true,
+    "blocked_pin_classes": [
+     [
+      "config",
+      "routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)"
+     ]
+    ],
+    "blocked_source": "master_build_refusal",
+    "candidate": "e22_routed",
+    "config_categories": [
+     "routed"
+    ],
+    "eligibility": "INELIGIBLE",
+    "eligibility_reason": "INELIGIBLE: BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host) implied by the master declaration of 'e22_routed'; outside the pure-atom cohort (excluded from the competence determination; never FAIL, never undetermined)",
+    "identity": "api-ring8-acquire-exact",
+    "ineligible_short": "routed row control (row_policy='routed_paired'), master refused to build the host",
+    "prefix": false,
+    "reason": "master build refusal: routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)",
+    "recipe_declaration": {
+     "continuous_policy": "dv12",
+     "prior_code_law": "table",
+     "prior_kind": "particles",
+     "row_policy": "routed_paired"
+    },
+    "recipe_implied": [
+     "routed"
+    ],
+    "status": "BLOCKED"
+   },
+   "g1d": {
+    "candidate": "e22_routed",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "reason": "API execution or metric error: ValueError: particle_birth_death requires prior_kind='particles' (a trainable table)",
+    "status": "ERROR"
+   },
+   "r8h": {
+    "blocked_at_first_check": true,
+    "blocked_pin_classes": [
+     [
+      "config",
+      "routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)"
+     ]
+    ],
+    "blocked_source": "master_build_refusal",
+    "candidate": "e22_routed",
+    "config_categories": [
+     "routed"
+    ],
+    "eligibility": "INELIGIBLE",
+    "eligibility_reason": "INELIGIBLE: BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host) implied by the master declaration of 'e22_routed'; outside the pure-atom cohort (excluded from the competence determination; never FAIL, never undetermined)",
+    "identity": "api-ring8-hold-exact",
+    "ineligible_short": "routed row control (row_policy='routed_paired'), master refused to build the host",
+    "prefix": false,
+    "reason": "master build refusal: routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)",
+    "recipe_declaration": {
+     "continuous_policy": "dv12",
+     "prior_code_law": "table",
+     "prior_kind": "particles",
+     "row_policy": "routed_paired"
+    },
+    "recipe_implied": [
+     "routed"
+    ],
+    "status": "BLOCKED"
+   }
+  }
+ ],
+ "confirmation": [],
+ "pareto": {
+  "dominance": "endpoint",
+  "gating": [
+   "api-ring8-acquire-exact",
+   "api-gaussian1d-acquisition-v3"
+  ],
+  "groups": [
+   {
+    "cohorts": {
+     "api-gaussian1d-acquisition-v3": "api-gaussian1d-acquisition-v3|law=prior:mog|observed=MoGParticlePrior|dv12=False|served=fast|sa=0.0|live|served_noise=clean|cpu",
+     "api-ring8-acquire-exact": "api-ring8-acquire-exact|law=atoms(table)|sa=0.0|live|served_noise=clean|cpu|served=fast"
+    },
+    "layers": [
+     [
+      "t4_arch",
+      "t4_nash_v3",
+      "unified_v11",
+      "unified_v14",
+      "unified_v16",
+      "unified_v17",
+      "unified_v18",
+      "unified_v4"
+     ],
+     [
+      "minimal",
+      "unified_v12",
+      "unified_v13",
+      "unified_v15",
+      "unified_v19",
+      "unified_v20"
+     ],
+     [
+      "axiom",
+      "axiom_v6",
+      "axiom_v7",
+      "bispf_optimized",
+      "cond_fiber",
+      "ka2",
+      "rhbi_optimized",
+      "unified",
+      "wfr_core"
+     ],
+     [
+      "k3p",
+      "rgdt",
+      "t1_coupling",
+      "t1_prior",
+      "t2_secant",
+      "t4_nash"
+     ],
+     [
+      "bcap",
+      "bispf",
+      "empf",
+      "rhbi"
+     ],
+     [
+      "bcap_adam"
+     ],
+     [
+      "halloween"
+     ]
+    ]
+   }
+  ],
+  "ineligible": {},
+  "ineligible_candidates": {
+   "atlas": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+   "e22": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+   "e22_routed": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR"
+  },
+  "layer_of": {
+   "axiom": {
+    "group": 0,
+    "layer": 2
+   },
+   "axiom_v6": {
+    "group": 0,
+    "layer": 2
+   },
+   "axiom_v7": {
+    "group": 0,
+    "layer": 2
+   },
+   "bcap": {
+    "group": 0,
+    "layer": 4
+   },
+   "bcap_adam": {
+    "group": 0,
+    "layer": 5
+   },
+   "bispf": {
+    "group": 0,
+    "layer": 4
+   },
+   "bispf_optimized": {
+    "group": 0,
+    "layer": 2
+   },
+   "cond_fiber": {
+    "group": 0,
+    "layer": 2
+   },
+   "empf": {
+    "group": 0,
+    "layer": 4
+   },
+   "halloween": {
+    "group": 0,
+    "layer": 6
+   },
+   "k3p": {
+    "group": 0,
+    "layer": 3
+   },
+   "ka2": {
+    "group": 0,
+    "layer": 2
+   },
+   "minimal": {
+    "group": 0,
+    "layer": 1
+   },
+   "rgdt": {
+    "group": 0,
+    "layer": 3
+   },
+   "rhbi": {
+    "group": 0,
+    "layer": 4
+   },
+   "rhbi_optimized": {
+    "group": 0,
+    "layer": 2
+   },
+   "t1_coupling": {
+    "group": 0,
+    "layer": 3
+   },
+   "t1_prior": {
+    "group": 0,
+    "layer": 3
+   },
+   "t2_secant": {
+    "group": 0,
+    "layer": 3
+   },
+   "t4_arch": {
+    "group": 0,
+    "layer": 0
+   },
+   "t4_nash": {
+    "group": 0,
+    "layer": 3
+   },
+   "t4_nash_v3": {
+    "group": 0,
+    "layer": 0
+   },
+   "unified": {
+    "group": 0,
+    "layer": 2
+   },
+   "unified_v11": {
+    "group": 0,
+    "layer": 0
+   },
+   "unified_v12": {
+    "group": 0,
+    "layer": 1
+   },
+   "unified_v13": {
+    "group": 0,
+    "layer": 1
+   },
+   "unified_v14": {
+    "group": 0,
+    "layer": 0
+   },
+   "unified_v15": {
+    "group": 0,
+    "layer": 1
+   },
+   "unified_v16": {
+    "group": 0,
+    "layer": 0
+   },
+   "unified_v17": {
+    "group": 0,
+    "layer": 0
+   },
+   "unified_v18": {
+    "group": 0,
+    "layer": 0
+   },
+   "unified_v19": {
+    "group": 0,
+    "layer": 1
+   },
+   "unified_v20": {
+    "group": 0,
+    "layer": 1
+   },
+   "unified_v4": {
+    "group": 0,
+    "layer": 0
+   },
+   "wfr_core": {
+    "group": 0,
+    "layer": 2
+   }
+  }
+ },
+ "explanations": [
+  "api-ring8-acquire-exact: 0/35 complete cells PASS; FAIL causes by frequency (binding gate, robust-pass LCB, or divergence): max_cov_eigen<= (25), min_cov_eigen>= (7), modes==8 (2), max_radial_ks<= (1); nearest to pass: t4_nash_v3 (v1 4.156, binding max_cov_eigen<=); INELIGIBLE (BLOCKED on a declared served-law configuration; outside the cohort, neither FAIL nor undetermined): 3 (atlas, e22, e22_routed).",
+  "api-gaussian1d-acquisition-v3: 17/35 complete cells PASS; FAIL causes by frequency (binding gate, robust-pass LCB, or divergence): std_ratio>= (6), mean_error_sigma<= (5), std_ratio<= (3), cdf_ks<= (2), robust-pass LCB (observed sustained PASS) (2); nearest to pass: unified_v18 (observed sustained PASS, v1 0.854; failed the robust-pass LCB: 12533/17000, LCB 0.731); not numerical (never FAIL): ERROR 3.",
+  "api-ring8-hold-exact: 0/0 complete cells PASS; not numerical (never FAIL): PREREQ_FAIL 35; INELIGIBLE (BLOCKED on a declared served-law configuration; outside the cohort, neither FAIL nor undetermined): 3 (atlas, e22, e22_routed).",
+  "Selection: no competent native baseline on master 0.18.1 at seed 0; H1: not run: no selection (H1 stays untouched)."
+ ]
+}

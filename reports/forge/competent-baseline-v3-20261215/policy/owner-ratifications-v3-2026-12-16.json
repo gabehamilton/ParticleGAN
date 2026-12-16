@@ -1,0 +1,40 @@
+{
+  "binds": {
+    "policy_sha256": "fb4e92ef67974345687fc3eda3db1bd8583d79c5eb2c6f881c31953225852556",
+    "records_sha256": "dd0423ea31762721f66e9e0f92e25d19a5a27fbbb677ae100356507e95563136",
+    "served_pins_sha256": "99b327f4688300d87e00fc34c9cd59a87ab3161a7aa056e539e69134dcc19363",
+    "step_b_manifest_sha256": "62e06d752f7770c900464d9a99e95299489f1c848b35fbe8904332c1d6816144",
+    "step_c_manifest_sha256": "d3de3d705e9b308eab75634538e2bf35c914dcb31f351039794017369f530ec0"
+  },
+  "date": "2026-12-16",
+  "direction": {
+    "chosen": "keep the exact ring8 bar; pursue a declared particle-placement capability through Forge; then a v4 selection with H1 confirmation",
+    "rejected": [
+      "re-anchor ring8 to the ideal iid sampler",
+      "new ring8 task identity with more rows",
+      "stop"
+    ]
+  },
+  "follow_ups": {
+    "file_k3p_ka2_rng_issue": "not now",
+    "publish_compact_v3_report": "yes (fork PR)",
+    "v4_design_brief": "not now"
+  },
+  "note": "Additive ratification record. No frozen file is changed. Both rules were declared in the step-B freeze (2026-12-15 21:56) before any candidate run, so ratification confirms the frozen policy; v3 NO_COMPETENT stands.",
+  "policy": "policy-calibrated-v3",
+  "ratified": [
+    {
+      "code": "v3/lib/served_pins.py STEP_STOP / stop_marker_failures",
+      "effect_on_v3": "none (0 DIVERGED cells)",
+      "origin": "BUILD-NOTES Amendment B-0, Fixer (B-0)",
+      "rule": "in-update stop -> DIVERGED"
+    },
+    {
+      "code": "v3/lib/served_pins.py BUILD_REFUSALS['routed']",
+      "effect_on_v3": "decisive: e22_routed INELIGIBLE; without it the headline would be UNDETERMINED",
+      "origin": "BUILD-NOTES Amendment B-1, Fixer (B-1)",
+      "rule": "master routed-row build refusal -> config BLOCK -> INELIGIBLE"
+    }
+  ],
+  "schema": "competent-baseline-owner-ratification-v1"
+}

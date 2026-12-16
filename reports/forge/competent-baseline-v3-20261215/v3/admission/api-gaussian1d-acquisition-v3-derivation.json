@@ -1,0 +1,158 @@
+{
+ "G": 4,
+ "admission": {
+  "admitted": true,
+  "defects": {
+   "d_meanshift0.1": {
+    "bar": "UCB <= 0.1",
+    "estimate": 0.00275,
+    "level": 0.95,
+    "lower": 0.0013735646501084032,
+    "method": "clopper_pearson_beta_ppf",
+    "status": "PASS",
+    "successes": 11,
+    "trials": 4000,
+    "upper": 0.004915170093665527
+   },
+   "d_meanshift0.2": {
+    "bar": "UCB <= 0.1",
+    "estimate": 0.0,
+    "level": 0.95,
+    "lower": 0.0,
+    "method": "clopper_pearson_beta_ppf",
+    "status": "PASS",
+    "successes": 0,
+    "trials": 4000,
+    "upper": 0.0009217947494830555
+   },
+   "d_std0.9": {
+    "bar": "UCB <= 0.1",
+    "estimate": 0.0,
+    "level": 0.95,
+    "lower": 0.0,
+    "method": "clopper_pearson_beta_ppf",
+    "status": "PASS",
+    "successes": 0,
+    "trials": 4000,
+    "upper": 0.0009217947494830555
+   },
+   "d_std1.1": {
+    "bar": "UCB <= 0.1",
+    "estimate": 0.0,
+    "level": 0.95,
+    "lower": 0.0,
+    "method": "clopper_pearson_beta_ppf",
+    "status": "PASS",
+    "successes": 0,
+    "trials": 4000,
+    "upper": 0.0009217947494830555
+   }
+  },
+  "failures": [],
+  "oracle": {
+   "bar": "LCB >= 0.95",
+   "estimate": 0.999,
+   "level": 0.95,
+   "lower": 0.9974415998566248,
+   "method": "clopper_pearson_beta_ppf",
+   "status": "PASS",
+   "successes": 3996,
+   "trials": 4000,
+   "upper": 0.9997274685738448
+  }
+ },
+ "admitted": true,
+ "alpha": 0.05,
+ "branch": "continuous",
+ "defect_quantile": 0.1,
+ "gates": [
+  {
+   "L": 0.038088611043349374,
+   "U": 0.08021581757930107,
+   "U_by_defect": {
+    "d_meanshift0.1": 0.08021581757930107,
+    "d_meanshift0.2": 0.1802158149657771
+   },
+   "badness": "x",
+   "binding_defect": "d_meanshift0.1",
+   "cls": "scale",
+   "digits": 6,
+   "formula": "scale: tau = sqrt(L*U); L = oracle quantile at alpha/G on the passing side; U = tightest declared defect's 0.1 quantile",
+   "key": "mean_error_sigma<=",
+   "level": 0.0125,
+   "metric": "mean_error_sigma",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.0552749,
+   "status": "ok",
+   "tau": 0.0552749,
+   "tau_unrounded": 0.0552748502965161,
+   "zero": 0.010432521058646671
+  },
+  {
+   "L": 0.974636949160866,
+   "U": 0.9124696938977357,
+   "U_by_defect": {
+    "d_std0.9": 0.9124696938977357
+   },
+   "badness": "x",
+   "binding_defect": "d_std0.9",
+   "cls": "scale",
+   "digits": 6,
+   "formula": "scale: tau = sqrt(L*U); L = oracle quantile at alpha/G on the passing side; U = tightest declared defect's 0.1 quantile",
+   "key": "std_ratio>=",
+   "level": 0.0125,
+   "metric": "std_ratio",
+   "op": ">=",
+   "op_badness": ">=",
+   "raw_threshold": 0.943041,
+   "status": "ok",
+   "tau": 0.943041,
+   "tau_unrounded": 0.9430411860901083,
+   "zero": 0.9998878710211954
+  },
+  {
+   "L": 1.0244545239550706,
+   "U": 1.0841033849252648,
+   "U_by_defect": {
+    "d_std1.1": 1.0841033849252648
+   },
+   "badness": "x",
+   "binding_defect": "d_std1.1",
+   "cls": "scale",
+   "digits": 6,
+   "formula": "scale: tau = sqrt(L*U); L = oracle quantile at alpha/G on the passing side; U = tightest declared defect's 0.1 quantile",
+   "key": "std_ratio<=",
+   "level": 0.0125,
+   "metric": "std_ratio",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 1.05386,
+   "status": "ok",
+   "tau": 1.05386,
+   "tau_unrounded": 1.0538570192970642,
+   "zero": 0.9998878710211954
+  },
+  {
+   "L": 0.025076439616207313,
+   "U": null,
+   "badness": "x",
+   "binding_defect": null,
+   "cls": "scale",
+   "digits": null,
+   "formula": "original (no declared defect)",
+   "key": "cdf_ks<=",
+   "level": 0.0125,
+   "metric": "cdf_ks",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.05,
+   "status": "ok",
+   "tau": 0.05,
+   "zero": 0.012933483369423682
+  }
+ ],
+ "identity": "api-gaussian1d-acquisition-v3",
+ "level": 0.0125,
+ "rule": "gap_v3_typed_canonical_witness"
+}

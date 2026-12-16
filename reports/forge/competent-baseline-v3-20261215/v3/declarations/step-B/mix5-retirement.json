@@ -1,0 +1,29 @@
+{
+  "bound_files": {
+    "P1-admission-v2/DECLARATION-ADDENDUM-1.json": "475e95838f2bb2c661136c1a5f1a509728d55a111ea26b9223d381f8dde5a44c",
+    "P1-admission-v2/DECLARATION-ADDENDUM-1.sha256": "9231859465910b7f6a890fdee7d3cb376c850f62696546e1935ae2fb9fecb531",
+    "P1-admission-v2/DECLARATION.json": "578665af88b18c4d0d27f42e26a6daa41bb5443eb7706830850ace8df9e66aa8",
+    "P1-admission-v2/gap-thresholds.json": "5277155e141e972fc6c3526da18674c9011f3a566dc90ef8798cbd4a014a6b64",
+    "P1-admission-v2/holdout-card-v2.json": "f7bdd35680fe5e694600291cae8b1a53290a1e8e63c90b52dd57423709670d4b",
+    "policy/policy-calibrated-v2.json": "cad0fcd23294cef8329e5b0eea334bec710636f04ca8cfb997881b5ed64934db",
+    "verify/vf5.md": "aaf2531f14426399bd2462270d49a9c58189d8aaa3018223fc61a971a4fea50a"
+  },
+  "created": "2026-12-15",
+  "decision": "D6",
+  "effect": "additive record only: every v2 file listed above stays byte-for-byte and no v2 grade is rewritten. The mix5 law has no v3 role under any suffix; v3 uses api-line3-shapes-exact as its confirmation stage (D1)",
+  "evidence": "verify/vf5.md: the mix5-gap admission was not reproduced (stray4@10sig UCB .1037 at n=10000 and .1014 at n=30000 against the .10 bar; the P1 admission 'UCB .0973' was the favourable side of the noise)",
+  "lineage": [
+    "B2 proposed api-mix5-aniso-unequal-cal256 (law sha256 94dc1110...)",
+    "P1-admission-v2: original gates not admitted; -gap identity admitted borderline (holdout-card-v2.json, DECLARATION-ADDENDUM-1.json)",
+    "VF5: admission not reproduced on independent seeds",
+    "owner decision D6 (2026-12-15): retired"
+  ],
+  "reason": "contamination: the mix5 law and its admission were examined repeatedly in v2 (P1 admission at n=4000 and n=10000, Addendum-1 extension, VF5 re-measurement), so it can no longer serve as an untouched confirmation stage",
+  "retired": {
+    "base_case": "api-mix5-aniso-unequal-cal256",
+    "id": "api-mix5-aniso-unequal-gap",
+    "law_sha256": "94dc1110097117918bde0285599a5d017f0f6432ed980cb68c589d9dd6191568",
+    "status_in_v2": "ADMITTED: untouched confirmation holdout"
+  },
+  "schema": "competent-baseline-retirement-v1"
+}
