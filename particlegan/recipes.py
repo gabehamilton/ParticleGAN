@@ -195,6 +195,21 @@ class Recipe:
     generator_gradient_response: str = "none"
     kinetic_transport_local_weight: float = 0.0
     kinetic_transport_projections: int = 32
+    # Opt-in recipe-owned seen-data placement target table (particlegan/placement.py):
+    # weight * mean_k |G(c_k) - T_k|^2 / seen variance over the first placement_rows
+    # prior rows (0 = all). T moves by sliced midpoint-quantile matching against all
+    # seen rows plus, for outputs of dimension >= 2, a local radial quantile step.
+    placement_weight: float = 0.0
+    placement_rows: int = 0
+    placement_memory: int = 524288
+    placement_directions: int = 128
+    placement_bins: int = 8192
+    placement_inner_steps: int = 2
+    placement_sliced_step: float = 1.0
+    placement_radial_step: float = 1.0
+    placement_anchors: int = 64
+    placement_radial_scale: float = 2.0
+    placement_shifts: int = 5
     # AMSGrad for every recipe optimizer (G, prior and critic). Intended for a
     # G/D LR that stays high: the Adam step then shrinks with the gradient at
     # equilibrium instead of creeping up as the second moment decays. The
@@ -849,6 +864,21 @@ class Recipe:
             raise ValueError(f"kappa_radial must be finite and positive, got {self.kappa_radial}")
         if type(self.kinetic_transport_projections) is not int or self.kinetic_transport_projections < 1:
             raise ValueError("kinetic_transport_projections must be a positive integer")
+        for key in ("placement_weight", "placement_sliced_step", "placement_radial_step", "placement_radial_scale"):
+            value = getattr(self, key)
+            if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                raise ValueError(f"{key} must be finite and nonnegative")
+        for key in ("placement_rows", "placement_memory", "placement_directions", "placement_bins",
+                    "placement_inner_steps", "placement_anchors", "placement_shifts"):
+            value = getattr(self, key)
+            if type(value) is not int or value < (0 if key in ("placement_rows", "placement_shifts") else 1):
+                raise ValueError(f"{key} must be a {'nonnegative' if key in ('placement_rows', 'placement_shifts') else 'positive'} integer")
+        if self.placement_bins % 4 or self.placement_bins < 8:
+            raise ValueError("placement_bins must be a multiple of 4 and at least 8")
+        if self.placement_radial_scale <= 0:
+            raise ValueError("placement_radial_scale must be positive")
+        if self.placement_weight and self.continuous_policy is not None:
+            raise ValueError("placement places clean table rows; it does not support a continuous_policy")
         if type(self.amsgrad) is not bool:
             raise ValueError("amsgrad must be a boolean")
         for key in ("critic_r1_real", "critic_payoff_damping"):
@@ -3757,6 +3787,15 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
         "training_precision": "bf16_channels_last",
         "routing_temperature": 0.25, "ucd_weight": 0.02,
     }
+    # Declared delta vs t4_nash_v3: the recipe-owned placement target table
+    # (particlegan/placement.py), every other field inherited unchanged.
+    presets["t4_nash_v3_placement"] = {**presets["t4_nash_v3"], "placement_weight": 1000.0}
+    # DEV-ONLY variants (diagnostic dev loop; removed before any Forge declaration).
+    for _name, _delta in {
+        "w100": {"placement_weight": 100.0},
+        "w10000": {"placement_weight": 10000.0},
+    }.items():
+        presets[f"t4_nash_v3_placement_{_name}"] = {**presets["t4_nash_v3_placement"], **_delta}
     presets["unified"] = {
         **presets["bcap"],
         "critic_formulation": "unified",
