@@ -210,6 +210,9 @@ class Recipe:
     placement_anchors: int = 64
     placement_radial_scale: float = 2.0
     placement_shifts: int = 5
+    # "variance": divide by the seen variance; "residual": additionally by the
+    # detached RMS residual over seen std, so the gradient scale stays stationary.
+    placement_normalization: str = "variance"
     # AMSGrad for every recipe optimizer (G, prior and critic). Intended for a
     # G/D LR that stays high: the Adam step then shrinks with the gradient at
     # equilibrium instead of creeping up as the second moment decays. The
@@ -875,6 +878,8 @@ class Recipe:
                 raise ValueError(f"{key} must be a {'nonnegative' if key in ('placement_rows', 'placement_shifts') else 'positive'} integer")
         if self.placement_bins % 4 or self.placement_bins < 8:
             raise ValueError("placement_bins must be a multiple of 4 and at least 8")
+        if self.placement_normalization not in ("variance", "residual"):
+            raise ValueError("placement_normalization must be variance or residual")
         if self.placement_radial_scale <= 0:
             raise ValueError("placement_radial_scale must be positive")
         if self.placement_weight and self.continuous_policy is not None:
@@ -3794,6 +3799,10 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
     for _name, _delta in {
         "w100": {"placement_weight": 100.0},
         "w10000": {"placement_weight": 10000.0},
+        "res": {"placement_normalization": "residual"},
+        "res_anneal": {"placement_normalization": "residual", "lr_anneal_start": .2, "lr_floor": .01,
+                       "network_lr_floor": .01},
+        "var_anneal": {"lr_anneal_start": .2, "lr_floor": .01, "network_lr_floor": .01},
     }.items():
         presets[f"t4_nash_v3_placement_{_name}"] = {**presets["t4_nash_v3_placement"], **_delta}
     presets["unified"] = {

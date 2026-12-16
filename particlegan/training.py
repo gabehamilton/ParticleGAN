@@ -836,7 +836,11 @@ class GANTrainer:
             self.policy.observe_sampled_rows(torch.cat((indices.reshape(-1), rows)))
         generated = self._postprocess(self.prior, self._generate(self.G, codes, 0.0, noise)).flatten(1)
         target = self._placement.update([real] if real_g is real else [real, real_g], generated.detach())
-        return self.recipe.placement_weight * (generated - target).square().sum(1).mean() / self._placement.variance()
+        squared = (generated - target).square().sum(1)
+        scale = self._placement.variance()
+        if self.recipe.placement_normalization == "residual":
+            scale = math.sqrt(scale) * squared.detach().mean().sqrt().clamp_min(1e-12)
+        return self.recipe.placement_weight * squared.mean() / scale
 
     @property
     def latent_damping(self):
