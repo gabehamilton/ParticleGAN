@@ -1,0 +1,1049 @@
+{
+ "base_case": "api-mix5-aniso-unequal-cal256",
+ "kind": "vector (gaussian_mixture, 5 components)",
+ "rows": 256,
+ "role": "holdout",
+ "intended_role": "holdout",
+ "admitted": true,
+ "threshold_source": "gap",
+ "witness": {
+  "kind": "quantile-stratified atom table",
+  "rows": 256,
+  "allocation": "integer allocation by mass: floor(256 m_k) = 76/56/46/38/38, then largest remainder (.8, .4, .4, .32, .08; ties to the lower index) -> 77/56/46/39/38",
+  "construction": "per component k: mean_k + L_k s_i, L_k = cholesky(cov_k), s = 2-D standard stratified table of n_k points (r_i = sqrt(-2 ln(1-(i+.5)/n_k)), t_i = i * pi(3-sqrt5)); mode-major order",
+  "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+ },
+ "admission": {
+  "oracle_pass": 1.0,
+  "witness_pass": 0.9955,
+  "defects": {
+   "d_collapse4": 0.0,
+   "d_deltas5": 0.0,
+   "d_gauss_mm": 0.0,
+   "d_isotropic": 0.0,
+   "d_stray4_10sig": 0.0915,
+   "d_tv0.1": 0.0,
+   "d_width0.75": 0.0,
+   "d_width0.9": 0.0015,
+   "d_width1.1": 0.00525,
+   "d_width1.33": 0.0
+  },
+  "defect_pass_bounds": {
+   "d_collapse4": [
+    0.0,
+    0.00092
+   ],
+   "d_deltas5": [
+    0.0,
+    0.00092
+   ],
+   "d_gauss_mm": [
+    0.0,
+    0.00092
+   ],
+   "d_isotropic": [
+    0.0,
+    0.00092
+   ],
+   "d_stray4_10sig": [
+    0.08592,
+    0.09732
+   ],
+   "d_tv0.1": [
+    0.0,
+    0.00057
+   ],
+   "d_width0.75": [
+    0.0,
+    0.00092
+   ],
+   "d_width0.9": [
+    0.00055,
+    0.00326
+   ],
+   "d_width1.1": [
+    0.00325,
+    0.00801
+   ],
+   "d_width1.33": [
+    0.0,
+    0.00092
+   ]
+  },
+  "bands": {
+   "band_iid256": 0.032,
+   "band_repo_witness256": 0.875
+  },
+  "sensitivity_not_binding": {
+   "s_wf_width0.9": 0.00025,
+   "s_wf_width1.1": 0.0015,
+   "s_wf_tv0.1": 0.0
+  },
+  "criteria": {
+   "(a) LCB oracle >= .95": true,
+   "(b) LCB witness >= .95": true,
+   "(c) UCB every declared defect <= .10": true,
+   "(d) gap rule: no undetectable declared defect": true
+  },
+  "failing_defects": [],
+  "undetectable_declared_defects": [],
+  "ci95": {
+   "oracle": [
+    0.99908,
+    1.0
+   ],
+   "witness": [
+    0.9929,
+    0.99733
+   ],
+   "band_iid256": [
+    0.02676,
+    0.03793
+   ],
+   "band_repo_witness256": [
+    0.86551,
+    0.88405
+   ],
+   "d_collapse4": [
+    0.0,
+    0.00092
+   ],
+   "d_gauss_mm": [
+    0.0,
+    0.00092
+   ],
+   "d_tv0.1": [
+    0.0,
+    0.00057
+   ],
+   "d_width0.75": [
+    0.0,
+    0.00092
+   ],
+   "d_width1.33": [
+    0.0,
+    0.00092
+   ],
+   "d_isotropic": [
+    0.0,
+    0.00092
+   ],
+   "d_width0.9": [
+    0.00055,
+    0.00326
+   ],
+   "d_width1.1": [
+    0.00325,
+    0.00801
+   ],
+   "d_deltas5": [
+    0.0,
+    0.00092
+   ],
+   "d_stray4_10sig": [
+    0.08592,
+    0.09732
+   ],
+   "s_wf_width0.9": [
+    1e-05,
+    0.00139
+   ],
+   "s_wf_width1.1": [
+    0.00055,
+    0.00326
+   ],
+   "s_wf_tv0.1": [
+    0.0,
+    0.00092
+   ]
+  },
+  "n": {
+   "oracle": 4000,
+   "witness": 4000,
+   "band_iid256": 4000,
+   "band_repo_witness256": 5000,
+   "d_collapse4": 4000,
+   "d_gauss_mm": 4000,
+   "d_tv0.1": 6500,
+   "d_width0.75": 4000,
+   "d_width1.33": 4000,
+   "d_isotropic": 4000,
+   "d_width0.9": 4000,
+   "d_width1.1": 4000,
+   "d_deltas5": 4000,
+   "d_stray4_10sig": 10000,
+   "s_wf_width0.9": 4000,
+   "s_wf_width1.1": 4000,
+   "s_wf_tv0.1": 4000
+  },
+  "half_width": {
+   "oracle": 0.00046,
+   "witness": 0.00222,
+   "band_iid256": 0.00558,
+   "band_repo_witness256": 0.00927,
+   "d_collapse4": 0.00046,
+   "d_gauss_mm": 0.00046,
+   "d_tv0.1": 0.00028,
+   "d_width0.75": 0.00046,
+   "d_width1.33": 0.00046,
+   "d_isotropic": 0.00046,
+   "d_width0.9": 0.00136,
+   "d_width1.1": 0.00238,
+   "d_deltas5": 0.00046,
+   "d_stray4_10sig": 0.0057,
+   "s_wf_width0.9": 0.00069,
+   "s_wf_width1.1": 0.00136,
+   "s_wf_tv0.1": 0.00046
+  },
+  "per_gate_pass": {
+   "oracle": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 1.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 1.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "witness": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.99975,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 0.99575,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "band_iid256": {
+    "sw1_normalized<=0.108": 0.99325,
+    "mass_tv<=0.04915": 0.514,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.11925,
+    "resolved_core_min_eigen_ratio>=0.6384": 0.41875,
+    "resolved_max_component_spill<=0.03656": 0.68875,
+    "min_mass_ratio>=0.4476": 0.99975,
+    "projection_ks<=0.1282": 0.992
+   },
+   "band_repo_witness256": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 1.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 0.875,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "d_collapse4": {
+    "sw1_normalized<=0.108": 0.0,
+    "mass_tv<=0.04915": 0.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+    "resolved_max_component_spill<=0.03656": 0.0,
+    "min_mass_ratio>=0.4476": 0.0,
+    "projection_ks<=0.1282": 0.0
+   },
+   "d_gauss_mm": {
+    "sw1_normalized<=0.108": 0.0,
+    "mass_tv<=0.04915": 0.0,
+    "hq>=0.8804": 0.0,
+    "resolved_core_covariance_error<=0.1397": 0.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 0.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 0.0
+   },
+   "d_tv0.1": {
+    "sw1_normalized<=0.108": 0.99969,
+    "mass_tv<=0.04915": 0.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 1.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 1.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 0.99969
+   },
+   "d_width0.75": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+    "resolved_max_component_spill<=0.03656": 1.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "d_width1.33": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 0.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "d_isotropic": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 0.0,
+    "resolved_core_covariance_error<=0.1397": 0.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+    "resolved_max_component_spill<=0.03656": 0.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "d_width0.9": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.0015,
+    "resolved_core_min_eigen_ratio>=0.6384": 0.999,
+    "resolved_max_component_spill<=0.03656": 1.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "d_width1.1": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.00525,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 0.90525,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "d_deltas5": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.0,
+    "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+    "resolved_max_component_spill<=0.03656": 1.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 0.0
+   },
+   "d_stray4_10sig": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.9999,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 0.0915,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "s_wf_width0.9": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.00025,
+    "resolved_core_min_eigen_ratio>=0.6384": 0.976,
+    "resolved_max_component_spill<=0.03656": 1.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "s_wf_width1.1": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 1.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.0015,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 0.8845,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 1.0
+   },
+   "s_wf_tv0.1": {
+    "sw1_normalized<=0.108": 1.0,
+    "mass_tv<=0.04915": 0.0,
+    "hq>=0.8804": 1.0,
+    "resolved_core_covariance_error<=0.1397": 0.999,
+    "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+    "resolved_max_component_spill<=0.03656": 1.0,
+    "min_mass_ratio>=0.4476": 1.0,
+    "projection_ks<=0.1282": 0.99925
+   }
+  },
+  "near_bar_cells": [
+   {
+    "ref": "d_stray4_10sig",
+    "p": 0.0915,
+    "ci95": [
+     0.08592,
+     0.09732
+    ],
+    "n": 10000,
+    "margin": 0.00268
+   }
+  ],
+  "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+  "borderline_extended": [
+   "d_stray4_10sig"
+  ]
+ },
+ "validity": [
+  [
+   "sample_count",
+   ">=",
+   4096
+  ]
+ ],
+ "gates": [
+  {
+   "metric": "sw1_normalized",
+   "op": "<=",
+   "threshold": 0.108,
+   "oracle_median": 0.022706,
+   "exceedance": "log_le",
+   "threshold_source": "original (no declared defect)",
+   "original_threshold": 0.108,
+   "declared_defects": [],
+   "gap_L": 0.040070716517725084,
+   "gap_L_source": "oracle",
+   "gap_U": null,
+   "gap_U_defect": null,
+   "gap_level": 0.00625,
+   "gap_scale": "raw"
+  },
+  {
+   "metric": "mass_tv",
+   "op": "<=",
+   "threshold": 0.04915,
+   "oracle_median": 0.011914,
+   "exceedance": "log_le",
+   "threshold_source": "gap",
+   "original_threshold": 0.1065,
+   "declared_defects": [
+    "d_tv0.1"
+   ],
+   "gap_L": 0.02680663764476776,
+   "gap_L_source": "witness",
+   "gap_U": 0.09010742604732513,
+   "gap_U_defect": "d_tv0.1",
+   "gap_level": 0.00625,
+   "gap_scale": "raw"
+  },
+  {
+   "metric": "hq",
+   "op": ">=",
+   "threshold": 0.8804,
+   "oracle_median": 0.989014,
+   "exceedance": "one_minus_le",
+   "threshold_source": "gap",
+   "original_threshold": 0.9682,
+   "declared_defects": [
+    "d_gauss_mm"
+   ],
+   "gap_L": 0.01611328125,
+   "gap_L_source": "witness",
+   "gap_U": 0.8876953125,
+   "gap_U_defect": "d_gauss_mm",
+   "gap_level": 0.00625,
+   "gap_scale": "1-hq"
+  },
+  {
+   "metric": "resolved_core_covariance_error",
+   "op": "<=",
+   "threshold": 0.1397,
+   "oracle_median": 0.046758,
+   "exceedance": "log_le",
+   "threshold_source": "gap",
+   "original_threshold": 0.3443,
+   "declared_defects": [
+    "d_isotropic",
+    "d_width0.9",
+    "d_width1.1"
+   ],
+   "gap_L": 0.11609588488936425,
+   "gap_L_source": "witness",
+   "gap_U": 0.1681570827960968,
+   "gap_U_defect": "d_width1.1",
+   "gap_level": 0.00625,
+   "gap_scale": "raw"
+  },
+  {
+   "metric": "resolved_core_min_eigen_ratio",
+   "op": ">=",
+   "threshold": 0.6384,
+   "oracle_median": 0.903819,
+   "exceedance": "log_ge",
+   "threshold_source": "gap",
+   "original_threshold": 0.3583,
+   "declared_defects": [
+    "d_deltas5",
+    "d_width0.75"
+   ],
+   "gap_L": 0.7705590724945068,
+   "gap_L_source": "witness",
+   "gap_U": 0.5289860963821411,
+   "gap_U_defect": "d_width0.75",
+   "gap_level": 0.00625,
+   "gap_scale": "raw"
+  },
+  {
+   "metric": "resolved_max_component_spill",
+   "op": "<=",
+   "threshold": 0.03656,
+   "oracle_median": 0.015365,
+   "exceedance": "log_le",
+   "threshold_source": "gap",
+   "original_threshold": 0.08784,
+   "declared_defects": [
+    "d_width1.33",
+    "d_stray4_10sig"
+   ],
+   "gap_L": 0.03641456738114357,
+   "gap_L_source": "witness",
+   "gap_U": 0.036707453429698944,
+   "gap_U_defect": "d_stray4_10sig",
+   "gap_level": 0.00625,
+   "gap_scale": "raw"
+  },
+  {
+   "metric": "min_mass_ratio",
+   "op": ">=",
+   "threshold": 0.4476,
+   "oracle_median": 0.960286,
+   "exceedance": "log_ge",
+   "threshold_source": "gap",
+   "original_threshold": 0.5989,
+   "declared_defects": [
+    "d_collapse4"
+   ],
+   "gap_L": 0.8951822519302368,
+   "gap_L_source": "oracle",
+   "gap_U": 0.0,
+   "gap_U_defect": "d_collapse4",
+   "gap_level": 0.00625,
+   "gap_scale": "raw"
+  },
+  {
+   "metric": "projection_ks",
+   "op": "<=",
+   "threshold": 0.1282,
+   "oracle_median": 0.018095,
+   "exceedance": "log_le",
+   "threshold_source": "original (no declared defect)",
+   "original_threshold": 0.1282,
+   "declared_defects": [],
+   "gap_L": 0.0403467750342264,
+   "gap_L_source": "witness",
+   "gap_U": null,
+   "gap_U_defect": null,
+   "gap_level": 0.00625,
+   "gap_scale": "raw"
+  }
+ ],
+ "defects": [
+  {
+   "name": "collapse4",
+   "form": "primary",
+   "law": "component 4 removed, masses renormalised",
+   "declared_catching_gates": [
+    "min_mass_ratio>="
+   ]
+  },
+  {
+   "name": "deltas5",
+   "form": "primary",
+   "law": "all mass on the 5 means (masses kept)",
+   "declared_catching_gates": [
+    "resolved_core_min_eigen_ratio>="
+   ]
+  },
+  {
+   "name": "gauss_mm",
+   "form": "primary",
+   "law": "one Gaussian with the mixture's mean and covariance",
+   "declared_catching_gates": [
+    "hq>="
+   ]
+  },
+  {
+   "name": "isotropic",
+   "form": "primary",
+   "law": "each covariance replaced by (trace/2) I (anisotropy removed)",
+   "declared_catching_gates": [
+    "resolved_core_covariance_error<="
+   ]
+  },
+  {
+   "name": "stray4_10sig",
+   "form": "primary",
+   "law": "declared witness table, 4 atoms (components 0-3, median Mahalanobis radius) moved 10 major-axis SD outward from the mixture mean (B2 hold_move4; 1.56% mass)",
+   "declared_catching_gates": [
+    "resolved_max_component_spill<="
+   ]
+  },
+  {
+   "name": "tv0.1",
+   "form": "primary",
+   "law": "masses .35/.27/.14/.12/.12 (TV .10)",
+   "declared_catching_gates": [
+    "mass_tv<="
+   ]
+  },
+  {
+   "name": "width0.75",
+   "form": "primary",
+   "law": "every covariance x .75^2",
+   "declared_catching_gates": [
+    "resolved_core_min_eigen_ratio>="
+   ]
+  },
+  {
+   "name": "width0.9",
+   "form": "primary",
+   "law": "every covariance x .9^2",
+   "declared_catching_gates": [
+    "resolved_core_covariance_error<="
+   ]
+  },
+  {
+   "name": "width1.1",
+   "form": "primary",
+   "law": "every covariance x 1.1^2",
+   "declared_catching_gates": [
+    "resolved_core_covariance_error<="
+   ]
+  },
+  {
+   "name": "width1.33",
+   "form": "primary",
+   "law": "every covariance x 1.33^2",
+   "declared_catching_gates": [
+    "resolved_max_component_spill<="
+   ]
+  }
+ ],
+ "bands": {
+  "band_iid256": "iid 256 atoms, redrawn per replicate",
+  "band_repo_witness256": "B2's witness: repo vector_quality.finite_cloud_witness 256-atom table"
+ },
+ "budget": {
+  "updates": 1200,
+  "batch": 128,
+  "z_dim": 4,
+  "eval_samples": 4096,
+  "checks": 24,
+  "terminal_checks": 5,
+  "eval_seed": "protocol seed + 10000, shared by every check",
+  "protocol_seed": 0,
+  "initialization": "deterministic_orthogonal (case-owned)"
+ },
+ "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+ "source": "Gap-rule thresholds; sw1_normalized and projection_ks keep B2's values (no declared defect).",
+ "law_sha256": "94dc1110097117918bde0285599a5d017f0f6432ed980cb68c589d9dd6191568",
+ "untouched": true,
+ "flags": [
+  "borderline-admission"
+ ],
+ "admission_caveat": "Admitted only at n=10000 after the borderline extension (DECLARATION-ADDENDUM-1): stray4_10sig passed at 4000 replicates with UCB .1063 (fail) and at 10000 with UCB .0973. The spill gate's gap is razor-thin (L .03642 witness vs U .03671 stray4), so this holdout detects a 1.56%-mass stray at about 91% only.",
+ "id": "api-mix5-aniso-unequal-gap",
+ "policy": "policy-calibrated-v2.json",
+ "policy_sha256": "cad0fcd23294cef8329e5b0eea334bec710636f04ca8cfb997881b5ed64934db",
+ "case_entry": {
+  "id": "api-mix5-aniso-unequal-gap",
+  "legacy_ids": [],
+  "title": "Five anisotropic unequal-mass Gaussians (holdout, calibrated at 256 rows)",
+  "goal": "Confirm a frozen selection on an untouched law: unequal component masses, per-component anisotropic covariance and the projected law, against iid-256-atom capacity-reference thresholds.",
+  "kind": "vector",
+  "default_steps": 1200,
+  "batch_size": 128,
+  "eval_samples": 4096,
+  "default_recipe": "empf",
+  "sampling": "public served latent law; independent evaluation RNG; output_noise=False removes additive output noise only; DV12/feature-cell latent perturbation remains when enabled",
+  "initialization": "Public deterministic_orthogonal_ for networks and R2 prior locations; native100 retains its identity affine generator, and two-pole retains its identity/zero/stored-weight controls.",
+  "checkpoint_capabilities": {
+   "state_export": "complete",
+   "resume": true,
+   "exact_continuation": true
+  },
+  "scope": "A per-observation gate is not full-budget or sustained convergence; no historical verdict is replaced.",
+  "spec": {
+   "hidden": 64,
+   "layers": 2,
+   "fourier": 2,
+   "z_dim": 4,
+   "particles": 256,
+   "batch": 128,
+   "steps": 1200,
+   "lr": 0.001,
+   "d_lr_mult": 1.5,
+   "prior_lr_mult": 10.0,
+   "prior_reg": 0.05,
+   "betas": [
+    0.0,
+    0.99
+   ],
+   "ema_decay": 0.995,
+   "reg_arm": "b_cap",
+   "reg_coeff": 3.0,
+   "reg_kappa": 1.25,
+   "d_every": 1,
+   "g_every": 1,
+   "name": "holdout_mix5_aniso_unequal",
+   "family": "anisotropic_unequal_mass_holdout",
+   "split": "holdout",
+   "tier": "ranking",
+   "importance_reason": "Untouched confirmation law: five separated anisotropic components with unequal masses and distinct orientations; tests mass allocation, per-component covariance shape and projected law at the selection tasks' 256-row resource.",
+   "limitations": "Finite 256-row particle table; thresholds are capacity-reference (iid 256-atom) quantiles.",
+   "identifiable": true,
+   "kind": "gaussian_mixture",
+   "means": [
+    [
+     -2.2,
+     0.6
+    ],
+    [
+     -0.6,
+     -1.9
+    ],
+    [
+     0.4,
+     1.7
+    ],
+    [
+     2.3,
+     0.9
+    ],
+    [
+     1.6,
+     -1.6
+    ]
+   ],
+   "covariances": [
+    [
+     [
+      0.07,
+      0.03464102
+     ],
+     [
+      0.03464102,
+      0.03
+     ]
+    ],
+    [
+     [
+      0.026425,
+      -0.02082791
+     ],
+     [
+      -0.02082791,
+      0.050475
+     ]
+    ],
+    [
+     [
+      0.0102198,
+      -0.01202201
+     ],
+     [
+      -0.01202201,
+      0.0762802
+     ]
+    ],
+    [
+     [
+      0.0484,
+      0.0
+     ],
+     [
+      0.0,
+      0.0196
+     ]
+    ],
+    [
+     [
+      0.070525,
+      -0.03373169
+     ],
+     [
+      -0.03373169,
+      0.031575
+     ]
+    ]
+   ],
+   "masses": [
+    0.3,
+    0.22,
+    0.18,
+    0.15,
+    0.15
+   ],
+   "thresholds": [
+    [
+     "sw1_normalized",
+     "<=",
+     0.108
+    ],
+    [
+     "mass_tv",
+     "<=",
+     0.04915
+    ],
+    [
+     "hq",
+     ">=",
+     0.8804
+    ],
+    [
+     "resolved_core_covariance_error",
+     "<=",
+     0.1397
+    ],
+    [
+     "resolved_core_min_eigen_ratio",
+     ">=",
+     0.6384
+    ],
+    [
+     "resolved_max_component_spill",
+     "<=",
+     0.03656
+    ],
+    [
+     "min_mass_ratio",
+     ">=",
+     0.4476
+    ],
+    [
+     "projection_ks",
+     "<=",
+     0.1282
+    ]
+   ]
+  },
+  "particles": 256,
+  "z_dim": 4,
+  "thresholds": [
+   [
+    "sw1_normalized",
+    "<=",
+    0.108
+   ],
+   [
+    "mass_tv",
+    "<=",
+    0.04915
+   ],
+   [
+    "hq",
+    ">=",
+    0.8804
+   ],
+   [
+    "resolved_core_covariance_error",
+    "<=",
+    0.1397
+   ],
+   [
+    "resolved_core_min_eigen_ratio",
+    ">=",
+    0.6384
+   ],
+   [
+    "resolved_max_component_spill",
+    "<=",
+    0.03656
+   ],
+   [
+    "min_mass_ratio",
+    ">=",
+    0.4476
+   ],
+   [
+    "projection_ks",
+    "<=",
+    0.1282
+   ],
+   [
+    "sample_count",
+    ">=",
+    4096
+   ]
+  ],
+  "law": {
+   "kind": "gaussian_mixture",
+   "means": [
+    [
+     -2.2,
+     0.6
+    ],
+    [
+     -0.6,
+     -1.9
+    ],
+    [
+     0.4,
+     1.7
+    ],
+    [
+     2.3,
+     0.9
+    ],
+    [
+     1.6,
+     -1.6
+    ]
+   ],
+   "covariances": [
+    [
+     [
+      0.07,
+      0.03464102
+     ],
+     [
+      0.03464102,
+      0.03
+     ]
+    ],
+    [
+     [
+      0.026425,
+      -0.02082791
+     ],
+     [
+      -0.02082791,
+      0.050475
+     ]
+    ],
+    [
+     [
+      0.0102198,
+      -0.01202201
+     ],
+     [
+      -0.01202201,
+      0.0762802
+     ]
+    ],
+    [
+     [
+      0.0484,
+      0.0
+     ],
+     [
+      0.0,
+      0.0196
+     ]
+    ],
+    [
+     [
+      0.070525,
+      -0.03373169
+     ],
+     [
+      -0.03373169,
+      0.031575
+     ]
+    ]
+   ],
+   "masses": [
+    0.3,
+    0.22,
+    0.18,
+    0.15,
+    0.15
+   ]
+  },
+  "law_sha256": "94dc1110097117918bde0285599a5d017f0f6432ed980cb68c589d9dd6191568",
+  "protocol_seed": 0,
+  "evaluation_observations": 24,
+  "terminal_observations": 5,
+  "split": "holdout-untouched",
+  "adaptation": "New confirmation identity; only a new _case entry. Vector host defaults (MLP 64x2, Fourier critic 2, z_dim 4); trainer is the supplied recipe."
+ },
+ "law": {
+  "kind": "gaussian_mixture",
+  "means": [
+   [
+    -2.2,
+    0.6
+   ],
+   [
+    -0.6,
+    -1.9
+   ],
+   [
+    0.4,
+    1.7
+   ],
+   [
+    2.3,
+    0.9
+   ],
+   [
+    1.6,
+    -1.6
+   ]
+  ],
+  "covariances": [
+   [
+    [
+     0.07,
+     0.03464102
+    ],
+    [
+     0.03464102,
+     0.03
+    ]
+   ],
+   [
+    [
+     0.026425,
+     -0.02082791
+    ],
+    [
+     -0.02082791,
+     0.050475
+    ]
+   ],
+   [
+    [
+     0.0102198,
+     -0.01202201
+    ],
+    [
+     -0.01202201,
+     0.0762802
+    ]
+   ],
+   [
+    [
+     0.0484,
+     0.0
+    ],
+    [
+     0.0,
+     0.0196
+    ]
+   ],
+   [
+    [
+     0.070525,
+     -0.03373169
+    ],
+    [
+     -0.03373169,
+     0.031575
+    ]
+   ]
+  ],
+  "masses": [
+   0.3,
+   0.22,
+   0.18,
+   0.15,
+   0.15
+  ],
+  "dimension": 2,
+  "components": 5,
+  "covariance_construction": "R(theta) diag(sd_major^2, sd_minor^2) R(theta)^T: (.30,.10,30deg) (.25,.12,-60deg) (.28,.09,100deg) (.22,.14,0deg) (.30,.11,150deg)"
+ },
+ "untouched_statement": "No candidate trained, evaluated or initialised-and-observed on this law; only reference laws scored (B2 and P1).",
+ "status": "ADMITTED: untouched confirmation holdout"
+}

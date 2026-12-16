@@ -72,13 +72,42 @@ runners write `v3/runs/` and `v3/logs/` next to the code. Then, with `MASTER` a 
 P="uv run --no-project --with-editable $MASTER --with scipy --with pytest --with matplotlib --with pillow python -B"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$MASTER
 $P v3/declarations/make_declarations.py --check    # step B identity
-$P -m pytest -p no:cacheprovider v3/tests -q        # 402 tests
+$P -m pytest -p no:cacheprovider v3/tests -q        # 402 tests (398 outside the original tree; see below)
 $P v3/controls/run_controls.py --tests              # controls 1-10 (controls-A.json)
 $P v3/selection/run_selection.py --workers 6        # step D cells (needs the step-C cards)
 $P v3/lib/score_cells.py && $P v3/lib/board_v3.py --records v3/selection/records.json --md leaderboard.md --json leaderboard.json
 ```
 
 `admission/run_admission.py` (step C) refuses to run once frozen cards exist. That is the run-once guard.
+
+The v2 inputs that `make_declarations.py` reads are copied here byte for byte:
+
+- `P1-admission-v2/`;
+- `verify/vf5.md`;
+- `policy/policy-calibrated-v2.json`;
+- `E1-nulls/references.py`.
+
+The script's `mix5_retirement()` binds these files by sha256. With them in place, `--check` returns `ok` in a clean
+copy.
+
+## Known limitations of the archived sources
+
+The step-B manifest binds the `v3/` code by sha256 (`bound_code`). Under D5, any change after scoring is a new
+policy version. The code is therefore published unchanged, and these gaps (raised in the PR #2 review) are carried
+into v4.
+
+Each gap was checked against the local v3 records on 2026-12-16. None affected the published result:
+
+| Limitation | v3 evidence |
+|---|---|
+| `v3/lib/common.py:20` hard-codes `W` and `MASTER`. The step-B identity check, the routed-refusal source check and the runners need master 0.18.1 at that path. | All 114 `cell.json` record `master_commit` `03ab6ad13`. To run elsewhere, edit those two constants in a copy; that copy is a new code identity. |
+| `score_cells.load_cards` does not check the cards against the step-C manifest. | All 16 step-C manifest entries match their sha256, including the 4 cards. |
+| The scorer does not check the receipt's seed or update budget against the declared protocol. | All 114 cells ran with seed 0 at the declared budget: r8a 1200, g1d 1000, hold 2400. |
+| `_verify_shas` passes when digests are absent, and g1d receipt/metric mismatches are only logged. | Each of the 70 scored cells verified 3 digests. `receipt_metric_mismatches` is empty for all 114 records. The 35 hold cells are PREREQ_FAIL and were not scored. |
+| `run_h1.py` takes the run lock before it reads the selection. | H1 never ran. `v3/confirmation/` is empty, so no lock exists. |
+| `run_selection.py` exits 0 on NO_CELL or a non-empty output directory. | All 114 cells have a `cell.json`; none is NO_CELL. |
+| Four `v3/tests/test_tables.py` tests check parity against the v2 lineage (`b2common`, `lib/rankmetrics`, a v2 master worktree). That lineage is not published. | In the original tree, all 402 tests pass. In a clean copy, 398 pass and only these 4 error. |
+| `design/OWNER-DECISIONS-v3-2026-12-15.sha256` holds the original absolute path. | The file is kept byte for byte. The binding is the digest `abba9eb6…`, held in the step-B manifest and the v3 policy. Check it with `shasum -a 256 design/OWNER-DECISIONS-v3-2026-12-15.md`. |
 
 ## Scope
 

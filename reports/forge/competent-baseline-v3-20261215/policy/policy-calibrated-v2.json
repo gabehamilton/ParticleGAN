@@ -1,0 +1,4881 @@
+{
+ "policy_id": "qualified_tier_then_calibrated_interval_order_v2",
+ "supersedes": {
+  "file": "policy/policy-calibrated-v1.json",
+  "sha256": "c684746532f2da11720cc77b4650c807bbf519fc1552c6a91476cd48b7de0a55",
+  "status": "frozen byte-for-byte as a FAILED-ADMISSION DIAGNOSTIC; nothing adopted from it; no recipe is graded on cal256 (REVISION-2)"
+ },
+ "alpha": 0.05,
+ "pi_base": null,
+ "bootstrap_B": 17000,
+ "bootstrap_seed": 110000,
+ "damage_min_shift": 0.25,
+ "created": "2026-11-17",
+ "created_by": "P1 (reference-only; no training)",
+ "evaluator_source": "wt-master d7bc20166c022fe037cfb9266272d2cdd7624399 (ParticleGAN 0.10.1), unmodified scorers via api_vectors.score_case",
+ "rules": {
+  "admission": "REVISION-2 section 2. Decided from reference served laws only, through the unmodified host scorer, under the host's shared-seed sustained law (one 4096-draw eval sample reused at all 5 terminal checks, so a static reference's sustained pass equals its single-check pass). Two-sided Clopper-Pearson 95% bounds on admission seeds disjoint from threshold seeds: (a) LCB(oracle joint pass) >= .95; (b) LCB(witness joint pass) >= .95, witness = quantile-stratified table at the task's row count with integer row allocation by mass (pure atoms) or the oracle (continuous served law); (c) UCB(each declared defect's joint pass) <= .10. Existing thresholds are kept if admitted; otherwise the gap rule gives a new identity (suffix -gap). A task that fails admission never filters parents, enters dominance or decides replacement; its verdict is shown beside the board (REVISION-1 item 4).",
+  "gap_rule": "Per quantile gate (G = quantile gates; modes==8 and validity kept): L = worse of oracle and witness quantile at alpha/G on the passing side ('<=': 1-alpha/G quantile, method higher; '>=': alpha/G quantile, method lower; hq on the 1-hq scale); U = tightest declared defect's .10 pass-side quantile ('<=': .10, method lower; '>=': .90, method higher). If L < U: threshold sqrt(L*U) when both > 0, else (L+U)/2, 4 significant digits (more if needed to stay strictly inside (L, U)). If L >= U for ANY (gate, declared defect) pair the defect is undetectable at this capacity and the identity is NOT admitted. Gates with no declared defect keep the original threshold. Declared catch map and reasons: P1-admission-v2/DECLARATION.json.",
+  "exceedance": "'<=' gate e = ln(max(x,x0)/x0)/ln(tau/x0); '>=' gate e = ln(x0/max(min(x,x0),1e-12))/ln(x0/tau); hq scored as 1-hq with the '<=' form; x0 = oracle median on threshold seeds 80000+; e <= 1 iff the gate passes. modes is not on the e scale (ranking v2.1: lexicographic).",
+  "ranking": "REVISION-2 section 3 (v2.1, interval order). Per check t: c_t = (modes_ok_t, max_g e_{g,t}); a wrong mode count ranks below every run with the right count at that check, ties by |modes - target| then e. Headline v1 = worst over the 5 terminal checks (pass iff v1 <= 1 and modes ok, == sustained verdict). Uncertainty set U(run) = [min_t lo_t, max_t hi_t] over the 5 terminal checks, (lo_t, hi_t) = paired eval-draw bootstrap percentile interval of max_g e_{g,t} at two-sided level alpha/m (quantiles alpha/(2m), 1-alpha/(2m)); B = 1000*ceil(40*m/alpha/1000) (A0 family: m = 21, B = 17000); bootstrap replicate b draws its resampling positions from default_rng([bootstrap_seed, b]), shared by all runs and all 5 checks. A beats B iff U(A) lies entirely below U(B) (same task, same served-law cohort): an interval order; unresolved pairs are 'overlapping', never 'equivalent'. No spread guard, no sequential coordinates. Cross-task: Pareto over admitted selection identities, complete vectors only.",
+  "cohort": "Cohort key = SERVED law only: prior kind / continuous policy, serve_average, EMA/live, served output noise on/off + std, device class. Training-only output noise is a trainer field, not a cohort field.",
+  "competence": "Competent native baseline = one global master configuration with a robust sustained PASS (eval-resampled pass-rate CP 95% LCB >= .90) on every admitted selection identity, then confirmed once on an admitted untouched holdout. Display bands per task: oracle, witness, iid-capacity, degenerate; nearest band shown, never used to select. Claims read 'seed-0 training path'.",
+  "pi_base_note": "unused in v2.1 (interval order replaces probability-of-improvement); kept null for schema compatibility with v1"
+ },
+ "seeds": "gap-rule thresholds: 80000..87999 (8000 replicates per reference); admission: 90000.. prefix per reference (counts in replicates.admission); bootstrap: 110000. Streams per seed s: eval draw default_rng([s,1]) (paired across references), atom table default_rng([s,2]), jitter default_rng([s,3]). Disjoint from E1 (int 10000+/50000+), B2 (40000-53999), V-dev (60000-60999) and VF2 (70000-76999). No training seeds.",
+ "replicates": {
+  "threshold": 8000,
+  "admission": {
+   "ring8": {
+    "oracle": 4000,
+    "witness": 4000,
+    "band_witness_jit0.1": 4000,
+    "band_witness_jit0.2": 4000,
+    "band_iid256": 4000,
+    "band_iid2048": 10000,
+    "band_iid4096": 4000,
+    "d_collapse7": 4000,
+    "d_deltas8": 4000,
+    "d_gauss_mm": 4000,
+    "d_tv0.1": 4000,
+    "d_width0.9": 4000,
+    "d_width1.1": 10000,
+    "d_width0.75": 4000,
+    "d_width1.33": 4000,
+    "d_stray1_5sig": 4000,
+    "d_stray4_10sig": 4000,
+    "d_stray1_arc": 4000,
+    "s_wf_width0.9": 4000,
+    "s_wf_width1.1": 4000,
+    "s_wf_tv0.1": 4000
+   },
+   "gaussian1d": {
+    "oracle": 4000,
+    "witness": 4000,
+    "band_iid256_jit.025": 10000,
+    "d_meanshift0.1": 8000,
+    "d_meanshift0.2": 4000,
+    "d_std0.9": 4000,
+    "d_std1.1": 4000
+   },
+   "gaussian2d": {
+    "oracle": 4000,
+    "witness": 4000,
+    "band_iid20000": 4000,
+    "d_meanshift0.2": 4000,
+    "d_width0.9": 4000,
+    "d_width1.1": 4000
+   },
+   "holdout": {
+    "oracle": 4000,
+    "witness": 4000,
+    "band_iid256": 4000,
+    "band_repo_witness256": 5000,
+    "d_collapse4": 4000,
+    "d_gauss_mm": 4000,
+    "d_tv0.1": 6500,
+    "d_width0.75": 4000,
+    "d_width1.33": 4000,
+    "d_isotropic": 4000,
+    "d_width0.9": 4000,
+    "d_width1.1": 4000,
+    "d_deltas5": 4000,
+    "d_stray4_10sig": 10000,
+    "s_wf_width0.9": 4000,
+    "s_wf_width1.1": 4000,
+    "s_wf_tv0.1": 4000
+   }
+  },
+  "max_ci_half_width": 0.00979
+ },
+ "declaration": {
+  "file": "P1-admission-v2/DECLARATION.json",
+  "sha256": "578665af88b18c4d0d27f42e26a6daa41bb5443eb7706830850ace8df9e66aa8",
+  "addendum": {
+   "file": "P1-admission-v2/DECLARATION-ADDENDUM-1.json",
+   "sha256": "475e95838f2bb2c661136c1a5f1a509728d55a111ea26b9223d381f8dde5a44c",
+   "note": "written after the 4000-replicate look, before any extension draw: cells whose CP interval straddles the admission bar were raised to the declared cap of 10000 (REVISION-2 'more for borderline cells')"
+  }
+ },
+ "gap_thresholds": {
+  "file": "P1-admission-v2/gap-thresholds.json",
+  "sha256": "5277155e141e972fc6c3526da18674c9011f3a566dc90ef8798cbd4a014a6b64"
+ },
+ "ranking": {
+  "version": "v2.1",
+  "alpha": 0.05,
+  "B_rule": "1000*ceil(40*m/alpha/1000)",
+  "families": {
+   "A0": {
+    "m": 21,
+    "B": 17000
+   }
+  },
+  "bootstrap_seed": 110000,
+  "interval": "two-sided alpha/m percentile",
+  "relation": "interval order on U(run)",
+  "modes": "lexicographic before e",
+  "pareto": "admitted selection identities, complete vectors only"
+ },
+ "tasks": {
+  "api-ring8-acquire": {
+   "base_case": "api-ring8-acquire",
+   "kind": "ring8",
+   "rows": 256,
+   "role": "screen",
+   "intended_role": "selection",
+   "admitted": false,
+   "threshold_source": "original",
+   "witness": {
+    "kind": "quantile-stratified atom table",
+    "rows": 256,
+    "allocation": "32 rows per mode (equal masses)",
+    "construction": "per mode: centre + .07 * (r_i cos t_i, r_i sin t_i), r_i = sqrt(-2 ln(1-(i+.5)/32)), t_i = i * pi(3-sqrt5); identical to E1 references.stratified_atoms / R1_ATOMS",
+    "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 0.999,
+    "witness_pass": 0.99675,
+    "defects": {
+     "d_collapse7": 0.0,
+     "d_deltas8": 0.0,
+     "d_gauss_mm": 0.0,
+     "d_stray1_5sig": 0.0575,
+     "d_stray1_arc": 0.0,
+     "d_stray4_10sig": 0.0,
+     "d_tv0.1": 0.00075,
+     "d_width0.75": 0.0,
+     "d_width0.9": 0.02375,
+     "d_width1.1": 0.1015,
+     "d_width1.33": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.05049,
+      0.06517
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.00015,
+      0.00219
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.01926,
+      0.02896
+     ],
+     "d_width1.1": [
+      0.09565,
+      0.10759
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_witness_jit0.1": 0.9995,
+     "band_witness_jit0.2": 0.9965,
+     "band_iid256": 0.0,
+     "band_iid2048": 0.6031,
+     "band_iid4096": 0.92
+    },
+    "sensitivity_not_binding": {
+     "s_wf_width0.9": 0.0005,
+     "s_wf_width1.1": 0.00775,
+     "s_wf_tv0.1": 0.00825
+    },
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": false
+    },
+    "failing_defects": [
+     "d_width1.1"
+    ],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99744,
+      0.99973
+     ],
+     "witness": [
+      0.99445,
+      0.99827
+     ],
+     "band_witness_jit0.1": [
+      0.9982,
+      0.99994
+     ],
+     "band_witness_jit0.2": [
+      0.99413,
+      0.99809
+     ],
+     "band_iid256": [
+      0.0,
+      0.00092
+     ],
+     "band_iid2048": [
+      0.59343,
+      0.61271
+     ],
+     "band_iid4096": [
+      0.91116,
+      0.92822
+     ],
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.00015,
+      0.00219
+     ],
+     "d_width0.9": [
+      0.01926,
+      0.02896
+     ],
+     "d_width1.1": [
+      0.09565,
+      0.10759
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.05049,
+      0.06517
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "s_wf_width0.9": [
+      6e-05,
+      0.0018
+     ],
+     "s_wf_width1.1": [
+      0.00527,
+      0.01098
+     ],
+     "s_wf_tv0.1": [
+      0.00569,
+      0.01157
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_witness_jit0.1": 4000,
+     "band_witness_jit0.2": 4000,
+     "band_iid256": 4000,
+     "band_iid2048": 10000,
+     "band_iid4096": 4000,
+     "d_collapse7": 4000,
+     "d_deltas8": 4000,
+     "d_gauss_mm": 4000,
+     "d_tv0.1": 4000,
+     "d_width0.9": 4000,
+     "d_width1.1": 10000,
+     "d_width0.75": 4000,
+     "d_width1.33": 4000,
+     "d_stray1_5sig": 4000,
+     "d_stray4_10sig": 4000,
+     "d_stray1_arc": 4000,
+     "s_wf_width0.9": 4000,
+     "s_wf_width1.1": 4000,
+     "s_wf_tv0.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00114,
+     "witness": 0.00191,
+     "band_witness_jit0.1": 0.00087,
+     "band_witness_jit0.2": 0.00198,
+     "band_iid256": 0.00046,
+     "band_iid2048": 0.00964,
+     "band_iid4096": 0.00853,
+     "d_collapse7": 0.00046,
+     "d_deltas8": 0.00046,
+     "d_gauss_mm": 0.00046,
+     "d_tv0.1": 0.00102,
+     "d_width0.9": 0.00485,
+     "d_width1.1": 0.00597,
+     "d_width0.75": 0.00046,
+     "d_width1.33": 0.00046,
+     "d_stray1_5sig": 0.00734,
+     "d_stray4_10sig": 0.00046,
+     "d_stray1_arc": 0.00046,
+     "s_wf_width0.9": 0.00087,
+     "s_wf_width1.1": 0.00286,
+     "s_wf_tv0.1": 0.00294
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.999
+     },
+     "witness": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.99675
+     },
+     "band_witness_jit0.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.9995
+     },
+     "band_witness_jit0.2": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.9965
+     },
+     "band_iid256": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.6685,
+      "min_cov_eigen>=0.5": 0.51025,
+      "max_cov_eigen<=1.5": 0.3695,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "band_iid2048": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.9979,
+      "max_radial_ks<=0.1": 0.6035
+     },
+     "band_iid4096": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.92
+     },
+     "d_collapse7": {
+      "modes==8": 0.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.0,
+      "min_cov_eigen>=0.5": 0.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_deltas8": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 0.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_gauss_mm": {
+      "modes==8": 0.99625,
+      "hq>=0.9": 0.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.00075,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.99675
+     },
+     "d_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.02375
+     },
+     "d_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.9929,
+      "max_radial_ks<=0.1": 0.1016
+     },
+     "d_width0.75": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 0.2775,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_width1.33": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_stray1_5sig": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.05875,
+      "max_radial_ks<=0.1": 0.971
+     },
+     "d_stray4_10sig": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.9095
+     },
+     "d_stray1_arc": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.971
+     },
+     "s_wf_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0005
+     },
+     "s_wf_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.82,
+      "max_radial_ks<=0.1": 0.00775
+     },
+     "s_wf_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.00875,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.985
+     }
+    },
+    "near_bar_cells": [
+     {
+      "ref": "d_width1.1",
+      "p": 0.1015,
+      "ci95": [
+       0.09565,
+       0.10759
+      ],
+      "n": 10000,
+      "margin": -0.00759
+     }
+    ],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": [
+     "d_width1.1"
+    ]
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "modes",
+     "op": "==",
+     "threshold": 8,
+     "oracle_median": 8.0,
+     "exceedance": "eq",
+     "threshold_source": "original (structural)",
+     "declared_defects": [
+      "d_collapse7"
+     ]
+    },
+    {
+     "metric": "hq",
+     "op": ">=",
+     "threshold": 0.9,
+     "oracle_median": 0.989014,
+     "exceedance": "one_minus_le",
+     "threshold_source": "original",
+     "original_threshold": 0.9,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "gap_L": 0.01513671875,
+     "gap_L_source": "oracle",
+     "gap_U": 0.983154296875,
+     "gap_U_defect": "d_gauss_mm",
+     "gap_level": 0.01,
+     "gap_scale": "1-hq"
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "threshold": 0.075,
+     "oracle_median": 0.016113,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.075,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "gap_L": 0.0283203125,
+     "gap_L_source": "oracle",
+     "gap_U": 0.090087890625,
+     "gap_U_defect": "d_tv0.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "min_cov_eigen",
+     "op": ">=",
+     "threshold": 0.5,
+     "oracle_median": 0.871526,
+     "exceedance": "log_ge",
+     "threshold_source": "original",
+     "original_threshold": 0.5,
+     "declared_defects": [
+      "d_deltas8",
+      "d_width0.75"
+     ],
+     "gap_L": 0.7350214311844229,
+     "gap_L_source": "witness",
+     "gap_U": 0.5110881762596654,
+     "gap_U_defect": "d_width0.75",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_cov_eigen",
+     "op": "<=",
+     "threshold": 1.5,
+     "oracle_median": 1.13292,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 1.5,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray1_5sig",
+      "d_stray4_10sig",
+      "d_stray1_arc"
+     ],
+     "gap_L": 1.3173960507257796,
+     "gap_L_source": "witness",
+     "gap_U": 1.5333824590359604,
+     "gap_U_defect": "d_stray1_5sig",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_radial_ks",
+     "op": "<=",
+     "threshold": 0.1,
+     "oracle_median": 0.05556,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.1,
+     "declared_defects": [
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "gap_L": 0.09639457825429437,
+     "gap_L_source": "witness",
+     "gap_U": 0.10001626935532532,
+     "gap_U_defect": "d_width1.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "collapse7",
+     "form": "primary",
+     "law": "continuous ring law on modes 0-6 only (mode 7 empty)",
+     "declared_catching_gates": [
+      "modes=="
+     ]
+    },
+    {
+     "name": "deltas8",
+     "form": "primary",
+     "law": "all mass on the 8 centres (zero width)",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "gauss_mm",
+     "form": "primary",
+     "law": "one isotropic Gaussian with the ring's mean and covariance (4.5+sigma^2) I",
+     "declared_catching_gates": [
+      "hq>="
+     ]
+    },
+    {
+     "name": "stray1_5sig",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved radially to 5 sigma (E1 moved_atoms(1,'5'); .39% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray1_arc",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved to the ring-arc midpoint between modes 0 and 1 (E1 moved_atoms(1,'arc'))",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray4_10sig",
+     "form": "primary",
+     "law": "witness table, 4 atoms (modes 0-3, mid-radius) moved radially to 10 sigma (E1 moved_atoms(4,'10'); 1.56% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "tv0.1",
+     "form": "primary",
+     "law": "continuous law, mode masses .15 x4 / .10 x4 (mass TV .10)",
+     "declared_catching_gates": [
+      "mass_tv<="
+     ]
+    },
+    {
+     "name": "width0.75",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .75",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "width0.9",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .9",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.1",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.1",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.33",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.33",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_witness_jit0.1": "witness + .1 sigma Gaussian output jitter per served draw",
+    "band_witness_jit0.2": "witness + .2 sigma Gaussian output jitter per served draw",
+    "band_iid256": "iid 256 oracle atoms, redrawn per replicate",
+    "band_iid2048": "iid 2048 atoms",
+    "band_iid4096": "iid 4096 atoms"
+   },
+   "budget": {
+    "updates": 1200,
+    "batch": 128,
+    "z_dim": 4,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+   "source": "Original case gates; NOT admitted under REVISION-2 section 2."
+  },
+  "api-ring8-acquire-gap": {
+   "base_case": "api-ring8-acquire",
+   "kind": "ring8",
+   "rows": 256,
+   "role": "selection",
+   "intended_role": "selection",
+   "admitted": true,
+   "threshold_source": "gap",
+   "witness": {
+    "kind": "quantile-stratified atom table",
+    "rows": 256,
+    "allocation": "32 rows per mode (equal masses)",
+    "construction": "per mode: centre + .07 * (r_i cos t_i, r_i sin t_i), r_i = sqrt(-2 ln(1-(i+.5)/32)), t_i = i * pi(3-sqrt5); identical to E1 references.stratified_atoms / R1_ATOMS",
+    "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 0.999,
+    "witness_pass": 0.9945,
+    "defects": {
+     "d_collapse7": 0.0,
+     "d_deltas8": 0.0,
+     "d_gauss_mm": 0.0,
+     "d_stray1_5sig": 0.01775,
+     "d_stray1_arc": 0.0,
+     "d_stray4_10sig": 0.0,
+     "d_tv0.1": 0.0,
+     "d_width0.75": 0.0,
+     "d_width0.9": 0.0165,
+     "d_width1.1": 0.0709,
+     "d_width1.33": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.01389,
+      0.02234
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.01278,
+      0.02094
+     ],
+     "d_width1.1": [
+      0.06595,
+      0.07611
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_witness_jit0.1": 0.99925,
+     "band_witness_jit0.2": 0.994,
+     "band_iid256": 0.0,
+     "band_iid2048": 0.554,
+     "band_iid4096": 0.90575
+    },
+    "sensitivity_not_binding": {
+     "s_wf_width0.9": 0.0,
+     "s_wf_width1.1": 0.0035,
+     "s_wf_tv0.1": 0.0
+    },
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": true,
+     "(d) gap rule: no undetectable declared defect": true
+    },
+    "failing_defects": [],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99744,
+      0.99973
+     ],
+     "witness": [
+      0.99168,
+      0.99655
+     ],
+     "band_witness_jit0.1": [
+      0.99781,
+      0.99985
+     ],
+     "band_witness_jit0.2": [
+      0.99109,
+      0.99615
+     ],
+     "band_iid256": [
+      0.0,
+      0.00092
+     ],
+     "band_iid2048": [
+      0.54419,
+      0.56378
+     ],
+     "band_iid4096": [
+      0.89627,
+      0.91463
+     ],
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.01278,
+      0.02094
+     ],
+     "d_width1.1": [
+      0.06595,
+      0.07611
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.01389,
+      0.02234
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "s_wf_width0.9": [
+      0.0,
+      0.00092
+     ],
+     "s_wf_width1.1": [
+      0.00191,
+      0.00587
+     ],
+     "s_wf_tv0.1": [
+      0.0,
+      0.00092
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_witness_jit0.1": 4000,
+     "band_witness_jit0.2": 4000,
+     "band_iid256": 4000,
+     "band_iid2048": 10000,
+     "band_iid4096": 4000,
+     "d_collapse7": 4000,
+     "d_deltas8": 4000,
+     "d_gauss_mm": 4000,
+     "d_tv0.1": 4000,
+     "d_width0.9": 4000,
+     "d_width1.1": 10000,
+     "d_width0.75": 4000,
+     "d_width1.33": 4000,
+     "d_stray1_5sig": 4000,
+     "d_stray4_10sig": 4000,
+     "d_stray1_arc": 4000,
+     "s_wf_width0.9": 4000,
+     "s_wf_width1.1": 4000,
+     "s_wf_tv0.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00114,
+     "witness": 0.00243,
+     "band_witness_jit0.1": 0.00102,
+     "band_witness_jit0.2": 0.00253,
+     "band_iid256": 0.00046,
+     "band_iid2048": 0.00979,
+     "band_iid4096": 0.00918,
+     "d_collapse7": 0.00046,
+     "d_deltas8": 0.00046,
+     "d_gauss_mm": 0.00046,
+     "d_tv0.1": 0.00046,
+     "d_width0.9": 0.00408,
+     "d_width1.1": 0.00508,
+     "d_width0.75": 0.00046,
+     "d_width1.33": 0.00046,
+     "d_stray1_5sig": 0.00422,
+     "d_stray4_10sig": 0.00046,
+     "d_stray1_arc": 0.00046,
+     "s_wf_width0.9": 0.00046,
+     "s_wf_width1.1": 0.00198,
+     "s_wf_tv0.1": 0.00046
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.999
+     },
+     "witness": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.9945
+     },
+     "band_witness_jit0.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.99975,
+      "max_radial_ks<=0.09819": 0.9995
+     },
+     "band_witness_jit0.2": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.99875,
+      "max_radial_ks<=0.09819": 0.995
+     },
+     "band_iid256": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.1905,
+      "min_cov_eigen>=0.6129": 0.107,
+      "max_cov_eigen<=1.421": 0.215,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "band_iid2048": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.9924,
+      "min_cov_eigen>=0.6129": 0.999,
+      "max_cov_eigen<=1.421": 0.9868,
+      "max_radial_ks<=0.09819": 0.5612
+     },
+     "band_iid4096": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.99975,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.9985,
+      "max_radial_ks<=0.09819": 0.9065
+     },
+     "d_collapse7": {
+      "modes==8": 0.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.0,
+      "min_cov_eigen>=0.6129": 0.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_deltas8": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_gauss_mm": {
+      "modes==8": 0.99625,
+      "hq>=0.878": 0.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.995
+     },
+     "d_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.9985,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0165
+     },
+     "d_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.8641,
+      "max_radial_ks<=0.09819": 0.073
+     },
+     "d_width0.75": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_width1.33": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_stray1_5sig": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.01875,
+      "max_radial_ks<=0.09819": 0.9635
+     },
+     "d_stray4_10sig": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.886
+     },
+     "d_stray1_arc": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.9635
+     },
+     "s_wf_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.9575,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "s_wf_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.3035,
+      "max_radial_ks<=0.09819": 0.00425
+     },
+     "s_wf_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.9795
+     }
+    },
+    "near_bar_cells": [],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": []
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "modes",
+     "op": "==",
+     "threshold": 8,
+     "oracle_median": 8.0,
+     "exceedance": "eq",
+     "threshold_source": "original (structural)",
+     "declared_defects": [
+      "d_collapse7"
+     ]
+    },
+    {
+     "metric": "hq",
+     "op": ">=",
+     "threshold": 0.878,
+     "oracle_median": 0.989014,
+     "exceedance": "one_minus_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.9,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "gap_L": 0.01513671875,
+     "gap_L_source": "oracle",
+     "gap_U": 0.983154296875,
+     "gap_U_defect": "d_gauss_mm",
+     "gap_level": 0.01,
+     "gap_scale": "1-hq"
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "threshold": 0.05051,
+     "oracle_median": 0.016113,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.075,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "gap_L": 0.0283203125,
+     "gap_L_source": "oracle",
+     "gap_U": 0.090087890625,
+     "gap_U_defect": "d_tv0.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "min_cov_eigen",
+     "op": ">=",
+     "threshold": 0.6129,
+     "oracle_median": 0.871526,
+     "exceedance": "log_ge",
+     "threshold_source": "gap",
+     "original_threshold": 0.5,
+     "declared_defects": [
+      "d_deltas8",
+      "d_width0.75"
+     ],
+     "gap_L": 0.7350214311844229,
+     "gap_L_source": "witness",
+     "gap_U": 0.5110881762596654,
+     "gap_U_defect": "d_width0.75",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_cov_eigen",
+     "op": "<=",
+     "threshold": 1.421,
+     "oracle_median": 1.13292,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 1.5,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray1_5sig",
+      "d_stray4_10sig",
+      "d_stray1_arc"
+     ],
+     "gap_L": 1.3173960507257796,
+     "gap_L_source": "witness",
+     "gap_U": 1.5333824590359604,
+     "gap_U_defect": "d_stray1_5sig",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_radial_ks",
+     "op": "<=",
+     "threshold": 0.09819,
+     "oracle_median": 0.05556,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.1,
+     "declared_defects": [
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "gap_L": 0.09639457825429437,
+     "gap_L_source": "witness",
+     "gap_U": 0.10001626935532532,
+     "gap_U_defect": "d_width1.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "collapse7",
+     "form": "primary",
+     "law": "continuous ring law on modes 0-6 only (mode 7 empty)",
+     "declared_catching_gates": [
+      "modes=="
+     ]
+    },
+    {
+     "name": "deltas8",
+     "form": "primary",
+     "law": "all mass on the 8 centres (zero width)",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "gauss_mm",
+     "form": "primary",
+     "law": "one isotropic Gaussian with the ring's mean and covariance (4.5+sigma^2) I",
+     "declared_catching_gates": [
+      "hq>="
+     ]
+    },
+    {
+     "name": "stray1_5sig",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved radially to 5 sigma (E1 moved_atoms(1,'5'); .39% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray1_arc",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved to the ring-arc midpoint between modes 0 and 1 (E1 moved_atoms(1,'arc'))",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray4_10sig",
+     "form": "primary",
+     "law": "witness table, 4 atoms (modes 0-3, mid-radius) moved radially to 10 sigma (E1 moved_atoms(4,'10'); 1.56% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "tv0.1",
+     "form": "primary",
+     "law": "continuous law, mode masses .15 x4 / .10 x4 (mass TV .10)",
+     "declared_catching_gates": [
+      "mass_tv<="
+     ]
+    },
+    {
+     "name": "width0.75",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .75",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "width0.9",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .9",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.1",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.1",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.33",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.33",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_witness_jit0.1": "witness + .1 sigma Gaussian output jitter per served draw",
+    "band_witness_jit0.2": "witness + .2 sigma Gaussian output jitter per served draw",
+    "band_iid256": "iid 256 oracle atoms, redrawn per replicate",
+    "band_iid2048": "iid 2048 atoms",
+    "band_iid4096": "iid 4096 atoms"
+   },
+   "budget": {
+    "updates": 1200,
+    "batch": 128,
+    "z_dim": 4,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+   "source": "Gap-rule thresholds (gap-thresholds.json); new identity; law, rows, budget, cadence, seed and sampler as api-ring8-acquire."
+  },
+  "api-ring8-hold": {
+   "base_case": "api-ring8-hold",
+   "kind": "ring8",
+   "rows": 256,
+   "role": "screen",
+   "intended_role": "stability",
+   "admitted": false,
+   "threshold_source": "original",
+   "witness": {
+    "kind": "quantile-stratified atom table",
+    "rows": 256,
+    "allocation": "32 rows per mode (equal masses)",
+    "construction": "per mode: centre + .07 * (r_i cos t_i, r_i sin t_i), r_i = sqrt(-2 ln(1-(i+.5)/32)), t_i = i * pi(3-sqrt5); identical to E1 references.stratified_atoms / R1_ATOMS",
+    "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 0.999,
+    "witness_pass": 0.99675,
+    "defects": {
+     "d_collapse7": 0.0,
+     "d_deltas8": 0.0,
+     "d_gauss_mm": 0.0,
+     "d_stray1_5sig": 0.0575,
+     "d_stray1_arc": 0.0,
+     "d_stray4_10sig": 0.0,
+     "d_tv0.1": 0.00075,
+     "d_width0.75": 0.0,
+     "d_width0.9": 0.02375,
+     "d_width1.1": 0.1015,
+     "d_width1.33": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.05049,
+      0.06517
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.00015,
+      0.00219
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.01926,
+      0.02896
+     ],
+     "d_width1.1": [
+      0.09565,
+      0.10759
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_witness_jit0.1": 0.9995,
+     "band_witness_jit0.2": 0.9965,
+     "band_iid256": 0.0,
+     "band_iid2048": 0.6031,
+     "band_iid4096": 0.92
+    },
+    "sensitivity_not_binding": {
+     "s_wf_width0.9": 0.0005,
+     "s_wf_width1.1": 0.00775,
+     "s_wf_tv0.1": 0.00825
+    },
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": false
+    },
+    "failing_defects": [
+     "d_width1.1"
+    ],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99744,
+      0.99973
+     ],
+     "witness": [
+      0.99445,
+      0.99827
+     ],
+     "band_witness_jit0.1": [
+      0.9982,
+      0.99994
+     ],
+     "band_witness_jit0.2": [
+      0.99413,
+      0.99809
+     ],
+     "band_iid256": [
+      0.0,
+      0.00092
+     ],
+     "band_iid2048": [
+      0.59343,
+      0.61271
+     ],
+     "band_iid4096": [
+      0.91116,
+      0.92822
+     ],
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.00015,
+      0.00219
+     ],
+     "d_width0.9": [
+      0.01926,
+      0.02896
+     ],
+     "d_width1.1": [
+      0.09565,
+      0.10759
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.05049,
+      0.06517
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "s_wf_width0.9": [
+      6e-05,
+      0.0018
+     ],
+     "s_wf_width1.1": [
+      0.00527,
+      0.01098
+     ],
+     "s_wf_tv0.1": [
+      0.00569,
+      0.01157
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_witness_jit0.1": 4000,
+     "band_witness_jit0.2": 4000,
+     "band_iid256": 4000,
+     "band_iid2048": 10000,
+     "band_iid4096": 4000,
+     "d_collapse7": 4000,
+     "d_deltas8": 4000,
+     "d_gauss_mm": 4000,
+     "d_tv0.1": 4000,
+     "d_width0.9": 4000,
+     "d_width1.1": 10000,
+     "d_width0.75": 4000,
+     "d_width1.33": 4000,
+     "d_stray1_5sig": 4000,
+     "d_stray4_10sig": 4000,
+     "d_stray1_arc": 4000,
+     "s_wf_width0.9": 4000,
+     "s_wf_width1.1": 4000,
+     "s_wf_tv0.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00114,
+     "witness": 0.00191,
+     "band_witness_jit0.1": 0.00087,
+     "band_witness_jit0.2": 0.00198,
+     "band_iid256": 0.00046,
+     "band_iid2048": 0.00964,
+     "band_iid4096": 0.00853,
+     "d_collapse7": 0.00046,
+     "d_deltas8": 0.00046,
+     "d_gauss_mm": 0.00046,
+     "d_tv0.1": 0.00102,
+     "d_width0.9": 0.00485,
+     "d_width1.1": 0.00597,
+     "d_width0.75": 0.00046,
+     "d_width1.33": 0.00046,
+     "d_stray1_5sig": 0.00734,
+     "d_stray4_10sig": 0.00046,
+     "d_stray1_arc": 0.00046,
+     "s_wf_width0.9": 0.00087,
+     "s_wf_width1.1": 0.00286,
+     "s_wf_tv0.1": 0.00294
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.999
+     },
+     "witness": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.99675
+     },
+     "band_witness_jit0.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.9995
+     },
+     "band_witness_jit0.2": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.9965
+     },
+     "band_iid256": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.6685,
+      "min_cov_eigen>=0.5": 0.51025,
+      "max_cov_eigen<=1.5": 0.3695,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "band_iid2048": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.9979,
+      "max_radial_ks<=0.1": 0.6035
+     },
+     "band_iid4096": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.92
+     },
+     "d_collapse7": {
+      "modes==8": 0.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.0,
+      "min_cov_eigen>=0.5": 0.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_deltas8": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 0.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_gauss_mm": {
+      "modes==8": 0.99625,
+      "hq>=0.9": 0.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.00075,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.99675
+     },
+     "d_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.02375
+     },
+     "d_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.9929,
+      "max_radial_ks<=0.1": 0.1016
+     },
+     "d_width0.75": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 0.2775,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_width1.33": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.0
+     },
+     "d_stray1_5sig": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.05875,
+      "max_radial_ks<=0.1": 0.971
+     },
+     "d_stray4_10sig": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.9095
+     },
+     "d_stray1_arc": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.0,
+      "max_radial_ks<=0.1": 0.971
+     },
+     "s_wf_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.0005
+     },
+     "s_wf_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 1.0,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 0.82,
+      "max_radial_ks<=0.1": 0.00775
+     },
+     "s_wf_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.9": 1.0,
+      "mass_tv<=0.075": 0.00875,
+      "min_cov_eigen>=0.5": 1.0,
+      "max_cov_eigen<=1.5": 1.0,
+      "max_radial_ks<=0.1": 0.985
+     }
+    },
+    "near_bar_cells": [
+     {
+      "ref": "d_width1.1",
+      "p": 0.1015,
+      "ci95": [
+       0.09565,
+       0.10759
+      ],
+      "n": 10000,
+      "margin": -0.00759
+     }
+    ],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": [
+     "d_width1.1"
+    ],
+    "inherited_from": "api-ring8-acquire"
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "modes",
+     "op": "==",
+     "threshold": 8,
+     "oracle_median": 8.0,
+     "exceedance": "eq",
+     "threshold_source": "original (structural)",
+     "declared_defects": [
+      "d_collapse7"
+     ]
+    },
+    {
+     "metric": "hq",
+     "op": ">=",
+     "threshold": 0.9,
+     "oracle_median": 0.989014,
+     "exceedance": "one_minus_le",
+     "threshold_source": "original",
+     "original_threshold": 0.9,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "gap_L": 0.01513671875,
+     "gap_L_source": "oracle",
+     "gap_U": 0.983154296875,
+     "gap_U_defect": "d_gauss_mm",
+     "gap_level": 0.01,
+     "gap_scale": "1-hq"
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "threshold": 0.075,
+     "oracle_median": 0.016113,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.075,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "gap_L": 0.0283203125,
+     "gap_L_source": "oracle",
+     "gap_U": 0.090087890625,
+     "gap_U_defect": "d_tv0.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "min_cov_eigen",
+     "op": ">=",
+     "threshold": 0.5,
+     "oracle_median": 0.871526,
+     "exceedance": "log_ge",
+     "threshold_source": "original",
+     "original_threshold": 0.5,
+     "declared_defects": [
+      "d_deltas8",
+      "d_width0.75"
+     ],
+     "gap_L": 0.7350214311844229,
+     "gap_L_source": "witness",
+     "gap_U": 0.5110881762596654,
+     "gap_U_defect": "d_width0.75",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_cov_eigen",
+     "op": "<=",
+     "threshold": 1.5,
+     "oracle_median": 1.13292,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 1.5,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray1_5sig",
+      "d_stray4_10sig",
+      "d_stray1_arc"
+     ],
+     "gap_L": 1.3173960507257796,
+     "gap_L_source": "witness",
+     "gap_U": 1.5333824590359604,
+     "gap_U_defect": "d_stray1_5sig",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_radial_ks",
+     "op": "<=",
+     "threshold": 0.1,
+     "oracle_median": 0.05556,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.1,
+     "declared_defects": [
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "gap_L": 0.09639457825429437,
+     "gap_L_source": "witness",
+     "gap_U": 0.10001626935532532,
+     "gap_U_defect": "d_width1.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "collapse7",
+     "form": "primary",
+     "law": "continuous ring law on modes 0-6 only (mode 7 empty)",
+     "declared_catching_gates": [
+      "modes=="
+     ]
+    },
+    {
+     "name": "deltas8",
+     "form": "primary",
+     "law": "all mass on the 8 centres (zero width)",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "gauss_mm",
+     "form": "primary",
+     "law": "one isotropic Gaussian with the ring's mean and covariance (4.5+sigma^2) I",
+     "declared_catching_gates": [
+      "hq>="
+     ]
+    },
+    {
+     "name": "stray1_5sig",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved radially to 5 sigma (E1 moved_atoms(1,'5'); .39% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray1_arc",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved to the ring-arc midpoint between modes 0 and 1 (E1 moved_atoms(1,'arc'))",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray4_10sig",
+     "form": "primary",
+     "law": "witness table, 4 atoms (modes 0-3, mid-radius) moved radially to 10 sigma (E1 moved_atoms(4,'10'); 1.56% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "tv0.1",
+     "form": "primary",
+     "law": "continuous law, mode masses .15 x4 / .10 x4 (mass TV .10)",
+     "declared_catching_gates": [
+      "mass_tv<="
+     ]
+    },
+    {
+     "name": "width0.75",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .75",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "width0.9",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .9",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.1",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.1",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.33",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.33",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_witness_jit0.1": "witness + .1 sigma Gaussian output jitter per served draw",
+    "band_witness_jit0.2": "witness + .2 sigma Gaussian output jitter per served draw",
+    "band_iid256": "iid 256 oracle atoms, redrawn per replicate",
+    "band_iid2048": "iid 2048 atoms",
+    "band_iid4096": "iid 4096 atoms"
+   },
+   "budget": {
+    "updates": 2400,
+    "batch": 128,
+    "z_dim": 4,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+   "source": "Original case gates; NOT admitted under REVISION-2 section 2.",
+   "notes": "Same law, rows and gates as api-ring8-acquire; references are static, so admission numbers are inherited (same cells). Stability check, not confirmation (REVISION-1 item 5); touched once before (k3p_energy holdout). The host's hold phase observes at update 1200 (seed 92431+1200) with these case thresholds and raises if they fail there (api_vectors.py VectorFixture.step): record that as the host's prerequisite status, never as a numerical FAIL."
+  },
+  "api-ring8-hold-gap": {
+   "base_case": "api-ring8-hold",
+   "kind": "ring8",
+   "rows": 256,
+   "role": "stability",
+   "intended_role": "stability",
+   "admitted": true,
+   "threshold_source": "gap",
+   "witness": {
+    "kind": "quantile-stratified atom table",
+    "rows": 256,
+    "allocation": "32 rows per mode (equal masses)",
+    "construction": "per mode: centre + .07 * (r_i cos t_i, r_i sin t_i), r_i = sqrt(-2 ln(1-(i+.5)/32)), t_i = i * pi(3-sqrt5); identical to E1 references.stratified_atoms / R1_ATOMS",
+    "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 0.999,
+    "witness_pass": 0.9945,
+    "defects": {
+     "d_collapse7": 0.0,
+     "d_deltas8": 0.0,
+     "d_gauss_mm": 0.0,
+     "d_stray1_5sig": 0.01775,
+     "d_stray1_arc": 0.0,
+     "d_stray4_10sig": 0.0,
+     "d_tv0.1": 0.0,
+     "d_width0.75": 0.0,
+     "d_width0.9": 0.0165,
+     "d_width1.1": 0.0709,
+     "d_width1.33": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.01389,
+      0.02234
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.01278,
+      0.02094
+     ],
+     "d_width1.1": [
+      0.06595,
+      0.07611
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_witness_jit0.1": 0.99925,
+     "band_witness_jit0.2": 0.994,
+     "band_iid256": 0.0,
+     "band_iid2048": 0.554,
+     "band_iid4096": 0.90575
+    },
+    "sensitivity_not_binding": {
+     "s_wf_width0.9": 0.0,
+     "s_wf_width1.1": 0.0035,
+     "s_wf_tv0.1": 0.0
+    },
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": true,
+     "(d) gap rule: no undetectable declared defect": true
+    },
+    "failing_defects": [],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99744,
+      0.99973
+     ],
+     "witness": [
+      0.99168,
+      0.99655
+     ],
+     "band_witness_jit0.1": [
+      0.99781,
+      0.99985
+     ],
+     "band_witness_jit0.2": [
+      0.99109,
+      0.99615
+     ],
+     "band_iid256": [
+      0.0,
+      0.00092
+     ],
+     "band_iid2048": [
+      0.54419,
+      0.56378
+     ],
+     "band_iid4096": [
+      0.89627,
+      0.91463
+     ],
+     "d_collapse7": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas8": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.01278,
+      0.02094
+     ],
+     "d_width1.1": [
+      0.06595,
+      0.07611
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_5sig": [
+      0.01389,
+      0.02234
+     ],
+     "d_stray4_10sig": [
+      0.0,
+      0.00092
+     ],
+     "d_stray1_arc": [
+      0.0,
+      0.00092
+     ],
+     "s_wf_width0.9": [
+      0.0,
+      0.00092
+     ],
+     "s_wf_width1.1": [
+      0.00191,
+      0.00587
+     ],
+     "s_wf_tv0.1": [
+      0.0,
+      0.00092
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_witness_jit0.1": 4000,
+     "band_witness_jit0.2": 4000,
+     "band_iid256": 4000,
+     "band_iid2048": 10000,
+     "band_iid4096": 4000,
+     "d_collapse7": 4000,
+     "d_deltas8": 4000,
+     "d_gauss_mm": 4000,
+     "d_tv0.1": 4000,
+     "d_width0.9": 4000,
+     "d_width1.1": 10000,
+     "d_width0.75": 4000,
+     "d_width1.33": 4000,
+     "d_stray1_5sig": 4000,
+     "d_stray4_10sig": 4000,
+     "d_stray1_arc": 4000,
+     "s_wf_width0.9": 4000,
+     "s_wf_width1.1": 4000,
+     "s_wf_tv0.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00114,
+     "witness": 0.00243,
+     "band_witness_jit0.1": 0.00102,
+     "band_witness_jit0.2": 0.00253,
+     "band_iid256": 0.00046,
+     "band_iid2048": 0.00979,
+     "band_iid4096": 0.00918,
+     "d_collapse7": 0.00046,
+     "d_deltas8": 0.00046,
+     "d_gauss_mm": 0.00046,
+     "d_tv0.1": 0.00046,
+     "d_width0.9": 0.00408,
+     "d_width1.1": 0.00508,
+     "d_width0.75": 0.00046,
+     "d_width1.33": 0.00046,
+     "d_stray1_5sig": 0.00422,
+     "d_stray4_10sig": 0.00046,
+     "d_stray1_arc": 0.00046,
+     "s_wf_width0.9": 0.00046,
+     "s_wf_width1.1": 0.00198,
+     "s_wf_tv0.1": 0.00046
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.999
+     },
+     "witness": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.9945
+     },
+     "band_witness_jit0.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.99975,
+      "max_radial_ks<=0.09819": 0.9995
+     },
+     "band_witness_jit0.2": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.99875,
+      "max_radial_ks<=0.09819": 0.995
+     },
+     "band_iid256": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.1905,
+      "min_cov_eigen>=0.6129": 0.107,
+      "max_cov_eigen<=1.421": 0.215,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "band_iid2048": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.9924,
+      "min_cov_eigen>=0.6129": 0.999,
+      "max_cov_eigen<=1.421": 0.9868,
+      "max_radial_ks<=0.09819": 0.5612
+     },
+     "band_iid4096": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.99975,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.9985,
+      "max_radial_ks<=0.09819": 0.9065
+     },
+     "d_collapse7": {
+      "modes==8": 0.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.0,
+      "min_cov_eigen>=0.6129": 0.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_deltas8": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_gauss_mm": {
+      "modes==8": 0.99625,
+      "hq>=0.878": 0.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.995
+     },
+     "d_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.9985,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0165
+     },
+     "d_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.8641,
+      "max_radial_ks<=0.09819": 0.073
+     },
+     "d_width0.75": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_width1.33": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "d_stray1_5sig": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.01875,
+      "max_radial_ks<=0.09819": 0.9635
+     },
+     "d_stray4_10sig": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.886
+     },
+     "d_stray1_arc": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.0,
+      "max_radial_ks<=0.09819": 0.9635
+     },
+     "s_wf_width0.9": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 0.9575,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.0
+     },
+     "s_wf_width1.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 1.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 0.3035,
+      "max_radial_ks<=0.09819": 0.00425
+     },
+     "s_wf_tv0.1": {
+      "modes==8": 1.0,
+      "hq>=0.878": 1.0,
+      "mass_tv<=0.05051": 0.0,
+      "min_cov_eigen>=0.6129": 1.0,
+      "max_cov_eigen<=1.421": 1.0,
+      "max_radial_ks<=0.09819": 0.9795
+     }
+    },
+    "near_bar_cells": [],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": [],
+    "inherited_from": "api-ring8-acquire-gap"
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "modes",
+     "op": "==",
+     "threshold": 8,
+     "oracle_median": 8.0,
+     "exceedance": "eq",
+     "threshold_source": "original (structural)",
+     "declared_defects": [
+      "d_collapse7"
+     ]
+    },
+    {
+     "metric": "hq",
+     "op": ">=",
+     "threshold": 0.878,
+     "oracle_median": 0.989014,
+     "exceedance": "one_minus_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.9,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "gap_L": 0.01513671875,
+     "gap_L_source": "oracle",
+     "gap_U": 0.983154296875,
+     "gap_U_defect": "d_gauss_mm",
+     "gap_level": 0.01,
+     "gap_scale": "1-hq"
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "threshold": 0.05051,
+     "oracle_median": 0.016113,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.075,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "gap_L": 0.0283203125,
+     "gap_L_source": "oracle",
+     "gap_U": 0.090087890625,
+     "gap_U_defect": "d_tv0.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "min_cov_eigen",
+     "op": ">=",
+     "threshold": 0.6129,
+     "oracle_median": 0.871526,
+     "exceedance": "log_ge",
+     "threshold_source": "gap",
+     "original_threshold": 0.5,
+     "declared_defects": [
+      "d_deltas8",
+      "d_width0.75"
+     ],
+     "gap_L": 0.7350214311844229,
+     "gap_L_source": "witness",
+     "gap_U": 0.5110881762596654,
+     "gap_U_defect": "d_width0.75",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_cov_eigen",
+     "op": "<=",
+     "threshold": 1.421,
+     "oracle_median": 1.13292,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 1.5,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray1_5sig",
+      "d_stray4_10sig",
+      "d_stray1_arc"
+     ],
+     "gap_L": 1.3173960507257796,
+     "gap_L_source": "witness",
+     "gap_U": 1.5333824590359604,
+     "gap_U_defect": "d_stray1_5sig",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_radial_ks",
+     "op": "<=",
+     "threshold": 0.09819,
+     "oracle_median": 0.05556,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.1,
+     "declared_defects": [
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "gap_L": 0.09639457825429437,
+     "gap_L_source": "witness",
+     "gap_U": 0.10001626935532532,
+     "gap_U_defect": "d_width1.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "collapse7",
+     "form": "primary",
+     "law": "continuous ring law on modes 0-6 only (mode 7 empty)",
+     "declared_catching_gates": [
+      "modes=="
+     ]
+    },
+    {
+     "name": "deltas8",
+     "form": "primary",
+     "law": "all mass on the 8 centres (zero width)",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "gauss_mm",
+     "form": "primary",
+     "law": "one isotropic Gaussian with the ring's mean and covariance (4.5+sigma^2) I",
+     "declared_catching_gates": [
+      "hq>="
+     ]
+    },
+    {
+     "name": "stray1_5sig",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved radially to 5 sigma (E1 moved_atoms(1,'5'); .39% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray1_arc",
+     "form": "primary",
+     "law": "witness table, mid-radius atom of mode 0 moved to the ring-arc midpoint between modes 0 and 1 (E1 moved_atoms(1,'arc'))",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "stray4_10sig",
+     "form": "primary",
+     "law": "witness table, 4 atoms (modes 0-3, mid-radius) moved radially to 10 sigma (E1 moved_atoms(4,'10'); 1.56% mass)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    },
+    {
+     "name": "tv0.1",
+     "form": "primary",
+     "law": "continuous law, mode masses .15 x4 / .10 x4 (mass TV .10)",
+     "declared_catching_gates": [
+      "mass_tv<="
+     ]
+    },
+    {
+     "name": "width0.75",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .75",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "width0.9",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x .9",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.1",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.1",
+     "declared_catching_gates": [
+      "max_radial_ks<="
+     ]
+    },
+    {
+     "name": "width1.33",
+     "form": "primary",
+     "law": "continuous law, per-mode sigma x 1.33",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_witness_jit0.1": "witness + .1 sigma Gaussian output jitter per served draw",
+    "band_witness_jit0.2": "witness + .2 sigma Gaussian output jitter per served draw",
+    "band_iid256": "iid 256 oracle atoms, redrawn per replicate",
+    "band_iid2048": "iid 2048 atoms",
+    "band_iid4096": "iid 4096 atoms"
+   },
+   "budget": {
+    "updates": 2400,
+    "batch": 128,
+    "z_dim": 4,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+   "source": "Gap-rule thresholds (gap-thresholds.json); new identity; law, rows, budget, cadence, seed and sampler as api-ring8-acquire.",
+   "notes": "Same law, rows and gates as api-ring8-acquire-gap; references are static, so admission numbers are inherited (same cells). Stability check, not confirmation (REVISION-1 item 5); touched once before (k3p_energy holdout). The host's hold phase observes at update 1200 (seed 92431+1200) with these case thresholds and raises if they fail there (api_vectors.py VectorFixture.step): record that as the host's prerequisite status, never as a numerical FAIL."
+  },
+  "api-gaussian1d-acquisition": {
+   "base_case": "api-gaussian1d-acquisition",
+   "kind": "gaussian1d",
+   "rows": 256,
+   "role": "screen",
+   "intended_role": "selection",
+   "admitted": false,
+   "threshold_source": "original",
+   "witness": {
+    "kind": "oracle (continuous served law: learned MoG prior, sigma .025)",
+    "rows": null,
+    "construction": "N(2, .5^2) draws",
+    "served": "4096 draws per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 1.0,
+    "witness_pass": 1.0,
+    "defects": {
+     "d_meanshift0.1": 0.74075,
+     "d_meanshift0.2": 0.0,
+     "d_std0.9": 0.99975,
+     "d_std1.1": 0.99975
+    },
+    "defect_pass_bounds": {
+     "d_meanshift0.1": [
+      0.731,
+      0.75033
+     ],
+     "d_meanshift0.2": [
+      0.0,
+      0.00092
+     ],
+     "d_std0.9": [
+      0.99861,
+      0.99999
+     ],
+     "d_std1.1": [
+      0.99861,
+      0.99999
+     ]
+    },
+    "bands": {
+     "band_iid256_jit.025": 0.6277
+    },
+    "sensitivity_not_binding": {},
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": false
+    },
+    "failing_defects": [
+     "d_meanshift0.1",
+     "d_std0.9",
+     "d_std1.1"
+    ],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99908,
+      1.0
+     ],
+     "witness": [
+      0.99908,
+      1.0
+     ],
+     "band_iid256_jit.025": [
+      0.61814,
+      0.63719
+     ],
+     "d_meanshift0.1": [
+      0.731,
+      0.75033
+     ],
+     "d_meanshift0.2": [
+      0.0,
+      0.00092
+     ],
+     "d_std0.9": [
+      0.99861,
+      0.99999
+     ],
+     "d_std1.1": [
+      0.99861,
+      0.99999
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_iid256_jit.025": 10000,
+     "d_meanshift0.1": 8000,
+     "d_meanshift0.2": 4000,
+     "d_std0.9": 4000,
+     "d_std1.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00046,
+     "witness": 0.00046,
+     "band_iid256_jit.025": 0.00952,
+     "d_meanshift0.1": 0.00966,
+     "d_meanshift0.2": 0.00046,
+     "d_std0.9": 0.00069,
+     "d_std1.1": 0.00069
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "mean_error_sigma<=0.2": 1.0,
+      "std_ratio>=0.8": 1.0,
+      "std_ratio<=1.2": 1.0,
+      "cdf_ks<=0.05": 1.0
+     },
+     "witness": {
+      "mean_error_sigma<=0.2": 1.0,
+      "std_ratio>=0.8": 1.0,
+      "std_ratio<=1.2": 1.0,
+      "cdf_ks<=0.05": 1.0
+     },
+     "band_iid256_jit.025": {
+      "mean_error_sigma<=0.2": 0.9976,
+      "std_ratio>=0.8": 1.0,
+      "std_ratio<=1.2": 1.0,
+      "cdf_ks<=0.05": 0.6277
+     },
+     "d_meanshift0.1": {
+      "mean_error_sigma<=0.2": 1.0,
+      "std_ratio>=0.8": 1.0,
+      "std_ratio<=1.2": 1.0,
+      "cdf_ks<=0.05": 0.74075
+     },
+     "d_meanshift0.2": {
+      "mean_error_sigma<=0.2": 0.498,
+      "std_ratio>=0.8": 1.0,
+      "std_ratio<=1.2": 1.0,
+      "cdf_ks<=0.05": 0.0
+     },
+     "d_std0.9": {
+      "mean_error_sigma<=0.2": 1.0,
+      "std_ratio>=0.8": 1.0,
+      "std_ratio<=1.2": 1.0,
+      "cdf_ks<=0.05": 0.99975
+     },
+     "d_std1.1": {
+      "mean_error_sigma<=0.2": 1.0,
+      "std_ratio>=0.8": 1.0,
+      "std_ratio<=1.2": 1.0,
+      "cdf_ks<=0.05": 0.99975
+     }
+    },
+    "near_bar_cells": [],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": []
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ],
+    [
+     "finite_fraction",
+     "==",
+     1.0
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "mean_error_sigma",
+     "op": "<=",
+     "threshold": 0.2,
+     "oracle_median": 0.010517,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.2,
+     "declared_defects": [
+      "d_meanshift0.1",
+      "d_meanshift0.2"
+     ],
+     "gap_L": 0.03885364401503466,
+     "gap_L_source": "oracle",
+     "gap_U": 0.08005011595378164,
+     "gap_U_defect": "d_meanshift0.1",
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "std_ratio",
+     "op": ">=",
+     "threshold": 0.8,
+     "oracle_median": 0.999668,
+     "exceedance": "log_ge",
+     "threshold_source": "original",
+     "original_threshold": 0.8,
+     "declared_defects": [
+      "d_std0.9"
+     ],
+     "gap_L": 0.9746754166043213,
+     "gap_L_source": "oracle",
+     "gap_U": 0.9129213190134391,
+     "gap_U_defect": "d_std0.9",
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "std_ratio",
+     "op": "<=",
+     "threshold": 1.2,
+     "oracle_median": 0.999668,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 1.2,
+     "declared_defects": [
+      "d_std1.1"
+     ],
+     "gap_L": 1.025006839399582,
+     "gap_L_source": "oracle",
+     "gap_U": 1.083832554118535,
+     "gap_U_defect": "d_std1.1",
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "cdf_ks",
+     "op": "<=",
+     "threshold": 0.05,
+     "oracle_median": 0.012849,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.05,
+     "declared_defects": [],
+     "gap_L": 0.024908742699074227,
+     "gap_L_source": "oracle",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "meanshift0.1",
+     "form": "primary",
+     "law": "N(2 + .1*.5, .5^2)",
+     "declared_catching_gates": [
+      "mean_error_sigma<="
+     ]
+    },
+    {
+     "name": "meanshift0.2",
+     "form": "primary",
+     "law": "N(2 + .2*.5, .5^2)",
+     "declared_catching_gates": [
+      "mean_error_sigma<="
+     ]
+    },
+    {
+     "name": "std0.9",
+     "form": "primary",
+     "law": "N(2, (.9*.5)^2)",
+     "declared_catching_gates": [
+      "std_ratio>="
+     ]
+    },
+    {
+     "name": "std1.1",
+     "form": "primary",
+     "law": "N(2, (1.1*.5)^2)",
+     "declared_catching_gates": [
+      "std_ratio<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_iid256_jit.025": "iid 256 locations + .025 output jitter (E1 approximation of a learned 256-component MoG)"
+   },
+   "budget": {
+    "updates": 1000,
+    "batch": 128,
+    "z_dim": 2,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "Live public GANTrainer.sample(output_noise=False); uniformly sampled learned MoG locations with fixed sigma=.025 latent Gaussian noise; standardize=False; no EMA.",
+   "flags": [
+    "lax-gate"
+   ],
+   "source": "Original gates (configs/forge/tasks/gaussian1d_acquisition.json); witness = oracle."
+  },
+  "api-gaussian1d-acquisition-gap": {
+   "base_case": "api-gaussian1d-acquisition",
+   "kind": "gaussian1d",
+   "rows": 256,
+   "role": "selection",
+   "intended_role": "selection",
+   "admitted": true,
+   "threshold_source": "gap",
+   "witness": {
+    "kind": "oracle (continuous served law: learned MoG prior, sigma .025)",
+    "rows": null,
+    "construction": "N(2, .5^2) draws",
+    "served": "4096 draws per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 0.99975,
+    "witness_pass": 0.99975,
+    "defects": {
+     "d_meanshift0.1": 0.0025,
+     "d_meanshift0.2": 0.0,
+     "d_std0.9": 0.0,
+     "d_std1.1": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_meanshift0.1": [
+      0.00153,
+      0.00386
+     ],
+     "d_meanshift0.2": [
+      0.0,
+      0.00092
+     ],
+     "d_std0.9": [
+      0.0,
+      0.00092
+     ],
+     "d_std1.1": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_iid256_jit.025": 0.4147
+    },
+    "sensitivity_not_binding": {},
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": true,
+     "(d) gap rule: no undetectable declared defect": true
+    },
+    "failing_defects": [],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99861,
+      0.99999
+     ],
+     "witness": [
+      0.99861,
+      0.99999
+     ],
+     "band_iid256_jit.025": [
+      0.40502,
+      0.42443
+     ],
+     "d_meanshift0.1": [
+      0.00153,
+      0.00386
+     ],
+     "d_meanshift0.2": [
+      0.0,
+      0.00092
+     ],
+     "d_std0.9": [
+      0.0,
+      0.00092
+     ],
+     "d_std1.1": [
+      0.0,
+      0.00092
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_iid256_jit.025": 10000,
+     "d_meanshift0.1": 8000,
+     "d_meanshift0.2": 4000,
+     "d_std0.9": 4000,
+     "d_std1.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00069,
+     "witness": 0.00069,
+     "band_iid256_jit.025": 0.0097,
+     "d_meanshift0.1": 0.00117,
+     "d_meanshift0.2": 0.00046,
+     "d_std0.9": 0.00046,
+     "d_std1.1": 0.00046
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "mean_error_sigma<=0.05577": 0.99975,
+      "std_ratio>=0.9433": 1.0,
+      "std_ratio<=1.054": 1.0,
+      "cdf_ks<=0.05": 1.0
+     },
+     "witness": {
+      "mean_error_sigma<=0.05577": 0.99975,
+      "std_ratio>=0.9433": 1.0,
+      "std_ratio<=1.054": 1.0,
+      "cdf_ks<=0.05": 1.0
+     },
+     "band_iid256_jit.025": {
+      "mean_error_sigma<=0.05577": 0.6223,
+      "std_ratio>=0.9433": 0.8877,
+      "std_ratio<=1.054": 0.8915,
+      "cdf_ks<=0.05": 0.6277
+     },
+     "d_meanshift0.1": {
+      "mean_error_sigma<=0.05577": 0.0025,
+      "std_ratio>=0.9433": 1.0,
+      "std_ratio<=1.054": 1.0,
+      "cdf_ks<=0.05": 0.74075
+     },
+     "d_meanshift0.2": {
+      "mean_error_sigma<=0.05577": 0.0,
+      "std_ratio>=0.9433": 1.0,
+      "std_ratio<=1.054": 1.0,
+      "cdf_ks<=0.05": 0.0
+     },
+     "d_std0.9": {
+      "mean_error_sigma<=0.05577": 0.99975,
+      "std_ratio>=0.9433": 0.0,
+      "std_ratio<=1.054": 1.0,
+      "cdf_ks<=0.05": 0.99975
+     },
+     "d_std1.1": {
+      "mean_error_sigma<=0.05577": 0.9985,
+      "std_ratio>=0.9433": 1.0,
+      "std_ratio<=1.054": 0.0,
+      "cdf_ks<=0.05": 0.99975
+     }
+    },
+    "near_bar_cells": [],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": []
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ],
+    [
+     "finite_fraction",
+     "==",
+     1.0
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "mean_error_sigma",
+     "op": "<=",
+     "threshold": 0.05577,
+     "oracle_median": 0.010517,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.2,
+     "declared_defects": [
+      "d_meanshift0.1",
+      "d_meanshift0.2"
+     ],
+     "gap_L": 0.03885364401503466,
+     "gap_L_source": "oracle",
+     "gap_U": 0.08005011595378164,
+     "gap_U_defect": "d_meanshift0.1",
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "std_ratio",
+     "op": ">=",
+     "threshold": 0.9433,
+     "oracle_median": 0.999668,
+     "exceedance": "log_ge",
+     "threshold_source": "gap",
+     "original_threshold": 0.8,
+     "declared_defects": [
+      "d_std0.9"
+     ],
+     "gap_L": 0.9746754166043213,
+     "gap_L_source": "oracle",
+     "gap_U": 0.9129213190134391,
+     "gap_U_defect": "d_std0.9",
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "std_ratio",
+     "op": "<=",
+     "threshold": 1.054,
+     "oracle_median": 0.999668,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 1.2,
+     "declared_defects": [
+      "d_std1.1"
+     ],
+     "gap_L": 1.025006839399582,
+     "gap_L_source": "oracle",
+     "gap_U": 1.083832554118535,
+     "gap_U_defect": "d_std1.1",
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "cdf_ks",
+     "op": "<=",
+     "threshold": 0.05,
+     "oracle_median": 0.012849,
+     "exceedance": "log_le",
+     "threshold_source": "original (no declared defect)",
+     "original_threshold": 0.05,
+     "declared_defects": [],
+     "gap_L": 0.024908742699074227,
+     "gap_L_source": "oracle",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.0125,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "meanshift0.1",
+     "form": "primary",
+     "law": "N(2 + .1*.5, .5^2)",
+     "declared_catching_gates": [
+      "mean_error_sigma<="
+     ]
+    },
+    {
+     "name": "meanshift0.2",
+     "form": "primary",
+     "law": "N(2 + .2*.5, .5^2)",
+     "declared_catching_gates": [
+      "mean_error_sigma<="
+     ]
+    },
+    {
+     "name": "std0.9",
+     "form": "primary",
+     "law": "N(2, (.9*.5)^2)",
+     "declared_catching_gates": [
+      "std_ratio>="
+     ]
+    },
+    {
+     "name": "std1.1",
+     "form": "primary",
+     "law": "N(2, (1.1*.5)^2)",
+     "declared_catching_gates": [
+      "std_ratio<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_iid256_jit.025": "iid 256 locations + .025 output jitter (E1 approximation of a learned 256-component MoG)"
+   },
+   "budget": {
+    "updates": 1000,
+    "batch": 128,
+    "z_dim": 2,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "Live public GANTrainer.sample(output_noise=False); uniformly sampled learned MoG locations with fixed sigma=.025 latent Gaussian noise; standardize=False; no EMA.",
+   "source": "Gap-rule thresholds from oracle (= witness) and declared defects on threshold seeds 80000+; cdf_ks keeps .05 (no declared defect). Only thresholds differ from api-gaussian1d-acquisition, so stored raw served draws can be re-scored under this identity as a new derived result."
+  },
+  "api-gaussian2d": {
+   "base_case": "api-gaussian2d",
+   "kind": "gaussian2d",
+   "rows": 20000,
+   "role": "second_use",
+   "intended_role": "second_use",
+   "admitted": true,
+   "threshold_source": "original",
+   "witness": {
+    "kind": "quantile-stratified atom table",
+    "rows": 20000,
+    "allocation": "one component, 20000 rows",
+    "construction": "(1,1) + .2 * (r_i cos t_i, r_i sin t_i), r_i = sqrt(-2 ln(1-(i+.5)/20000)), t_i = i * pi(3-sqrt5)",
+    "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 1.0,
+    "witness_pass": 1.0,
+    "defects": {
+     "d_meanshift0.2": 0.0,
+     "d_width0.9": 0.0,
+     "d_width1.1": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_meanshift0.2": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.1": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_iid20000": 1.0
+    },
+    "sensitivity_not_binding": {},
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": true
+    },
+    "failing_defects": [],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99908,
+      1.0
+     ],
+     "witness": [
+      0.99908,
+      1.0
+     ],
+     "band_iid20000": [
+      0.99908,
+      1.0
+     ],
+     "d_meanshift0.2": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.1": [
+      0.0,
+      0.00092
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_iid20000": 4000,
+     "d_meanshift0.2": 4000,
+     "d_width0.9": 4000,
+     "d_width1.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00046,
+     "witness": 0.00046,
+     "band_iid20000": 0.00046,
+     "d_meanshift0.2": 0.00046,
+     "d_width0.9": 0.00046,
+     "d_width1.1": 0.00046
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "mean_error_sigma<=0.1": 1.0,
+      "min_cov_eigen>=0.85": 1.0,
+      "max_cov_eigen<=1.15": 1.0,
+      "radial_ks<=0.075": 1.0,
+      "max_projection_ks<=0.06": 1.0
+     },
+     "witness": {
+      "mean_error_sigma<=0.1": 1.0,
+      "min_cov_eigen>=0.85": 1.0,
+      "max_cov_eigen<=1.15": 1.0,
+      "radial_ks<=0.075": 1.0,
+      "max_projection_ks<=0.06": 1.0
+     },
+     "band_iid20000": {
+      "mean_error_sigma<=0.1": 1.0,
+      "min_cov_eigen>=0.85": 1.0,
+      "max_cov_eigen<=1.15": 1.0,
+      "radial_ks<=0.075": 1.0,
+      "max_projection_ks<=0.06": 1.0
+     },
+     "d_meanshift0.2": {
+      "mean_error_sigma<=0.1": 0.0,
+      "min_cov_eigen>=0.85": 1.0,
+      "max_cov_eigen<=1.15": 1.0,
+      "radial_ks<=0.075": 1.0,
+      "max_projection_ks<=0.06": 0.0
+     },
+     "d_width0.9": {
+      "mean_error_sigma<=0.1": 1.0,
+      "min_cov_eigen>=0.85": 0.0,
+      "max_cov_eigen<=1.15": 1.0,
+      "radial_ks<=0.075": 0.16575,
+      "max_projection_ks<=0.06": 1.0
+     },
+     "d_width1.1": {
+      "mean_error_sigma<=0.1": 1.0,
+      "min_cov_eigen>=0.85": 1.0,
+      "max_cov_eigen<=1.15": 0.0,
+      "radial_ks<=0.075": 0.523,
+      "max_projection_ks<=0.06": 1.0
+     }
+    },
+    "near_bar_cells": [],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": []
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     1024
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "mean_error_sigma",
+     "op": "<=",
+     "threshold": 0.1,
+     "oracle_median": 0.018463,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.1,
+     "declared_defects": [
+      "d_meanshift0.2"
+     ],
+     "gap_L": 0.04788984820934298,
+     "gap_L_source": "witness",
+     "gap_U": 0.18041748725029255,
+     "gap_U_defect": "d_meanshift0.2",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "min_cov_eigen",
+     "op": ">=",
+     "threshold": 0.85,
+     "oracle_median": 0.980572,
+     "exceedance": "log_ge",
+     "threshold_source": "original",
+     "original_threshold": 0.85,
+     "declared_defects": [
+      "d_width0.9"
+     ],
+     "gap_L": 0.9348355556653736,
+     "gap_L_source": "witness",
+     "gap_U": 0.813026144416465,
+     "gap_U_defect": "d_width0.9",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_cov_eigen",
+     "op": "<=",
+     "threshold": 1.15,
+     "oracle_median": 1.019328,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 1.15,
+     "declared_defects": [
+      "d_width1.1"
+     ],
+     "gap_L": 1.0664962615513396,
+     "gap_L_source": "oracle",
+     "gap_U": 1.2043698972653631,
+     "gap_U_defect": "d_width1.1",
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "radial_ks",
+     "op": "<=",
+     "threshold": 0.075,
+     "oracle_median": 0.012883,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.075,
+     "declared_defects": [],
+     "gap_L": 0.0253870027620946,
+     "gap_L_source": "oracle",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "max_projection_ks",
+     "op": "<=",
+     "threshold": 0.06,
+     "oracle_median": 0.018327,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.06,
+     "declared_defects": [],
+     "gap_L": 0.030517004792808833,
+     "gap_L_source": "witness",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.01,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "meanshift0.2",
+     "form": "primary",
+     "law": "N((1,1) + .2*.2*(1,1)/sqrt2, .04 I)",
+     "declared_catching_gates": [
+      "mean_error_sigma<="
+     ]
+    },
+    {
+     "name": "width0.9",
+     "form": "primary",
+     "law": "N((1,1), (.9*.2)^2 I)",
+     "declared_catching_gates": [
+      "min_cov_eigen>="
+     ]
+    },
+    {
+     "name": "width1.1",
+     "form": "primary",
+     "law": "N((1,1), (1.1*.2)^2 I)",
+     "declared_catching_gates": [
+      "max_cov_eigen<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_iid20000": "iid 20000 atoms, redrawn per replicate"
+   },
+   "budget": {
+    "updates": 1000,
+    "batch": 2048,
+    "z_dim": 2,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+   "notes": "Second-use column only: touched by k3p_energy, atlas and bispf_optimized; never confirmation.",
+   "source": "Original case gates."
+  },
+  "api-mix5-aniso-unequal-cal256": {
+   "base_case": "api-mix5-aniso-unequal-cal256",
+   "kind": "vector (gaussian_mixture, 5 components)",
+   "rows": 256,
+   "role": "screen (holdout not admitted)",
+   "intended_role": "holdout",
+   "admitted": false,
+   "threshold_source": "original",
+   "witness": {
+    "kind": "quantile-stratified atom table",
+    "rows": 256,
+    "allocation": "integer allocation by mass: floor(256 m_k) = 76/56/46/38/38, then largest remainder (.8, .4, .4, .32, .08; ties to the lower index) -> 77/56/46/39/38",
+    "construction": "per component k: mean_k + L_k s_i, L_k = cholesky(cov_k), s = 2-D standard stratified table of n_k points (r_i = sqrt(-2 ln(1-(i+.5)/n_k)), t_i = i * pi(3-sqrt5)); mode-major order",
+    "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 1.0,
+    "witness_pass": 1.0,
+    "defects": {
+     "d_collapse4": 0.0,
+     "d_deltas5": 0.0,
+     "d_gauss_mm": 0.0,
+     "d_isotropic": 0.0,
+     "d_stray4_10sig": 0.9551,
+     "d_tv0.1": 0.80938,
+     "d_width0.75": 0.0,
+     "d_width0.9": 1.0,
+     "d_width1.1": 0.99925,
+     "d_width1.33": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_collapse4": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas5": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_isotropic": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.95086,
+      0.95908
+     ],
+     "d_tv0.1": [
+      0.79962,
+      0.81887
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.99908,
+      1.0
+     ],
+     "d_width1.1": [
+      0.99781,
+      0.99985
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_iid256": 0.96025,
+     "band_repo_witness256": 1.0
+    },
+    "sensitivity_not_binding": {
+     "s_wf_width0.9": 1.0,
+     "s_wf_width1.1": 1.0,
+     "s_wf_tv0.1": 0.89875
+    },
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": false
+    },
+    "failing_defects": [
+     "d_stray4_10sig",
+     "d_tv0.1",
+     "d_width0.9",
+     "d_width1.1"
+    ],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99908,
+      1.0
+     ],
+     "witness": [
+      0.99908,
+      1.0
+     ],
+     "band_iid256": [
+      0.95373,
+      0.96609
+     ],
+     "band_repo_witness256": [
+      0.99926,
+      1.0
+     ],
+     "d_collapse4": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.79962,
+      0.81887
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ],
+     "d_isotropic": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.99908,
+      1.0
+     ],
+     "d_width1.1": [
+      0.99781,
+      0.99985
+     ],
+     "d_deltas5": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.95086,
+      0.95908
+     ],
+     "s_wf_width0.9": [
+      0.99908,
+      1.0
+     ],
+     "s_wf_width1.1": [
+      0.99908,
+      1.0
+     ],
+     "s_wf_tv0.1": [
+      0.88898,
+      0.90793
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_iid256": 4000,
+     "band_repo_witness256": 5000,
+     "d_collapse4": 4000,
+     "d_gauss_mm": 4000,
+     "d_tv0.1": 6500,
+     "d_width0.75": 4000,
+     "d_width1.33": 4000,
+     "d_isotropic": 4000,
+     "d_width0.9": 4000,
+     "d_width1.1": 4000,
+     "d_deltas5": 4000,
+     "d_stray4_10sig": 10000,
+     "s_wf_width0.9": 4000,
+     "s_wf_width1.1": 4000,
+     "s_wf_tv0.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00046,
+     "witness": 0.00046,
+     "band_iid256": 0.00618,
+     "band_repo_witness256": 0.00037,
+     "d_collapse4": 0.00046,
+     "d_gauss_mm": 0.00046,
+     "d_tv0.1": 0.00962,
+     "d_width0.75": 0.00046,
+     "d_width1.33": 0.00046,
+     "d_isotropic": 0.00046,
+     "d_width0.9": 0.00046,
+     "d_width1.1": 0.00102,
+     "d_deltas5": 0.00046,
+     "d_stray4_10sig": 0.00411,
+     "s_wf_width0.9": 0.00046,
+     "s_wf_width1.1": 0.00046,
+     "s_wf_tv0.1": 0.00947
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "witness": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "band_iid256": {
+      "sw1_normalized<=0.108": 0.99325,
+      "mass_tv<=0.1065": 0.99375,
+      "hq>=0.9682": 0.99425,
+      "resolved_core_covariance_error<=0.3443": 0.99575,
+      "resolved_core_min_eigen_ratio>=0.3583": 0.99375,
+      "resolved_max_component_spill<=0.08784": 0.99275,
+      "min_mass_ratio>=0.5989": 0.99425,
+      "projection_ks<=0.1282": 0.992
+     },
+     "band_repo_witness256": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_collapse4": {
+      "sw1_normalized<=0.108": 0.0,
+      "mass_tv<=0.1065": 0.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 0.0,
+      "resolved_max_component_spill<=0.08784": 0.0,
+      "min_mass_ratio>=0.5989": 0.0,
+      "projection_ks<=0.1282": 0.0
+     },
+     "d_gauss_mm": {
+      "sw1_normalized<=0.108": 0.0,
+      "mass_tv<=0.1065": 0.99975,
+      "hq>=0.9682": 0.0,
+      "resolved_core_covariance_error<=0.3443": 0.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 0.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 0.0
+     },
+     "d_tv0.1": {
+      "sw1_normalized<=0.108": 0.99969,
+      "mass_tv<=0.1065": 0.80938,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 0.99969
+     },
+     "d_width0.75": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 0.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_width1.33": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 0.0,
+      "resolved_core_covariance_error<=0.3443": 0.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 0.3985,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_isotropic": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 0.0,
+      "resolved_core_covariance_error<=0.3443": 0.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 0.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_width0.9": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_width1.1": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 0.99925,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_deltas5": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 0.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 0.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 0.0
+     },
+     "d_stray4_10sig": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 0.9551,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "s_wf_width0.9": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "s_wf_width1.1": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 1.0,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "s_wf_tv0.1": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.1065": 0.89875,
+      "hq>=0.9682": 1.0,
+      "resolved_core_covariance_error<=0.3443": 1.0,
+      "resolved_core_min_eigen_ratio>=0.3583": 1.0,
+      "resolved_max_component_spill<=0.08784": 1.0,
+      "min_mass_ratio>=0.5989": 1.0,
+      "projection_ks<=0.1282": 0.99925
+     }
+    },
+    "near_bar_cells": [],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": []
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "sw1_normalized",
+     "op": "<=",
+     "threshold": 0.108,
+     "oracle_median": 0.022706,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.108,
+     "declared_defects": [],
+     "gap_L": 0.040070716517725084,
+     "gap_L_source": "oracle",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "threshold": 0.1065,
+     "oracle_median": 0.011914,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.1065,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "gap_L": 0.02680663764476776,
+     "gap_L_source": "witness",
+     "gap_U": 0.09010742604732513,
+     "gap_U_defect": "d_tv0.1",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "hq",
+     "op": ">=",
+     "threshold": 0.9682,
+     "oracle_median": 0.989014,
+     "exceedance": "one_minus_le",
+     "threshold_source": "original",
+     "original_threshold": 0.9682,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "gap_L": 0.01611328125,
+     "gap_L_source": "witness",
+     "gap_U": 0.8876953125,
+     "gap_U_defect": "d_gauss_mm",
+     "gap_level": 0.00625,
+     "gap_scale": "1-hq"
+    },
+    {
+     "metric": "resolved_core_covariance_error",
+     "op": "<=",
+     "threshold": 0.3443,
+     "oracle_median": 0.046758,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.3443,
+     "declared_defects": [
+      "d_isotropic",
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "gap_L": 0.11609588488936425,
+     "gap_L_source": "witness",
+     "gap_U": 0.1681570827960968,
+     "gap_U_defect": "d_width1.1",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "resolved_core_min_eigen_ratio",
+     "op": ">=",
+     "threshold": 0.3583,
+     "oracle_median": 0.903819,
+     "exceedance": "log_ge",
+     "threshold_source": "original",
+     "original_threshold": 0.3583,
+     "declared_defects": [
+      "d_deltas5",
+      "d_width0.75"
+     ],
+     "gap_L": 0.7705590724945068,
+     "gap_L_source": "witness",
+     "gap_U": 0.5289860963821411,
+     "gap_U_defect": "d_width0.75",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "resolved_max_component_spill",
+     "op": "<=",
+     "threshold": 0.08784,
+     "oracle_median": 0.015365,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.08784,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray4_10sig"
+     ],
+     "gap_L": 0.03641456738114357,
+     "gap_L_source": "witness",
+     "gap_U": 0.036707453429698944,
+     "gap_U_defect": "d_stray4_10sig",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "min_mass_ratio",
+     "op": ">=",
+     "threshold": 0.5989,
+     "oracle_median": 0.960286,
+     "exceedance": "log_ge",
+     "threshold_source": "original",
+     "original_threshold": 0.5989,
+     "declared_defects": [
+      "d_collapse4"
+     ],
+     "gap_L": 0.8951822519302368,
+     "gap_L_source": "oracle",
+     "gap_U": 0.0,
+     "gap_U_defect": "d_collapse4",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "projection_ks",
+     "op": "<=",
+     "threshold": 0.1282,
+     "oracle_median": 0.018095,
+     "exceedance": "log_le",
+     "threshold_source": "original",
+     "original_threshold": 0.1282,
+     "declared_defects": [],
+     "gap_L": 0.0403467750342264,
+     "gap_L_source": "witness",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "collapse4",
+     "form": "primary",
+     "law": "component 4 removed, masses renormalised",
+     "declared_catching_gates": [
+      "min_mass_ratio>="
+     ]
+    },
+    {
+     "name": "deltas5",
+     "form": "primary",
+     "law": "all mass on the 5 means (masses kept)",
+     "declared_catching_gates": [
+      "resolved_core_min_eigen_ratio>="
+     ]
+    },
+    {
+     "name": "gauss_mm",
+     "form": "primary",
+     "law": "one Gaussian with the mixture's mean and covariance",
+     "declared_catching_gates": [
+      "hq>="
+     ]
+    },
+    {
+     "name": "isotropic",
+     "form": "primary",
+     "law": "each covariance replaced by (trace/2) I (anisotropy removed)",
+     "declared_catching_gates": [
+      "resolved_core_covariance_error<="
+     ]
+    },
+    {
+     "name": "stray4_10sig",
+     "form": "primary",
+     "law": "declared witness table, 4 atoms (components 0-3, median Mahalanobis radius) moved 10 major-axis SD outward from the mixture mean (B2 hold_move4; 1.56% mass)",
+     "declared_catching_gates": [
+      "resolved_max_component_spill<="
+     ]
+    },
+    {
+     "name": "tv0.1",
+     "form": "primary",
+     "law": "masses .35/.27/.14/.12/.12 (TV .10)",
+     "declared_catching_gates": [
+      "mass_tv<="
+     ]
+    },
+    {
+     "name": "width0.75",
+     "form": "primary",
+     "law": "every covariance x .75^2",
+     "declared_catching_gates": [
+      "resolved_core_min_eigen_ratio>="
+     ]
+    },
+    {
+     "name": "width0.9",
+     "form": "primary",
+     "law": "every covariance x .9^2",
+     "declared_catching_gates": [
+      "resolved_core_covariance_error<="
+     ]
+    },
+    {
+     "name": "width1.1",
+     "form": "primary",
+     "law": "every covariance x 1.1^2",
+     "declared_catching_gates": [
+      "resolved_core_covariance_error<="
+     ]
+    },
+    {
+     "name": "width1.33",
+     "form": "primary",
+     "law": "every covariance x 1.33^2",
+     "declared_catching_gates": [
+      "resolved_max_component_spill<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_iid256": "iid 256 atoms, redrawn per replicate",
+    "band_repo_witness256": "B2's witness: repo vector_quality.finite_cloud_witness 256-atom table"
+   },
+   "budget": {
+    "updates": 1200,
+    "batch": 128,
+    "z_dim": 4,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+   "source": "B2 law, host and gates (holdout-card.json); the witness is now the declared stratified table (B2 used the repo finite_cloud_witness, kept here as a display band).",
+   "law_sha256": "94dc1110097117918bde0285599a5d017f0f6432ed980cb68c589d9dd6191568",
+   "untouched": true
+  },
+  "api-mix5-aniso-unequal-gap": {
+   "base_case": "api-mix5-aniso-unequal-cal256",
+   "kind": "vector (gaussian_mixture, 5 components)",
+   "rows": 256,
+   "role": "holdout",
+   "intended_role": "holdout",
+   "admitted": true,
+   "threshold_source": "gap",
+   "witness": {
+    "kind": "quantile-stratified atom table",
+    "rows": 256,
+    "allocation": "integer allocation by mass: floor(256 m_k) = 76/56/46/38/38, then largest remainder (.8, .4, .4, .32, .08; ties to the lower index) -> 77/56/46/39/38",
+    "construction": "per component k: mean_k + L_k s_i, L_k = cholesky(cov_k), s = 2-D standard stratified table of n_k points (r_i = sqrt(-2 ln(1-(i+.5)/n_k)), t_i = i * pi(3-sqrt5)); mode-major order",
+    "served": "uniform row draws with replacement, 4096 per check, shared eval seed"
+   },
+   "admission": {
+    "oracle_pass": 1.0,
+    "witness_pass": 0.9955,
+    "defects": {
+     "d_collapse4": 0.0,
+     "d_deltas5": 0.0,
+     "d_gauss_mm": 0.0,
+     "d_isotropic": 0.0,
+     "d_stray4_10sig": 0.0915,
+     "d_tv0.1": 0.0,
+     "d_width0.75": 0.0,
+     "d_width0.9": 0.0015,
+     "d_width1.1": 0.00525,
+     "d_width1.33": 0.0
+    },
+    "defect_pass_bounds": {
+     "d_collapse4": [
+      0.0,
+      0.00092
+     ],
+     "d_deltas5": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_isotropic": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.08592,
+      0.09732
+     ],
+     "d_tv0.1": [
+      0.0,
+      0.00057
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.00055,
+      0.00326
+     ],
+     "d_width1.1": [
+      0.00325,
+      0.00801
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ]
+    },
+    "bands": {
+     "band_iid256": 0.032,
+     "band_repo_witness256": 0.875
+    },
+    "sensitivity_not_binding": {
+     "s_wf_width0.9": 0.00025,
+     "s_wf_width1.1": 0.0015,
+     "s_wf_tv0.1": 0.0
+    },
+    "criteria": {
+     "(a) LCB oracle >= .95": true,
+     "(b) LCB witness >= .95": true,
+     "(c) UCB every declared defect <= .10": true,
+     "(d) gap rule: no undetectable declared defect": true
+    },
+    "failing_defects": [],
+    "undetectable_declared_defects": [],
+    "ci95": {
+     "oracle": [
+      0.99908,
+      1.0
+     ],
+     "witness": [
+      0.9929,
+      0.99733
+     ],
+     "band_iid256": [
+      0.02676,
+      0.03793
+     ],
+     "band_repo_witness256": [
+      0.86551,
+      0.88405
+     ],
+     "d_collapse4": [
+      0.0,
+      0.00092
+     ],
+     "d_gauss_mm": [
+      0.0,
+      0.00092
+     ],
+     "d_tv0.1": [
+      0.0,
+      0.00057
+     ],
+     "d_width0.75": [
+      0.0,
+      0.00092
+     ],
+     "d_width1.33": [
+      0.0,
+      0.00092
+     ],
+     "d_isotropic": [
+      0.0,
+      0.00092
+     ],
+     "d_width0.9": [
+      0.00055,
+      0.00326
+     ],
+     "d_width1.1": [
+      0.00325,
+      0.00801
+     ],
+     "d_deltas5": [
+      0.0,
+      0.00092
+     ],
+     "d_stray4_10sig": [
+      0.08592,
+      0.09732
+     ],
+     "s_wf_width0.9": [
+      1e-05,
+      0.00139
+     ],
+     "s_wf_width1.1": [
+      0.00055,
+      0.00326
+     ],
+     "s_wf_tv0.1": [
+      0.0,
+      0.00092
+     ]
+    },
+    "n": {
+     "oracle": 4000,
+     "witness": 4000,
+     "band_iid256": 4000,
+     "band_repo_witness256": 5000,
+     "d_collapse4": 4000,
+     "d_gauss_mm": 4000,
+     "d_tv0.1": 6500,
+     "d_width0.75": 4000,
+     "d_width1.33": 4000,
+     "d_isotropic": 4000,
+     "d_width0.9": 4000,
+     "d_width1.1": 4000,
+     "d_deltas5": 4000,
+     "d_stray4_10sig": 10000,
+     "s_wf_width0.9": 4000,
+     "s_wf_width1.1": 4000,
+     "s_wf_tv0.1": 4000
+    },
+    "half_width": {
+     "oracle": 0.00046,
+     "witness": 0.00222,
+     "band_iid256": 0.00558,
+     "band_repo_witness256": 0.00927,
+     "d_collapse4": 0.00046,
+     "d_gauss_mm": 0.00046,
+     "d_tv0.1": 0.00028,
+     "d_width0.75": 0.00046,
+     "d_width1.33": 0.00046,
+     "d_isotropic": 0.00046,
+     "d_width0.9": 0.00136,
+     "d_width1.1": 0.00238,
+     "d_deltas5": 0.00046,
+     "d_stray4_10sig": 0.0057,
+     "s_wf_width0.9": 0.00069,
+     "s_wf_width1.1": 0.00136,
+     "s_wf_tv0.1": 0.00046
+    },
+    "per_gate_pass": {
+     "oracle": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 1.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 1.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "witness": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.99975,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 0.99575,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "band_iid256": {
+      "sw1_normalized<=0.108": 0.99325,
+      "mass_tv<=0.04915": 0.514,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.11925,
+      "resolved_core_min_eigen_ratio>=0.6384": 0.41875,
+      "resolved_max_component_spill<=0.03656": 0.68875,
+      "min_mass_ratio>=0.4476": 0.99975,
+      "projection_ks<=0.1282": 0.992
+     },
+     "band_repo_witness256": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 1.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 0.875,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_collapse4": {
+      "sw1_normalized<=0.108": 0.0,
+      "mass_tv<=0.04915": 0.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+      "resolved_max_component_spill<=0.03656": 0.0,
+      "min_mass_ratio>=0.4476": 0.0,
+      "projection_ks<=0.1282": 0.0
+     },
+     "d_gauss_mm": {
+      "sw1_normalized<=0.108": 0.0,
+      "mass_tv<=0.04915": 0.0,
+      "hq>=0.8804": 0.0,
+      "resolved_core_covariance_error<=0.1397": 0.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 0.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 0.0
+     },
+     "d_tv0.1": {
+      "sw1_normalized<=0.108": 0.99969,
+      "mass_tv<=0.04915": 0.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 1.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 1.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 0.99969
+     },
+     "d_width0.75": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+      "resolved_max_component_spill<=0.03656": 1.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_width1.33": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 0.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_isotropic": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 0.0,
+      "resolved_core_covariance_error<=0.1397": 0.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+      "resolved_max_component_spill<=0.03656": 0.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_width0.9": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.0015,
+      "resolved_core_min_eigen_ratio>=0.6384": 0.999,
+      "resolved_max_component_spill<=0.03656": 1.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_width1.1": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.00525,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 0.90525,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "d_deltas5": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.0,
+      "resolved_core_min_eigen_ratio>=0.6384": 0.0,
+      "resolved_max_component_spill<=0.03656": 1.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 0.0
+     },
+     "d_stray4_10sig": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.9999,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 0.0915,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "s_wf_width0.9": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.00025,
+      "resolved_core_min_eigen_ratio>=0.6384": 0.976,
+      "resolved_max_component_spill<=0.03656": 1.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "s_wf_width1.1": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 1.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.0015,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 0.8845,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 1.0
+     },
+     "s_wf_tv0.1": {
+      "sw1_normalized<=0.108": 1.0,
+      "mass_tv<=0.04915": 0.0,
+      "hq>=0.8804": 1.0,
+      "resolved_core_covariance_error<=0.1397": 0.999,
+      "resolved_core_min_eigen_ratio>=0.6384": 1.0,
+      "resolved_max_component_spill<=0.03656": 1.0,
+      "min_mass_ratio>=0.4476": 1.0,
+      "projection_ks<=0.1282": 0.99925
+     }
+    },
+    "near_bar_cells": [
+     {
+      "ref": "d_stray4_10sig",
+      "p": 0.0915,
+      "ci95": [
+       0.08592,
+       0.09732
+      ],
+      "n": 10000,
+      "margin": 0.00268
+     }
+    ],
+    "near_bar_rule": "cells whose admission-relevant CP bound is within .01 of its bar (either side); margin = LCB - .95 (oracle/witness) or .10 - UCB (defect); negative = fails",
+    "borderline_extended": [
+     "d_stray4_10sig"
+    ]
+   },
+   "validity": [
+    [
+     "sample_count",
+     ">=",
+     4096
+    ]
+   ],
+   "gates": [
+    {
+     "metric": "sw1_normalized",
+     "op": "<=",
+     "threshold": 0.108,
+     "oracle_median": 0.022706,
+     "exceedance": "log_le",
+     "threshold_source": "original (no declared defect)",
+     "original_threshold": 0.108,
+     "declared_defects": [],
+     "gap_L": 0.040070716517725084,
+     "gap_L_source": "oracle",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "threshold": 0.04915,
+     "oracle_median": 0.011914,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.1065,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "gap_L": 0.02680663764476776,
+     "gap_L_source": "witness",
+     "gap_U": 0.09010742604732513,
+     "gap_U_defect": "d_tv0.1",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "hq",
+     "op": ">=",
+     "threshold": 0.8804,
+     "oracle_median": 0.989014,
+     "exceedance": "one_minus_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.9682,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "gap_L": 0.01611328125,
+     "gap_L_source": "witness",
+     "gap_U": 0.8876953125,
+     "gap_U_defect": "d_gauss_mm",
+     "gap_level": 0.00625,
+     "gap_scale": "1-hq"
+    },
+    {
+     "metric": "resolved_core_covariance_error",
+     "op": "<=",
+     "threshold": 0.1397,
+     "oracle_median": 0.046758,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.3443,
+     "declared_defects": [
+      "d_isotropic",
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "gap_L": 0.11609588488936425,
+     "gap_L_source": "witness",
+     "gap_U": 0.1681570827960968,
+     "gap_U_defect": "d_width1.1",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "resolved_core_min_eigen_ratio",
+     "op": ">=",
+     "threshold": 0.6384,
+     "oracle_median": 0.903819,
+     "exceedance": "log_ge",
+     "threshold_source": "gap",
+     "original_threshold": 0.3583,
+     "declared_defects": [
+      "d_deltas5",
+      "d_width0.75"
+     ],
+     "gap_L": 0.7705590724945068,
+     "gap_L_source": "witness",
+     "gap_U": 0.5289860963821411,
+     "gap_U_defect": "d_width0.75",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "resolved_max_component_spill",
+     "op": "<=",
+     "threshold": 0.03656,
+     "oracle_median": 0.015365,
+     "exceedance": "log_le",
+     "threshold_source": "gap",
+     "original_threshold": 0.08784,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray4_10sig"
+     ],
+     "gap_L": 0.03641456738114357,
+     "gap_L_source": "witness",
+     "gap_U": 0.036707453429698944,
+     "gap_U_defect": "d_stray4_10sig",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "min_mass_ratio",
+     "op": ">=",
+     "threshold": 0.4476,
+     "oracle_median": 0.960286,
+     "exceedance": "log_ge",
+     "threshold_source": "gap",
+     "original_threshold": 0.5989,
+     "declared_defects": [
+      "d_collapse4"
+     ],
+     "gap_L": 0.8951822519302368,
+     "gap_L_source": "oracle",
+     "gap_U": 0.0,
+     "gap_U_defect": "d_collapse4",
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    },
+    {
+     "metric": "projection_ks",
+     "op": "<=",
+     "threshold": 0.1282,
+     "oracle_median": 0.018095,
+     "exceedance": "log_le",
+     "threshold_source": "original (no declared defect)",
+     "original_threshold": 0.1282,
+     "declared_defects": [],
+     "gap_L": 0.0403467750342264,
+     "gap_L_source": "witness",
+     "gap_U": null,
+     "gap_U_defect": null,
+     "gap_level": 0.00625,
+     "gap_scale": "raw"
+    }
+   ],
+   "defects": [
+    {
+     "name": "collapse4",
+     "form": "primary",
+     "law": "component 4 removed, masses renormalised",
+     "declared_catching_gates": [
+      "min_mass_ratio>="
+     ]
+    },
+    {
+     "name": "deltas5",
+     "form": "primary",
+     "law": "all mass on the 5 means (masses kept)",
+     "declared_catching_gates": [
+      "resolved_core_min_eigen_ratio>="
+     ]
+    },
+    {
+     "name": "gauss_mm",
+     "form": "primary",
+     "law": "one Gaussian with the mixture's mean and covariance",
+     "declared_catching_gates": [
+      "hq>="
+     ]
+    },
+    {
+     "name": "isotropic",
+     "form": "primary",
+     "law": "each covariance replaced by (trace/2) I (anisotropy removed)",
+     "declared_catching_gates": [
+      "resolved_core_covariance_error<="
+     ]
+    },
+    {
+     "name": "stray4_10sig",
+     "form": "primary",
+     "law": "declared witness table, 4 atoms (components 0-3, median Mahalanobis radius) moved 10 major-axis SD outward from the mixture mean (B2 hold_move4; 1.56% mass)",
+     "declared_catching_gates": [
+      "resolved_max_component_spill<="
+     ]
+    },
+    {
+     "name": "tv0.1",
+     "form": "primary",
+     "law": "masses .35/.27/.14/.12/.12 (TV .10)",
+     "declared_catching_gates": [
+      "mass_tv<="
+     ]
+    },
+    {
+     "name": "width0.75",
+     "form": "primary",
+     "law": "every covariance x .75^2",
+     "declared_catching_gates": [
+      "resolved_core_min_eigen_ratio>="
+     ]
+    },
+    {
+     "name": "width0.9",
+     "form": "primary",
+     "law": "every covariance x .9^2",
+     "declared_catching_gates": [
+      "resolved_core_covariance_error<="
+     ]
+    },
+    {
+     "name": "width1.1",
+     "form": "primary",
+     "law": "every covariance x 1.1^2",
+     "declared_catching_gates": [
+      "resolved_core_covariance_error<="
+     ]
+    },
+    {
+     "name": "width1.33",
+     "form": "primary",
+     "law": "every covariance x 1.33^2",
+     "declared_catching_gates": [
+      "resolved_max_component_spill<="
+     ]
+    }
+   ],
+   "bands": {
+    "band_iid256": "iid 256 atoms, redrawn per replicate",
+    "band_repo_witness256": "B2's witness: repo vector_quality.finite_cloud_witness 256-atom table"
+   },
+   "budget": {
+    "updates": 1200,
+    "batch": 128,
+    "z_dim": 4,
+    "eval_samples": 4096,
+    "checks": 24,
+    "terminal_checks": 5,
+    "eval_seed": "protocol seed + 10000, shared by every check",
+    "protocol_seed": 0,
+    "initialization": "deterministic_orthogonal (case-owned)"
+   },
+   "sampler": "live clean served law, pure learned atoms, output_noise=False, no EMA",
+   "source": "Gap-rule thresholds; sw1_normalized and projection_ks keep B2's values (no declared defect).",
+   "law_sha256": "94dc1110097117918bde0285599a5d017f0f6432ed980cb68c589d9dd6191568",
+   "untouched": true,
+   "flags": [
+    "borderline-admission"
+   ],
+   "admission_caveat": "Admitted only at n=10000 after the borderline extension (DECLARATION-ADDENDUM-1): stray4_10sig passed at 4000 replicates with UCB .1063 (fail) and at 10000 with UCB .0973. The spill gate's gap is razor-thin (L .03642 witness vs U .03671 stray4), so this holdout detects a 1.56%-mass stray at about 91% only."
+  }
+ },
+ "summary": {
+  "admitted": [
+   "api-ring8-acquire-gap",
+   "api-ring8-hold-gap",
+   "api-gaussian1d-acquisition-gap",
+   "api-gaussian2d",
+   "api-mix5-aniso-unequal-gap"
+  ],
+  "admitted_selection": [
+   "api-ring8-acquire-gap",
+   "api-gaussian1d-acquisition-gap"
+  ],
+  "admitted_holdout": [
+   "api-mix5-aniso-unequal-gap"
+  ],
+  "not_admitted": [
+   "api-ring8-acquire",
+   "api-ring8-hold",
+   "api-gaussian1d-acquisition",
+   "api-mix5-aniso-unequal-cal256"
+  ],
+  "no_admitted_selection_identity": false,
+  "no_independent_holdout": false,
+  "not_created": [
+   "api-gaussian2d-gap"
+  ]
+ },
+ "controls": {
+  "host_bounds": {
+   "replicates_checked": 4934,
+   "verdict_disagreements": 0,
+   "metric_mismatches": 0
+  },
+  "exceedance_control": {
+   "checked": 471000,
+   "mismatches": 0
+  },
+  "anchor_violations": [],
+  "witness": {
+   "ring8_general_construction_vs_E1_R1_ATOMS_max_abs_diff": 2.220446049250313e-15,
+   "ring8_rows_per_mode": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "mix5_allocation": [
+    77,
+    56,
+    46,
+    39,
+    38
+   ],
+   "mix5_atoms_assigned_to_own_component": true,
+   "mix5_realized_mass_tv": 0.003125,
+   "mix5_max_mahalanobis2_per_component": {
+    "0": 10.0739,
+    "1": 9.437,
+    "2": 9.0436,
+    "3": 8.7134,
+    "4": 8.6615
+   },
+   "mix5_witness_sha256": "e15c2fbc17d719c035f12ae71eb2b77f09d97fa942d5351139fad257dea3b8d9",
+   "gaussian2d_witness_rows": 20000,
+   "holdout_law_sha256": "94dc1110097117918bde0285599a5d017f0f6432ed980cb68c589d9dd6191568"
+  },
+  "wrong_threshold_detector_gaussian1d": {
+   "api-gaussian1d-acquisition": {
+    "d_std0.9": 0.99975,
+    "d_std1.1": 0.99975
+   },
+   "api-gaussian1d-acquisition-gap": {
+    "d_std0.9": 0.0,
+    "d_std1.1": 0.0
+   }
+  }
+ }
+}

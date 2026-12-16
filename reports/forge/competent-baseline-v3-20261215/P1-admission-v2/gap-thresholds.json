@@ -1,0 +1,1843 @@
+{
+ "rule": "REVISION-2 section 2 gap rule; DECLARATION.json catch_map; threshold seeds 80000..87999",
+ "alpha": 0.05,
+ "defect_quantile": 0.1,
+ "tasks": {
+  "ring8": {
+   "G": 5,
+   "level": 0.01,
+   "n_T": 8000,
+   "x0_oracle_median": {
+    "modes": 8.0,
+    "hq": 0.989013671875,
+    "mass_tv": 0.01611328125,
+    "min_cov_eigen": 0.8715256235242643,
+    "max_cov_eigen": 1.132920280534005,
+    "max_radial_ks": 0.05556017518212775,
+    "sample_count": 4096.0
+   },
+   "gates": [
+    {
+     "metric": "hq",
+     "op": ">=",
+     "scale": "1-hq",
+     "level": 0.01,
+     "L": 0.01513671875,
+     "L_source": "oracle",
+     "L_oracle": 0.01513671875,
+     "L_witness": 0.0,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "U_by_declared_defect": {
+      "d_gauss_mm": {
+       "U": 0.983154296875,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse7": {
+       "U": 0.009033203125,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas8": {
+       "U": 0.0,
+       "separable": false,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.983154296875,
+       "separable": true,
+       "declared": true
+      },
+      "d_tv0.1": {
+       "U": 0.009033203125,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.002685546875,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.021240234375,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.0,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.0732421875,
+       "separable": true,
+       "declared": false
+      },
+      "d_stray1_5sig": {
+       "U": 0.002685546875,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.01318359375,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray1_arc": {
+       "U": 0.002685546875,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.983154296875,
+     "U_defect": "d_gauss_mm",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.122,
+     "threshold_unrounded": 0.12199069669303016,
+     "digits": 4,
+     "threshold": 0.878,
+     "threshold_source": "gap",
+     "original": 0.9,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 0.0283203125,
+     "L_source": "oracle",
+     "L_oracle": 0.0283203125,
+     "L_witness": 0.0283203125,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "U_by_declared_defect": {
+      "d_tv0.1": {
+       "U": 0.090087890625,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse7": {
+       "U": 0.125,
+       "separable": true,
+       "declared": false
+      },
+      "d_deltas8": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.0107421875,
+       "separable": false,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.090087890625,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.9": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray1_5sig": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray1_arc": {
+       "U": 0.010498046875,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.090087890625,
+     "U_defect": "d_tv0.1",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.05051,
+     "threshold_unrounded": 0.050510565379589846,
+     "digits": 4,
+     "threshold": 0.05051,
+     "threshold_source": "gap",
+     "original": 0.075,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "min_cov_eigen",
+     "op": ">=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 0.7350214311844229,
+     "L_source": "witness",
+     "L_oracle": 0.7890941879271803,
+     "L_witness": 0.7350214311844229,
+     "declared_defects": [
+      "d_deltas8",
+      "d_width0.75"
+     ],
+     "U_by_declared_defect": {
+      "d_deltas8": {
+       "U": 0.0,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.75": {
+       "U": 0.5110881762596654,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse7": {
+       "U": 0.0,
+       "separable": true,
+       "declared": false
+      },
+      "d_deltas8": {
+       "U": 0.0,
+       "separable": true,
+       "declared": true
+      },
+      "d_gauss_mm": {
+       "U": 86.7203254233951,
+       "separable": false,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.9076906773816585,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.7359670186430545,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 1.099407506582809,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.5110881762596654,
+       "separable": true,
+       "declared": true
+      },
+      "d_width1.33": {
+       "U": 1.607225059969184,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray1_5sig": {
+       "U": 0.8445500588893595,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.8455095339800904,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray1_arc": {
+       "U": 0.8446344847884175,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.5110881762596654,
+     "U_defect": "d_width0.75",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.6129,
+     "threshold_unrounded": 0.6129117087932126,
+     "digits": 4,
+     "threshold": 0.6129,
+     "threshold_source": "gap",
+     "original": 0.5,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "max_cov_eigen",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 1.3173960507257796,
+     "L_source": "witness",
+     "L_oracle": 1.2372495769006804,
+     "L_witness": 1.3173960507257796,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray1_5sig",
+      "d_stray4_10sig",
+      "d_stray1_arc"
+     ],
+     "U_by_declared_defect": {
+      "d_width1.33": {
+       "U": 1.9273471905238446,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray1_5sig": {
+       "U": 1.5333824590359604,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray4_10sig": {
+       "U": 4.112831402688068,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray1_arc": {
+       "U": 6.898522656354901,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse7": {
+       "U": 1.0788566101501031,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas8": {
+       "U": 1.2667738117496346e-40,
+       "separable": false,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 391.87550971610926,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 1.091961598485591,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.8825547418045679,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 1.3183842330778177,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.6128851740584917,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 1.9273471905238446,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray1_5sig": {
+       "U": 1.5333824590359604,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray4_10sig": {
+       "U": 4.112831402688068,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray1_arc": {
+       "U": 6.898522656354901,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 1.5333824590359604,
+     "U_defect": "d_stray1_5sig",
+     "midpoint": "geometric",
+     "threshold_scale_value": 1.421,
+     "threshold_unrounded": 1.4212923681586975,
+     "digits": 4,
+     "threshold": 1.421,
+     "threshold_source": "gap",
+     "original": 1.5,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "max_radial_ks",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 0.09639457825429437,
+     "L_source": "witness",
+     "L_oracle": 0.08445729453717044,
+     "L_witness": 0.09639457825429437,
+     "declared_defects": [
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "U_by_declared_defect": {
+      "d_width0.9": {
+       "U": 0.10642715198078734,
+       "separable": true,
+       "declared": true
+      },
+      "d_width1.1": {
+       "U": 0.10001626935532532,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse7": {
+       "U": 1.0,
+       "separable": true,
+       "declared": false
+      },
+      "d_deltas8": {
+       "U": 1.0,
+       "separable": true,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.9842934547816821,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.04618710419350858,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.10642715198078734,
+       "separable": true,
+       "declared": true
+      },
+      "d_width1.1": {
+       "U": 0.10001626935532532,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.75": {
+       "U": 0.2333806955769927,
+       "separable": true,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.23333572639251798,
+       "separable": true,
+       "declared": false
+      },
+      "d_stray1_5sig": {
+       "U": 0.06008467170735787,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.06854745949051355,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray1_arc": {
+       "U": 0.06008467170735787,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.10001626935532532,
+     "U_defect": "d_width1.1",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.09819,
+     "threshold_unrounded": 0.09818872696534206,
+     "digits": 4,
+     "threshold": 0.09819,
+     "threshold_source": "gap",
+     "original": 0.1,
+     "orig_pass_T": {
+      "oracle": 0.9995,
+      "witness": 0.99425
+     }
+    }
+   ],
+   "structural": {
+    "modes==8": {
+     "oracle": 1.0,
+     "witness": 1.0,
+     "d_collapse7": 0.0,
+     "d_deltas8": 1.0,
+     "d_gauss_mm": 0.996,
+     "d_tv0.1": 1.0,
+     "d_width0.9": 1.0,
+     "d_width1.1": 1.0,
+     "d_width0.75": 1.0,
+     "d_width1.33": 1.0,
+     "d_stray1_5sig": 1.0,
+     "d_stray4_10sig": 1.0,
+     "d_stray1_arc": 1.0
+    }
+   },
+   "undetectable_declared_defects": [],
+   "gap_identity_gates": [
+    [
+     "modes",
+     "==",
+     8
+    ],
+    [
+     "hq",
+     ">=",
+     0.878
+    ],
+    [
+     "mass_tv",
+     "<=",
+     0.05051
+    ],
+    [
+     "min_cov_eigen",
+     ">=",
+     0.6129
+    ],
+    [
+     "max_cov_eigen",
+     "<=",
+     1.421
+    ],
+    [
+     "max_radial_ks",
+     "<=",
+     0.09819
+    ]
+   ],
+   "gap_identity_possible": true
+  },
+  "gaussian1d": {
+   "G": 4,
+   "level": 0.0125,
+   "n_T": 8000,
+   "x0_oracle_median": {
+    "mean_error_sigma": 0.010516931841266342,
+    "std_ratio": 0.9996675009640901,
+    "cdf_ks": 0.012848876054192382,
+    "sample_count": 4096.0,
+    "finite_fraction": 1.0
+   },
+   "gates": [
+    {
+     "metric": "mean_error_sigma",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.0125,
+     "L": 0.03885364401503466,
+     "L_source": "oracle",
+     "L_oracle": 0.03885364401503466,
+     "L_witness": 0.03885364401503466,
+     "declared_defects": [
+      "d_meanshift0.1",
+      "d_meanshift0.2"
+     ],
+     "U_by_declared_defect": {
+      "d_meanshift0.1": {
+       "U": 0.08005011595378164,
+       "separable": true,
+       "declared": true
+      },
+      "d_meanshift0.2": {
+       "U": 0.18005011193781684,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_meanshift0.1": {
+       "U": 0.08005011595378164,
+       "separable": true,
+       "declared": true
+      },
+      "d_meanshift0.2": {
+       "U": 0.18005011193781684,
+       "separable": true,
+       "declared": true
+      },
+      "d_std0.9": {
+       "U": 0.0017112959758378565,
+       "separable": false,
+       "declared": false
+      },
+      "d_std1.1": {
+       "U": 0.0020915788190905005,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.08005011595378164,
+     "U_defect": "d_meanshift0.1",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.05577,
+     "threshold_unrounded": 0.055769514150927284,
+     "digits": 4,
+     "threshold": 0.05577,
+     "threshold_source": "gap",
+     "original": 0.2,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "std_ratio",
+     "op": ">=",
+     "scale": "raw",
+     "level": 0.0125,
+     "L": 0.9746754166043213,
+     "L_source": "oracle",
+     "L_oracle": 0.9746754166043213,
+     "L_witness": 0.9746754166043213,
+     "declared_defects": [
+      "d_std0.9"
+     ],
+     "U_by_declared_defect": {
+      "d_std0.9": {
+       "U": 0.9129213190134391,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_meanshift0.1": {
+       "U": 1.0143570210689217,
+       "separable": false,
+       "declared": false
+      },
+      "d_meanshift0.2": {
+       "U": 1.0143570196270728,
+       "separable": false,
+       "declared": false
+      },
+      "d_std0.9": {
+       "U": 0.9129213190134391,
+       "separable": true,
+       "declared": true
+      },
+      "d_std1.1": {
+       "U": 1.1157927203172693,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.9129213190134391,
+     "U_defect": "d_std0.9",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.9433,
+     "threshold_unrounded": 0.9432931500527236,
+     "digits": 4,
+     "threshold": 0.9433,
+     "threshold_source": "gap",
+     "original": 0.8,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "std_ratio",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.0125,
+     "L": 1.025006839399582,
+     "L_source": "oracle",
+     "L_oracle": 1.025006839399582,
+     "L_witness": 1.025006839399582,
+     "declared_defects": [
+      "d_std1.1"
+     ],
+     "U_by_declared_defect": {
+      "d_std1.1": {
+       "U": 1.083832554118535,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_meanshift0.1": {
+       "U": 0.9853023177617813,
+       "separable": false,
+       "declared": false
+      },
+      "d_meanshift0.2": {
+       "U": 0.9853023176636843,
+       "separable": false,
+       "declared": false
+      },
+      "d_std0.9": {
+       "U": 0.8867720880239189,
+       "separable": false,
+       "declared": false
+      },
+      "d_std1.1": {
+       "U": 1.083832554118535,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 1.083832554118535,
+     "U_defect": "d_std1.1",
+     "midpoint": "geometric",
+     "threshold_scale_value": 1.054,
+     "threshold_unrounded": 1.0540093836088062,
+     "digits": 4,
+     "threshold": 1.054,
+     "threshold_source": "gap",
+     "original": 1.2,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "cdf_ks",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.0125,
+     "L": 0.024908742699074227,
+     "L_source": "oracle",
+     "L_oracle": 0.024908742699074227,
+     "L_witness": 0.024908742699074227,
+     "declared_defects": [],
+     "U_by_declared_defect": {},
+     "U_all_defects": {
+      "d_meanshift0.1": {
+       "U": 0.03657867278864657,
+       "separable": true,
+       "declared": false
+      },
+      "d_meanshift0.2": {
+       "U": 0.07497940922574708,
+       "separable": true,
+       "declared": false
+      },
+      "d_std0.9": {
+       "U": 0.02750884787359309,
+       "separable": true,
+       "declared": false
+      },
+      "d_std1.1": {
+       "U": 0.025098262929498683,
+       "separable": true,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": null,
+     "U_defect": null,
+     "threshold": null,
+     "threshold_source": "original (no declared defect)",
+     "original": 0.05,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    }
+   ],
+   "structural": {},
+   "undetectable_declared_defects": [],
+   "gap_identity_gates": [
+    [
+     "mean_error_sigma",
+     "<=",
+     0.05577
+    ],
+    [
+     "std_ratio",
+     ">=",
+     0.9433
+    ],
+    [
+     "std_ratio",
+     "<=",
+     1.054
+    ],
+    [
+     "cdf_ks",
+     "<=",
+     0.05
+    ]
+   ],
+   "gap_identity_possible": true
+  },
+  "gaussian2d": {
+   "G": 5,
+   "level": 0.01,
+   "n_T": 8000,
+   "x0_oracle_median": {
+    "mean_error_sigma": 0.018462746570011096,
+    "min_cov_eigen": 0.9805724872671059,
+    "max_cov_eigen": 1.0193275544360807,
+    "radial_ks": 0.012883408727159762,
+    "max_projection_ks": 0.018326805949865632,
+    "sample_count": 4096.0
+   },
+   "gates": [
+    {
+     "metric": "mean_error_sigma",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 0.04788984820934298,
+     "L_source": "witness",
+     "L_oracle": 0.04748630792847479,
+     "L_witness": 0.04788984820934298,
+     "declared_defects": [
+      "d_meanshift0.2"
+     ],
+     "U_by_declared_defect": {
+      "d_meanshift0.2": {
+       "U": 0.18041748725029255,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_meanshift0.2": {
+       "U": 0.18041748725029255,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.9": {
+       "U": 0.006642795975285995,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.008118971658882455,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.18041748725029255,
+     "U_defect": "d_meanshift0.2",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.09295,
+     "threshold_unrounded": 0.09295249366599899,
+     "digits": 4,
+     "threshold": 0.09295,
+     "threshold_source": "gap",
+     "original": 0.1,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "min_cov_eigen",
+     "op": ">=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 0.9348355556653736,
+     "L_source": "witness",
+     "L_oracle": 0.9355663590793589,
+     "L_witness": 0.9348355556653736,
+     "declared_defects": [
+      "d_width0.9"
+     ],
+     "U_by_declared_defect": {
+      "d_width0.9": {
+       "U": 0.813026144416465,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_meanshift0.2": {
+       "U": 1.0037359954047427,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.813026144416465,
+       "separable": true,
+       "declared": true
+      },
+      "d_width1.1": {
+       "U": 1.2145205579844645,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.813026144416465,
+     "U_defect": "d_width0.9",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.8718,
+     "threshold_unrounded": 0.8718060262960118,
+     "digits": 4,
+     "threshold": 0.8718,
+     "threshold_source": "gap",
+     "original": 0.85,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "max_cov_eigen",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 1.0664962615513396,
+     "L_source": "oracle",
+     "L_oracle": 1.0664962615513396,
+     "L_witness": 1.0654458836333425,
+     "declared_defects": [
+      "d_width1.1"
+     ],
+     "U_by_declared_defect": {
+      "d_width1.1": {
+       "U": 1.2043698972653631,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_meanshift0.2": {
+       "U": 0.9953470196054334,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.8062310841441863,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 1.2043698972653631,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 1.2043698972653631,
+     "U_defect": "d_width1.1",
+     "midpoint": "geometric",
+     "threshold_scale_value": 1.133,
+     "threshold_unrounded": 1.1333384282545442,
+     "digits": 4,
+     "threshold": 1.133,
+     "threshold_source": "gap",
+     "original": 1.15,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "radial_ks",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 0.0253870027620946,
+     "L_source": "oracle",
+     "L_oracle": 0.0253870027620946,
+     "L_witness": 0.025343433362293055,
+     "declared_defects": [],
+     "U_by_declared_defect": {},
+     "U_all_defects": {
+      "d_meanshift0.2": {
+       "U": 0.009803739147227652,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.07290991760641208,
+       "separable": true,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.06557256776296327,
+       "separable": true,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": null,
+     "U_defect": null,
+     "threshold": null,
+     "threshold_source": "original (no declared defect)",
+     "original": 0.075,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "max_projection_ks",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.01,
+     "L": 0.030517004792808833,
+     "L_source": "witness",
+     "L_oracle": 0.029833295942816696,
+     "L_witness": 0.030517004792808833,
+     "declared_defects": [],
+     "U_by_declared_defect": {},
+     "U_all_defects": {
+      "d_meanshift0.2": {
+       "U": 0.0763012637389624,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.03336871613098874,
+       "separable": true,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.03147071203975893,
+       "separable": true,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": null,
+     "U_defect": null,
+     "threshold": null,
+     "threshold_source": "original (no declared defect)",
+     "original": 0.06,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    }
+   ],
+   "structural": {},
+   "undetectable_declared_defects": [],
+   "gap_identity_gates": [
+    [
+     "mean_error_sigma",
+     "<=",
+     0.09295
+    ],
+    [
+     "min_cov_eigen",
+     ">=",
+     0.8718
+    ],
+    [
+     "max_cov_eigen",
+     "<=",
+     1.133
+    ],
+    [
+     "radial_ks",
+     "<=",
+     0.075
+    ],
+    [
+     "max_projection_ks",
+     "<=",
+     0.06
+    ]
+   ],
+   "gap_identity_possible": true
+  },
+  "holdout": {
+   "G": 8,
+   "level": 0.00625,
+   "n_T": 8000,
+   "x0_oracle_median": {
+    "sw1_normalized": 0.022706318548443308,
+    "mass_tv": 0.011914059519767761,
+    "hq": 0.989013671875,
+    "resolved_core_covariance_error": 0.04675764534622431,
+    "resolved_core_min_eigen_ratio": 0.9038191139698029,
+    "resolved_max_component_spill": 0.015364916995167732,
+    "min_mass_ratio": 0.9602864384651184,
+    "projection_ks": 0.018095381191037097,
+    "sample_count": 4096.0
+   },
+   "gates": [
+    {
+     "metric": "sw1_normalized",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.00625,
+     "L": 0.040070716517725084,
+     "L_source": "oracle",
+     "L_oracle": 0.040070716517725084,
+     "L_witness": 0.039536936924922446,
+     "declared_defects": [],
+     "U_by_declared_defect": {},
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 0.12042230610236253,
+       "separable": true,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.19034647920190714,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.07569364935576825,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.02370668193621092,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.024904180495309923,
+       "separable": false,
+       "declared": false
+      },
+      "d_isotropic": {
+       "U": 0.02488562042271771,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.01679171202582393,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.015875108211637432,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas5": {
+       "U": 0.07291158674289859,
+       "separable": true,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.023437274473337103,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": null,
+     "U_defect": null,
+     "threshold": null,
+     "threshold_source": "original (no declared defect)",
+     "original": 0.108,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "mass_tv",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.00625,
+     "L": 0.02680663764476776,
+     "L_source": "witness",
+     "L_oracle": 0.025859370827674866,
+     "L_witness": 0.02680663764476776,
+     "declared_defects": [
+      "d_tv0.1"
+     ],
+     "U_by_declared_defect": {
+      "d_tv0.1": {
+       "U": 0.09010742604732513,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 0.14999999105930328,
+       "separable": true,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.06743164360523224,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.09010742604732513,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.75": {
+       "U": 0.006640627980232239,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.006640627980232239,
+       "separable": false,
+       "declared": false
+      },
+      "d_isotropic": {
+       "U": 0.006640627980232239,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.006640627980232239,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.006640627980232239,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas5": {
+       "U": 0.006640627980232239,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.006855472922325134,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.09010742604732513,
+     "U_defect": "d_tv0.1",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.04915,
+     "threshold_unrounded": 0.04914750369198168,
+     "digits": 4,
+     "threshold": 0.04915,
+     "threshold_source": "gap",
+     "original": 0.1065,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "hq",
+     "op": ">=",
+     "scale": "1-hq",
+     "level": 0.00625,
+     "L": 0.01611328125,
+     "L_source": "witness",
+     "L_oracle": 0.015380859375,
+     "L_witness": 0.01611328125,
+     "declared_defects": [
+      "d_gauss_mm"
+     ],
+     "U_by_declared_defect": {
+      "d_gauss_mm": {
+       "U": 0.8876953125,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 0.009033203125,
+       "separable": false,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.8876953125,
+       "separable": true,
+       "declared": true
+      },
+      "d_tv0.1": {
+       "U": 0.009033203125,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.0,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.0732421875,
+       "separable": true,
+       "declared": false
+      },
+      "d_isotropic": {
+       "U": 0.13525390625,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.002685546875,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.021240234375,
+       "separable": true,
+       "declared": false
+      },
+      "d_deltas5": {
+       "U": 0.0,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.024169921875,
+       "separable": true,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.8876953125,
+     "U_defect": "d_gauss_mm",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.1196,
+     "threshold_unrounded": 0.11959801099775506,
+     "digits": 4,
+     "threshold": 0.8804,
+     "threshold_source": "gap",
+     "original": 0.9682,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "resolved_core_covariance_error",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.00625,
+     "L": 0.11609588488936425,
+     "L_source": "witness",
+     "L_oracle": 0.08295706361532211,
+     "L_witness": 0.11609588488936425,
+     "declared_defects": [
+      "d_isotropic",
+      "d_width0.9",
+      "d_width1.1"
+     ],
+     "U_by_declared_defect": {
+      "d_isotropic": {
+       "U": 0.47074427008628844,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.9": {
+       "U": 0.17030711770057677,
+       "separable": true,
+       "declared": true
+      },
+      "d_width1.1": {
+       "U": 0.1681570827960968,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 0.22268871273845434,
+       "separable": true,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 2.316818380355835,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.03477552905678749,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.42276776432991026,
+       "separable": true,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.6365417599678039,
+       "separable": true,
+       "declared": false
+      },
+      "d_isotropic": {
+       "U": 0.47074427008628844,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.9": {
+       "U": 0.17030711770057677,
+       "separable": true,
+       "declared": true
+      },
+      "d_width1.1": {
+       "U": 0.1681570827960968,
+       "separable": true,
+       "declared": true
+      },
+      "d_deltas5": {
+       "U": 1.0,
+       "separable": true,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.05746922120451927,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.1681570827960968,
+     "U_defect": "d_width1.1",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.1397,
+     "threshold_unrounded": 0.1397223866373136,
+     "digits": 4,
+     "threshold": 0.1397,
+     "threshold_source": "gap",
+     "original": 0.3443,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "resolved_core_min_eigen_ratio",
+     "op": ">=",
+     "scale": "raw",
+     "level": 0.00625,
+     "L": 0.7705590724945068,
+     "L_source": "witness",
+     "L_oracle": 0.8121896386146545,
+     "L_witness": 0.7705590724945068,
+     "declared_defects": [
+      "d_deltas5",
+      "d_width0.75"
+     ],
+     "U_by_declared_defect": {
+      "d_deltas5": {
+       "U": -1.3420988475007968e-20,
+       "separable": true,
+       "declared": true
+      },
+      "d_width0.75": {
+       "U": 0.5289860963821411,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 0.0,
+       "separable": true,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 3.197596311569214,
+       "separable": false,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.9346912503242493,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.5289860963821411,
+       "separable": true,
+       "declared": true
+      },
+      "d_width1.33": {
+       "U": 1.5851308107376099,
+       "separable": false,
+       "declared": false
+      },
+      "d_isotropic": {
+       "U": 0.5503856539726257,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.7615315318107605,
+       "separable": true,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 1.1289381980895996,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas5": {
+       "U": -1.3420988475007968e-20,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray4_10sig": {
+       "U": 0.8927485346794128,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.5289860963821411,
+     "U_defect": "d_width0.75",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.6384,
+     "threshold_unrounded": 0.6384473633673433,
+     "digits": 4,
+     "threshold": 0.6384,
+     "threshold_source": "gap",
+     "original": 0.3583,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "resolved_max_component_spill",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.00625,
+     "L": 0.03641456738114357,
+     "L_source": "witness",
+     "L_oracle": 0.025041736662387848,
+     "L_witness": 0.03641456738114357,
+     "declared_defects": [
+      "d_width1.33",
+      "d_stray4_10sig"
+     ],
+     "U_by_declared_defect": {
+      "d_width1.33": {
+       "U": 0.08167770504951477,
+       "separable": true,
+       "declared": true
+      },
+      "d_stray4_10sig": {
+       "U": 0.036707453429698944,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 1.0,
+       "separable": true,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.9037656784057617,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.012216405011713505,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.0,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.08167770504951477,
+       "separable": true,
+       "declared": true
+      },
+      "d_isotropic": {
+       "U": 0.19638454914093018,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.004530011210590601,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.0258481428027153,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas5": {
+       "U": 0.0,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.036707453429698944,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.036707453429698944,
+     "U_defect": "d_stray4_10sig",
+     "midpoint": "geometric",
+     "threshold_scale_value": 0.03656,
+     "threshold_unrounded": 0.03656071711968957,
+     "digits": 4,
+     "threshold": 0.03656,
+     "threshold_source": "gap",
+     "original": 0.08784,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "min_mass_ratio",
+     "op": ">=",
+     "scale": "raw",
+     "level": 0.00625,
+     "L": 0.8951822519302368,
+     "L_source": "oracle",
+     "L_oracle": 0.8951822519302368,
+     "L_witness": 0.8965386152267456,
+     "declared_defects": [
+      "d_collapse4"
+     ],
+     "U_by_declared_defect": {
+      "d_collapse4": {
+       "U": 0.0,
+       "separable": true,
+       "declared": true
+      }
+     },
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 0.0,
+       "separable": true,
+       "declared": true
+      },
+      "d_gauss_mm": {
+       "U": 0.8374022841453552,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.7893880009651184,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.9798176884651184,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.9798176884651184,
+       "separable": false,
+       "declared": false
+      },
+      "d_isotropic": {
+       "U": 0.9798176884651184,
+       "separable": false,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.9798176884651184,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.9798176884651184,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas5": {
+       "U": 0.9798176884651184,
+       "separable": false,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.979275107383728,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": 0.0,
+     "U_defect": "d_collapse4",
+     "midpoint": "arithmetic",
+     "threshold_scale_value": 0.4476,
+     "threshold_unrounded": 0.4475911259651184,
+     "digits": 4,
+     "threshold": 0.4476,
+     "threshold_source": "gap",
+     "original": 0.5989,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    },
+    {
+     "metric": "projection_ks",
+     "op": "<=",
+     "scale": "raw",
+     "level": 0.00625,
+     "L": 0.0403467750342264,
+     "L_source": "witness",
+     "L_oracle": 0.031272832768658,
+     "L_witness": 0.0403467750342264,
+     "declared_defects": [],
+     "U_by_declared_defect": {},
+     "U_all_defects": {
+      "d_collapse4": {
+       "U": 0.14902892793410702,
+       "separable": true,
+       "declared": false
+      },
+      "d_gauss_mm": {
+       "U": 0.24636057064440126,
+       "separable": true,
+       "declared": false
+      },
+      "d_tv0.1": {
+       "U": 0.09185713671678741,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.75": {
+       "U": 0.037398607799361994,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.33": {
+       "U": 0.03836605743234239,
+       "separable": false,
+       "declared": false
+      },
+      "d_isotropic": {
+       "U": 0.06053217924387355,
+       "separable": true,
+       "declared": false
+      },
+      "d_width0.9": {
+       "U": 0.01965555915237005,
+       "separable": false,
+       "declared": false
+      },
+      "d_width1.1": {
+       "U": 0.019074131930484003,
+       "separable": false,
+       "declared": false
+      },
+      "d_deltas5": {
+       "U": 0.23673618108327973,
+       "separable": true,
+       "declared": false
+      },
+      "d_stray4_10sig": {
+       "U": 0.024930471369838614,
+       "separable": false,
+       "declared": false
+      }
+     },
+     "undetectable_declared_defects": [],
+     "U": null,
+     "U_defect": null,
+     "threshold": null,
+     "threshold_source": "original (no declared defect)",
+     "original": 0.1282,
+     "orig_pass_T": {
+      "oracle": 1.0,
+      "witness": 1.0
+     }
+    }
+   ],
+   "structural": {},
+   "undetectable_declared_defects": [],
+   "gap_identity_gates": [
+    [
+     "sw1_normalized",
+     "<=",
+     0.108
+    ],
+    [
+     "mass_tv",
+     "<=",
+     0.04915
+    ],
+    [
+     "hq",
+     ">=",
+     0.8804
+    ],
+    [
+     "resolved_core_covariance_error",
+     "<=",
+     0.1397
+    ],
+    [
+     "resolved_core_min_eigen_ratio",
+     ">=",
+     0.6384
+    ],
+    [
+     "resolved_max_component_spill",
+     "<=",
+     0.03656
+    ],
+    [
+     "min_mass_ratio",
+     ">=",
+     0.4476
+    ],
+    [
+     "projection_ks",
+     "<=",
+     0.1282
+    ]
+   ],
+   "gap_identity_possible": true
+  }
+ }
+}
