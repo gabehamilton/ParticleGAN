@@ -59,6 +59,12 @@ try:
         rgdt_macro_slack_weight=0.0,
         rgdt_fiber_residual_weight=0.0,
         rgdt_manifold_chart_weight=0.0,
+        # Registered here, not in recipe_compat.py: Forge task definitions bind that file's bytes.
+        placement_weight=0.0, placement_rows=0, placement_memory=524288,
+        placement_directions=128, placement_bins=8192, placement_inner_steps=2,
+        placement_sliced_step=1.0, placement_radial_step=1.0, placement_anchors=64,
+        placement_radial_scale=2.0, placement_shifts=5, placement_shift_rows=16384,
+        placement_lr=0.0, placement_lr_floor=1.0, placement_fit_steps=1,
     )
 except (ImportError, ValueError):
     pass
