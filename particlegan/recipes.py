@@ -3814,6 +3814,9 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
         "adam": {"placement_lr": 1e-3},
         "adam_anneal": {"placement_lr": 1e-3, "placement_lr_floor": .01},
         "adam3e3_anneal": {"placement_lr": 3e-3, "placement_lr_floor": .01},
+        "adam1e2_anneal": {"placement_lr": 1e-2, "placement_lr_floor": .01},
+        "adam3e3_s3": {"placement_lr": 3e-3, "placement_lr_floor": .01, "lr_anneal_start": .3},
+        "adam3e3_f001": {"placement_lr": 3e-3, "placement_lr_floor": .001},
     }.items():
         presets[f"t4_nash_v3_placement_{_name}"] = {**presets["t4_nash_v3_placement"], **_delta}
     presets["unified"] = {
