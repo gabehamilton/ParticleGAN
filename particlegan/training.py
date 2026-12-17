@@ -845,6 +845,16 @@ class GANTrainer:
     def _placement_params(self):
         return self._trainable_generator_params() + [p for p in unwrap_prior(self.prior).parameters() if p.requires_grad]
 
+    def _placement_stepped(self):
+        """Indices of the fit parameters the placement term reaches. Adam keeps a state entry for exactly
+        these; the others receive no gradient. A gradient-only probe: nothing is stepped or drawn."""
+        params = self._placement_opt.param_groups[0]["params"]
+        with torch.enable_grad():
+            _, codes = self._placement_codes()
+            generated = self._postprocess(self.prior, self.G.forward(codes))
+            grads = torch.autograd.grad(generated.sum(), params, allow_unused=True)
+        return {index for index, grad in enumerate(grads) if grad is not None}
+
     @staticmethod
     def _placement_batches(real, real_g):
         """This update's distinct seen batches: a reused real batch (same tensor, view or callable result) counts once."""
@@ -876,7 +886,7 @@ class GANTrainer:
         """placement_lr > 0: after the base generator step, placement_fit_steps Adam iterations
         on the table term (table moved once per update). G's forward is called directly so the
         base recipe's instrumentation hooks on G do not observe the fit; base gradients are kept."""
-        params = self._placement_params()
+        params = self._placement_opt.param_groups[0]["params"]  # the parameters bound at construction
         saved = [p.grad for p in params]
         # The recipe horizon, as for the base schedule: max_steps/extend_execution do not move it.
         scale = learning_rate_scale(self.completed_steps, self.recipe.total_steps, self.recipe.lr_anneal_start,
@@ -1126,6 +1136,11 @@ class GANTrainer:
         real = self._batch(real, "real")
         if self._placement is not None and real.ndim != 2:
             raise ValueError("placement stores vector rows (batch, dim); image or tensor batches are unsupported")
+        if self._placement_opt is not None:
+            bound, live = self._placement_opt.param_groups[0]["params"], self._placement_params()
+            if len(bound) != len(live) or any(a is not b for a, b in zip(bound, live)):
+                raise RuntimeError("placement fit parameters are bound at construction; "
+                                   "requires_grad changed on a generator or prior parameter since")
         if generator_real is not None and not callable(generator_real):
             generator_real = self._batch(generator_real, "generator_real")
             if generator_real.shape[1:] != real.shape[1:]:
@@ -1979,11 +1994,13 @@ class GANTrainer:
         if self._placement_opt is not None:
             try:
                 _validate_optimizer_state(self._placement_opt, state["placement_optimizer"])
-                history = [float(values["step"]) for values in state["placement_optimizer"]["state"].values()]
+                history = {key: float(values["step"]) for key, values in state["placement_optimizer"]["state"].items()}
+                stepped = self._placement_stepped() if steps else set()
             except (KeyError, TypeError, ValueError, RuntimeError, AttributeError) as error:
                 raise ValueError("invalid checkpoint placement Adam state") from error
-            budget = steps * self.recipe.placement_fit_steps  # each update takes placement_fit_steps iterations
-            if max(history, default=0.0) != budget:
+            # Each update takes placement_fit_steps iterations and every reached parameter steps in each one.
+            budget = steps * self.recipe.placement_fit_steps
+            if history.keys() != stepped or any(step != budget for step in history.values()):
                 raise ValueError("checkpoint placement optimizer history does not match completed_steps")
         if self.policy.surprise is not None:
             deepcopy(self.policy.surprise).load_state_dict(_state_to_device(state["surprise"], self.device))
