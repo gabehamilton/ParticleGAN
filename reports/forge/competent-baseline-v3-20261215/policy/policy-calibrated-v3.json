@@ -1,0 +1,92 @@
+{
+  "created": "2026-12-15",
+  "decisions": "D1-D7 recommended options (design/OWNER-DECISIONS-v3-2026-12-15.md); rulings 1-3 (design/OWNER-RULINGS-2026-12-15.md)",
+  "divergence_rule": "DIVERGED: non-finite served output at a protocol check with verified pins is a numerical FAIL (competence determined False). In-update stop: when a recipe guard raises inside update S+1, one pin-checked isolated read of the served law at S is taken; a non-finite read is DIVERGED at S (stopped_by='step'), a finite read leaves the cell ERROR. An infrastructure ERROR with finite output stays ERROR (undetermined). Declared before any candidate run (BUILD-NOTES Amendment B-0 and its Fixer (B-0) subsection; the in-update stop rule is an extension of SPEC-A awaiting owner ratification)",
+  "gap_rule": {
+    "admission_continuous": "CP 95%: oracle joint pass LCB >= .95; each defect UCB <= .10; a straddling bound is INDETERMINATE (not admitted)",
+    "admission_exact": "(a) the closed-form oracle passes every gate, also at its stated error bound; (b) the witness passes the joint gate; (c) every declared defect fails its catching gate; (d) every structural defect fails its structural gate; L >= U for any (defect, gate) pair: not admitted",
+    "digits": 6,
+    "id": "gap_v3_typed_canonical_witness",
+    "module": "v3/lib/gap_v3.py",
+    "sha256": "057b3fd59deb62dde1cb68dae1a840f02002c6574f7c247b00b3dc2e56076e94",
+    "summary": "typed, canonical witness only (D2). Mass gates: m = (L+U)/2 placed on the declared lattice, tau strictly between adjacent achievable values, an achievable m ties to the stricter side. Scale gates: tau = sqrt(L*U) with L = max(witness, eps_g). Exceedance zero = the canonical witness value. Continuous branch: L = oracle quantile at alpha/G on the passing side, U = tightest declared defect's .10 quantile, zero = oracle median; a gate without a defect keeps its original threshold"
+  },
+  "h1": {
+    "no_admitted_selection_identity_if": "api-ring8-acquire-exact NOT ADMITTED",
+    "no_independent_holdout_if": "H1 card NOT ADMITTED (admission, edge margins or capacity control)"
+  },
+  "id": "competent-baseline-policy-v3",
+  "identities": {
+    "api-gaussian1d-acquisition-v3": {
+      "cohort": "continuous",
+      "role": "gating selection identity (continuous cohort)"
+    },
+    "api-line3-shapes-exact": {
+      "cohort": "atoms",
+      "role": "competent-baseline confirmation stage (D1), never a Forge holdout; run once in step E"
+    },
+    "api-ring8-acquire-exact": {
+      "cohort": "atoms",
+      "role": "gating selection identity"
+    },
+    "api-ring8-hold-exact": {
+      "cohort": "atoms",
+      "role": "stability only (non-gating); reported beside the selection"
+    }
+  },
+  "outcome_labels": {
+    "BLOCKED": "cell level: the served law is not the declared one (tap pin failure, D7); not a numerical result. Selection level: a gating identity is NOT_ADMITTED (D5 allows BLOCKED or not_measured, never FAIL)",
+    "DIVERGED": "numerical FAIL: non-finite served output at a protocol check (a NaN never passes validity; the host stops the deterministic run, so the terminal window can never PASS)",
+    "ERROR": "infrastructure or code failure with finite output; not a numerical result (undetermined)",
+    "FAIL": "numerical FAIL of the declared criterion (v1 and binding gate shown)",
+    "INCOMPLETE": "protocol not complete (prefix or interrupted); never scored",
+    "INELIGIBLE": "candidate level: a BLOCKED gating pure-atom cell whose pin failure is a declared served-law configuration (DV12/latent perturbation, routed row control, non-particle prior, output postprocessing) is outside the cohort: excluded from the competence determination and listed in the scope line, never FAIL and never undetermined. The scorer grants it only when the master recipe declaration (get_recipe(name)) independently implies the recorded category, the block happened before any update or observation, and provenance verifies; otherwise INVALID. Master's build-time refusal of routed rows (exact ValueError text in the read-only master training.py, zero updates, tap never attached) is recorded as the same config BLOCK, category 'routed' (Fixer B-1 extension, awaiting owner ratification). A runtime pin failure (membership, served state, serve call) or any other build error stays BLOCKED/ERROR and leaves competence undetermined",
+    "INVALID": "provenance, sha, protocol or receipt mismatch; never scored",
+    "NOT_ADMITTED": "identity card not admitted in step C (D5: no fallback); its cells are NOT_MEASURED, never FAIL",
+    "NOT_MEASURED": "card not frozen or not admitted; cells are not scored",
+    "PASS": "numerical PASS of the declared criterion",
+    "PREREQ_FAIL": "hold only: the exact acquire joint gate failed at update 1200, so the hold phase is not run",
+    "TIMEOUT": "runner exceeded its wall-clock budget; not a numerical result",
+    "UNDETERMINED": "selection-level: some candidate's competence is not determined and none is competent"
+  },
+  "owner_documents": {
+    "design/OWNER-DECISIONS-v3-2026-12-15.md": "abba9eb651e8fe1b7d95dc831d0e075f6da904df907d62e5e004fac442739386",
+    "design/OWNER-RULINGS-2026-12-15.md": "eef4af43a48cfc6f2e4a2fd3019f8c63e16c8ac7fdab76df3cac77dee45c84a8",
+    "v3/BUILD-NOTES.md": "1795b0ef1aff2fcf19609ff7ceb241b179a56771c7e1d56287bf059bad2cc9f9",
+    "v3/SPEC-A.md": "80375660cc9f287d17e7bcc5b9a13b25b92f723fff54119ecac219f84346b1f5"
+  },
+  "protocol": {
+    "checks": 24,
+    "device": "cpu",
+    "master": {
+      "commit": "03ab6ad137bbc519f9ebe3217d55690718a15888",
+      "default_recipe": "unified_v20",
+      "master_source_rule": "run_h1.master_source_sha256: one sha over every *.py under particlegan/, benchmarks/toy_audit/, experiments/forge/",
+      "master_source_sha256": "2f97bac8e3dd20ba4f1ace66f7dcd0e82f2380dd6608e14aaebf6d17ac3f2b7f",
+      "version": "0.18.1",
+      "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181"
+    },
+    "no_seed_search": "one protocol seed (0); no seed-only experiments",
+    "seed": 0,
+    "selection_runs": "ring8 acquire, ring8 hold, gaussian1d-v3 for every candidate; H1 only for the frozen selection in step E",
+    "terminal": 5,
+    "threads": 1
+  },
+  "ranking": {
+    "competent": "exact sustained PASS on api-ring8-acquire-exact AND robust PASS on api-gaussian1d-acquisition-v3",
+    "exceedance": "ln(x/tau)-type exceedance on the badness scale with the frozen zero point (rank_v3.exceedance; 1e-9 ulp pin)",
+    "ineligible": "candidate level: a BLOCKED gating pure-atom cell whose pin failure is a declared served-law configuration (DV12/latent perturbation, routed row control, non-particle prior, output postprocessing) is outside the cohort: excluded from the competence determination and listed in the scope line, never FAIL and never undetermined. The scorer grants it only when the master recipe declaration (get_recipe(name)) independently implies the recorded category, the block happened before any update or observation, and provenance verifies; otherwise INVALID. Master's build-time refusal of routed rows (exact ValueError text in the read-only master training.py, zero updates, tap never attached) is recorded as the same config BLOCK, category 'routed' (Fixer B-1 extension, awaiting owner ratification). A runtime pin failure (membership, served state, serve call) or any other build error stays BLOCKED/ERROR and leaves competence undetermined",
+    "module": "v3/lib/rank_v3.py",
+    "no_competent": "at least one eligible candidate and every eligible candidate's competence determined False (FAIL or DIVERGED on a gating identity): 'no competent native baseline on master 0.18.1 at seed 0'; INELIGIBLE candidates are listed, not counted; H1 is not run and stays untouched",
+    "scope_note": "when some candidates are competent, selection is among them; undetermined candidates are listed in the board's scope line",
+    "selection": "competent -> undominated (endpoint dominance within cohort groups) -> smallest max over gating identities of headline v1 -> DEFAULT_RECIPE -> name",
+    "sha256": "e24ff8738b6abc02fb23e94c512521148b7a6a8597741e046ebe655705775f3b",
+    "undetermined": "no candidate competent and at least one eligible candidate undetermined (runtime-pin BLOCKED, ERROR, INCOMPLETE, TIMEOUT, INVALID, ...): UNDETERMINED (non-numerical); H1 stays untouched. SPEC-A 5.2 names only NO_COMPETENT; this erratum (fixer R3-1) adds UNDETERMINED"
+  },
+  "schema": "competent-baseline-policy-v3",
+  "supersedes": {
+    "file": "policy/policy-calibrated-v2.json",
+    "note": "v2 stays byte-for-byte; v3 is a new policy version (D5), never a regrade of v2 results",
+    "sha256": "cad0fcd23294cef8329e5b0eea334bec710636f04ca8cfb997881b5ed64934db"
+  }
+}

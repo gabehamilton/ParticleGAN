@@ -1,0 +1,261 @@
+{
+ "schema": "placement-r3-dev-predictions-v1",
+ "diagnostic": true,
+ "never_selection_input": true,
+ "frozen_before": "any r3 dev cell ran (only smoke prefixes under dev/smoke/, synthetic: true)",
+ "evaluation": "CONFIRMED if every confirm condition holds at every listed check; FALSIFIED if any falsify condition holds at any listed check; else NEITHER; UNMEASURED unless the cell is COMPLETE/DIVERGED with a v5 numerical verdict",
+ "predictions": [
+  {
+   "id": "PX",
+   "task": "proxy",
+   "arm": "R3",
+   "gating": true,
+   "probability": 0.97,
+   "claim": "PASS PPPPP: R3 reproduces the v2-dev BA cell exactly (K0), so its verdict and terminal mix_ks are BA's",
+   "rationale": "R3 resolves to BA's recipe except the name; BA scored PASS PPPPP with terminal mix_ks .00535/.00421/.00500/.00491/.00364 (tau .0220552). Residual risk only that the v5 proxy scorer disagrees with the v2 replica on BA (then the K0 scorer replay is INVALID, not FAIL)",
+   "confirm": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "PASS"
+    },
+    {
+     "metric": "terminal_passes",
+     "op": "==",
+     "value": 5
+    },
+    {
+     "metric": "mix_ks",
+     "op": "<=",
+     "value": 0.0055,
+     "checks": [
+      1000,
+      1050,
+      1100,
+      1150,
+      1200
+     ]
+    }
+   ],
+   "falsify": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "FAIL"
+    }
+   ]
+  },
+  {
+   "id": "R8",
+   "task": "ring8",
+   "arm": "R3",
+   "gating": true,
+   "probability": 0.6,
+   "claim": "PASS 5/5 with max_radial_ks <= .030 at the five terminal checks",
+   "rationale": "C0 passes with v1 .62 (max_radial_ks ~.025-.027 at the terminal checks, tau .0366); the anneal lowers every lr from update 722, which usually stabilises atoms, but ring8 acquisition is path-fragile (the path diverges at check 750) so a different terminal configuration is possible",
+   "confirm": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "PASS"
+    },
+    {
+     "metric": "terminal_passes",
+     "op": "==",
+     "value": 5
+    },
+    {
+     "metric": "max_radial_ks",
+     "op": "<=",
+     "value": 0.03,
+     "checks": [
+      1000,
+      1050,
+      1100,
+      1150,
+      1200
+     ]
+    }
+   ],
+   "falsify": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "FAIL"
+    }
+   ]
+  },
+  {
+   "id": "G1D",
+   "task": "g1d",
+   "arm": "R3",
+   "gating": true,
+   "probability": 0.7,
+   "claim": "PASS under the v5 robust rule with CP95 LCB >= .99",
+   "rationale": "C0 LCB .9946 with terminal std_ratio ~.983-.984 (binding std_ratio>=); the anneal from update 602 damps late noise in G and the prior; a lower lr could also freeze a slightly narrow std, hence < .90 falsifies",
+   "confirm": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "PASS"
+    },
+    {
+     "metric": "robust_lower",
+     "op": ">=",
+     "value": 0.99
+    }
+   ],
+   "falsify": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "FAIL"
+    },
+    {
+     "metric": "robust_lower",
+     "op": "<",
+     "value": 0.9
+    }
+   ]
+  },
+  {
+   "id": "PRE",
+   "task": "preh1",
+   "arm": "R3",
+   "gating": true,
+   "probability": 0.4,
+   "uncertain": true,
+   "claim": "PASS 5/5 (uncertain)",
+   "rationale": "the parent FAILs 0/5 (binding comp_ks, v1 2.32) from a coherent per-component offset; on the proxy the BA anneal held |narrow offset| <= .0030 at the terminal checks; the pre-H1 headroom is about .003 (laplace) and .0035 (normal) of coherent offset, so a BA-sized offset sits at the edge",
+   "confirm": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "PASS"
+    },
+    {
+     "metric": "terminal_passes",
+     "op": "==",
+     "value": 5
+    }
+   ],
+   "falsify": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "FAIL"
+    }
+   ]
+  },
+  {
+   "id": "PRE-offset",
+   "task": "preh1",
+   "arm": "R3",
+   "gating": false,
+   "probability": 0.55,
+   "claim": "coherent per-component offset |mean(x - T)| <= .0035 for laplace and normal at checks 1000-1200",
+   "rationale": "BA's proxy offsets (<= .0030) transfer if the offset is set by the late lr; the scorer child measures it from the served table and the telemetry placement target, component = cell of T under the declared boundaries",
+   "confirm": [
+    {
+     "metric": "abs_offset:laplace",
+     "op": "<=",
+     "value": 0.0035,
+     "checks": [
+      1000,
+      1050,
+      1100,
+      1150,
+      1200
+     ]
+    },
+    {
+     "metric": "abs_offset:normal",
+     "op": "<=",
+     "value": 0.0035,
+     "checks": [
+      1000,
+      1050,
+      1100,
+      1150,
+      1200
+     ]
+    }
+   ],
+   "falsify": [
+    {
+     "metric": "abs_offset:laplace",
+     "op": ">",
+     "value": 0.0035,
+     "checks": [
+      1000,
+      1050,
+      1100,
+      1150,
+      1200
+     ]
+    },
+    {
+     "metric": "abs_offset:normal",
+     "op": ">",
+     "value": 0.0035,
+     "checks": [
+      1000,
+      1050,
+      1100,
+      1150,
+      1200
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DW",
+   "task": "proxy",
+   "arm": "DW",
+   "gating": false,
+   "probability": 0.99,
+   "claim": "FAIL 0/5 (damaged target control; also a K0 item)",
+   "rationale": "v2 DW (placement_sliced_step 0.0) failed FFFFF with comp_w1_rel binding; the anneal does not repair a target that is never fitted",
+   "confirm": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "FAIL"
+    },
+    {
+     "metric": "terminal_passes",
+     "op": "==",
+     "value": 0
+    }
+   ],
+   "falsify": [
+    {
+     "metric": "verdict",
+     "op": "==",
+     "value": "PASS"
+    }
+   ]
+  }
+ ],
+ "overall": {
+  "claim": "all four gating R3 cells PASS",
+  "probability": 0.25,
+  "outcome_rule": "CONFIRMED if overall PASS, FALSIFIED if overall FAIL, else UNMEASURED"
+ },
+ "exact_controls": "declared in ARMS.json controls (K0/K1): R3 == BA (25 hashes, 1200 records); R3 == C0 through check 700/584 and update 721/601, first different at 750/625 and 722/602; pre-H1 == v5 parent through check 700, first different at 750; any mismatch is INVALID harness",
+ "interpretation_labels": {
+  "all_pass": "consistent: the base-lr anneal floor .01 passes all four dev selection tasks (DIAGNOSTIC; selection-contaminated; one seed-0 path; not adoption evidence)",
+  "preh1_fail_offset": "the anneal floor does not remove the pre-H1 coherent offset (offset > .0035)",
+  "preh1_fail_other": "pre-H1 fails with offsets within .0035: not the coherent offset (shape or other)",
+  "ring8_fail": "the base anneal breaks ring8 acquisition on this path",
+  "g1d_fail": "the base anneal breaks the g1d robust rule",
+  "proxy_fail": "proxy FAIL despite the BA reproduction controls (scorer disagreement)"
+ },
+ "selection_contaminated": {
+  "api-ring8-acquire-exact": "selection task (B-dev, v4, v2 dev, v5)",
+  "api-gaussian1d-acquisition-v3": "selection task (B-dev, v4, v2 dev, v5)",
+  "api-line1d-proxy-exact": "selection task: observed at the v4 readout 2026-12-16; BA chosen on it",
+  "api-line1d-preh1-exact": "selection task observed at the v5 readout 2026-12-17"
+ },
+ "stop_rule": "One arm (R3), one run per cell, seed 0. Any gating dev FAIL (proxy, ring8, g1d, pre-H1) on a cell whose own and global K0 controls pass stops r3 and is published as a numerical FAIL, even if another cell has no numerical outcome. No floor retune, no hold, no seed search. A first ERROR or TIMEOUT may be retried once with identical inputs; a final TIMEOUT/BLOCKED/ERROR is reported under its own status. INVALID harness is fixed only in run/ and the invalid cell rerun (ARMS.json rules). An irreducible exact-control mismatch (R3 != BA from numerical/runtime drift) is reported as INVALID (runtime) and the round stops; no tolerance is introduced."
+}

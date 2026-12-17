@@ -1,0 +1,339 @@
+{
+  "admission": {
+    "admitted": true,
+    "derivation": "api-gaussian1d-acquisition-v3-derivation.json",
+    "derivation_sha256": "c337b713e17abb27b8eea288db7bc1dc8ffffc47419c9a6f7013e0d2a7bba43f",
+    "failures": [],
+    "label": null,
+    "scorer_parity": true
+  },
+  "catch_map": {
+    "cdf_ks<=": [],
+    "mean_error_sigma<=": [
+      "d_meanshift0.1",
+      "d_meanshift0.2"
+    ],
+    "std_ratio<=": [
+      "d_std1.1"
+    ],
+    "std_ratio>=": [
+      "d_std0.9"
+    ]
+  },
+  "catch_map_source": "v2 verbatim (P1-admission-v2/p1common.py CATCH['gaussian1d'])",
+  "claims": {
+    "FAIL": "FAIL on api-gaussian1d-acquisition-v3 at seed 0 (not competent)",
+    "NOT_ADMITTED": "gaussian1d-v3 NOT_ADMITTED: no selection (selection status BLOCKED per D5; cells NOT_MEASURED, never FAIL)",
+    "PASS": "robust PASS on api-gaussian1d-acquisition-v3 at seed 0"
+  },
+  "cohort": "continuous",
+  "cohort_key_note": "served_noise=False (master sampling text says output_noise=False)",
+  "created": "2026-12-15",
+  "defects": {
+    "d_meanshift0.1": {
+      "constructor": "mu + d*sd + sd*eps",
+      "params": {
+        "d": 0.1
+      }
+    },
+    "d_meanshift0.2": {
+      "constructor": "mu + d*sd + sd*eps",
+      "params": {
+        "d": 0.2
+      }
+    },
+    "d_std0.9": {
+      "constructor": "mu + f*sd*eps",
+      "params": {
+        "f": 0.9
+      }
+    },
+    "d_std1.1": {
+      "constructor": "mu + f*sd*eps",
+      "params": {
+        "f": 1.1
+      }
+    }
+  },
+  "dim": 1,
+  "frozen": {
+    "date": "2026-12-15",
+    "rule": "the step-B card plus thresholds (gap_v3.thresholds_block) and admission; nothing else changed",
+    "step": "C",
+    "step_b_card_sha256": "003510956d4487b2a3dd8dd1b76af7ac12ad6ee58223676ccb6d0724c555b378",
+    "step_b_manifest_sha256": "62e06d752f7770c900464d9a99e95299489f1c848b35fbe8904332c1d6816144"
+  },
+  "gates": [
+    {
+      "badness": "x",
+      "catches": [
+        "d_meanshift0.1",
+        "d_meanshift0.2"
+      ],
+      "class": "scale",
+      "eps_g": null,
+      "lattice": null,
+      "metric": "mean_error_sigma",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "d_std0.9"
+      ],
+      "class": "scale",
+      "eps_g": null,
+      "lattice": null,
+      "metric": "std_ratio",
+      "op": ">="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "d_std1.1"
+      ],
+      "class": "scale",
+      "eps_g": null,
+      "lattice": null,
+      "metric": "std_ratio",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [],
+      "class": "scale",
+      "eps_g": null,
+      "lattice": null,
+      "metric": "cdf_ks",
+      "note": "no declared defect: keeps the original .05 verbatim from v2, so admission (c) is vacuous for this gate (disclosed gap; the v2 catalog is kept verbatim)",
+      "op": "<=",
+      "original": 0.05
+    }
+  ],
+  "host": {
+    "master_case": "api-gaussian1d-acquisition",
+    "master_case_declaration": {
+      "batch_size": 128,
+      "default_recipe": "k3p",
+      "default_steps": 1000,
+      "eval_samples": 4096,
+      "evaluation_observations": 24,
+      "id": "api-gaussian1d-acquisition",
+      "kind": "vector",
+      "law": {
+        "covariances": [
+          [
+            [
+              0.25
+            ]
+          ]
+        ],
+        "kind": "gaussian_mixture",
+        "masses": [
+          1.0
+        ],
+        "means": [
+          [
+            2.0
+          ]
+        ]
+      },
+      "law_sha256": "1f0be47f28f81eb2fefd8729d3246fad9ae3b6a5cb2b7c9383fe2bcbc4b877ba",
+      "particles": 256,
+      "protocol_seed": 0,
+      "sampling": "Live public GANTrainer.sample(output_noise=False); uniformly sampled learned MoG locations with fixed sigma=.025 latent Gaussian noise; standardize=False; no EMA.",
+      "task_sha256": "e40c9b88694a110cf63453cd27b252fd7ea7c04bed08b7834479eb19332848b9",
+      "terminal_observations": 5,
+      "thresholds": [
+        [
+          "sample_count",
+          ">=",
+          4096
+        ],
+        [
+          "finite_fraction",
+          "==",
+          1.0
+        ],
+        [
+          "mean_error_sigma",
+          "<=",
+          0.2
+        ],
+        [
+          "std_ratio",
+          ">=",
+          0.8
+        ],
+        [
+          "std_ratio",
+          "<=",
+          1.2
+        ],
+        [
+          "cdf_ks",
+          "<=",
+          0.05
+        ]
+      ],
+      "z_dim": 2
+    },
+    "protocol": {
+      "check_rule": "24 post-update checks at ceil(1000 i / 24)",
+      "checks": 24,
+      "seed": 0,
+      "terminal": 5
+    },
+    "recipe_rule": "named explicitly with --recipe (the case's default_recipe k3p is not substituted)",
+    "runner": "v3/run/run_g1d_v3.py",
+    "runner_sha256": "2fb3c853a078068628d1f3fb43b9415d6a1dfcf96cb96e1679c2bdfb32c590eb",
+    "task_owned": "MoG prior sigma .025 (sigma_rel 0, standardize False), 32x2 host, Fourier 2, z_dim 2, 1000 updates: the task's architecture and prior, held fixed across candidates"
+  },
+  "id": "api-gaussian1d-acquisition-v3",
+  "law": {
+    "covariances": [
+      [
+        [
+          0.25
+        ]
+      ]
+    ],
+    "kind": "gaussian_mixture",
+    "masses": [
+      1.0
+    ],
+    "means": [
+      [
+        2.0
+      ]
+    ]
+  },
+  "master": {
+    "commit": "03ab6ad137bbc519f9ebe3217d55690718a15888",
+    "default_recipe": "unified_v20",
+    "master_source_rule": "run_h1.master_source_sha256: one sha over every *.py under particlegan/, benchmarks/toy_audit/, experiments/forge/",
+    "master_source_sha256": "2f97bac8e3dd20ba4f1ace66f7dcd0e82f2380dd6608e14aaebf6d17ac3f2b7f",
+    "version": "0.18.1",
+    "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181"
+  },
+  "outcome_labels": {
+    "BLOCKED": "cell level: the served law is not the declared one (tap pin failure, D7); not a numerical result. Selection level: a gating identity is NOT_ADMITTED (D5 allows BLOCKED or not_measured, never FAIL)",
+    "DIVERGED": "numerical FAIL: non-finite served output at a protocol check (a NaN never passes validity; the host stops the deterministic run, so the terminal window can never PASS)",
+    "ERROR": "infrastructure or code failure with finite output; not a numerical result (undetermined)",
+    "FAIL": "numerical FAIL of the declared criterion (v1 and binding gate shown)",
+    "INCOMPLETE": "protocol not complete (prefix or interrupted); never scored",
+    "INELIGIBLE": "candidate level: a BLOCKED gating pure-atom cell whose pin failure is a declared served-law configuration (DV12/latent perturbation, routed row control, non-particle prior, output postprocessing) is outside the cohort: excluded from the competence determination and listed in the scope line, never FAIL and never undetermined. The scorer grants it only when the master recipe declaration (get_recipe(name)) independently implies the recorded category, the block happened before any update or observation, and provenance verifies; otherwise INVALID. Master's build-time refusal of routed rows (exact ValueError text in the read-only master training.py, zero updates, tap never attached) is recorded as the same config BLOCK, category 'routed' (Fixer B-1 extension, awaiting owner ratification). A runtime pin failure (membership, served state, serve call) or any other build error stays BLOCKED/ERROR and leaves competence undetermined",
+    "INVALID": "provenance, sha, protocol or receipt mismatch; never scored",
+    "NOT_ADMITTED": "identity card not admitted in step C (D5: no fallback); its cells are NOT_MEASURED, never FAIL",
+    "NOT_MEASURED": "card not frozen or not admitted; cells are not scored",
+    "PASS": "numerical PASS of the declared criterion",
+    "PREREQ_FAIL": "hold only: the exact acquire joint gate failed at update 1200, so the hold phase is not run",
+    "TIMEOUT": "runner exceeded its wall-clock budget; not a numerical result",
+    "UNDETERMINED": "selection-level: some candidate's competence is not determined and none is competent"
+  },
+  "policy": "competent-baseline-policy-v3",
+  "role": "gating selection identity (continuous cohort)",
+  "sampled": {
+    "G": 4,
+    "admission": "CP 95% (scipy.stats.beta.ppf): oracle joint pass LCB >= .95, each declared defect UCB <= .10; a bound straddling its bar is INDETERMINATE (not admitted)",
+    "admission_n": 4000,
+    "admission_seeds": [
+      700000,
+      703999
+    ],
+    "alpha": 0.05,
+    "defect_quantile": 0.1,
+    "n": 4096,
+    "oracle": "mu + sd*eps, mu = 2, sd = .5",
+    "reference_stream": "replicate seed s: eps = numpy default_rng([s, 1]).standard_normal((4096, 1)) in float64, shared by the oracle and every defect of that replicate (paired); each reference sample is cast to float32 before scoring (the served capture dtype)",
+    "robust_B": 17000,
+    "robust_pass": "observed sustained PASS and CP95 LCB >= .90 over robust_B paired bootstrap replicates (default_rng([robust_seed, b]).integers(0, n, n), the same index at all 5 checks)",
+    "robust_seed": 110000,
+    "threshold_n": 8000,
+    "threshold_seeds": [
+      600000,
+      607999
+    ]
+  },
+  "sampling": {
+    "capture": "run_g1d_v3 RawTap: column 0 of the 4096 draws score_case just scored, float32, raw-draws.npz step{S}_view0_samples",
+    "evaluator": "benchmarks.toy_audit.gaussian1d_quality.score_samples (master, unmodified); bootstrap via score_cells.g1d_batch_scorer (bitwise-equal batched form)",
+    "served": "master VectorFixture.observe: trainer.sample(4096, generator=seed+10000, output_noise=False), live (no EMA); the same eval seed at every check (host shared eval seed)"
+  },
+  "schema": "competent-baseline-v3-identity-card-v1",
+  "structural": [],
+  "thresholds": {
+    "admission_failures": [],
+    "admitted": true,
+    "branch": "continuous",
+    "derivation_sha256": "8ac4916957ddb8b958742dd1d9130de9da7de9ee14fb8693b43fa6f1017cc52e",
+    "gates": {
+      "cdf_ks<=": {
+        "L": 0.025076439616207313,
+        "U": null,
+        "badness": "x",
+        "binding_defect": null,
+        "cls": "scale",
+        "digits": null,
+        "op_badness": "<=",
+        "raw_threshold": 0.05,
+        "tau": 0.05,
+        "zero": 0.012933483369423682
+      },
+      "mean_error_sigma<=": {
+        "L": 0.038088611043349374,
+        "U": 0.08021581757930107,
+        "badness": "x",
+        "binding_defect": "d_meanshift0.1",
+        "cls": "scale",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 0.0552749,
+        "tau": 0.0552749,
+        "zero": 0.010432521058646671
+      },
+      "std_ratio<=": {
+        "L": 1.0244545239550706,
+        "U": 1.0841033849252648,
+        "badness": "x",
+        "binding_defect": "d_std1.1",
+        "cls": "scale",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 1.05386,
+        "tau": 1.05386,
+        "zero": 0.9998878710211954
+      },
+      "std_ratio>=": {
+        "L": 0.974636949160866,
+        "U": 0.9124696938977357,
+        "badness": "x",
+        "binding_defect": "d_std0.9",
+        "cls": "scale",
+        "digits": 6,
+        "op_badness": ">=",
+        "raw_threshold": 0.943041,
+        "tau": 0.943041,
+        "zero": 0.9998878710211954
+      }
+    },
+    "rule": "gap_v3_typed_canonical_witness"
+  },
+  "validity": [
+    [
+      "sample_count",
+      ">=",
+      4096
+    ],
+    [
+      "finite_fraction",
+      "==",
+      1.0
+    ]
+  ],
+  "verdict_rule": "robust PASS (continuous cohort, D4; a competent-baseline rule with no Forge parity): observed sustained PASS at the last 5 of 24 checks and bootstrap CP95 LCB >= .90; exact5 on this cohort is INVALID",
+  "witness": {
+    "constructor": "oracle",
+    "note": "continuous served law: the witness is the oracle sample (v2)"
+  }
+}

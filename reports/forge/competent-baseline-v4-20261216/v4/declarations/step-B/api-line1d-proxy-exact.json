@@ -1,0 +1,338 @@
+{
+  "attainability_control": {
+    "assignment": "monotone: rows sorted by z[:, 0] ascending receive the witness values sorted ascending (stable)",
+    "generator": "master lib.toy_models.SimpleMLPGenerator(z_dim=4, hidden_dim=96, n_hidden=3, out_dim=1) with the public deterministic_orthogonal_(G, seed=0) (the proxy host's G and init)",
+    "id": "proxy-attainability-v1",
+    "latents": "z = 0.5 * torch.randn(256, 4, generator=torch.Generator().manual_seed(0)), float32, frozen",
+    "on_fail": "proxy NOT_ADMITTED: no admitted gating proxy, the selection is BLOCKED (never a candidate FAIL)",
+    "pass_rule": "the fitted table G(z) (256 x 1, float32) scored by proxy_law.score_table passes the frozen joint gate",
+    "procedure": "controls/capacity.py capacity.run(api-line1d-proxy-exact, card, witness, scorer=proxy_law.score_table) with the declared 20000-step fit (capacity.DECLARED)",
+    "role": "GATING admission control (explicit diagnostic cohort; never a candidate cell, never evidence of learned quality): can the proxy host's generator class place the canonical proxy witness?",
+    "scope": "a PASS shows the G class can represent the witness (capacity), not that any trainer can reach it",
+    "when": "step C, after the proxy thresholds are derived and before the admission verdict is frozen; no candidate trainer, no recipe and no proxy data sampler is used"
+  },
+  "catch_map": {
+    "cell_tv<=": [
+      "d_tv0.1",
+      "d_drop0"
+    ],
+    "comp_log_sd<=": [
+      "d_width0.75",
+      "d_width1.33"
+    ],
+    "comp_w1_rel<=": [
+      "d_shift0_1sd",
+      "d_deltas"
+    ],
+    "mix_ks<=": [
+      "d_gauss_mm"
+    ],
+    "outside_mass<=": [
+      "d_stray1_gap",
+      "d_stray1_far"
+    ]
+  },
+  "claims": {
+    "DIVERGED": "exact FAIL at seed 0 (proxy, diverged)",
+    "FAIL": "exact FAIL at seed 0 (proxy)",
+    "NOT_ADMITTED": "no admitted gating proxy: the selection is BLOCKED",
+    "PASS": "exact sustained PASS at seed 0 (proxy)"
+  },
+  "cohort": "atoms",
+  "created": "2026-12-16",
+  "defects": {
+    "d_deltas": {
+      "constructor": "proxy_law.proxy_deltas",
+      "params": {}
+    },
+    "d_drop0": {
+      "constructor": "proxy_law.proxy_drop",
+      "params": {
+        "k": 0
+      }
+    },
+    "d_gauss_mm": {
+      "constructor": "proxy_law.proxy_gauss_mm",
+      "params": {}
+    },
+    "d_shift0_1sd": {
+      "constructor": "proxy_law.proxy_shift",
+      "params": {
+        "d": 1.0,
+        "k": 0
+      }
+    },
+    "d_stray1_far": {
+      "constructor": "proxy_law.proxy_stray",
+      "params": {
+        "where": "far"
+      }
+    },
+    "d_stray1_gap": {
+      "constructor": "proxy_law.proxy_stray",
+      "params": {
+        "where": "gap"
+      }
+    },
+    "d_tv0.1": {
+      "constructor": "proxy_law.proxy_tv",
+      "params": {
+        "t": 0.1
+      }
+    },
+    "d_width0.75": {
+      "constructor": "proxy_law.proxy_width",
+      "params": {
+        "f": 0.75
+      }
+    },
+    "d_width1.33": {
+      "constructor": "proxy_law.proxy_width",
+      "params": {
+        "f": 1.33
+      }
+    }
+  },
+  "dim": 1,
+  "evaluator": {
+    "file": "v4/lib/proxy_law.py",
+    "file_sha256": "8b50fe9065e42ad451c3fb2ea13f8ed80aafd72de9a0eb5e8e94b8fa8b7e8930",
+    "function": "proxy_law.exact_metrics",
+    "kwargs": {
+      "law": "proxy_law.DECLARED",
+      "rows": 256
+    },
+    "version": "v4-proxy-exact-eval-1",
+    "via": "proxy_law.score_table (sha256 provenance guard)"
+  },
+  "fairness": "Why the proxy is a fair 1-D test of the zero-sigma table path, and why it is not H1: the 256-row served table must split its rows by mass (.35/.65 -> allocation 90/166), place a narrow mode (sd .15) and a wide mode (sd .45, 3:1 width ratio) at their locations, keep the gap between them and the tails outside the 4-sd cores empty, and match the whole-law CDF. Every one of these is a failure mode a candidate can exhibit on a 1-D table (mass imbalance, a dropped mode, strays, shifted or collapsed or inflated modes, a single Gaussian). The host, architecture, initialization, budget, cadence and served-law pins are the H1 card's host block, so a candidate that cannot drive this host on a 1-D law is caught before H1. The law differs from H1 in every parameter family (two Gaussian components; other locations, widths, masses, cells and cores) and was written without reading H1's law module, references, witness or derivation, so passing it carries no information about H1's thresholds.",
+  "gates": [
+    {
+      "badness": "x",
+      "catches": [
+        "d_tv0.1",
+        "d_drop0"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "kind": "multiples",
+        "step": 0.00390625
+      },
+      "metric": "cell_tv",
+      "note": "multiples of 1/256 (one row) on a 256-row table",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "d_stray1_gap",
+        "d_stray1_far"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "kind": "multiples",
+        "step": 0.00390625
+      },
+      "metric": "outside_mass",
+      "note": "multiples of 1/256 (one row) on a 256-row table",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "d_shift0_1sd",
+        "d_deltas"
+      ],
+      "class": "scale",
+      "eps_g": "witness",
+      "eps_g_reason": "the witness's own constructive W1 (D2)",
+      "lattice": null,
+      "metric": "comp_w1_rel",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "d_width0.75",
+        "d_width1.33"
+      ],
+      "class": "scale",
+      "eps_g": "witness",
+      "eps_g_reason": "the witness's own constructive log-sd error (D2)",
+      "lattice": null,
+      "metric": "comp_log_sd",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "d_gauss_mm"
+      ],
+      "class": "scale",
+      "eps_g": 0.001953125,
+      "eps_g_reason": "1/(2n) for the 256-row table",
+      "lattice": null,
+      "metric": "mix_ks",
+      "op": "<="
+    }
+  ],
+  "host": {
+    "architecture": {
+      "D": {
+        "class": "lib.toy_models.SimpleMLPDiscriminator",
+        "fourier": 3,
+        "hidden_dim": 96,
+        "in_dim": 1,
+        "n_hidden": 3
+      },
+      "G": {
+        "class": "lib.toy_models.SimpleMLPGenerator",
+        "hidden_dim": 96,
+        "n_hidden": 3,
+        "out_dim": 1,
+        "z_dim": 4
+      },
+      "data_streams": "cpu torch.Generator seeds seed (critic batch) and seed+101 (generator batch)",
+      "initialization": "ring-branch order of api_vectors.VectorFixture: make_prior, G, D, then deterministic_orthogonal_(G, seed), (prior, seed+2), (D, seed+1)",
+      "prior": "recipe.make_prior(generator=Generator.manual_seed(seed), init_std=.5); 256 rows, z_dim 4",
+      "trainer": "GANTrainer(recipe, G, D, prior=prior, seed=seed, max_steps=execution_steps, serial_backward=True, optimizer_options={'foreach': False, 'fused': False})"
+    },
+    "architecture_source": "equal to O/v3/declarations/api-line3-shapes-exact.json host.architecture and host.case resources (asserted when this card was written)",
+    "case": {
+      "batch_size": 128,
+      "default_steps": 1200,
+      "eval_samples": 4096,
+      "evaluation_observations": 24,
+      "id": "api-line1d-proxy-exact",
+      "kind": "line1d_proxy",
+      "label_on_fail": "exact FAIL at seed 0",
+      "label_on_pass": "exact sustained PASS at seed 0",
+      "law_sha256": "14face83787f1fce27e0612522589e012cc47dc3b63a0ce50e04164cc5cc0229",
+      "particles": 256,
+      "profile": {
+        "init_std": 0.5
+      },
+      "protocol_seed": 0,
+      "role": "gating selection identity (proxy 1-D table)",
+      "terminal_observations": 5,
+      "z_dim": 4
+    },
+    "host_class": "proxy_host.ProxyFixture",
+    "module": "v4/lib/proxy_host.py",
+    "module_sha256": "8d8143d4f37d7550d6b402d9f1b811fc892a0105513f7f6ed4699cfad7c1c053",
+    "recipe_rule": "named explicitly with --recipe; the resolved recipe is executed exactly",
+    "runner": "v4/run/run_proxy.py",
+    "runner_sha256": "2985fd0ac6f12374d1204904c7b4cf92161731046f2471f98642058b002b7115"
+  },
+  "id": "api-line1d-proxy-exact",
+  "law": {
+    "allocation": [
+      90,
+      166
+    ],
+    "boundary": -0.6,
+    "cells": [
+      [
+        null,
+        -0.6
+      ],
+      [
+        -0.6,
+        null
+      ]
+    ],
+    "core_sds": 4.0,
+    "cores": [
+      [
+        -2.1,
+        -0.9
+      ],
+      [
+        -0.30000000000000004,
+        3.3
+      ]
+    ],
+    "family": "normal",
+    "formula": "0.35 N(-1.50, 0.15^2) + 0.65 N(1.50, 0.45^2)",
+    "kind": "line1d_proxy_gauss2",
+    "law_args": {
+      "law": "proxy_law.DECLARED",
+      "rows": 256
+    },
+    "law_object_sha256": "3b22b4ae9166d1a13ef5c343047b621590f2a611153b5b05a67b7802687b6fc1",
+    "law_sha256": "14face83787f1fce27e0612522589e012cc47dc3b63a0ce50e04164cc5cc0229",
+    "mass_reference": "allocation a_k/256 = [90, 166] (never the raw masses)",
+    "masses": [
+      0.35,
+      0.65
+    ],
+    "means": [
+      -1.5,
+      1.5
+    ],
+    "rows": 256,
+    "sampler": "proxy_law.ProxyLaw.sample(n, generator): u = rand(n), g = randn(n) (float64, this order); component 0 iff u < masses[0]; x = mu_k + sd_k g; float32 (n, 1)",
+    "sds": [
+      0.15,
+      0.45
+    ]
+  },
+  "master": {
+    "clean": true,
+    "commit": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+    "default_recipe": "unified_v20",
+    "label": "38ce16c39",
+    "particlegan_file": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v4/particlegan/__init__.py",
+    "role": "execution checkout of every new v4 cell (anchors, proxy, the new candidate) and of H1",
+    "source_rule": "common.source_sha256: one sha over every *.py under particlegan/, benchmarks/toy_audit/, experiments/forge/ (v3 run_h1.master_source_sha256 rule)",
+    "source_sha256": "12a75bf4c2d4793cf1533a797e28cc05d17eae9bd321155c8e12d4ab9110e3b9",
+    "version": "0.18.1",
+    "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v4"
+  },
+  "oracle": {
+    "function": "proxy_law.oracle_metrics",
+    "kwargs": {
+      "law": "proxy_law.DECLARED"
+    },
+    "use": "admission check (a) only (also at its stated error bounds)"
+  },
+  "policy": "competent-baseline-policy-v4",
+  "reference_scoring": "each reference table (witness and every defect) is built by proxy_law.build(spec), cast to float32, hashed with common.table_sha256 and scored by proxy_law.score_table: the path that scores candidate tables. Once, in step C, before any candidate run.",
+  "role": "gating selection identity (D5): proxy 1-D zero-sigma table; never H1, never a Forge holdout",
+  "rows": 256,
+  "sampling": {
+    "host_sampling": "Pure-atom served law: the 256-row particle table (code_law table, sigma 0, DV12 off, no routed/feature control, no postprocessing) pushed through the live served generator (ema=False) with output_noise=False; weights 1/256 by row position. Exact scoring reads the fixed_first_n table trainer.sample(256, generator=Generator.manual_seed(0), output_noise=False, fixed_first_n=True); 4096 served draws at the check seed are display/membership only.",
+    "on_nonfinite": "DIVERGED (numerical FAIL) when pins verify and the served table is non-finite",
+    "on_pin_failure": "BLOCKED (no sampled fallback)",
+    "pins": "h1_host.served_law_pins (the H1 host's pins)",
+    "sampling_law": "enumerated_prior_without_output_noise (D7): the 256-row particle table pushed through the live served generator; weights 1/256 by row position"
+  },
+  "schema": "competent-baseline-v4-identity-card-v1",
+  "semantic_controls": [
+    "the real witness passes the frozen joint gate",
+    "a NaN row fails validity (never passes)",
+    "a wrong table sha256 is refused",
+    "the oracle dict is refused by score_table",
+    "row order does not change any gate metric",
+    "damage: moving the first k rows of component 0 to -4.0 (outside every core) flips the joint gate (smallest k)",
+    "fresh process: proxy_law.score_table and proxy_host.ProxyFixture.exact_scorer resolve to the same function"
+  ],
+  "structural": [],
+  "thresholds": null,
+  "validity": [
+    "rows==256",
+    "sum_w==1",
+    "finite"
+  ],
+  "verdict_rule": "exact sustained PASS at the last 5 of 24 checks (D4)",
+  "witness": {
+    "constructor": "proxy_law.proxy_witness",
+    "note": "x_{k,i} = Q_k((i+.5)/a_k), a = (90, 166), component-major",
+    "params": {}
+  },
+  "witness_code_sha256": {
+    "v4/lib/proxy_law.py": "8b50fe9065e42ad451c3fb2ea13f8ed80aafd72de9a0eb5e8e94b8fa8b7e8930"
+  }
+}

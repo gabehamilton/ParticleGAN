@@ -1,0 +1,30 @@
+{
+  "admitted": {
+    "api-gaussian1d-acquisition-v3": true,
+    "api-line3-shapes-exact": true,
+    "api-ring8-acquire-exact": true,
+    "api-ring8-hold-exact": true
+  },
+  "date": "2026-12-15",
+  "files": {
+    "v3/admission/api-gaussian1d-acquisition-v3-derivation.json": "c337b713e17abb27b8eea288db7bc1dc8ffffc47419c9a6f7013e0d2a7bba43f",
+    "v3/admission/api-line3-shapes-exact-derivation.json": "54a0bf119b1d3226591c68a3e20c7f8c1fa7c6013854221b1274f93b3172872c",
+    "v3/admission/api-line3-shapes-exact-references.json": "3062ed03acf061e22544fd518de139fcf477cb13d2b5550b77976be2311a033d",
+    "v3/admission/api-line3-shapes-exact-references.npz": "47e9f89edb881c95f2e510a05840f91a89e02b6f1cf1219e485d1fa04207d10a",
+    "v3/admission/api-ring8-acquire-exact-derivation.json": "c890ea81f69fd1ea9fa7aa8ee9cc8e2cb7c8a5adb0aa74b707985ed4cce0b7e9",
+    "v3/admission/api-ring8-acquire-exact-references.json": "65b10eeeac69c96705cb842dd740a8342d72dbfc5dc987b157a102b66859156d",
+    "v3/admission/api-ring8-acquire-exact-references.npz": "e1fff11d9c1dab59facda7f1d25e5b7b3d589e8eedcdfef5de052ed62dbd0820",
+    "v3/admission/api-ring8-hold-exact-derivation.json": "30b8581c5476860a718fdc7c0a292a467d3a0c1ec54690edd8eb16149310bf8d",
+    "v3/admission/h1-capacity-fitted.npy": "acf40c8cbcd859325e195abb3a1d2da1c974f6b8a9211b5c55d21f0f2214b324",
+    "v3/admission/ring8-attainability-fitted.npy": "523343fd8717b5a75e6882a5ebe2dfba46b0b29ba130bf5a6550bbe33c45d8ee",
+    "v3/admission/run_admission.py": "e608d151bf0bf4c12ced1d9a000ffd9e090181fba9dfe2a226bacf5243bf1078",
+    "v3/controls/capacity.py": "96c85d44af257075bc6178a994c8b1b973dac031b0aff987c35acad7517fec78",
+    "v3/declarations/api-gaussian1d-acquisition-v3.json": "1d3acd79726defb2f7ecad29e23b6fd8d8ca218aa7d2a29b278d2f22197e02ea",
+    "v3/declarations/api-line3-shapes-exact.json": "28401dfbf8b3a098e0283a325cac083e9a3e82401d3e34cab53fdaa1bc757d05",
+    "v3/declarations/api-ring8-acquire-exact.json": "379a0b39f4f47ef3e4402fd76670f88188af139a1b9e524e4edbf5ade39a030b",
+    "v3/declarations/api-ring8-hold-exact.json": "8f20b213b110da0005990f8947518bce8cb5ca5c52887f9531cf26753a05c130"
+  },
+  "schema": "competent-baseline-v3-manifest-v1",
+  "step": "C",
+  "step_b_manifest_sha256": "62e06d752f7770c900464d9a99e95299489f1c848b35fbe8904332c1d6816144"
+}

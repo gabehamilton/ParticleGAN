@@ -1,0 +1,40 @@
+{
+  "admitted": {
+    "api-line1d-preh1-exact": true
+  },
+  "bound_code": {
+    "v5/controls/capacity.py": "fa68cd4cdb9737122a46fa8342d51bd816d9451e7dac793399b73946f91d288e",
+    "v5/lib/common.py": "ef2cc9fa87822aab7ab336fd9f7ea75029f8f1f16677569f1d4adf5afb5ddf3c",
+    "v5/lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+    "v5/lib/gap_v3.py": "057b3fd59deb62dde1cb68dae1a840f02002c6574f7c247b00b3dc2e56076e94",
+    "v5/lib/h1_host.py": "87d8a19691464dfb4fbaf745987f1a1a390269cdc2a40a97a9f184900c130bc7",
+    "v5/lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+    "v5/lib/preh1_draw.py": "aac8648f216cff2c51bebb1becd12e7874171d26290c6af83a6e9619c042264d",
+    "v5/lib/preh1_host.py": "9c81c6f0cd143c3f81078850bf0f3787fc2e7c95df78360d64678726411b0ec5",
+    "v5/lib/preh1_law.py": "f148580e442c06f4879aecb30851489e5aee2d0802774dcfb0adb38d804ce2b0",
+    "v5/lib/preh1_redraw.py": "96d1dd3c06d55b5d4b5433b3f089c976f29b98b4a62b6a2c48d2d9e7676fa2f9",
+    "v5/lib/served_pins.py": "99b327f4688300d87e00fc34c9cd59a87ab3161a7aa056e539e69134dcc19363",
+    "v5/lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522",
+    "v5/preh1/admit_preh1.py": "c226257dfe031ed49ff1d843cb16fdc73507e0bb6229556a6986eb2d532774f4",
+    "v5/preh1/declare_preh1.py": "42d8a2c4c09d9c641a8f9def1c8f1037f304206e7f863e044d87bb8a5ccfacf4",
+    "v5/preh1/receipt_preh1.py": "b2eb49aa958d4775afabe928393af23ad77d9f4456be3e4fbe58cd5d54dfdd98",
+    "v5/run/run_preh1.py": "b61425aa54e9b82b66e6822e4b6631001790a92bdf8ed9fc89be2d8a7107ac4b"
+  },
+  "build": {
+    "commit": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+    "source_sha256": "12a75bf4c2d4793cf1533a797e28cc05d17eae9bd321155c8e12d4ab9110e3b9",
+    "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v4"
+  },
+  "files": {
+    "v5/preh1/admission/api-line1d-preh1-exact-derivation.json": "e15e3587889d9797c0c8aca0363782d2e9ad2a632e9d9628ea2eb60dc8b4692a",
+    "v5/preh1/admission/api-line1d-preh1-exact-references.json": "9b1e25072cf31ed09a89a4a8e2e57dedce3dc20ef069b1ccdc9c2bc3bbfe1732",
+    "v5/preh1/admission/api-line1d-preh1-exact-references.npz": "57a2f760242d9fd609167e1c5880a28846191e8e7928723866bde5ef0341c59f",
+    "v5/preh1/admission/preh1-attainability-fitted.npy": "024d571a50d41617f32d203686b7576c573702da588504fcee5293ad09315748",
+    "v5/preh1/api-line1d-preh1-exact.json": "7702dc2eaa9457ac24a9cf55b5b14aa83d43fe505d2f76834bd347f654e94e5a"
+  },
+  "frozen_utc": "2026-12-17T07:18:08Z",
+  "identity": "api-line1d-preh1-exact",
+  "schema": "competent-baseline-v5-preh1-manifest-v1",
+  "step": "C",
+  "step_b_manifest_sha256": "073f41aefd4c83e2a887ead64325fd2fb945df7a20ef3a31cba3e1fc38e7dc83"
+}

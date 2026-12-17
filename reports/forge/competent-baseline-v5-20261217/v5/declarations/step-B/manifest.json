@@ -1,0 +1,130 @@
+{
+  "bound_code": {
+    "v5/controls/capacity.py": "fa68cd4cdb9737122a46fa8342d51bd816d9451e7dac793399b73946f91d288e",
+    "v5/declarations/make_declarations.py": "ec9ed7e76c8fa73045ce51984e7e637a9efaa1db469ba9b99d32fd6fdd575c4d",
+    "v5/lib/board_v3.py": "e845436766bcb4351658695e468548d41dc904152e54c1d38527c804e8a0ffe7",
+    "v5/lib/common.py": "ef2cc9fa87822aab7ab336fd9f7ea75029f8f1f16677569f1d4adf5afb5ddf3c",
+    "v5/lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+    "v5/lib/gap_v3.py": "057b3fd59deb62dde1cb68dae1a840f02002c6574f7c247b00b3dc2e56076e94",
+    "v5/lib/h1_host.py": "87d8a19691464dfb4fbaf745987f1a1a390269cdc2a40a97a9f184900c130bc7",
+    "v5/lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+    "v5/lib/preh1_draw.py": "aac8648f216cff2c51bebb1becd12e7874171d26290c6af83a6e9619c042264d",
+    "v5/lib/preh1_host.py": "9c81c6f0cd143c3f81078850bf0f3787fc2e7c95df78360d64678726411b0ec5",
+    "v5/lib/preh1_law.py": "f148580e442c06f4879aecb30851489e5aee2d0802774dcfb0adb38d804ce2b0",
+    "v5/lib/preh1_redraw.py": "96d1dd3c06d55b5d4b5433b3f089c976f29b98b4a62b6a2c48d2d9e7676fa2f9",
+    "v5/lib/proxy_host.py": "8d8143d4f37d7550d6b402d9f1b811fc892a0105513f7f6ed4699cfad7c1c053",
+    "v5/lib/proxy_law.py": "8b50fe9065e42ad451c3fb2ea13f8ed80aafd72de9a0eb5e8e94b8fa8b7e8930",
+    "v5/lib/rank_v3.py": "e24ff8738b6abc02fb23e94c512521148b7a6a8597741e046ebe655705775f3b",
+    "v5/lib/rank_v5.py": "358cddf813aadba2aaf22c350ffca761c9207d63ff2707b438f5760f78034863",
+    "v5/lib/score_cells.py": "44b85b93952d350228d42efe505e0367e8b92c4845148d9b49350d2fc72334ce",
+    "v5/lib/served_pins.py": "99b327f4688300d87e00fc34c9cd59a87ab3161a7aa056e539e69134dcc19363",
+    "v5/lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522",
+    "v5/lib/tap.py": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef",
+    "v5/preh1/admit_preh1.py": "c226257dfe031ed49ff1d843cb16fdc73507e0bb6229556a6986eb2d532774f4",
+    "v5/preh1/declare_preh1.py": "42d8a2c4c09d9c641a8f9def1c8f1037f304206e7f863e044d87bb8a5ccfacf4",
+    "v5/preh1/receipt_preh1.py": "b2eb49aa958d4775afabe928393af23ad77d9f4456be3e4fbe58cd5d54dfdd98",
+    "v5/run/run_exact_vector.py": "b432d2e7481e1f56ccb5a0a774eb31748410b0f2e08e87ee8fbeabc0b3e105f0",
+    "v5/run/run_g1d_v3.py": "2fb3c853a078068628d1f3fb43b9415d6a1dfcf96cb96e1679c2bdfb32c590eb",
+    "v5/run/run_h1.py": "e306b65c6cc021b61caa8755a6200fafbe9b2e59870c3a8dcd227a4c686ec926",
+    "v5/run/run_preh1.py": "b61425aa54e9b82b66e6822e4b6631001790a92bdf8ed9fc89be2d8a7107ac4b",
+    "v5/run/run_proxy.py": "2985fd0ac6f12374d1204904c7b4cf92161731046f2471f98642058b002b7115",
+    "v5/run/run_proxy_v5.py": "8a5497493b1b0071aaaafbc5b7187c9368ab1ceab31bb5195dfbfd9d74270f1b",
+    "v5/selection/run_selection.py": "5600a08d3ccba02b43de07128e5847e7f9e405a20e95c7208d92b4646a65408e"
+  },
+  "build": {
+    "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+    "source_sha256": "6d771b4f714ea6482036f25c170b64bca9d30ece4a2212493b4c6c5df13c3279",
+    "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v5"
+  },
+  "created": "2026-12-17",
+  "declared_utc": "2026-12-17T11:47:02+00:00",
+  "environment": {
+    "Pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "particlegan": "0.18.1",
+    "python": "3.12.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  },
+  "files": {
+    "policy/policy-calibrated-v5.json": "812360330ba78165e6c74b9976829e6ae3af430e9dfd115e75fd06c59c5e0679",
+    "v5/declarations/api-gaussian1d-acquisition-v3.json": "1d3acd79726defb2f7ecad29e23b6fd8d8ca218aa7d2a29b278d2f22197e02ea",
+    "v5/declarations/api-line1d-proxy-exact.json": "5535d6364131df8754cf3c0343bc17ce641df234892b251b787e32740df8f6f9",
+    "v5/declarations/api-line3-shapes-exact.json": "28401dfbf8b3a098e0283a325cac083e9a3e82401d3e34cab53fdaa1bc757d05",
+    "v5/declarations/api-ring8-acquire-exact.json": "379a0b39f4f47ef3e4402fd76670f88188af139a1b9e524e4edbf5ade39a030b",
+    "v5/declarations/api-ring8-hold-exact.json": "8f20b213b110da0005990f8947518bce8cb5ca5c52887f9531cf26753a05c130",
+    "v5/declarations/step-B/anchors.json": "f105cae369dd4f0a5ce26246f82270c77f9d23430589d46c860f2e6435b1036f",
+    "v5/declarations/step-B/candidates.json": "dddeea6f79495a09c1ad40898398011e1c5596834e94108f260356c303b65ab8",
+    "v5/declarations/step-B/carried.json": "ddd86f65513e094d21159da43f2b6f7877c08d62c1a39550ffc8988163c3f596",
+    "v5/declarations/step-B/preh1.json": "863feada1768966c2038d6406f32e44d0def151b3f9e0ce61dcc0dbc55efe4ca",
+    "v5/py-v5.txt": "0450621b66658d2b715dbbce0915744be23f3cd7d34b8bab9adf791ee5aea961"
+  },
+  "owner_documents": {
+    "placement/RESULT-v4.md": "b7c90346b47686a0afb7355dad44f703a1ef4091ad6598d8d498243edbe72273",
+    "placement/design/OWNER-DECISIONS-placement-2026-12-16.md": "7a74cb3aebaf1f9b7127c4ee396297041566dd7bbc8265f285d1b5f235dd7852",
+    "placement/design/OWNER-DECISIONS-placement-2026-12-16.sha256": "69503dcb7c095cb81d266786945f880f480e912f9b960bac2c4b8e757b9c7a58",
+    "placement/design/OWNER-DECISIONS-v4-followup-2026-12-16.md": "82173df1b31b1292350c2afe259e82c2a126a8725c8a66b5d691ebc905e003a1",
+    "placement/design/OWNER-DECISIONS-v4-followup-2026-12-16.sha256": "30c998a5d45e55cfa6419d62dfdf73d82dc3aa7ac8649f1d3643ec01a4ca2aa0",
+    "placement/preh1/DESIGN.md": "3168c35894a14ac0597a5eacceb7efc860d6e388132e9298efc91802f9bf97d4",
+    "placement/v2/RESULT-dev.md": "081b577437012d99fabdc49194f07d7395d47343fea4f13f43b9c2e6038f398b",
+    "placement/v2/dev/scores/SUMMARY.json": "12fcbda7dccb9ba5bc0e881faf0172d7e35e721754d747ea0033f592f38de9bf",
+    "v5/BUILD-v5.md": "845946da6971772f8e033851e7fdcf74d3fd4e67f1d7e6d0943a23d6854a8b26",
+    "v5/FREEZE-PLAN-v5.md": "bf975f7e0b84579d0ac5582f8c295937d248bdffaccdf58baa014b3e9071b214",
+    "v5/RUN-v5.md": "07df20892bc884ccb79c9f4b9e38c2c6ebbce1b7de635e386c3f2553ee3ff88c",
+    "v5/SPEC-v5.md": "c13c73ab34cc9b85218b4124800de3be1f4efd33da9612f53b1b8a6d260bec97"
+  },
+  "policy": "competent-baseline-policy-v5",
+  "preh1": {
+    "check_v2": "ok",
+    "receipt": "edf07c7d01f9532050b58676ef68401df8dfec4d220afae266fe504719f8d7ec",
+    "rederivation": "equal"
+  },
+  "schema": "competent-baseline-v5-manifest-v1",
+  "source_delta": {
+    "allowed": [
+      "particlegan/placement.py",
+      "particlegan/recipes.py",
+      "particlegan/training.py",
+      "experiments/forge/adapters.py",
+      "experiments/forge/api.py",
+      "experiments/forge/boundaries.py",
+      "experiments/forge/planning.py"
+    ],
+    "base": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+    "byte_equal": [
+      "benchmarks/toy_audit/**",
+      "lib/**"
+    ],
+    "changed_files": 41,
+    "changed_source_py": [
+      "experiments/forge/adapters.py",
+      "experiments/forge/api.py",
+      "experiments/forge/boundaries.py",
+      "experiments/forge/planning.py",
+      "particlegan/placement.py",
+      "particlegan/recipes.py",
+      "particlegan/training.py"
+    ],
+    "head": "db0d8cd532ef845076cd5a343724a823ad703f6a"
+  },
+  "step": "B",
+  "unbound_code": [
+    "v5/lib/board_v5.py"
+  ],
+  "v4_archive": {
+    "anchors_sha256": "aaa23f314980af04cbb63770204230730a3dcddec0d1334ce162f84cebaaa8a2",
+    "candidates_sha256": "40e0889c3b6f762d742cad36764e109ac43148775b3c6ce13349eee923cd6f9c",
+    "carried_sha256": "e164211ceec9fd9c044249a78d2e230752b81ad74cfdeaf172d4f94552689a15",
+    "policy_sha256": "e1a083763da2ef79826b4ed0785d80f6ab08197ae8a59a8c76a704cc8ecbae40",
+    "records": {
+      "path": "v4/selection/records.json",
+      "sha256": "2dfb2eba063dca04ae25a351413d14d37ff4a93767667c1a84405e96ce90ede3"
+    },
+    "selection_digest": "feb35369a4816bb91006732481f22afbc66b03f41d6bf9f3b506a93ef908e4fd",
+    "status": "NO_COMPETENT",
+    "step_b_manifest_sha256": "4c6780dba1bf8a35b98edad21542baab92a7850901454dee5cfaf4109257fad3",
+    "step_c_manifest_sha256": "cbabe069ada33fc45f8eb685320aff72c69ce93a6ee2817399b5fc8457683be6",
+    "v3_records_sha256": "dd0423ea31762721f66e9e0f92e25d19a5a27fbbb677ae100356507e95563136"
+  }
+}

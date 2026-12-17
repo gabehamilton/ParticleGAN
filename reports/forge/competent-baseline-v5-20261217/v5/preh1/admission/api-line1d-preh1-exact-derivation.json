@@ -1,0 +1,309 @@
+{
+ "admission": {
+  "admitted": true,
+  "checks": {
+   "a": [
+    {
+     "error_bound": 1e-15,
+     "gate": "mass_tv<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 1e-14,
+     "gate": "min_mass_ratio>=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 9.69974794772884e-05,
+     "gate": "comp_w1<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 1.3061176654114323e-05,
+     "gate": "comp_ks<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 1e-15,
+     "gate": "outlier_mass<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 1.550375319469258e-07,
+     "gate": "mix_ks<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    }
+   ],
+   "b": {
+    "failed": [],
+    "passed": true,
+    "structural_ok": true,
+    "valid": true
+   },
+   "c": [
+    {
+     "defect": "tv0.10",
+     "fails": true,
+     "gate": "mass_tv<="
+    },
+    {
+     "defect": "collapse_k1",
+     "fails": true,
+     "gate": "min_mass_ratio>="
+    },
+    {
+     "defect": "deltas3",
+     "fails": true,
+     "gate": "comp_w1<="
+    },
+    {
+     "defect": "width0.75",
+     "fails": true,
+     "gate": "comp_w1<="
+    },
+    {
+     "defect": "width0.9",
+     "fails": true,
+     "gate": "comp_w1<="
+    },
+    {
+     "defect": "width1.1",
+     "fails": true,
+     "gate": "comp_w1<="
+    },
+    {
+     "defect": "width1.33",
+     "fails": true,
+     "gate": "comp_w1<="
+    },
+    {
+     "defect": "shape_swap",
+     "fails": true,
+     "gate": "comp_ks<="
+    },
+    {
+     "defect": "edge_blur",
+     "fails": true,
+     "gate": "comp_ks<="
+    },
+    {
+     "defect": "stray4",
+     "fails": true,
+     "gate": "outlier_mass<="
+    },
+    {
+     "defect": "bridge6",
+     "fails": true,
+     "gate": "outlier_mass<="
+    },
+    {
+     "defect": "gauss_mm",
+     "fails": true,
+     "gate": "mix_ks<="
+    }
+   ],
+   "d": []
+  },
+  "failures": []
+ },
+ "admitted": true,
+ "branch": "exact",
+ "gates": [
+  {
+   "L": 0.0,
+   "L_witness": 0.0,
+   "U": 0.1015625,
+   "U_by_defect": {
+    "tv0.10": 0.1015625
+   },
+   "badness": "x",
+   "binding_defect": "tv0.10",
+   "bracket": [
+    0.046875,
+    0.05078125
+   ],
+   "cls": "mass",
+   "digits": 6,
+   "eps_g": null,
+   "floor_applied": null,
+   "formula": "mass: m=(L+U)/2; lattice multiples; tau = midpoint of the adjacent achievable pair around m (m achievable: tie to the stricter side, m fails)",
+   "key": "mass_tv<=",
+   "lattice": {
+    "kind": "multiples",
+    "step": 0.00390625
+   },
+   "m": 0.05078125,
+   "m_achievable": true,
+   "metric": "mass_tv",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.0488281,
+   "status": "ok",
+   "tau": 0.0488281,
+   "tau_unrounded": 0.048828125,
+   "zero": 0.0
+  },
+  {
+   "L": 0.0,
+   "L_witness": 0.0,
+   "U": 1.0,
+   "U_by_defect": {
+    "collapse_k1": 1.0
+   },
+   "badness": "1-x",
+   "binding_defect": "collapse_k1",
+   "bracket": [
+    0.4956521739130435,
+    0.5
+   ],
+   "cls": "mass",
+   "digits": 6,
+   "eps_g": null,
+   "floor_applied": null,
+   "formula": "mass: m=(L+U)/2; lattice ratios; tau = midpoint of the adjacent achievable pair around m (m achievable: tie to the stricter side, m fails)",
+   "key": "min_mass_ratio>=",
+   "lattice": {
+    "alloc": [
+     90,
+     51,
+     115
+    ],
+    "kind": "ratios",
+    "rows": 256
+   },
+   "m": 0.5,
+   "m_achievable": true,
+   "metric": "min_mass_ratio",
+   "op": ">=",
+   "op_badness": "<=",
+   "raw_threshold": 0.502174,
+   "status": "ok",
+   "tau": 0.497826,
+   "tau_unrounded": 0.49782608695652175,
+   "zero": 0.0
+  },
+  {
+   "L": 0.02970939019519686,
+   "L_witness": 0.02970939019519686,
+   "U": 0.0869553718926664,
+   "U_by_defect": {
+    "deltas3": 0.8660254037844619,
+    "width0.75": 0.2166399956508105,
+    "width0.9": 0.0869553718926664,
+    "width1.1": 0.08695537947701297,
+    "width1.33": 0.2858844041450365
+   },
+   "badness": "x",
+   "binding_defect": "width0.9",
+   "cls": "scale",
+   "digits": 6,
+   "eps_g": "witness",
+   "floor_applied": 0.02970939019519686,
+   "formula": "scale: tau = sqrt(L*U); L floored at eps_g=witness",
+   "key": "comp_w1<=",
+   "lattice": null,
+   "metric": "comp_w1",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.0508271,
+   "status": "ok",
+   "tau": 0.0508271,
+   "tau_unrounded": 0.0508270702788158,
+   "zero": 0.02970939019519686
+  },
+  {
+   "L": 0.009804001105850974,
+   "L_witness": 0.009804001105850974,
+   "U": 0.044444444444444446,
+   "U_by_defect": {
+    "edge_blur": 0.044444444444444446,
+    "shape_swap": 0.06635257847989828
+   },
+   "badness": "x",
+   "binding_defect": "edge_blur",
+   "cls": "scale",
+   "digits": 6,
+   "eps_g": 0.00980392156862745,
+   "floor_applied": 0.00980392156862745,
+   "formula": "scale: tau = sqrt(L*U); L floored at eps_g=0.00980392156862745",
+   "key": "comp_ks<=",
+   "lattice": null,
+   "metric": "comp_ks",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.0208742,
+   "status": "ok",
+   "tau": 0.0208742,
+   "tau_unrounded": 0.02087422770984032,
+   "zero": 0.009804001105850974
+  },
+  {
+   "L": 0.0,
+   "L_witness": 0.0,
+   "U": 0.015625,
+   "U_by_defect": {
+    "bridge6": 0.0234375,
+    "stray4": 0.015625
+   },
+   "badness": "x",
+   "binding_defect": "stray4",
+   "bracket": [
+    0.00390625,
+    0.0078125
+   ],
+   "cls": "mass",
+   "digits": 6,
+   "eps_g": null,
+   "floor_applied": null,
+   "formula": "mass: m=(L+U)/2; lattice multiples; tau = midpoint of the adjacent achievable pair around m (m achievable: tie to the stricter side, m fails)",
+   "key": "outlier_mass<=",
+   "lattice": {
+    "kind": "multiples",
+    "step": 0.00390625
+   },
+   "m": 0.0078125,
+   "m_achievable": true,
+   "metric": "outlier_mass",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.00585938,
+   "status": "ok",
+   "tau": 0.00585938,
+   "tau_unrounded": 0.005859375,
+   "zero": 0.0
+  },
+  {
+   "L": 0.0019532394197325775,
+   "L_witness": 0.0019532394197325775,
+   "U": 0.24903962655801815,
+   "U_by_defect": {
+    "gauss_mm": 0.24903962655801815
+   },
+   "badness": "x",
+   "binding_defect": "gauss_mm",
+   "cls": "scale",
+   "digits": 6,
+   "eps_g": 0.001953125,
+   "floor_applied": 0.001953125,
+   "formula": "scale: tau = sqrt(L*U); L floored at eps_g=0.001953125",
+   "key": "mix_ks<=",
+   "lattice": null,
+   "metric": "mix_ks",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.0220552,
+   "status": "ok",
+   "tau": 0.0220552,
+   "tau_unrounded": 0.02205524916360278,
+   "zero": 0.0019532394197325775
+  }
+ ],
+ "identity": "api-line1d-preh1-exact",
+ "rule": "gap_v3_typed_canonical_witness"
+}

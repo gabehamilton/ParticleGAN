@@ -1,0 +1,281 @@
+{
+ "arms_sha256": "545f46605992f2a6e9e7f0d3d3345ed440d44f133b21786ac01e607d0c4c086b",
+ "diagnostic": true,
+ "diagnostic_sha256": {
+  "proxy__DW": "5e2ed0cf5d66807041f606b4ba2147f82ac66f5777e43112d9a3ed7a2151ff38",
+  "proxy__R3": "e6e9d8a38c1ac76d42227ccb451d50a6c3fa4075ddd77f9c77ba693bd6268492"
+ },
+ "failed": [],
+ "incomplete": [],
+ "items": {
+  "prereg": {
+   "mismatch": [],
+   "ok": true
+  },
+  "proxy__DW": {
+   "base_lr": {
+    "first_bad": null,
+    "header_schedule_ok": true,
+    "max_rel_dev": 0.0,
+    "ok": true,
+    "updates": 1200
+   },
+   "checkout_ok": true,
+   "damaged_target_fails": {
+    "ok": true,
+    "passing_checks": [],
+    "verdict": "FAIL"
+   },
+   "dev_ledger_ok": true,
+   "fit_lr_exact_ok": true,
+   "ok": true,
+   "overrides_ok": true,
+   "recipe_delta": {
+    "delta": [
+     "placement_sliced_step"
+    ],
+    "expected": [
+     "placement_sliced_step"
+    ],
+    "ok": true
+   },
+   "rows_equal_served": {
+    "checks": 24,
+    "equal": 24,
+    "ok": true
+   },
+   "runtime_ok": true,
+   "scorer_ok": true,
+   "seed_ok": true,
+   "status_ok": true,
+   "synthetic_ok": true,
+   "telemetry_ok": true,
+   "updates_counter_ok": true,
+   "v5_ledger_ok": true
+  },
+  "proxy__R3": {
+   "base_lr": {
+    "first_bad": null,
+    "header_schedule_ok": true,
+    "max_rel_dev": 0.0,
+    "ok": true,
+    "updates": 1200
+   },
+   "checkout_ok": true,
+   "dev_ledger_ok": true,
+   "fit_lr_exact_ok": true,
+   "ok": true,
+   "overrides_ok": true,
+   "prefix": {
+    "checks_compared": 15,
+    "checks_equal_ok": true,
+    "checks_through": 700,
+    "first_diff_check": 750,
+    "first_diff_check_expected": 750,
+    "first_diff_check_ok": true,
+    "first_diff_update": 722,
+    "first_diff_update_expected": 722,
+    "first_diff_update_ok": true,
+    "ok": true,
+    "telemetry_compared": 721,
+    "telemetry_equal_ok": true,
+    "telemetry_first_bad": null,
+    "telemetry_through": 721
+   },
+   "recipe_delta": {
+    "delta": [
+     "name"
+    ],
+    "expected": [
+     "name"
+    ],
+    "ok": true
+   },
+   "reproduces_BA": {
+    "checks_compared": 25,
+    "checks_equal_ok": true,
+    "checks_through": 1200,
+    "first_diff_check": null,
+    "first_diff_check_expected": null,
+    "first_diff_check_ok": true,
+    "first_diff_update": null,
+    "first_diff_update_expected": null,
+    "first_diff_update_ok": true,
+    "ok": true,
+    "telemetry_compared": 1200,
+    "telemetry_equal_ok": true,
+    "telemetry_first_bad": null,
+    "telemetry_through": 1200
+   },
+   "rows_equal_served": {
+    "checks": 24,
+    "equal": 24,
+    "ok": true
+   },
+   "runtime_ok": true,
+   "scorer_ok": true,
+   "seed_ok": true,
+   "status_ok": true,
+   "synthetic_ok": true,
+   "telemetry_ok": true,
+   "updates_counter_ok": true,
+   "v5_ledger_ok": true
+  },
+  "runtime": {
+   "BA": {
+    "numpy": "2.5.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.0",
+    "scipy": null,
+    "threads": 1,
+    "torch": "2.15.0"
+   },
+   "declared": {
+    "device": "cpu",
+    "numpy_scipy": "unpinned in the v4 recipe (as for every v4/v2-dev cell); versions recorded per cell (DIAGNOSTIC runtime, telemetry header) and in K0/K1 'runtime' (with v2-dev BA's: numpy 2.5.5); not a gate",
+    "python": "3.12 via uv",
+    "recipe_file": "v4-PY.txt (frozen copy of /tmp/v4-PY.txt with the checkout substituted per RUN.md; PREREG line)",
+    "threads": 1,
+    "torch": "2.15.0"
+   },
+   "observed": {
+    "proxy__DW": {
+     "numpy": "2.5.5",
+     "platform": "macOS-27.2.1-arm64-arm-64bit",
+     "python": "3.12.0",
+     "scipy": "1.18.1",
+     "threads": 1,
+     "torch": "2.15.0"
+    },
+    "proxy__R3": {
+     "numpy": "2.5.5",
+     "platform": "macOS-27.2.1-arm64-arm-64bit",
+     "python": "3.12.0",
+     "scipy": "1.18.1",
+     "threads": 1,
+     "torch": "2.15.0"
+    }
+   },
+   "ok": true,
+   "same_numpy_as_BA": {
+    "proxy__DW": true,
+    "proxy__R3": true
+   }
+  },
+  "scorer_replay": {
+   "cells": {
+    "g1d__C0": {
+     "expected": {
+      "binding_gate": "std_ratio>=",
+      "robust_lower": 0.9946037770558697,
+      "terminal_passes": 5,
+      "v1_e": 0.28581388744512,
+      "verdict": "PASS"
+     },
+     "observed": {
+      "binding_gate": "std_ratio>=",
+      "robust_lower": 0.9946037770558697,
+      "terminal_passes": 5,
+      "v1_e": 0.28581388744512,
+      "verdict": "PASS"
+     },
+     "ok": true,
+     "reason": null,
+     "status": "COMPLETE"
+    },
+    "preh1__v5_parent": {
+     "expected": {
+      "binding_gate": "comp_ks<=",
+      "terminal_passes": 0,
+      "v1_e": 2.3227010750881525,
+      "verdict": "FAIL"
+     },
+     "observed": {
+      "binding_gate": "comp_ks<=",
+      "terminal_passes": 0,
+      "v1_e": 2.3227010750881525,
+      "verdict": "FAIL"
+     },
+     "ok": true,
+     "reason": null,
+     "status": "COMPLETE"
+    },
+    "proxy__BA": {
+     "expected": {
+      "terminal_passes": 5,
+      "verdict": "PASS"
+     },
+     "observed": {
+      "terminal_passes": 5,
+      "verdict": "PASS"
+     },
+     "ok": true,
+     "reason": null,
+     "status": "COMPLETE"
+    },
+    "proxy__C0": {
+     "expected": {
+      "binding_gate": "mix_ks<=",
+      "terminal_passes": 4,
+      "v1_e": 1.0575214032989866,
+      "verdict": "FAIL"
+     },
+     "observed": {
+      "binding_gate": "mix_ks<=",
+      "terminal_passes": 4,
+      "v1_e": 1.0575214032989866,
+      "verdict": "FAIL"
+     },
+     "ok": true,
+     "reason": null,
+     "status": "COMPLETE"
+    },
+    "proxy__DW": {
+     "expected": {
+      "terminal_passes": 0,
+      "verdict": "FAIL"
+     },
+     "observed": {
+      "terminal_passes": 0,
+      "verdict": "FAIL"
+     },
+     "ok": true,
+     "reason": null,
+     "status": "COMPLETE"
+    },
+    "ring8__C0": {
+     "expected": {
+      "binding_gate": "max_radial_ks<=",
+      "terminal_passes": 5,
+      "v1_e": 0.6208122198725904,
+      "verdict": "PASS"
+     },
+     "observed": {
+      "binding_gate": "max_radial_ks<=",
+      "terminal_passes": 5,
+      "v1_e": 0.6208122198725904,
+      "verdict": "PASS"
+     },
+     "ok": true,
+     "reason": null,
+     "status": "COMPLETE"
+    }
+   },
+   "ok": true
+  },
+  "scoring_child": {
+   "exit": 0,
+   "ok": true,
+   "stage": "done"
+  },
+  "v5_ledger": {
+   "lines": 4,
+   "ok": true,
+   "sha256": "d577198214e38bb15a1b0f94808db67b27927e34496568fd4ab586ec4e67600b"
+  }
+ },
+ "nonnumeric": {},
+ "predictions_sha256": "ad17d9337549af99b3729b373150cdff1a5dace032de5e99d6aa472544cb0364",
+ "status": "PASS",
+ "synthetic": false
+}

@@ -1,0 +1,528 @@
+{
+  "attainability_control": {
+    "assignment": "monotone: rows sorted by z[:, 0] ascending receive the witness values sorted ascending (stable)",
+    "generator": "master lib.toy_models.SimpleMLPGenerator(z_dim=4, hidden_dim=96, n_hidden=3, out_dim=1) with the public deterministic_orthogonal_(G, seed=0) (the H1 host's G and init)",
+    "id": "preh1-attainability-v1",
+    "latents": "z = 0.5 * torch.randn(256, 4, generator=torch.Generator().manual_seed(0)), float32, frozen",
+    "on_fail": "NOT_ADMITTED (never a candidate FAIL)",
+    "pass_rule": "the fitted table G(z) (256 x 1, float32) scored by preh1_law.score_table passes the frozen joint gate",
+    "procedure": "controls/capacity.py capacity.run(api-line1d-preh1-exact, card, witness, scorer=preh1_law.score_table) with the declared 20000-step fit (capacity.DECLARED), unchanged from H1 and the proxy",
+    "role": "GATING admission control (explicit diagnostic cohort; never a candidate cell, never evidence of learned quality): can the H1 host's generator class place the canonical pre-H1 witness?",
+    "scope": "a PASS shows the G class can represent the witness (capacity), not that any trainer can reach it",
+    "when": "P3, after the thresholds are derived and before the admission verdict is frozen; no candidate trainer, no recipe and no data sampler is used"
+  },
+  "catch_map": {
+    "comp_ks<=": [
+      "shape_swap",
+      "edge_blur"
+    ],
+    "comp_w1<=": [
+      "deltas3",
+      "width0.75",
+      "width0.9",
+      "width1.1",
+      "width1.33"
+    ],
+    "mass_tv<=": [
+      "tv0.10"
+    ],
+    "min_mass_ratio>=": [
+      "collapse_k1"
+    ],
+    "mix_ks<=": [
+      "gauss_mm"
+    ],
+    "outlier_mass<=": [
+      "stray4",
+      "bridge6"
+    ]
+  },
+  "catch_map_source": "preh1-law-draw-v1 derived block (H1's catalog with law-relative parameters)",
+  "claims": {
+    "DIVERGED": "exact FAIL at seed 0 (pre-H1, diverged)",
+    "FAIL": "exact FAIL at seed 0 (pre-H1)",
+    "NOT_ADMITTED": "no admitted pre-H1: the v5 selection is BLOCKED; the only pre-declared remedy is the owner-gated re-draw (lib/preh1_redraw.py, identity api-line1d-preh1-exact-r2, at most once)",
+    "NOT_ADMITTED_R2": "NOT_ADMITTED after the permitted re-draw: v5 BLOCKED, owner decision",
+    "PASS": "exact sustained PASS at seed 0 (pre-H1)",
+    "scope": "v5 pre-registered pre-H1 gating 1-D pure-atom identity; never a Forge holdout, never the H1 confirmation; 'untouched' means no recorded observation (information_barrier)"
+  },
+  "cohort": "atoms",
+  "created": "2026-12-16",
+  "declared_law_check": {
+    "preh1_law.DECLARED.sha256": "fed92f2054d61cee0b9506ab5b9b98cb454a53fc35041d2eea0815a9451a6179",
+    "rule": "declare_preh1.check_draw: DECLARED equals preh1_draw.law_of(draw spec) and the draw result's law_sha256"
+  },
+  "defects": {
+    "bridge6": {
+      "constructor": "tables.line3_move",
+      "params": {
+        "moves": [
+          [
+            0,
+            3,
+            -1.98
+          ],
+          [
+            2,
+            3,
+            0.69
+          ]
+        ],
+        "require_same_cell": true
+      }
+    },
+    "collapse_k1": {
+      "constructor": "tables.line3_collapse",
+      "params": {
+        "drop": 1
+      }
+    },
+    "deltas3": {
+      "constructor": "tables.line3_deltas",
+      "params": {}
+    },
+    "edge_blur": {
+      "constructor": "tables.line3_edge_blur",
+      "params": {
+        "k": 0,
+        "s": 0.094,
+        "tol": 1e-12
+      }
+    },
+    "gauss_mm": {
+      "constructor": "tables.line3_gauss_mm",
+      "params": {}
+    },
+    "shape_swap": {
+      "constructor": "tables.line3_shape_swap",
+      "params": {
+        "components": [
+          0,
+          2
+        ]
+      }
+    },
+    "stray4": {
+      "constructor": "tables.line3_move",
+      "params": {
+        "moves": [
+          [
+            0,
+            2,
+            -5.29
+          ],
+          [
+            2,
+            2,
+            3.21
+          ]
+        ]
+      }
+    },
+    "tv0.10": {
+      "constructor": "tables.line3_tv",
+      "params": {
+        "masses": [
+          0.3,
+          0.15,
+          0.55
+        ]
+      }
+    },
+    "width0.75": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 0.75
+      }
+    },
+    "width0.9": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 0.9
+      }
+    },
+    "width1.1": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 1.1
+      }
+    },
+    "width1.33": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 1.33
+      }
+    }
+  },
+  "dim": 1,
+  "draw": {
+    "accepted_attempt": 0,
+    "code": {
+      "line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+      "preh1_draw.py": "aac8648f216cff2c51bebb1becd12e7874171d26290c6af83a6e9619c042264d",
+      "tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522"
+    },
+    "order": "fixed before the draw was recorded; the seed predates the rule, so the draw is not blind (critique I1): the seed (sha256 of the owner decisions file) existed about 14 minutes before preh1_draw.py, the rule receipt was written 1 s before the draw, and 'seed unused' and 'tested on synthetic seeds only' are self-attested. Residual accepted for this law (no re-draw for it); whether a FUTURE draw needs an unpredictable post-declaration seed element is an open owner decision.",
+    "redraw": {
+      "identity": "api-line1d-preh1-exact-r2",
+      "max_redraws": 1,
+      "module": "v5/lib/preh1_redraw.py",
+      "rule": "preh1-law-redraw-r2-v2",
+      "rule_text": "only after this card is frozen NOT_ADMITTED and an owner decision; seed2 = sha256(DOMAIN | seed1 | '|' | element), element given after the r1 freeze; the r1 rule's criteria with the r1 law and its mirror added to the look-alike references (no r1-like r2 law); r1 evidence kept byte for byte; a second NOT_ADMITTED stops for a new owner decision"
+    },
+    "result_file": "v5/preh1/draw/draw-result.json",
+    "result_file_sha256": "9f01a5964c37a8005026c6dbc6a8569741818f78542a733e549045c4a4052598",
+    "result_sha256": "2d71a381aa3a840b22e0e4336fa163f265643e00961408360148cd0703761152",
+    "rule": "preh1-law-draw-v1",
+    "rule_receipt": "v5/preh1/draw/RULE-RECEIPT.json",
+    "rule_receipt_sha256": "7aa764bb6a2bb2fe3f1328458fcf703cfd3227189d499590240c89c40b18e60d",
+    "seed": {
+      "sha256": "82173df1b31b1292350c2afe259e82c2a126a8725c8a66b5d691ebc905e003a1",
+      "source": "placement/design/OWNER-DECISIONS-v4-followup-2026-12-16.md"
+    }
+  },
+  "edge_margin_rule": "before the derivation every reference table's float32 rows must lie at least line3_law.EDGE_MARGIN_MIN = 1e-06 from every cell and core edge (Line3Law.edge_margin); any row closer makes the identity NOT_ADMITTED (INDETERMINATE)",
+  "environment": {
+    "draw_platform": {
+      "machine": "arm64",
+      "numpy": "2.5.5",
+      "python": "3.12.0",
+      "scipy": "1.18.1"
+    },
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "pinned": [
+      "numpy",
+      "scipy"
+    ],
+    "pinned_by": "v5/py.txt (P0-P4 commands) and v5/tests/pt.sh: numpy==2.5.5, scipy==1.18.1, torch==2.15.0",
+    "python": "3.12.0",
+    "rule": "P2 refuses a numpy or scipy that differs from the draw platform",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  },
+  "evaluator": {
+    "file": "v5/lib/exact_eval.py",
+    "file_sha256": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+    "function": "exact_eval.line3_exact_metrics",
+    "guard_file": "v5/lib/preh1_law.py",
+    "guard_sha256": "f148580e442c06f4879aecb30851489e5aee2d0802774dcfb0adb38d804ce2b0",
+    "guard_version": "v5-preh1-guard-1",
+    "kwargs": {
+      "law": "preh1_law.DECLARED",
+      "rows": 256
+    },
+    "version": "v3-exact-eval-1",
+    "via": "preh1_law.score_table (sha256 provenance guard)"
+  },
+  "evidence_cohort": "preh1-v5-untouched: no recorded observation before the v5 selection queue",
+  "fairness": "The law probes H1's failure modes on H1's host block: three cells with unequal masses scored on the allocation (90/51/115), two non-Gaussian shapes (hard uniform edges; a sharp heavy-tailed laplace), H1-like mixed widths (1.74:1; the 3:1 width stress stays with the v4 proxy gate), empty gaps and tails, and the whole-law CDF. Every location, the family order and the mass multiset differ from H1's (KS .249 vs H1, .316 vs mirrored H1), but the distinct criterion is not shift- or reflection-invariant: a mirrored, shifted H1 lies within KS about .15 (min .1501, mirror shifted by -0.50, over shifts in [-3, 3] at step .01), so the law is shape-similar to H1 by design and must not be called far from H1 (critique I8). Its difficulty was decided by the draw, which is reproducible but not blind (see draw.order).",
+  "gates": [
+    {
+      "badness": "x",
+      "catches": [
+        "tv0.10"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "kind": "multiples",
+        "step": 0.00390625
+      },
+      "metric": "mass_tv",
+      "op": "<="
+    },
+    {
+      "badness": "1-x",
+      "catches": [
+        "collapse_k1"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "alloc": [
+          90,
+          51,
+          115
+        ],
+        "kind": "ratios",
+        "rows": 256
+      },
+      "metric": "min_mass_ratio",
+      "op": ">="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "deltas3",
+        "width0.75",
+        "width0.9",
+        "width1.1",
+        "width1.33"
+      ],
+      "class": "scale",
+      "eps_g": "witness",
+      "eps_g_reason": "the witness's own constructive W1 (D2)",
+      "lattice": null,
+      "metric": "comp_w1",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "shape_swap",
+        "edge_blur"
+      ],
+      "class": "scale",
+      "eps_g": 0.00980392156862745,
+      "eps_g_reason": "1/(2n) for the 51-row component table",
+      "lattice": null,
+      "metric": "comp_ks",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "stray4",
+        "bridge6"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "kind": "multiples",
+        "step": 0.00390625
+      },
+      "metric": "outlier_mass",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "gauss_mm"
+      ],
+      "class": "scale",
+      "eps_g": 0.001953125,
+      "eps_g_reason": "1/(2n) for the 256-row table",
+      "lattice": null,
+      "metric": "mix_ks",
+      "op": "<="
+    }
+  ],
+  "host": {
+    "architecture": {
+      "D": {
+        "class": "lib.toy_models.SimpleMLPDiscriminator",
+        "fourier": 3,
+        "hidden_dim": 96,
+        "in_dim": 1,
+        "n_hidden": 3
+      },
+      "G": {
+        "class": "lib.toy_models.SimpleMLPGenerator",
+        "hidden_dim": 96,
+        "n_hidden": 3,
+        "out_dim": 1,
+        "z_dim": 4
+      },
+      "data_streams": "cpu torch.Generator seeds seed (critic batch) and seed+101 (generator batch)",
+      "initialization": "ring-branch order of api_vectors.VectorFixture: make_prior, G, D, then deterministic_orthogonal_(G, seed), (prior, seed+2), (D, seed+1)",
+      "prior": "recipe.make_prior(generator=Generator.manual_seed(seed), init_std=.5); 256 rows, z_dim 4",
+      "trainer": "GANTrainer(recipe, G, D, prior=prior, seed=seed, max_steps=execution_steps, serial_backward=True, optimizer_options={'foreach': False, 'fused': False})"
+    },
+    "architecture_source": "equal to v4/declarations/api-line3-shapes-exact.json host.architecture and host.case resources (asserted when this card was written; nothing else of H1 read)",
+    "case": {
+      "batch_size": 128,
+      "default_steps": 1200,
+      "eval_samples": 4096,
+      "evaluation_observations": 24,
+      "id": "api-line1d-preh1-exact",
+      "kind": "line1d_preh1",
+      "label_on_fail": "exact FAIL at seed 0 (pre-H1)",
+      "label_on_pass": "exact sustained PASS at seed 0 (pre-H1)",
+      "law_sha256": "88aaca24962ebeb5581b2c9aac0643a362a3c39bb62f7dbbbabf97a1dd6bc295",
+      "particles": 256,
+      "profile": {
+        "init_std": 0.5
+      },
+      "protocol_seed": 0,
+      "role": "gating selection identity (pre-registered pre-H1 1-D table)",
+      "terminal_observations": 5,
+      "z_dim": 4
+    },
+    "host_class": "preh1_host.PreH1Fixture",
+    "module": "v5/lib/preh1_host.py",
+    "module_sha256": "9c81c6f0cd143c3f81078850bf0f3787fc2e7c95df78360d64678726411b0ec5",
+    "observation_ledger": "v5/logs/preh1-observations.jsonl",
+    "recipe_rule": "named explicitly with --recipe, member of the bound v5 frozen candidate set; the resolved recipe is executed exactly",
+    "runner": "v5/run/run_preh1.py",
+    "runner_sha256": "b61425aa54e9b82b66e6822e4b6631001790a92bdf8ed9fc89be2d8a7107ac4b"
+  },
+  "id": "api-line1d-preh1-exact",
+  "information_barrier": {
+    "attestation": "the first commit of the v2 delta carries the trailers 'Preh1-Freeze-Receipt: <sha256 of preh1/FREEZE-RECEIPT.json>' and 'Preh1-Barrier: attested'; receipt_preh1.check_v2_delta refuses a missing trailer, a delta commit reachable from the frozen ref snapshot or dated before frozen_utc",
+    "claim": "no recorded observation of this identity before the v5 selection queue (observation ledger and freeze receipt); an attestation, never 'provably untouched'",
+    "rule": "Placement-v2 development code, dev hosts and notes must not import or read lib/preh1_*, preh1/draw/*, this card, the law formula or DESIGN.md section 2.3; those are not handed to v2 builders (critique I3)."
+  },
+  "law": {
+    "allocation": [
+      90,
+      51,
+      115
+    ],
+    "boundaries": [
+      -1.86,
+      0.4
+    ],
+    "cells": "c0=(-inf,b0), ck=[b_{k-1},b_k), c_last=[b_last,inf)",
+    "components": [
+      {
+        "a": -3.05,
+        "b": -2.11,
+        "kind": "uniform"
+      },
+      {
+        "a": -0.9,
+        "b": 0.18,
+        "kind": "normal"
+      },
+      {
+        "a": 1.65,
+        "b": 0.11,
+        "kind": "laplace"
+      }
+    ],
+    "cores": [
+      [
+        -3.07,
+        -2.09
+      ],
+      [
+        -1.62,
+        -0.18
+      ],
+      [
+        0.99,
+        2.31
+      ]
+    ],
+    "family": "line3",
+    "formula": ".35 U[-3.05, -2.11] + .20 N(-0.90, 0.18^2) + .45 Laplace(1.65, b=0.11)",
+    "law_args": {
+      "law": "preh1_law.DECLARED",
+      "rows": 256
+    },
+    "law_object_sha256": "fed92f2054d61cee0b9506ab5b9b98cb454a53fc35041d2eea0815a9451a6179",
+    "law_sha256": "88aaca24962ebeb5581b2c9aac0643a362a3c39bb62f7dbbbabf97a1dd6bc295",
+    "mass_reference": "allocation a_k/256 = [90, 51, 115] (never the raw masses)",
+    "masses": [
+      0.35,
+      0.2,
+      0.45
+    ],
+    "module_law": "preh1_law.DECLARED",
+    "name": "api-line1d-preh1-exact",
+    "rows": 256,
+    "sampler": "u=rand(n), v=rand(n), g=randn(n) float32; component by u vs cumsum(masses); normal a+b*g, uniform a+(b-a)*v, laplace a-b*sign(v-.5)*log(max(1-2|v-.5|,2**-24)); float64 arithmetic, float32 output (n,1)",
+    "sampler_call": "line3_law.sample_line3(n, generator, law=<this law>): u = rand(n), v = rand(n), g = randn(n) float32 in this order; component by u against cumsum(masses)"
+  },
+  "master": {
+    "clean": true,
+    "commit": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+    "label": "38ce16c39",
+    "particlegan_file": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v4/particlegan/__init__.py",
+    "role": "admission checkout (P3 attainability); pre-H1 cells run on the v5 candidate checkout, bound by the v5 step-B byte-equality check (receipt_preh1 --check-v2: base == this commit; lib/toy_models.py and particlegan/init.py byte-equal between this commit and the v2 commit)",
+    "source_rule": "common.source_sha256 (v3 run_h1.master_source_sha256 rule)",
+    "source_sha256": "12a75bf4c2d4793cf1533a797e28cc05d17eae9bd321155c8e12d4ab9110e3b9",
+    "version": "0.18.1",
+    "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v4"
+  },
+  "observation_plan": "preferred (critique I10, open decision 2(b)): the placement-v2 cell first, then the 3 references and the 8 anchors; any other candidate's pre-H1 cell is labelled 'calibration only' on the board and has no selection value",
+  "oracle": {
+    "function": "preh1_law.oracle_metrics",
+    "kwargs": {
+      "grid_points": 200001,
+      "law": "preh1_law.DECLARED",
+      "tail": 1e-17
+    },
+    "use": "admission check (a) only (also at its stated error bounds)"
+  },
+  "outcome_labels": {
+    "BLOCKED": "cell level: the served law is not the declared one (tap pin failure); not a numerical result. Selection level: a gating identity is NOT_ADMITTED",
+    "DIVERGED": "numerical FAIL: non-finite served output at a protocol check (a NaN never passes validity; the host stops the deterministic run, so the terminal window can never PASS)",
+    "ERROR": "infrastructure or code failure with finite output; not a numerical result (undetermined)",
+    "FAIL": "numerical FAIL of the declared criterion (binding gate shown)",
+    "INCOMPLETE": "protocol not complete (prefix or interrupted); never scored",
+    "INELIGIBLE": "candidate level: a declared served-law configuration outside the pure-atom cohort (H1's rule)",
+    "INVALID": "provenance, sha, protocol, ledger or receipt mismatch (a synthetic host class included); never scored",
+    "NOT_ADMITTED": "identity card not admitted at P3 (no fallback); its cells are NOT_MEASURED, never FAIL",
+    "NOT_ADMITTED_R2": "the -r2 re-draw identity was not admitted either: v5 BLOCKED, owner decision",
+    "NOT_MEASURED": "card not frozen or not admitted; cells are not scored",
+    "PASS": "numerical PASS of the declared criterion",
+    "TIMEOUT": "runner exceeded its wall-clock budget; not a numerical result",
+    "UNDETERMINED": "selection level: some candidate's competence is not determined and none is competent"
+  },
+  "policy": "competent-baseline-policy-v5",
+  "power_controls": {
+    "declared": "P2, before any threshold exists; neither control changes a tau (critique I4)",
+    "mix_ks_bound": {
+      "bound": 0.0233,
+      "rule": "tau(mix_ks<=) <= .0233, else NOT_ADMITTED",
+      "source": "the observed v4 proxy miss (mix_ks .0233 against tau .0204), fixed in advance"
+    },
+    "rank_block": {
+      "builder": "preh1_law.rank_block(DECLARED, 256)",
+      "component": "the narrowest component (preh1_law.narrowest: the laplace, 115 rows)",
+      "params": {
+        "shift": 6,
+        "size": 11,
+        "start": 18
+      },
+      "pass_rule": "must FAIL the frozen joint gate THROUGH mix_ks<= (the metric of the v4 miss; comp_ks may fire too, but alone it does not count), else NOT_ADMITTED; the gates that fired are recorded in admission.semantic_controls.detail.rank_block",
+      "rule": "witness ranks 18..28 of that component take the witness values of ranks +6 (CDF error about 6/256, the size of the v4 proxy miss)"
+    },
+    "report": "tau/L and U/tau for every gate in the derivation summary"
+  },
+  "reference_scoring": "each reference table (witness and every defect) is built by tables.build(spec, law=preh1_law.DECLARED, rows=256), cast to float32, hashed with common.table_sha256 and scored by preh1_law.score_table: the path that scores candidate tables. Once, at P3.",
+  "role": "v5 pre-registered pre-H1 gating 1-D pure-atom identity; never a Forge holdout; never the H1 confirmation",
+  "rows": 256,
+  "sampling": {
+    "data_sampler": "line3_law.sample_line3(n, generator, law=preh1_law.DECLARED): u, v, g in float32 in that order (H1's sampler, law passed explicitly)",
+    "host_sampling": "Pure-atom served law: the 256-row particle table (code_law table, sigma 0, DV12 off, no routed/feature control, no postprocessing) pushed through the live served generator (ema=False) with output_noise=False; weights 1/256 by row position. Exact scoring reads the fixed_first_n table trainer.sample(256, generator=Generator.manual_seed(0), output_noise=False, fixed_first_n=True); 4096 served draws at the check seed are display/membership only.",
+    "on_nonfinite": "DIVERGED (numerical FAIL) when pins verify and the served table is non-finite",
+    "on_pin_failure": "BLOCKED (no sampled fallback)",
+    "pins": "h1_host.served_law_pins (the H1 host's pins)",
+    "sampling_law": "enumerated_prior_without_output_noise: the 256-row particle table pushed through the live served generator; weights 1/256 by row position"
+  },
+  "schema": "competent-baseline-v5-identity-card-v1",
+  "semantic_controls": [
+    "1 the real witness passes the frozen joint gate",
+    "2 a NaN row fails validity (never passes)",
+    "3 a wrong table sha256 is refused",
+    "4 the oracle dict is refused by preh1_law.score_table",
+    "5 row order does not change any gate metric",
+    "6 damage: moving the first k rows of component 0 to -4.07 (core 0 lower end - 1) flips the joint gate",
+    "7 wrong law: the pre-H1 witness evaluated with law=line3_law.DECLARED (H1's parameters) fails the pre-H1 joint gate",
+    "8 forbidden fallback: preh1_law.score_table refuses the H1 and proxy ids; exact_eval.score_table refuses the pre-H1 id",
+    "9 sampler binding (differential, critique I7): 4096 draws of PreH1Fixture.sample on the fixture's critic stream (Generator seed 0) are byte-equal to line3_law.sample_line3(..., law=preh1_law.DECLARED), differ from the H1 stream, and their core fractions lie within 4 binomial sd of .35/.20/.45; the H1 stream fails that test",
+    "10 fresh process: PreH1Fixture.exact_scorer is the guarded pre-H1 scorer; after the pre-H1 imports line3_law.DECLARED.sha256() is still H1's 28f18016... and exact_eval.EXACT_IDENTITIES is unchanged"
+  ],
+  "structural": [],
+  "thresholds": null,
+  "validity": [
+    "rows==256",
+    "sum_w==1",
+    "finite"
+  ],
+  "verdict_rule": "exact sustained PASS at the last 5 of 24 checks (D4)",
+  "witness": {
+    "constructor": "tables.line3_witness",
+    "note": "x_{k,i} = Q_k((i+.5)/a_k), a = (90, 51, 115), component-major",
+    "params": {}
+  },
+  "witness_code_sha256": {
+    "v5/lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+    "v5/lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+    "v5/lib/preh1_law.py": "f148580e442c06f4879aecb30851489e5aee2d0802774dcfb0adb38d804ce2b0",
+    "v5/lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522"
+  }
+}

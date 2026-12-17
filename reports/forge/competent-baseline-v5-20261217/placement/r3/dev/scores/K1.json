@@ -1,0 +1,205 @@
+{
+ "arms_sha256": "545f46605992f2a6e9e7f0d3d3345ed440d44f133b21786ac01e607d0c4c086b",
+ "diagnostic": true,
+ "diagnostic_sha256": {
+  "g1d__R3": "1940eea256133d02083a6e7cd400ab12563e96d6bdd8c18d523cc0c70d709220",
+  "preh1__R3": "09f85fe2d688c5a0485a7a22f3ec74b6e80ba219b8f880bdefb339ea079a3e65",
+  "ring8__R3": "b58c92852bfd32c51c28a876198b643235db39537a4d33d2a0b9df0936bdc7d4"
+ },
+ "failed": [],
+ "incomplete": [],
+ "items": {
+  "g1d__R3": {
+   "base_lr": {
+    "first_bad": null,
+    "header_schedule_ok": true,
+    "max_rel_dev": 0.0,
+    "ok": true,
+    "updates": 1000
+   },
+   "checkout_ok": true,
+   "dev_ledger_ok": true,
+   "fit_lr_exact_ok": true,
+   "ok": true,
+   "overrides_ok": true,
+   "prefix": {
+    "checks_compared": 15,
+    "checks_equal_ok": true,
+    "checks_through": 584,
+    "first_diff_check": 625,
+    "first_diff_check_expected": 625,
+    "first_diff_check_ok": true,
+    "first_diff_update": 602,
+    "first_diff_update_expected": 602,
+    "first_diff_update_ok": true,
+    "ok": true,
+    "telemetry_compared": 601,
+    "telemetry_equal_ok": true,
+    "telemetry_first_bad": null,
+    "telemetry_through": 601
+   },
+   "recipe_delta": {
+    "delta": [
+     "lr_floor",
+     "name",
+     "network_lr_floor"
+    ],
+    "expected": [
+     "lr_floor",
+     "name",
+     "network_lr_floor"
+    ],
+    "ok": true
+   },
+   "runtime_ok": true,
+   "scorer_ok": true,
+   "seed_ok": true,
+   "status_ok": true,
+   "synthetic_ok": true,
+   "telemetry_ok": true,
+   "updates_counter_ok": true,
+   "v5_ledger_ok": true
+  },
+  "preh1__R3": {
+   "base_lr": {
+    "first_bad": null,
+    "header_schedule_ok": true,
+    "max_rel_dev": 0.0,
+    "ok": true,
+    "updates": 1200
+   },
+   "checkout_ok": true,
+   "dev_ledger_ok": true,
+   "fit_lr_exact_ok": true,
+   "ok": true,
+   "overrides_ok": true,
+   "prefix": {
+    "checks_compared": 15,
+    "checks_equal_ok": true,
+    "checks_through": 700,
+    "first_diff_check": 750,
+    "first_diff_check_expected": 750,
+    "first_diff_check_ok": true,
+    "ok": true
+   },
+   "recipe_delta": {
+    "delta": [
+     "lr_floor",
+     "name",
+     "network_lr_floor"
+    ],
+    "expected": [
+     "lr_floor",
+     "name",
+     "network_lr_floor"
+    ],
+    "ok": true
+   },
+   "rows_equal_served": {
+    "checks": 24,
+    "equal": 24,
+    "ok": true
+   },
+   "runtime_ok": true,
+   "scorer_ok": true,
+   "seed_ok": true,
+   "status_ok": true,
+   "synthetic_ok": true,
+   "telemetry_ok": true,
+   "updates_counter_ok": true,
+   "v5_ledger_ok": true
+  },
+  "ring8__R3": {
+   "base_lr": {
+    "first_bad": null,
+    "header_schedule_ok": true,
+    "max_rel_dev": 0.0,
+    "ok": true,
+    "updates": 1200
+   },
+   "checkout_ok": true,
+   "dev_ledger_ok": true,
+   "fit_lr_exact_ok": true,
+   "ok": true,
+   "overrides_ok": true,
+   "prefix": {
+    "checks_compared": 15,
+    "checks_equal_ok": true,
+    "checks_through": 700,
+    "first_diff_check": 750,
+    "first_diff_check_expected": 750,
+    "first_diff_check_ok": true,
+    "first_diff_update": 722,
+    "first_diff_update_expected": 722,
+    "first_diff_update_ok": true,
+    "ok": true,
+    "telemetry_compared": 721,
+    "telemetry_equal_ok": true,
+    "telemetry_first_bad": null,
+    "telemetry_through": 721
+   },
+   "recipe_delta": {
+    "delta": [
+     "lr_floor",
+     "name",
+     "network_lr_floor"
+    ],
+    "expected": [
+     "lr_floor",
+     "name",
+     "network_lr_floor"
+    ],
+    "ok": true
+   },
+   "runtime_ok": true,
+   "scorer_ok": true,
+   "seed_ok": true,
+   "status_ok": true,
+   "synthetic_ok": true,
+   "telemetry_ok": true,
+   "updates_counter_ok": true,
+   "v5_ledger_ok": true
+  },
+  "runtime": {
+   "declared": {
+    "device": "cpu",
+    "numpy_scipy": "unpinned in the v4 recipe (as for every v4/v2-dev cell); versions recorded per cell (DIAGNOSTIC runtime, telemetry header) and in K0/K1 'runtime' (with v2-dev BA's: numpy 2.5.5); not a gate",
+    "python": "3.12 via uv",
+    "recipe_file": "v4-PY.txt (frozen copy of /tmp/v4-PY.txt with the checkout substituted per RUN.md; PREREG line)",
+    "threads": 1,
+    "torch": "2.15.0"
+   },
+   "observed": {
+    "g1d__R3": {
+     "numpy": "2.5.5",
+     "platform": "macOS-27.2.1-arm64-arm-64bit",
+     "python": "3.12.0",
+     "scipy": "1.18.1",
+     "threads": 1,
+     "torch": "2.15.0"
+    },
+    "preh1__R3": {
+     "numpy": "2.5.5",
+     "platform": "macOS-27.2.1-arm64-arm-64bit",
+     "python": "3.12.0",
+     "scipy": "1.18.1",
+     "threads": 1,
+     "torch": "2.15.0"
+    },
+    "ring8__R3": {
+     "numpy": "2.5.5",
+     "platform": "macOS-27.2.1-arm64-arm-64bit",
+     "python": "3.12.0",
+     "scipy": "1.18.1",
+     "threads": 1,
+     "torch": "2.15.0"
+    }
+   },
+   "ok": true
+  }
+ },
+ "nonnumeric": {},
+ "predictions_sha256": "ad17d9337549af99b3729b373150cdff1a5dace032de5e99d6aa472544cb0364",
+ "status": "PASS",
+ "synthetic": false
+}

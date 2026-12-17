@@ -1,0 +1,41 @@
+{
+  "bound_code": {
+    "v3/admission/run_admission.py": "e608d151bf0bf4c12ced1d9a000ffd9e090181fba9dfe2a226bacf5243bf1078",
+    "v3/controls/capacity.py": "96c85d44af257075bc6178a994c8b1b973dac031b0aff987c35acad7517fec78",
+    "v3/controls/run_controls.py": "dc7601cc812bcd26efad6f9cd49bef02c0280adf42940dbde22dbce2b7ffeff8",
+    "v3/declarations/make_declarations.py": "c13a323c3d6a7184e05c31527a67c01c4cd5dbe8456d4e67627f3af5b11b51f9",
+    "v3/lib/board_v3.py": "692544fab18238ee9afc42644c33b22d02ff4032b656aecd739b63d3d8491f0e",
+    "v3/lib/common.py": "9792dbf487d3136ed4bf106c76712edd9d394f0fd4e63ded5095f17d723f7c6d",
+    "v3/lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+    "v3/lib/gap_v3.py": "057b3fd59deb62dde1cb68dae1a840f02002c6574f7c247b00b3dc2e56076e94",
+    "v3/lib/h1_host.py": "87d8a19691464dfb4fbaf745987f1a1a390269cdc2a40a97a9f184900c130bc7",
+    "v3/lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+    "v3/lib/rank_v3.py": "e24ff8738b6abc02fb23e94c512521148b7a6a8597741e046ebe655705775f3b",
+    "v3/lib/score_cells.py": "3c253ec0ebe25d5c6f254b1d96810700d139f0bc52c23806bf9c1ac158798dea",
+    "v3/lib/served_pins.py": "99b327f4688300d87e00fc34c9cd59a87ab3161a7aa056e539e69134dcc19363",
+    "v3/lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522",
+    "v3/lib/tap.py": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef",
+    "v3/run/run_exact_vector.py": "b432d2e7481e1f56ccb5a0a774eb31748410b0f2e08e87ee8fbeabc0b3e105f0",
+    "v3/run/run_g1d_v3.py": "2fb3c853a078068628d1f3fb43b9415d6a1dfcf96cb96e1679c2bdfb32c590eb",
+    "v3/run/run_h1.py": "1f62b788077a7c7c90459af3c5aafa540e18d70123823fbc10f0fbc365b1f32a",
+    "v3/selection/run_selection.py": "60366de28d1fdec3d9ac29e78f96e874b8f05e9f284a0bb870aace076209fd55"
+  },
+  "created": "2026-12-15",
+  "files": {
+    "policy/policy-calibrated-v3.json": "fb4e92ef67974345687fc3eda3db1bd8583d79c5eb2c6f881c31953225852556",
+    "v3/declarations/step-B/api-gaussian1d-acquisition-v3.json": "003510956d4487b2a3dd8dd1b76af7ac12ad6ee58223676ccb6d0724c555b378",
+    "v3/declarations/step-B/api-line3-shapes-exact.json": "1a538db6fa15c042afc6dae9174beaae44f7cfc5ed8bdf962c33cbba89d6ac9d",
+    "v3/declarations/step-B/api-ring8-acquire-exact.json": "1bb79a0a597ec9910dba046c92f334fe17ec2823c288a80371f4db60e5b87a6f",
+    "v3/declarations/step-B/api-ring8-hold-exact.json": "ca8efcf448d9affd4ab6a239b191e62641b9c8da671807a34e2fc5765b1ca9b7",
+    "v3/declarations/step-B/candidates.json": "09a2b8693441c09277d02f069b709eb15f1f67aa12e2de50002162f6c2afa17a",
+    "v3/declarations/step-B/mix5-retirement.json": "60cab432cfbbf518e27583db617f8f5a64f48ada0bcfea90ab11baed349cbcf2"
+  },
+  "owner_documents": {
+    "design/OWNER-DECISIONS-v3-2026-12-15.md": "abba9eb651e8fe1b7d95dc831d0e075f6da904df907d62e5e004fac442739386",
+    "design/OWNER-RULINGS-2026-12-15.md": "eef4af43a48cfc6f2e4a2fd3019f8c63e16c8ac7fdab76df3cac77dee45c84a8",
+    "v3/BUILD-NOTES.md": "1795b0ef1aff2fcf19609ff7ceb241b179a56771c7e1d56287bf059bad2cc9f9",
+    "v3/SPEC-A.md": "80375660cc9f287d17e7bcc5b9a13b25b92f723fff54119ecac219f84346b1f5"
+  },
+  "policy": "competent-baseline-policy-v3",
+  "schema": "competent-baseline-v3-manifest-v1"
+}

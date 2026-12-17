@@ -1,0 +1,259 @@
+{
+ "admission": {
+  "admitted": true,
+  "checks": {
+   "a": [
+    {
+     "error_bound": 3.393539653546224e-55,
+     "gate": "hq>=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 3.393539653546224e-55,
+     "gate": "mass_tv<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 3.393539653546224e-55,
+     "gate": "min_cov_eigen>=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 3.393539653546224e-55,
+     "gate": "max_cov_eigen<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    },
+    {
+     "error_bound": 3.393539653546224e-55,
+     "gate": "max_radial_ks<=",
+     "passed": true,
+     "passes_at_error_bound": true
+    }
+   ],
+   "b": {
+    "failed": [],
+    "passed": true,
+    "structural_ok": true,
+    "valid": true
+   },
+   "c": [
+    {
+     "defect": "d_gauss_mm",
+     "fails": true,
+     "gate": "hq>="
+    },
+    {
+     "defect": "d_tv0.1",
+     "fails": true,
+     "gate": "mass_tv<="
+    },
+    {
+     "defect": "d_deltas8",
+     "fails": true,
+     "gate": "min_cov_eigen>="
+    },
+    {
+     "defect": "d_width0.75",
+     "fails": true,
+     "gate": "min_cov_eigen>="
+    },
+    {
+     "defect": "d_width1.33",
+     "fails": true,
+     "gate": "max_cov_eigen<="
+    },
+    {
+     "defect": "d_stray1_5sig",
+     "fails": true,
+     "gate": "max_cov_eigen<="
+    },
+    {
+     "defect": "d_stray4_10sig",
+     "fails": true,
+     "gate": "max_cov_eigen<="
+    },
+    {
+     "defect": "d_stray1_arc",
+     "fails": true,
+     "gate": "max_cov_eigen<="
+    },
+    {
+     "defect": "d_width0.9",
+     "fails": true,
+     "gate": "max_radial_ks<="
+    },
+    {
+     "defect": "d_width1.1",
+     "fails": true,
+     "gate": "max_radial_ks<="
+    }
+   ],
+   "d": [
+    {
+     "defect": "d_collapse7",
+     "fails": true,
+     "gate": "modes==8"
+    }
+   ]
+  },
+  "failures": []
+ },
+ "admitted": true,
+ "branch": "exact",
+ "gates": [
+  {
+   "L": 0.0,
+   "L_witness": 0.0,
+   "U": 0.984375,
+   "U_by_defect": {
+    "d_gauss_mm": 0.984375
+   },
+   "badness": "1-x",
+   "binding_defect": "d_gauss_mm",
+   "bracket": [
+    0.48828125,
+    0.4921875
+   ],
+   "cls": "mass",
+   "digits": 6,
+   "eps_g": null,
+   "floor_applied": null,
+   "formula": "mass: m=(L+U)/2; lattice multiples; tau = midpoint of the adjacent achievable pair around m (m achievable: tie to the stricter side, m fails)",
+   "key": "hq>=",
+   "lattice": {
+    "kind": "multiples",
+    "step": 0.00390625
+   },
+   "m": 0.4921875,
+   "m_achievable": true,
+   "metric": "hq",
+   "op": ">=",
+   "op_badness": "<=",
+   "raw_threshold": 0.509766,
+   "status": "ok",
+   "tau": 0.490234,
+   "tau_unrounded": 0.490234375,
+   "zero": 0.0
+  },
+  {
+   "L": 0.0,
+   "L_witness": 0.0,
+   "U": 0.09375,
+   "U_by_defect": {
+    "d_tv0.1": 0.09375
+   },
+   "badness": "x",
+   "binding_defect": "d_tv0.1",
+   "bracket": [
+    0.04296875,
+    0.046875
+   ],
+   "cls": "mass",
+   "digits": 6,
+   "eps_g": null,
+   "floor_applied": null,
+   "formula": "mass: m=(L+U)/2; lattice multiples; tau = midpoint of the adjacent achievable pair around m (m achievable: tie to the stricter side, m fails)",
+   "key": "mass_tv<=",
+   "lattice": {
+    "kind": "multiples",
+    "step": 0.00390625
+   },
+   "m": 0.046875,
+   "m_achievable": true,
+   "metric": "mass_tv",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.0449219,
+   "status": "ok",
+   "tau": 0.0449219,
+   "tau_unrounded": 0.044921875,
+   "zero": 0.0
+  },
+  {
+   "L": 0.882744024492716,
+   "L_witness": 0.882744024492716,
+   "U": 0.4965433952497502,
+   "U_by_defect": {
+    "d_deltas8": 0.0,
+    "d_width0.75": 0.4965433952497502
+   },
+   "badness": "x",
+   "binding_defect": "d_width0.75",
+   "cls": "scale",
+   "digits": 6,
+   "eps_g": null,
+   "floor_applied": null,
+   "formula": "scale: tau = sqrt(L*U)",
+   "key": "min_cov_eigen>=",
+   "lattice": null,
+   "metric": "min_cov_eigen",
+   "op": ">=",
+   "op_badness": ">=",
+   "raw_threshold": 0.662058,
+   "status": "ok",
+   "tau": 0.662058,
+   "tau_unrounded": 0.6620579393512639,
+   "zero": 0.882744024492716
+  },
+  {
+   "L": 1.0929916127616226,
+   "L_witness": 1.0929916127616226,
+   "U": 1.7604913216228473,
+   "U_by_defect": {
+    "d_stray1_5sig": 1.7604913216228473,
+    "d_stray1_arc": 9.534296391304451,
+    "d_stray4_10sig": 4.144410899164054,
+    "d_width1.33": 1.933392603606917
+   },
+   "badness": "x",
+   "binding_defect": "d_stray1_5sig",
+   "cls": "scale",
+   "digits": 6,
+   "eps_g": null,
+   "floor_applied": null,
+   "formula": "scale: tau = sqrt(L*U)",
+   "key": "max_cov_eigen<=",
+   "lattice": null,
+   "metric": "max_cov_eigen",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 1.38716,
+   "status": "ok",
+   "tau": 1.38716,
+   "tau_unrounded": 1.387156173209562,
+   "zero": 1.0929916127616226
+  },
+  {
+   "L": 0.01562600419606719,
+   "L_witness": 0.01562600419606719,
+   "U": 0.08560147836843601,
+   "U_by_defect": {
+    "d_width0.9": 0.0930017321419061,
+    "d_width1.1": 0.08560147836843601
+   },
+   "badness": "x",
+   "binding_defect": "d_width1.1",
+   "cls": "scale",
+   "digits": 6,
+   "eps_g": 0.015625,
+   "floor_applied": 0.015625,
+   "formula": "scale: tau = sqrt(L*U); L floored at eps_g=0.015625",
+   "key": "max_radial_ks<=",
+   "lattice": null,
+   "metric": "max_radial_ks",
+   "op": "<=",
+   "op_badness": "<=",
+   "raw_threshold": 0.0365733,
+   "status": "ok",
+   "tau": 0.0365733,
+   "tau_unrounded": 0.03657333810543872,
+   "zero": 0.01562600419606719
+  }
+ ],
+ "identity": "api-ring8-acquire-exact",
+ "rule": "gap_v3_typed_canonical_witness"
+}

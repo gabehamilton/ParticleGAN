@@ -1,0 +1,884 @@
+{
+ "BA_validity": {
+  "first_bad": null,
+  "lr_source": [
+   "step_hook"
+  ],
+  "max_rel_dev": 0.0,
+  "valid": true
+ },
+ "K0": "PASS",
+ "K1": {
+  "R1_triggered_by": [],
+  "cells": {
+   "g1d__CF": {
+    "a_check_hashes": {
+     "first_diff": null,
+     "ok": true,
+     "through": 1000
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1000
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1000
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "db0d8cd532ef845076cd5a343724a823ad703f6a"
+     ],
+     "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+     "ok": true
+    },
+    "ok": true
+   },
+   "g1d__V2G": {
+    "a_check_hashes": {
+     "first_diff": 959,
+     "ok": true,
+     "through": 917
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 923
+    },
+    "c_T_chain": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1000,
+     "waived_from": null
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1000
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true
+   },
+   "g1d__V2P": {
+    "a_check_hashes": {
+     "first_diff": 917,
+     "ok": true,
+     "through": 875
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 879
+    },
+    "c_T_chain": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1000,
+     "waived_from": null
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1000
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true
+   },
+   "proxy__BA": {
+    "a_check_hashes": {
+     "first_diff": 750,
+     "ok": true,
+     "through": 700
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 721
+    },
+    "c_T_chain": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1200,
+     "waived_from": null
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "f_ks_bound": {
+     "checks": 24,
+     "ok": true
+    },
+    "g_served_tap_rows": {
+     "first_mismatch": null,
+     "hashes_equal_tap": true,
+     "ok": true,
+     "rows_equal_served_checks": 24,
+     "tables": 25
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true
+   },
+   "proxy__CF": {
+    "a_check_hashes": {
+     "first_diff": null,
+     "ok": true,
+     "through": 1200
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1200
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "f_ks_bound": {
+     "checks": 24,
+     "ok": true
+    },
+    "g_served_tap_rows": {
+     "first_mismatch": null,
+     "hashes_equal_tap": true,
+     "ok": true,
+     "rows_equal_served_checks": 24,
+     "tables": 25
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "db0d8cd532ef845076cd5a343724a823ad703f6a"
+     ],
+     "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+     "ok": true
+    },
+    "ok": true
+   },
+   "proxy__DW": {
+    "a_check_hashes": {
+     "first_diff": 50,
+     "ok": true,
+     "through": 0
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "f_ks_bound": {
+     "checks": 24,
+     "ok": true
+    },
+    "g_served_tap_rows": {
+     "first_mismatch": null,
+     "hashes_equal_tap": true,
+     "ok": true,
+     "rows_equal_served_checks": 24,
+     "tables": 25
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true
+   },
+   "proxy__V2G": {
+    "a_check_hashes": {
+     "first_diff": 1150,
+     "ok": true,
+     "through": 1100
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1107
+    },
+    "c_T_chain": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1200,
+     "waived_from": null
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "f_ks_bound": {
+     "checks": 24,
+     "ok": true
+    },
+    "g_served_tap_rows": {
+     "first_mismatch": null,
+     "hashes_equal_tap": true,
+     "ok": true,
+     "rows_equal_served_checks": 24,
+     "tables": 25
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true
+   },
+   "proxy__V2P": {
+    "a_check_hashes": {
+     "first_diff": 1100,
+     "ok": true,
+     "through": 1050
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1054
+    },
+    "c_T_chain": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1200,
+     "waived_from": null
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "f_ks_bound": {
+     "checks": 24,
+     "ok": true
+    },
+    "g_served_tap_rows": {
+     "first_mismatch": null,
+     "hashes_equal_tap": true,
+     "ok": true,
+     "rows_equal_served_checks": 24,
+     "tables": 25
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true
+   },
+   "ring8__CF": {
+    "a_check_hashes": {
+     "first_diff": null,
+     "ok": true,
+     "through": 1200
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1200
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "db0d8cd532ef845076cd5a343724a823ad703f6a"
+     ],
+     "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+     "ok": true
+    },
+    "ok": true,
+    "origin_nonzero_first_update": null
+   },
+   "ring8__V2G": {
+    "a_check_hashes": {
+     "first_diff": 1150,
+     "ok": true,
+     "through": 1100
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1107
+    },
+    "c_T_chain": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1200,
+     "waived_from": null
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true,
+    "origin_nonzero_first_update": null
+   },
+   "ring8__V2P": {
+    "a_check_hashes": {
+     "first_diff": 1100,
+     "ok": true,
+     "through": 1050
+    },
+    "b_telemetry_prefix": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1054
+    },
+    "c_T_chain": {
+     "first_bad": null,
+     "ok": true,
+     "through": 1200,
+     "waived_from": null
+    },
+    "d_fit_lr_exact": {
+     "ok": true,
+     "updates": 1200
+    },
+    "e_updates_counter": {
+     "ok": true
+    },
+    "h_checkout_commit": {
+     "allowed": [
+      "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+     ],
+     "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+     "ok": true
+    },
+    "ok": true,
+    "origin_nonzero_first_update": null
+   }
+  },
+  "status": "PASS"
+ },
+ "K2": {
+  "absent": [],
+  "items": {
+   "DW_never_passes_all_five": {
+    "ok": true
+   },
+   "V2P_1200_rigid_shift_fails": {
+    "gate_pass": {
+     "cell_tv": true,
+     "comp_log_sd": true,
+     "comp_w1_rel": false,
+     "mix_ks": false,
+     "outside_mass": true
+    },
+    "ok": true
+   },
+   "V2P_proxy_row_permutation": {
+    "max_metric_diff": 0.0,
+    "ok": true
+   },
+   "V2P_ring8_row_permutation": {
+    "detail": [
+     {
+      "cell": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/placement/v2/dev/cells/ring8__V2P/out",
+      "max_metric_diff": 0.0,
+      "passed": [
+       true,
+       true
+      ],
+      "step": 1000
+     },
+     {
+      "cell": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/placement/v2/dev/cells/ring8__V2P/out",
+      "max_metric_diff": 0.0,
+      "passed": [
+       true,
+       true
+      ],
+      "step": 1050
+     },
+     {
+      "cell": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/placement/v2/dev/cells/ring8__V2P/out",
+      "max_metric_diff": 0.0,
+      "passed": [
+       false,
+       false
+      ],
+      "step": 1100
+     },
+     {
+      "cell": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/placement/v2/dev/cells/ring8__V2P/out",
+      "max_metric_diff": 0.0,
+      "passed": [
+       false,
+       false
+      ],
+      "step": 1150
+     },
+     {
+      "cell": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/placement/v2/dev/cells/ring8__V2P/out",
+      "max_metric_diff": 0.0,
+      "passed": [
+       false,
+       false
+      ],
+      "step": 1200
+     }
+    ],
+    "ok": true
+   },
+   "V2P_transplant_v4_1150_1200_fails": {
+    "ok": true
+   },
+   "v4_controls": "PASS"
+  },
+  "status": "PASS"
+ },
+ "M3": "the G-rate estimate (0.084) suffices on this path",
+ "V2G_passes_all_three": true,
+ "V2P_passes_all_three": false,
+ "arms_sha256": "7cfd5e41b6094c1a540c479d524dc9c514f0b549d32d07722ceca9b4d9c75706",
+ "barrier_modules_in_scorer": [],
+ "cells": {
+  "g1d__C0": {
+   "Smed": null,
+   "robust_lcb": 0.9946037770558697,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "g1d__CF": {
+   "Smed": null,
+   "robust_lcb": 0.9942769356184075,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "g1d__K": {
+   "Smed": null,
+   "robust_lcb": 0.992142153417877,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "g1d__V2G": {
+   "Smed": null,
+   "robust_lcb": 0.9942769356184075,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "g1d__V2P": {
+   "Smed": null,
+   "robust_lcb": 0.9934965816084909,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "proxy__BA": {
+   "Smed": 0.0006297729360081052,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": "PPPPP",
+   "verdict": "PASS"
+  },
+  "proxy__C0": {
+   "Smed": 0.055807303369802275,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": "PPPPF",
+   "verdict": "FAIL"
+  },
+  "proxy__CF": {
+   "Smed": 0.01841088380202746,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": "PPPPP",
+   "verdict": "PASS"
+  },
+  "proxy__DW": {
+   "Smed": NaN,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": "FFFFF",
+   "verdict": "FAIL"
+  },
+  "proxy__K": {
+   "Smed": null,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": "FFFFF",
+   "verdict": "FAIL"
+  },
+  "proxy__V2G": {
+   "Smed": 0.01841088380202746,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": "PPPPP",
+   "verdict": "PASS"
+  },
+  "proxy__V2P": {
+   "Smed": 0.012445793733124107,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": "PPPPP",
+   "verdict": "PASS"
+  },
+  "ring8__C0": {
+   "Smed": null,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "ring8__CF": {
+   "Smed": null,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "ring8__K": {
+   "Smed": null,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": 0,
+   "verdict": "FAIL"
+  },
+  "ring8__V2G": {
+   "Smed": null,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": 5,
+   "verdict": "PASS"
+  },
+  "ring8__V2P": {
+   "Smed": null,
+   "robust_lcb": null,
+   "status": "COMPLETE",
+   "terminal": 2,
+   "verdict": "FAIL"
+  }
+ },
+ "checkout": {
+  "arms_commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+  "cells": {
+   "g1d__C0": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "g1d__CF": {
+    "allowed": [
+     "db0d8cd532ef845076cd5a343724a823ad703f6a"
+    ],
+    "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+    "ok": true
+   },
+   "g1d__K": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "g1d__V2G": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "g1d__V2P": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "proxy__BA": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "proxy__C0": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "proxy__CF": {
+    "allowed": [
+     "db0d8cd532ef845076cd5a343724a823ad703f6a"
+    ],
+    "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+    "ok": true
+   },
+   "proxy__DW": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "proxy__K": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "proxy__V2G": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "proxy__V2P": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "ring8__C0": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "ring8__CF": {
+    "allowed": [
+     "db0d8cd532ef845076cd5a343724a823ad703f6a"
+    ],
+    "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+    "ok": true
+   },
+   "ring8__K": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "ring8__V2G": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   },
+   "ring8__V2P": {
+    "allowed": [
+     "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+    ],
+    "commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "ok": true
+   }
+  },
+  "cf_receipt": {
+   "clean": true,
+   "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+   "delta": {
+    "name": "t4_nash_v3_placement_v2",
+    "placement_lr_hold": 0.1,
+    "placement_radial_centred": true
+   },
+   "delta_ok": true,
+   "files": [
+    "docs/api.md",
+    "particlegan/recipes.py",
+    "tests/fixtures/placement/flag_on_v2.json",
+    "tests/test_placement_v2.py"
+   ],
+   "ok": true,
+   "parent": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+   "phase1_commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+  },
+  "fix_commits": [],
+  "mismatch": [],
+  "phase1_commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+  "status": "PASS"
+ },
+ "diagnostic": true,
+ "failure_kinds": {
+  "BA": {
+   "100": "rigid",
+   "150": "shape",
+   "200": "other",
+   "450": "rigid",
+   "550": "rigid",
+   "700": "rigid",
+   "900": "rigid"
+  },
+  "V2G": {
+   "100": "rigid",
+   "150": "shape",
+   "200": "other",
+   "450": "rigid",
+   "550": "rigid",
+   "700": "rigid"
+  },
+  "V2P": {
+   "100": "rigid",
+   "150": "shape",
+   "200": "other",
+   "450": "rigid",
+   "550": "rigid",
+   "700": "rigid"
+  }
+ },
+ "interpretation_labels": [
+  "consistent, low power",
+  "PASS, mechanism unconfirmed (V2P)",
+  "PASS, mechanism unconfirmed (V2G)"
+ ],
+ "label": "dev",
+ "never_selection_input": true,
+ "predictions": {
+  "M1-V2G": {
+   "outcome": "FALSIFIED"
+  },
+  "M1-V2P": {
+   "outcome": "FALSIFIED"
+  },
+  "M1-dose": {
+   "Smed": {
+    "C0": 0.055807303369802275,
+    "V2G": 0.01841088380202746,
+    "V2P": 0.012445793733124107
+   },
+   "outcome": "CONFIRMED"
+  },
+  "M2-V2G": {
+   "outcome": "CONFIRMED"
+  },
+  "M2-V2P": {
+   "outcome": "CONFIRMED"
+  },
+  "M4-BA": {
+   "label": "ambiguous (ratio, lower absolute base noise, or critic lr)",
+   "outcome": "CONFIRMED"
+  },
+  "P1": {
+   "outcome": "NEITHER"
+  },
+  "P2": {
+   "outcome": "CONFIRMED"
+  },
+  "P3": {
+   "outcome": "FALSIFIED"
+  },
+  "P4": {
+   "outcome": "CONFIRMED"
+  },
+  "P5": {
+   "outcome": "CONFIRMED"
+  },
+  "P6": {
+   "outcome": "CONFIRMED"
+  },
+  "P7": {
+   "outcome": "CONFIRMED"
+  }
+ },
+ "predictions_sha256": "3af28ee8193a7118381e3dc59b1d918e2c506d955174f578494019ee6b4e01ed",
+ "prereg_ok": true,
+ "scoring_child": {
+  "barrier_modules_executed": [
+   "exact_eval"
+  ],
+  "error_type": null,
+  "exit": 0,
+  "stage": "done"
+ },
+ "selected_hold_labels": {
+  "hold": 0.1,
+  "optimizer_budget": "base + 16/update",
+  "placement_revision": "r2",
+  "placement_schema": 2,
+  "selection_contaminated": {
+   "api-gaussian1d-acquisition-v3": [
+    "B-dev (3 configs)",
+    "v4",
+    "V2P",
+    "V2G",
+    "CF"
+   ],
+   "api-line1d-proxy-exact": [
+    "v4",
+    "V2P",
+    "V2G",
+    "BA",
+    "DW",
+    "CF"
+   ],
+   "api-ring8-acquire-exact": [
+    "B-dev (15 configs)",
+    "v4",
+    "V2P",
+    "V2G",
+    "CF"
+   ]
+  },
+  "tuning": "2 hold values chosen near nominal parity estimates"
+ },
+ "selection": "hold 0.10 (V2G; edit preset; run CF)",
+ "selection_notes": []
+}

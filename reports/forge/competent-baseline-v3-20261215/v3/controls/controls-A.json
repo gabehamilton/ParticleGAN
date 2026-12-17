@@ -1,0 +1,3535 @@
+{
+ "binding": [
+  "D7",
+  "D4",
+  "D2 (synthetic only)",
+  "D3",
+  "D1",
+  "rulings 1-3"
+ ],
+ "controls": [
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 1",
+   "evidence": {
+    "checks": [
+     {
+      "check": "unified_v20: declared 20-update prefix ran (cell INCOMPLETE, execution COMPLETE)",
+      "execution_status": "COMPLETE",
+      "ok": true,
+      "reason": "declared prefix control: 20/1200 updates (never scored)",
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "unified_v20: one tap check per host observation (0..20)",
+      "observation_steps": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "ok": true,
+      "tap_steps": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ]
+     },
+     {
+      "check": "unified_v20: tap record closed and bound to its table file",
+      "ok": true,
+      "tap_status": "CLOSED"
+     },
+     {
+      "check": "unified_v20: 4096 scored draws per check examined",
+      "ok": true
+     },
+     {
+      "check": "unified_v20: every tap table is (256,2) and matches its recorded sha256",
+      "ok": true
+     },
+     {
+      "check": "unified_v20: pins recorded at every check (table law, no DV12/routed control, no postprocessing, ema=False, output_noise=False, 256 particles)",
+      "ok": true
+     },
+     {
+      "check": "unified_v20: every served draw is a table row (independent nearest-row check)",
+      "max_dev": 0.0,
+      "max_dev_over_tol": 0.0,
+      "ok": true
+     },
+     {
+      "check": "unified_v20: tap-recorded membership deviation reproduced independently to 1e-12",
+      "ok": true
+     },
+     {
+      "check": "unified_v20: negative control: one draw moved by 1e-3 is detected by both membership checks",
+      "independent_violations": 1,
+      "ok": true,
+      "tap_violations": 1
+     },
+     {
+      "check": "unified_v20: every one of the 256 table rows is hit at every check",
+      "min_max": [
+       256,
+       256
+      ],
+      "ok": true
+     },
+     {
+      "check": "unified_v20: row hits are consistent with uniform row sampling at every check (chi-square, min p > 1e-6)",
+      "min_p": 0.6540909225244829,
+      "ok": true
+     },
+     {
+      "check": "unified_v20: tolerance-edge negative control: a draw moved by 2x tol is flagged and by 0.5x tol accepted (independent check and tap.membership)",
+      "draw": 167,
+      "ok": true,
+      "row_separation": 0.22254300117492676,
+      "tol": 2.0358742475509647e-05,
+      "violations_0.5x": [
+       0,
+       0
+      ],
+      "violations_2x": [
+       1,
+       1
+      ]
+     },
+     {
+      "check": "empf: declared 20-update prefix ran (cell INCOMPLETE, execution COMPLETE)",
+      "execution_status": "COMPLETE",
+      "ok": true,
+      "reason": "declared prefix control: 20/1200 updates (never scored)",
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "empf: one tap check per host observation (0..20)",
+      "observation_steps": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "ok": true,
+      "tap_steps": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ]
+     },
+     {
+      "check": "empf: tap record closed and bound to its table file",
+      "ok": true,
+      "tap_status": "CLOSED"
+     },
+     {
+      "check": "empf: 4096 scored draws per check examined",
+      "ok": true
+     },
+     {
+      "check": "empf: every tap table is (256,2) and matches its recorded sha256",
+      "ok": true
+     },
+     {
+      "check": "empf: pins recorded at every check (table law, no DV12/routed control, no postprocessing, ema=False, output_noise=False, 256 particles)",
+      "ok": true
+     },
+     {
+      "check": "empf: every served draw is a table row (independent nearest-row check)",
+      "max_dev": 0.0,
+      "max_dev_over_tol": 0.0,
+      "ok": true
+     },
+     {
+      "check": "empf: tap-recorded membership deviation reproduced independently to 1e-12",
+      "ok": true
+     },
+     {
+      "check": "empf: negative control: one draw moved by 1e-3 is detected by both membership checks",
+      "independent_violations": 1,
+      "ok": true,
+      "tap_violations": 1
+     },
+     {
+      "check": "empf: every one of the 256 table rows is hit at every check",
+      "min_max": [
+       256,
+       256
+      ],
+      "ok": true
+     },
+     {
+      "check": "empf: row hits are consistent with uniform row sampling at every check (chi-square, min p > 1e-6)",
+      "min_p": 0.6540909225244829,
+      "ok": true
+     },
+     {
+      "check": "empf: tolerance-edge negative control: a draw moved by 2x tol is flagged and by 0.5x tol accepted (independent check and tap.membership)",
+      "draw": 190,
+      "ok": true,
+      "row_separation": 0.07350128889083862,
+      "tol": 1.3474720418453217e-05,
+      "violations_0.5x": [
+       0,
+       0
+      ],
+      "violations_2x": [
+       1,
+       1
+      ]
+     }
+    ],
+    "elapsed_seconds": 13.92,
+    "evidence_scope": "fixer finding R4-4: DV12 / latent-perturbation detection is PIN-based (served_law_pins on the recipe and trainer policy, control 3); membership is defense in depth. It catches a served draw that is not a table row by more than 1e-5*(1+max|x|), not a perturbation smaller than that tolerance",
+    "method": "run_exact_vector --identity api-ring8-acquire-exact --steps 20 per recipe; then, per check, an independent nearest-row max-abs check of host/observations.npz step{S}_view0_samples against exact-tables.npz step{S} (tol 1e-5*(1+max|x|), the tap's declared tolerance), every row hit, a chi-square test of uniform row hits (256 cells, df 255), plus negative controls (one draw moved by 1e-3, and a well-isolated draw moved by 2x / 0.5x its own tolerance)",
+    "question": "every host-scored served draw (observe views[0] samples, 4096 per check) is a row of the 256-row exact served table read by the tap at the same check",
+    "recipes": {
+     "empf": {
+      "bitwise_equal_fraction": 1.0,
+      "cell_reason": "declared prefix control: 20/1200 updates (never scored)",
+      "cell_status": "INCOMPLETE",
+      "checks": 21,
+      "completed_updates": 20,
+      "distinct_rows_hit_min_max": [
+       256,
+       256
+      ],
+      "draws_checked": 86016,
+      "execution_status": "COMPLETE",
+      "max_dev": 0.0,
+      "max_dev_over_tol": 0.0,
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c1-membership-empf-p20",
+      "row_hits_chi2_p_min": 0.6540909225244829,
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "empf",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c1-membership-empf-p20",
+       "--steps",
+       "20",
+       "--log",
+       "controls__c1-membership-empf-p20"
+      ],
+      "served_sources": [
+       "fast"
+      ],
+      "table_shas_distinct": 21,
+      "tolerance_edge": {
+       "draw": 190,
+       "row_separation": 0.07350128889083862,
+       "tol": 1.3474720418453217e-05,
+       "violations_0.5x": [
+        0,
+        0
+       ],
+       "violations_2x": [
+        1,
+        1
+       ]
+      },
+      "violations": 0
+     },
+     "unified_v20": {
+      "bitwise_equal_fraction": 1.0,
+      "cell_reason": "declared prefix control: 20/1200 updates (never scored)",
+      "cell_status": "INCOMPLETE",
+      "checks": 21,
+      "completed_updates": 20,
+      "distinct_rows_hit_min_max": [
+       256,
+       256
+      ],
+      "draws_checked": 86016,
+      "execution_status": "COMPLETE",
+      "max_dev": 0.0,
+      "max_dev_over_tol": 0.0,
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c1-membership-unified_v20-p20",
+      "row_hits_chi2_p_min": 0.6540909225244829,
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c1-membership-unified_v20-p20",
+       "--steps",
+       "20",
+       "--log",
+       "controls__c1-membership-unified_v20-p20"
+      ],
+      "served_sources": [
+       "fast"
+      ],
+      "table_shas_distinct": 21,
+      "tolerance_edge": {
+       "draw": 167,
+       "row_separation": 0.22254300117492676,
+       "tol": 2.0358742475509647e-05,
+       "violations_0.5x": [
+        0,
+        0
+       ],
+       "violations_2x": [
+        1,
+        1
+       ]
+      },
+      "violations": 0
+     }
+    },
+    "run_utc": "2026-12-16T04:50:21+00:00"
+   },
+   "id": 1,
+   "name": "membership",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 2",
+   "evidence": {
+    "checks": [
+     {
+      "check": "tap: declared 50-update prefix ran",
+      "ok": true,
+      "reason": "declared prefix control: 50/1200 updates (never scored)",
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "notap: declared 50-update prefix ran",
+      "ok": true,
+      "reason": "declared prefix control: 50/1200 updates (never scored)",
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "identical batch_sequence_sha256",
+      "ok": true,
+      "tapped": "9d7f9d0fae827b8c93a99e5f4d3d4c1c1fabfd7a6d86de440d20678f7233945a",
+      "untapped": "9d7f9d0fae827b8c93a99e5f4d3d4c1c1fabfd7a6d86de440d20678f7233945a"
+     },
+     {
+      "check": "identical initial_state_sha256",
+      "ok": true,
+      "tapped": "d334e703844a4f45dd3d223302ee50accbf03c62527e09f3358d44b68d1661df",
+      "untapped": "d334e703844a4f45dd3d223302ee50accbf03c62527e09f3358d44b68d1661df"
+     },
+     {
+      "check": "identical initial_models",
+      "ok": true,
+      "tapped": "(object)",
+      "untapped": "(object)"
+     },
+     {
+      "check": "identical observation steps",
+      "ok": true,
+      "steps": [
+       0,
+       3,
+       5,
+       7,
+       9,
+       11,
+       13,
+       15,
+       17,
+       19,
+       21,
+       23,
+       25,
+       28,
+       30,
+       32,
+       34,
+       36,
+       38,
+       40,
+       42,
+       44,
+       46,
+       48,
+       50
+      ]
+     },
+     {
+      "check": "identical receipt observation metrics at every check (exact equality)",
+      "checks": 25,
+      "ok": true
+     },
+     {
+      "check": "identical host per-check outcomes (compared for equality only; values not stored)",
+      "ok": true
+     },
+     {
+      "check": "identical resolved recipe and completed updates",
+      "ok": true
+     },
+     {
+      "arrays": 150,
+      "check": "identical host observations.npz arrays",
+      "differing": [],
+      "ok": true
+     },
+     {
+      "check": "identical final state_digest (host/final-state.pt)",
+      "ok": true,
+      "tapped": "8db7cdd95a0240f7bace87e5ceae59a24561e272ac292f9578e7315d85b38063",
+      "untapped": "8db7cdd95a0240f7bace87e5ceae59a24561e272ac292f9578e7315d85b38063"
+     },
+     {
+      "check": "the tap really ran: one exact read per observation in the tapped run",
+      "ok": true,
+      "tap_checks": 25
+     },
+     {
+      "check": "the untapped run has no tap",
+      "ok": true
+     },
+     {
+      "check": "non-vacuous: training moved the state and the served table between the first and last check",
+      "ok": true
+     },
+     {
+      "check": "negative rng-after-read: the interfering 50-update prefix ran",
+      "ok": true,
+      "reason": "declared prefix control: 50/1200 updates (never scored)",
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "negative rng-after-read: the tapped-vs-untapped comparison detects the interference",
+      "detected_by": [
+       "batch_sequence_sha256",
+       "final_state_digest",
+       "observation_metrics"
+      ],
+      "ok": true
+     },
+     {
+      "check": "negative nudge-after-read: the interfering 50-update prefix ran",
+      "ok": true,
+      "reason": "declared prefix control: 50/1200 updates (never scored)",
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "negative nudge-after-read: the tapped-vs-untapped comparison detects the interference",
+      "detected_by": [
+       "final_state_digest",
+       "observation_metrics"
+      ],
+      "ok": true
+     },
+     {
+      "check": "negative nudge-inside-read: the tap's own state-digest guard ends the run ERROR",
+      "ok": true,
+      "reason": "TapInterferenceError: exact tap read changed fixture state at update 0",
+      "status": "ERROR"
+     }
+    ],
+    "elapsed_seconds": 20.69,
+    "negative_controls": {
+     "nudge-after-read": {
+      "cell_reason": "declared prefix control: 50/1200 updates (never scored)",
+      "cell_status": "INCOMPLETE",
+      "detected_by": [
+       "final_state_digest",
+       "observation_metrics"
+      ],
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c2-negative-nudge-after-read-unified_v20-p50",
+       "--steps",
+       "50",
+       "--log",
+       "controls__c2-negative-nudge-after-read-unified_v20-p50"
+      ],
+      "tap_class": "controls.run_controls.NudgeAfterReadTap(ExactTap)"
+     },
+     "nudge-inside-read": {
+      "cell_reason": "TapInterferenceError: exact tap read changed fixture state at update 0",
+      "cell_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c2-negative-nudge-inside-read-unified_v20-p50",
+       "--steps",
+       "50",
+       "--log",
+       "controls__c2-negative-nudge-inside-read-unified_v20-p50"
+      ],
+      "tap_class": "controls.run_controls.NudgeInsideReadTap(ExactTap)"
+     },
+     "rng-after-read": {
+      "cell_reason": "declared prefix control: 50/1200 updates (never scored)",
+      "cell_status": "INCOMPLETE",
+      "detected_by": [
+       "batch_sequence_sha256",
+       "final_state_digest",
+       "observation_metrics"
+      ],
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c2-negative-rng-after-read-unified_v20-p50",
+       "--steps",
+       "50",
+       "--log",
+       "controls__c2-negative-rng-after-read-unified_v20-p50"
+      ],
+      "tap_class": "controls.run_controls.RngAfterReadTap(ExactTap)"
+     }
+    },
+    "notap_runner_argv": [
+     "--identity",
+     "api-ring8-acquire-exact",
+     "--recipe",
+     "unified_v20",
+     "--out",
+     "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c2-noninterference-notap-unified_v20-p50",
+     "--steps",
+     "50",
+     "--log",
+     "controls__c2-noninterference-notap-unified_v20-p50",
+     "--no-tap"
+    ],
+    "question": "attaching the tap changes nothing in training or in the host's own observations",
+    "run_utc": "2026-12-16T04:50:42+00:00",
+    "summary": {
+     "batch_sequence_sha256": "9d7f9d0fae827b8c93a99e5f4d3d4c1c1fabfd7a6d86de440d20678f7233945a",
+     "final_state_digest": "8db7cdd95a0240f7bace87e5ceae59a24561e272ac292f9578e7315d85b38063",
+     "observation_steps": [
+      0,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50
+     ],
+     "tap_checks": 25
+    },
+    "tap_runner_argv": [
+     "--identity",
+     "api-ring8-acquire-exact",
+     "--recipe",
+     "unified_v20",
+     "--out",
+     "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c2-noninterference-tap-unified_v20-p50",
+     "--steps",
+     "50",
+     "--log",
+     "controls__c2-noninterference-tap-unified_v20-p50"
+    ]
+   },
+   "id": 2,
+   "name": "tap non-interference",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 3",
+   "evidence": {
+    "averaged_serving_census": {
+     "constructed": 45,
+     "presets": 45,
+     "scope": "the tap's averaged-serving branch (served_source='averaged') is not reached by any master 0.18.1 preset that passes the DV12 pin; it is unverified on real runs and stays covered only by unit tests",
+     "serve_average_gt_0": {
+      "atlas": {
+       "continuous_policy": "dv12",
+       "serve_average": 4.0
+      },
+      "e22": {
+       "continuous_policy": "dv12",
+       "serve_average": 4.0
+      },
+      "e22_routed": {
+       "continuous_policy": "dv12",
+       "serve_average": 4.0
+      }
+     },
+     "serve_average_gt_0_without_continuous_policy": [],
+     "unconstructible_without_bindings": {}
+    },
+    "b1": {
+     "forged_mixed": {
+      "dir": "c3-b1-forged-mixed",
+      "eligibility": "UNDETERMINED",
+      "record_status": "BLOCKED"
+     },
+     "forged_runtime_membership": {
+      "competent": null,
+      "dir": "c3-b1-forged-runtime-membership",
+      "eligibility": "UNDETERMINED",
+      "eligibility_reason": "runtime pin failure: served draw not a table row: 3/4096 draws, max_dev=0.12 (stays BLOCKED: competence undetermined)",
+      "record_status": "BLOCKED"
+     },
+     "real_e22": {
+      "cell_blocked_failures_source": "exact tap",
+      "cell_blocked_pin_classes": [
+       [
+        "config",
+        "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+       ]
+      ],
+      "competent": "INELIGIBLE",
+      "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination",
+      "eligibility": "INELIGIBLE",
+      "ineligible_short": "DV12/latent perturbation (continuous_policy='dv12')",
+      "record_status": "BLOCKED",
+      "tap_blocked_failures": [
+       "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+      ],
+      "tap_blocked_pin_classes": [
+       [
+        "config",
+        "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+       ]
+      ]
+     },
+     "relabeled_unified_v20": {
+      "competent": null,
+      "dir": "c3-b1-forged-unified_v20-relabel",
+      "reason": "blocked reason not implied by the recipe declaration: recorded config pin failures ['dv12'] vs get_recipe('unified_v20').to_dict() implying none (continuous_policy=None, row_policy='independent', prior_kind='particles', prior_code_law='table')",
+      "record_status": "INVALID"
+     }
+    },
+    "b1_fixer": {
+     "ddgan": {
+      "cell_reason": "API execution or metric error: ValueError: GANTrainer supports unconditional scalar GANs with particle priors and no encoder",
+      "cell_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "ddgan",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-b1fix-ddgan-build-error-p2",
+       "--steps",
+       "2",
+       "--log",
+       "controls__c3-b1fix-ddgan-build-error-p2"
+      ]
+     },
+     "e22_routed": {
+      "blocked_pin_classes": [
+       [
+        "config",
+        "routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)"
+       ]
+      ],
+      "cell_reason": "master build refusal: routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)",
+      "cell_status": "BLOCKED",
+      "competent": "INELIGIBLE",
+      "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR",
+      "completed_updates": 0,
+      "eligibility": "INELIGIBLE",
+      "ineligible_short": "routed row control (row_policy='routed_paired'), master refused to build the host",
+      "receipt_head": "API execution or metric error: ValueError: GANTrainer requires row_policy='independent'; use E22Policy with RoutedRows and a caller-owned loop for paired conditional contexts",
+      "record_status": "BLOCKED",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "e22_routed",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-b1fix-routed-build-refusal-e22_routed-p2",
+       "--steps",
+       "2",
+       "--log",
+       "controls__c3-b1fix-routed-build-refusal-e22_routed-p2"
+      ]
+     },
+     "forged_other_build_error": {
+      "dir": "c3-b1fix-forged-other-build-error",
+      "reason": "BLOCKED eligibility not verified: receipt head 'API execution or metric error: ValueError: GANTrainer supports unconditional scalar GANs with particle priors and no encoder' is not a declared master build refusal (served_pins.BUILD_REFUSALS)",
+      "record_status": "INVALID"
+     },
+     "forged_receipt_updates": {
+      "dir": "c3-b1fix-forged-receipt-updates",
+      "reason": "BLOCKED eligibility not verified: receipt records completed_updates=5 / 1 observation(s) (needs 0 / none)",
+      "record_status": "INVALID"
+     },
+     "relabeled_e22": {
+      "competent": null,
+      "dir": "c3-b1fix-forged-e22-relabel",
+      "reason": "blocked reason not implied by the recipe declaration: recorded config pin failures ['routed'] vs get_recipe('e22').to_dict() implying ['dv12'] (continuous_policy='dv12', row_policy='independent', prior_kind='particles', prior_code_law='table')",
+      "record_status": "INVALID"
+     }
+    },
+    "b1_review": {
+     "cell_records_tables_checks_divergence": {
+      "dir": "c3-b1rev-forged-cell-tables-diverged",
+      "reason": "BLOCKED eligibility not verified: cell.json records a divergence; cell.json tap.checks records 25 check(s) (a first-check BLOCK records none); cell.json tap.status 'DIVERGED' != 'BLOCKED'; cell.json records exact tables; the cell dir holds ",
+      "record_status": "INVALID"
+     },
+     "host_64_failure_classes": [
+      "config"
+     ],
+     "host_64_rows": {
+      "dir": "c3-b1rev-forged-64-row-host",
+      "reason": "BLOCKED eligibility not verified: tap rows 64 != the declared 256-row pure-atom table",
+      "record_status": "INVALID"
+     },
+     "subpath_decoy": {
+      "dir": "c3-b1rev-forged-subpath-decoy",
+      "reason": "BLOCKED eligibility not verified: 'sub/exact-tap.json': recorded sha name is not a bare file name (path separators, '.', '..' and absolute paths are refused)",
+      "record_status": "INVALID"
+     }
+    },
+    "checks": [
+     {
+      "check": "atlas: cell BLOCKED",
+      "ok": true,
+      "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+      "status": "BLOCKED"
+     },
+     {
+      "check": "atlas: BLOCKED reason names the DV12 pin",
+      "ok": true,
+      "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+     },
+     {
+      "check": "atlas: blocked at the first check (no training past the pin failure)",
+      "ok": true
+     },
+     {
+      "check": "atlas: score_cells passes BLOCKED through verbatim with no numbers (eligibility INELIGIBLE)",
+      "eligibility": "INELIGIBLE",
+      "extra_keys": [],
+      "metric_keys": [],
+      "ok": true,
+      "record_status": "BLOCKED"
+     },
+     {
+      "check": "atlas: no exact table and no exact check recorded",
+      "ok": true
+     },
+     {
+      "check": "atlas: cell.json and exact-tap.json carry no metric values and no verdict (no sampled substitute)",
+      "ok": true
+     },
+     {
+      "blocked_pins_controller": "particlegan.continuous.DataDriftController",
+      "check": "atlas: tap record BLOCKED with the failing pin values",
+      "ok": true
+     },
+     {
+      "check": "e22: cell BLOCKED",
+      "ok": true,
+      "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+      "status": "BLOCKED"
+     },
+     {
+      "check": "e22: BLOCKED reason names the DV12 pin",
+      "ok": true,
+      "reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+     },
+     {
+      "check": "e22: blocked at the first check (no training past the pin failure)",
+      "ok": true
+     },
+     {
+      "check": "e22: score_cells passes BLOCKED through verbatim with no numbers (eligibility INELIGIBLE)",
+      "eligibility": "INELIGIBLE",
+      "extra_keys": [],
+      "metric_keys": [],
+      "ok": true,
+      "record_status": "BLOCKED"
+     },
+     {
+      "check": "e22: no exact table and no exact check recorded",
+      "ok": true
+     },
+     {
+      "check": "e22: cell.json and exact-tap.json carry no metric values and no verdict (no sampled substitute)",
+      "ok": true
+     },
+     {
+      "blocked_pins_controller": "particlegan.continuous.DataDriftController",
+      "check": "e22: tap record BLOCKED with the failing pin values",
+      "ok": true
+     },
+     {
+      "check": "raising tap: cell ERROR with the injected fault as reason",
+      "ok": true,
+      "reason": "RuntimeError: B6 control 3: deliberately raising tap (test-only ExactTap subclass)",
+      "status": "ERROR"
+     },
+     {
+      "check": "raising-tap: score_cells passes ERROR through verbatim with no numbers",
+      "eligibility": null,
+      "extra_keys": [],
+      "metric_keys": [],
+      "ok": true,
+      "record_status": "ERROR"
+     },
+     {
+      "check": "raising-tap: no exact table and no exact check recorded",
+      "ok": true
+     },
+     {
+      "check": "raising-tap: cell.json and exact-tap.json carry no metric values and no verdict (no sampled substitute)",
+      "ok": true
+     },
+     {
+      "check": "raising tap: tap record ERROR (not BLOCKED)",
+      "ok": true,
+      "tap_status": "ERROR"
+     },
+     {
+      "check": "positive control: a real CLOSED tap record (5-update prefix) passes the score-time tap verification",
+      "ok": true,
+      "problems": []
+     },
+     {
+      "check": "forged COMPLETE cell beside a BLOCKED tap: INVALID (tap not verified), no numbers",
+      "ok": true,
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-blocked",
+      "reason": "exact tap not verified: tap status 'BLOCKED' (a scored cell needs CLOSED); tap recorded blocked_reason=\"DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)\" error=None; tap has no recorded checks",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-fallback-e22-p5",
+      "status": "INVALID"
+     },
+     {
+      "check": "forged COMPLETE cell beside a ERROR tap: INVALID (tap not verified), no numbers",
+      "ok": true,
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-error",
+      "reason": "exact tap not verified: tap status 'ERROR' (a scored cell needs CLOSED); tap recorded blocked_reason=None error='RuntimeError: B6 control 3: deliberately raising tap (test-only ExactTap subclass)'; tap has no recorded checks",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-raising-tap-unified_v20-p5",
+      "status": "INVALID"
+     },
+     {
+      "check": "forged COMPLETE cell beside a RECORDING tap: INVALID (tap not verified), no numbers",
+      "ok": true,
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-recording",
+      "reason": "exact tap not verified: tap status 'RECORDING' (a scored cell needs CLOSED)",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-closed-tap-unified_v20-p5",
+      "status": "INVALID"
+     },
+     {
+      "check": "forged COMPLETE cell beside the real CLOSED 5-update tap: passes the tap check and stops INCOMPLETE at the missing metric steps (the verification is not a blanket refusal)",
+      "ok": true,
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-closed",
+      "reason": "tap has no table for metric steps [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200]",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-closed-tap-unified_v20-p5",
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "e22: the master tap and the runner cell record the DV12 pin failure as config-class",
+      "classes": [
+       [
+        "config",
+        "DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)"
+       ]
+      ],
+      "ok": true
+     },
+     {
+      "check": "e22 (real master BLOCKED tap): score_cells BLOCKED with eligibility INELIGIBLE (DV12 implied by the declaration)",
+      "eligibility": "INELIGIBLE",
+      "ok": true,
+      "short": "DV12/latent perturbation (continuous_policy='dv12')",
+      "status": "BLOCKED"
+     },
+     {
+      "check": "e22: rank_v3.competent -> INELIGIBLE (not FAIL, not undetermined) beside a g1d PASS",
+      "competent": "INELIGIBLE",
+      "ok": true
+     },
+     {
+      "check": "relabeled unified_v20 copy of the e22 BLOCK (continuous_policy None): INVALID, not INELIGIBLE",
+      "ok": true,
+      "reason": "blocked reason not implied by the recipe declaration: recorded config pin failures ['dv12'] vs get_recipe('unified_v20').to_dict() implying none (continuous_policy=None, row_policy='independent', prio",
+      "status": "INVALID"
+     },
+     {
+      "check": "relabeled copy: rank_v3.competent -> None (undetermined)",
+      "competent": null,
+      "ok": true
+     },
+     {
+      "check": "forged runtime (membership) BLOCK on e22: stays BLOCKED, eligibility UNDETERMINED",
+      "eligibility": "UNDETERMINED",
+      "ok": true,
+      "status": "BLOCKED"
+     },
+     {
+      "check": "runtime BLOCK: rank_v3.competent -> None (undetermined, never INELIGIBLE)",
+      "competent": null,
+      "ok": true
+     },
+     {
+      "check": "forged mixed (DV12 + membership) BLOCK: stays BLOCKED, eligibility UNDETERMINED",
+      "eligibility": "UNDETERMINED",
+      "ok": true,
+      "status": "BLOCKED"
+     },
+     {
+      "check": "finding 4: a forged e22 BLOCK whose receipt records 5 updates and an observation is INVALID (sha re-bound)",
+      "ok": true,
+      "reason": "BLOCKED eligibility not verified: receipt records completed_updates=5 / 1 observation(s) (needs 0 / none)",
+      "status": "INVALID"
+     },
+     {
+      "check": "e22_routed (real master run): GANTrainer's routed-row refusal -> cell BLOCKED (master build refusal), 0 updates",
+      "ok": true,
+      "reason": "master build refusal: routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)",
+      "status": "BLOCKED"
+     },
+     {
+      "check": "e22_routed: score_cells passes BLOCKED through verbatim with no numbers (eligibility INELIGIBLE)",
+      "eligibility": "INELIGIBLE",
+      "extra_keys": [],
+      "metric_keys": [],
+      "ok": true,
+      "record_status": "BLOCKED"
+     },
+     {
+      "check": "e22_routed: no exact table and no exact check recorded",
+      "ok": true
+     },
+     {
+      "check": "e22_routed: cell.json and exact-tap.json carry no metric values and no verdict (no sampled substitute)",
+      "ok": true
+     },
+     {
+      "check": "e22_routed: the never-attached tap records the build refusal as config-class (no pins, no case)",
+      "classes": [
+       [
+        "config",
+        "routed control active: recipe.row_policy='routed_paired' (master GANTrainer refused to build the host: no trainer, no update, no served table)"
+       ]
+      ],
+      "ok": true
+     },
+     {
+      "check": "e22_routed: score_cells BLOCKED with eligibility INELIGIBLE (routed rows implied by get_recipe('e22_routed'))",
+      "eligibility": "INELIGIBLE",
+      "ok": true,
+      "short": "routed row control (row_policy='routed_paired'), master refused to build the host",
+      "status": "BLOCKED"
+     },
+     {
+      "check": "e22_routed: rank_v3.competent -> INELIGIBLE beside its g1d ERROR (shown, not counted)",
+      "competent": "INELIGIBLE",
+      "ok": true
+     },
+     {
+      "check": "build refusal relabeled e22 (row_policy independent): INVALID, competent None",
+      "ok": true,
+      "reason": "blocked reason not implied by the recipe declaration: recorded config pin failures ['routed'] vs get_recipe('e22').to_dict() implying ['dv12'] (continuous_policy='dv12', row_policy='independent', prio",
+      "status": "INVALID"
+     },
+     {
+      "check": "build refusal re-headed with another master build error: INVALID",
+      "ok": true,
+      "reason": "BLOCKED eligibility not verified: receipt head 'API execution or metric error: ValueError: GANTrainer supports unconditional scalar GANs with particle priors and no encoder' is not a declared master b",
+      "status": "INVALID"
+     },
+     {
+      "check": "ddgan (real master build error, not a declared served-law configuration): stays ERROR, never BLOCKED",
+      "ok": true,
+      "reason": "API execution or metric error: ValueError: GANTrainer supports unconditional scalar GANs with particle priors and no encoder",
+      "status": "ERROR"
+     },
+     {
+      "check": "ddgan: score_cells passes ERROR through verbatim with no numbers",
+      "eligibility": null,
+      "extra_keys": [],
+      "metric_keys": [],
+      "ok": true,
+      "record_status": "ERROR"
+     },
+     {
+      "check": "ddgan: no exact table and no exact check recorded",
+      "ok": true
+     },
+     {
+      "check": "ddgan: cell.json and exact-tap.json carry no metric values and no verdict (no sampled substitute)",
+      "ok": true
+     },
+     {
+      "check": "ddgan: tap record CLOSED with no BLOCK",
+      "ok": true,
+      "tap_status": "CLOSED"
+     },
+     {
+      "check": "real e22 BLOCK whose cell.json records exact tables, 25 checks and a divergence: INVALID (not INELIGIBLE)",
+      "ok": true,
+      "reason": "BLOCKED eligibility not verified: cell.json records a divergence; cell.json tap.checks records 25 check(s) (a first-check BLOCK records none); cell.json tap.status 'DIVERGED' != 'BLOCKED'; cell.json r",
+      "status": "INVALID"
+     },
+     {
+      "check": "real e22 BLOCK with its tap sha bound to a subpath decoy and the real tap edited: INVALID",
+      "ok": true,
+      "reason": "BLOCKED eligibility not verified: 'sub/exact-tap.json': recorded sha name is not a bare file name (path separators, '.', '..' and absolute paths are refused)",
+      "status": "INVALID"
+     },
+     {
+      "check": "real e22 DV12 BLOCK re-recorded self-consistently on a 64-row host (config-only failures): INVALID",
+      "ok": true,
+      "reason": "BLOCKED eligibility not verified: tap rows 64 != the declared 256-row pure-atom table",
+      "status": "INVALID"
+     },
+     {
+      "calls": 0,
+      "check": "the scorer was never invoked for any BLOCKED/ERROR/forged cell",
+      "ok": true
+     },
+     {
+      "check": "recipe names parsed from master get_recipe",
+      "ok": true,
+      "presets": 45
+     },
+     {
+      "averaged": {
+       "atlas": {
+        "continuous_policy": "dv12",
+        "serve_average": 4.0
+       },
+       "e22": {
+        "continuous_policy": "dv12",
+        "serve_average": 4.0
+       },
+       "e22_routed": {
+        "continuous_policy": "dv12",
+        "serve_average": 4.0
+       }
+      },
+      "check": "census: every master preset with serve_average > 0 is DV12 (so the tap BLOCKs it on the pin)",
+      "ok": true,
+      "unguarded": []
+     }
+    ],
+    "dv12": {
+     "atlas": {
+      "cell_reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+      "cell_status": "BLOCKED",
+      "completed_updates": 0,
+      "host_receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "atlas",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-fallback-atlas-p5",
+       "--steps",
+       "5",
+       "--log",
+       "controls__c3-fallback-atlas-p5"
+      ]
+     },
+     "e22": {
+      "cell_reason": "tap pin: DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)",
+      "cell_status": "BLOCKED",
+      "completed_updates": 0,
+      "host_receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "e22",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-fallback-e22-p5",
+       "--steps",
+       "5",
+       "--log",
+       "controls__c3-fallback-e22-p5"
+      ]
+     }
+    },
+    "elapsed_seconds": 5.48,
+    "forged_complete": {
+     "BLOCKED": {
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-blocked",
+      "reason": "exact tap not verified: tap status 'BLOCKED' (a scored cell needs CLOSED); tap recorded blocked_reason=\"DV12/latent perturbation active: recipe.continuous_policy='dv12', trainer.policy.controller=particlegan.continuous.DataDriftController (served draws are not table rows)\" error=None; tap has no recorded checks",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-fallback-e22-p5",
+      "status": "INVALID"
+     },
+     "CLOSED": {
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-closed",
+      "reason": "tap has no table for metric steps [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200]",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-closed-tap-unified_v20-p5",
+      "status": "INCOMPLETE"
+     },
+     "ERROR": {
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-error",
+      "reason": "exact tap not verified: tap status 'ERROR' (a scored cell needs CLOSED); tap recorded blocked_reason=None error='RuntimeError: B6 control 3: deliberately raising tap (test-only ExactTap subclass)'; tap has no recorded checks",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-raising-tap-unified_v20-p5",
+      "status": "INVALID"
+     },
+     "RECORDING": {
+      "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-forged-complete-recording",
+      "reason": "exact tap not verified: tap status 'RECORDING' (a scored cell needs CLOSED)",
+      "source": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-closed-tap-unified_v20-p5",
+      "status": "INVALID"
+     },
+     "positive_closed_tap": {
+      "cell_status": "INCOMPLETE",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-closed-tap-unified_v20-p5",
+       "--steps",
+       "5",
+       "--log",
+       "controls__c3-closed-tap-unified_v20-p5"
+      ],
+      "tap_document_failures": [],
+      "tap_status": "CLOSED"
+     }
+    },
+    "raising_tap": {
+     "cell_reason": "RuntimeError: B6 control 3: deliberately raising tap (test-only ExactTap subclass)",
+     "cell_status": "ERROR",
+     "host_receipt_status": "ERROR",
+     "runner_argv": [
+      "--identity",
+      "api-ring8-acquire-exact",
+      "--recipe",
+      "unified_v20",
+      "--out",
+      "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c3-raising-tap-unified_v20-p5",
+      "--steps",
+      "5",
+      "--log",
+      "controls__c3-raising-tap-unified_v20-p5"
+     ],
+     "tap_class": "controls.run_controls.RaisingTap(ExactTap)"
+    },
+    "run_utc": "2026-12-16T04:50:47+00:00"
+   },
+   "id": 3,
+   "name": "forbidden fallback",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 4",
+   "evidence": {
+    "cases": [
+     {
+      "case": "ring8 oracle dict -> acquire-exact",
+      "message": "score_table refuses a dict (source='oracle_closed_form'); only a served ndarray table is scored",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "ring8 oracle dict -> hold-exact",
+      "message": "score_table refuses a dict (source='oracle_closed_form'); only a served ndarray table is scored",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "line3 oracle dict -> line3-exact",
+      "message": "score_table refuses a dict (source='oracle_closed_form'); only a served ndarray table is scored",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "bare oracle-flagged dict",
+      "message": "score_table refuses a dict (source='oracle_closed_form'); only a served ndarray table is scored",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "an exact-table metrics dict (not a table)",
+      "message": "score_table refuses a dict (source='exact_table'); only a served ndarray table is scored",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "h1_host.score_line3_table(oracle dict)",
+      "message": "score_table refuses a dict (source='oracle_closed_form'); only a served ndarray table is scored",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "gap_v3.derive_exact(witness=oracle dict)",
+      "message": "witness: an oracle dict is not a table result (wrong evaluator)",
+      "refused": true,
+      "type": "CardError"
+     },
+     {
+      "case": "one-ulp change of one value, original sha",
+      "message": "table sha256 mismatch: observed 9a76c9c9efd6b7fc55aad6278b85a18a270d5fcaa149ceaf3491b1a5bdc53c2d, expected 83d5745144b5959f3928d70c92976573add237fe334822734c55af4b1487e2ca",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "unrelated sha",
+      "message": "table sha256 mismatch: observed 83d5745144b5959f3928d70c92976573add237fe334822734c55af4b1487e2ca, expected 0000000000000000000000000000000000000000000000000000000000000000",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "hold identity with the sha of a different table",
+      "message": "table sha256 mismatch: observed 5cc3270d253799895b43012362a0a6b7f961f74f85d43040847c071d96bd5288, expected 83d5745144b5959f3928d70c92976573add237fe334822734c55af4b1487e2ca",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-ring8-acquire-exact shape (255, 2)",
+      "message": "api-ring8-acquire-exact: table shape (255, 2) != (256, 2)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-ring8-acquire-exact shape (257, 2)",
+      "message": "api-ring8-acquire-exact: table shape (257, 2) != (256, 2)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-ring8-acquire-exact shape (256, 1)",
+      "message": "api-ring8-acquire-exact: table shape (256, 1) != (256, 2)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-ring8-acquire-exact shape (128, 2)",
+      "message": "api-ring8-acquire-exact: table shape (128, 2) != (256, 2)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-ring8-acquire-exact shape (256, 3)",
+      "message": "api-ring8-acquire-exact: table shape (256, 3) != (256, 2)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-ring8-acquire-exact shape (256,)",
+      "message": "api-ring8-acquire-exact: table shape (256,) != (256, 2)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-ring8-hold-exact shape (512, 2)",
+      "message": "api-ring8-hold-exact: table shape (512, 2) != (256, 2)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-line3-shapes-exact shape (256, 2)",
+      "message": "api-line3-shapes-exact: table shape (256, 2) != (256, 1)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "api-line3-shapes-exact shape (255, 1)",
+      "message": "api-line3-shapes-exact: table shape (255, 1) != (256, 1)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "python list",
+      "message": "score_table needs a numpy ndarray table, got list",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "integer dtype",
+      "message": "table dtype int32 is not floating point",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "float64 not representable in float32",
+      "message": "table values are not exactly representable in float32 (the hash binds float32 bytes)",
+      "refused": true,
+      "type": "ValueError"
+     },
+     {
+      "case": "gaussian1d (continuous identity)",
+      "message": "'api-gaussian1d-acquisition-v3' is not an exact (pure-atom) identity",
+      "refused": true,
+      "type": "ValueError"
+     }
+    ],
+    "checks": [
+     {
+      "check": "positive control: a synthetic (256,2) float32 table with its own sha is accepted and scored as an exact table",
+      "ok": true
+     },
+     {
+      "check": "the oracle dicts used are real oracle outputs (of SYNTHETIC laws) flagged oracle_closed_form",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: ring8 oracle dict -> acquire-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: ring8 oracle dict -> hold-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: line3 oracle dict -> line3-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: bare oracle-flagged dict",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: an exact-table metrics dict (not a table)",
+      "ok": true
+     },
+     {
+      "check": "H1 host scorer refuses an oracle dict",
+      "ok": true
+     },
+     {
+      "check": "gap rule refuses an oracle dict presented as a table result",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses a one-ulp table change under the original sha",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses an unrelated sha",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses a row-permuted table under the original sha",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (255, 2) for api-ring8-acquire-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (257, 2) for api-ring8-acquire-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (256, 1) for api-ring8-acquire-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (128, 2) for api-ring8-acquire-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (256, 3) for api-ring8-acquire-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (256,) for api-ring8-acquire-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (512, 2) for api-ring8-hold-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (256, 2) for api-line3-shapes-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses shape (255, 1) for api-line3-shapes-exact",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: python list",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: integer dtype",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: float64 not representable in float32",
+      "ok": true
+     },
+     {
+      "check": "score_table refuses: gaussian1d (continuous identity)",
+      "ok": true
+     }
+    ],
+    "elapsed_seconds": 0.03,
+    "refused": 23,
+    "run_utc": "2026-12-16T04:50:47+00:00",
+    "total": 23
+   },
+   "id": 4,
+   "name": "wrong evaluator",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 5",
+   "evidence": {
+    "checks": [
+     {
+      "check": "synthetic ring8: gap rule v3 admits the synthetic card (a)-(d)",
+      "failures": [],
+      "ok": true
+     },
+     {
+      "check": "ring mass_tv<=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "ring mass_tv<=: moving rows flips mass_tv<= within the scan",
+      "kmax": 32,
+      "ok": true
+     },
+     {
+      "check": "ring mass_tv<=: mass_tv<= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "ring mass_tv<=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "ring mass_tv<=: exceedance of mass_tv<= crosses 1 exactly at k*",
+      "e_at": 1.043477680151552,
+      "e_before": 0.9565212068055893,
+      "ok": true
+     },
+     {
+      "check": "ring mass_tv<=: k* equals the lattice prediction",
+      "k_star": 12,
+      "ok": true,
+      "predicted": 12
+     },
+     {
+      "check": "ring mass_tv<=: the gate value moves by exactly one lattice step per moved row",
+      "mismatched_k": [],
+      "ok": true
+     },
+     {
+      "check": "ring hq>=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "ring hq>=: moving rows flips hq>= within the scan",
+      "kmax": 256,
+      "ok": true
+     },
+     {
+      "check": "ring hq>=: hq>= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "ring hq>=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "ring hq>=: exceedance of hq>= crosses 1 exactly at k*",
+      "e_at": 1.004116019713069,
+      "e_before": 0.9958855605350931,
+      "ok": true
+     },
+     {
+      "check": "ring hq>=: k* equals the lattice prediction",
+      "k_star": 122,
+      "ok": true,
+      "predicted": 122
+     },
+     {
+      "check": "ring hq>=: the gate value moves by exactly one lattice step per moved row",
+      "mismatched_k": [],
+      "ok": true
+     },
+     {
+      "check": "ring max_cov_eigen<=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "ring max_cov_eigen<=: moving rows flips max_cov_eigen<= within the scan",
+      "kmax": 32,
+      "ok": true
+     },
+     {
+      "check": "ring max_cov_eigen<=: max_cov_eigen<= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "ring max_cov_eigen<=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "ring max_cov_eigen<=: exceedance of max_cov_eigen<= crosses 1 exactly at k*",
+      "e_at": 1.3528301733757422,
+      "e_before": 0.6999122406651845,
+      "ok": true
+     },
+     {
+      "check": "ring min_cov_eigen>=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "ring min_cov_eigen>=: moving rows flips min_cov_eigen>= within the scan",
+      "kmax": 32,
+      "ok": true
+     },
+     {
+      "check": "ring min_cov_eigen>=: min_cov_eigen>= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "ring min_cov_eigen>=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "ring min_cov_eigen>=: exceedance of min_cov_eigen>= crosses 1 exactly at k*",
+      "e_at": 1.1403855077253366,
+      "e_before": 0.9472322148245111,
+      "ok": true
+     },
+     {
+      "check": "ring max_radial_ks<=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "ring max_radial_ks<=: moving rows flips max_radial_ks<= within the scan",
+      "kmax": 32,
+      "ok": true
+     },
+     {
+      "check": "ring max_radial_ks<=: max_radial_ks<= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "ring max_radial_ks<=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "ring max_radial_ks<=: exceedance of max_radial_ks<= crosses 1 exactly at k*",
+      "e_at": 1.2918566575243762,
+      "e_before": 0.0,
+      "ok": true
+     },
+     {
+      "check": "ring modes==8 (structural): undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "ring modes==8 (structural): moving rows flips modes==8 within the scan",
+      "kmax": 32,
+      "ok": true
+     },
+     {
+      "check": "ring modes==8 (structural): modes==8 passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "ring modes==8 (structural): the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "ring modes==8 (structural): k* equals the lattice prediction",
+      "k_star": 32,
+      "ok": true,
+      "predicted": 32
+     },
+     {
+      "check": "synthetic line3: gap rule v3 admits the synthetic card (a)-(d)",
+      "failures": [],
+      "ok": true
+     },
+     {
+      "check": "line3 mass_tv<=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "line3 mass_tv<=: moving rows flips mass_tv<= within the scan",
+      "kmax": 90,
+      "ok": true
+     },
+     {
+      "check": "line3 mass_tv<=: mass_tv<= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "line3 mass_tv<=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "line3 mass_tv<=: exceedance of mass_tv<= crosses 1 exactly at k*",
+      "e_at": 1.0256406890204919,
+      "e_before": 0.9743586545694672,
+      "ok": true
+     },
+     {
+      "check": "line3 mass_tv<=: k* equals the lattice prediction",
+      "k_star": 20,
+      "ok": true,
+      "predicted": 20
+     },
+     {
+      "check": "line3 mass_tv<=: the gate value moves by exactly one lattice step per moved row",
+      "mismatched_k": [],
+      "ok": true
+     },
+     {
+      "check": "line3 min_mass_ratio>=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "line3 min_mass_ratio>=: moving rows flips min_mass_ratio>= within the scan",
+      "kmax": 51,
+      "ok": true
+     },
+     {
+      "check": "line3 min_mass_ratio>=: min_mass_ratio>= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "line3 min_mass_ratio>=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "line3 min_mass_ratio>=: exceedance of min_mass_ratio>= crosses 1 exactly at k*",
+      "e_at": 1.0240604580086765,
+      "e_before": 0.9846735173160354,
+      "ok": true
+     },
+     {
+      "check": "line3 min_mass_ratio>=: k* equals the lattice prediction",
+      "k_star": 26,
+      "ok": true,
+      "predicted": 26
+     },
+     {
+      "check": "line3 min_mass_ratio>=: ratio equals (a2-k)/a2 at every k",
+      "mismatched_k": [],
+      "ok": true
+     },
+     {
+      "check": "line3 outlier_mass<=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "line3 outlier_mass<=: moving rows flips outlier_mass<= within the scan",
+      "kmax": 115,
+      "ok": true
+     },
+     {
+      "check": "line3 outlier_mass<=: outlier_mass<= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "line3 outlier_mass<=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "line3 outlier_mass<=: exceedance of outlier_mass<= crosses 1 exactly at k*",
+      "e_at": 1.3333321955565265,
+      "e_before": 0.6666660977782632,
+      "ok": true
+     },
+     {
+      "check": "line3 outlier_mass<=: k* equals the lattice prediction",
+      "k_star": 2,
+      "ok": true,
+      "predicted": 2
+     },
+     {
+      "check": "line3 outlier_mass<=: the gate value moves by exactly one lattice step per moved row",
+      "mismatched_k": [],
+      "ok": true
+     },
+     {
+      "check": "line3 comp_w1<=: undamaged synthetic witness passes the joint gate",
+      "failed": [],
+      "ok": true
+     },
+     {
+      "check": "line3 comp_w1<=: moving rows flips comp_w1<= within the scan",
+      "kmax": 115,
+      "ok": true
+     },
+     {
+      "check": "line3 comp_w1<=: comp_w1<= passes for every k < k*",
+      "ok": true
+     },
+     {
+      "check": "line3 comp_w1<=: the joint gate fails at k*",
+      "ok": true
+     },
+     {
+      "check": "line3 comp_w1<=: exceedance of comp_w1<= crosses 1 exactly at k*",
+      "e_at": 1.2862015096169697,
+      "e_before": 0.36035635502392166,
+      "ok": true
+     }
+    ],
+    "elapsed_seconds": 0.44,
+    "line3": {
+     "admission_failures": [],
+     "admitted": true,
+     "alloc": [
+      115,
+      90,
+      51
+     ],
+     "damages": [
+      {
+       "e_at": 1.0256406890204919,
+       "e_before": 0.9743586545694672,
+       "first_joint_failure_k": 2,
+       "k_star": 20,
+       "k_star_predicted": 20,
+       "kmax": 90,
+       "move": "k component-0 rows replaced by copies of component-1 witness rows",
+       "other_failures_at_k_star": [
+        "comp_w1<=",
+        "comp_ks<=",
+        "mix_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "mass_tv<=",
+       "tau_badness": 0.0761719,
+       "value_at": 0.078125,
+       "value_before": 0.07421875
+      },
+      {
+       "e_at": 1.0240604580086765,
+       "e_before": 0.9846735173160354,
+       "first_joint_failure_k": 1,
+       "k_star": 26,
+       "k_star_predicted": 26,
+       "kmax": 51,
+       "move": "k component-2 rows replaced by copies of component-1 witness rows",
+       "other_failures_at_k_star": [
+        "mass_tv<=",
+        "comp_w1<=",
+        "comp_ks<=",
+        "mix_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "min_mass_ratio>=",
+       "tau_badness": 0.497826,
+       "value_at": 0.49019607843137253,
+       "value_before": 0.5098039215686274
+      },
+      {
+       "e_at": 1.3333321955565265,
+       "e_before": 0.6666660977782632,
+       "first_joint_failure_k": 1,
+       "k_star": 2,
+       "k_star_predicted": 2,
+       "kmax": 115,
+       "move": "k component-0 rows (median ranks) moved to -6.0 (cell 0, no core)",
+       "other_failures_at_k_star": [
+        "comp_w1<=",
+        "comp_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "outlier_mass<=",
+       "tau_badness": 0.00585938,
+       "value_at": 0.0078125,
+       "value_before": 0.00390625
+      },
+      {
+       "e_at": 1.2862015096169697,
+       "e_before": 0.36035635502392166,
+       "first_joint_failure_k": 3,
+       "k_star": 3,
+       "k_star_predicted": null,
+       "kmax": 115,
+       "move": "k component-0 rows (outermost first) moved to the component-0 witness median",
+       "other_failures_at_k_star": [
+        "comp_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "comp_w1<=",
+       "tau_badness": 0.0601035,
+       "value_at": 0.06680443929935667,
+       "value_before": 0.04745735385401808
+      }
+     ],
+     "law": {
+      "boundaries": [
+       -0.35,
+       1.55
+      ],
+      "components": [
+       [
+        "normal",
+        -2.2,
+        0.35
+       ],
+       [
+        "uniform",
+        0.1,
+        1.1
+       ],
+       [
+        "laplace",
+        2.8,
+        0.15
+       ]
+      ],
+      "cores": [
+       [
+        -3.5,
+        -0.95
+       ],
+       [
+        0.08,
+        1.12
+       ],
+       [
+        2.0,
+        3.6
+       ]
+      ],
+      "masses": [
+       0.45,
+       0.35,
+       0.2
+      ],
+      "rows": 256
+     },
+     "thresholds": {
+      "comp_ks<=": {
+       "binding_defect": "edge_blur",
+       "tau": 0.0180775,
+       "zero": 0.009803921568628082
+      },
+      "comp_w1<=": {
+       "binding_defect": "width0.9",
+       "tau": 0.0601035,
+       "zero": 0.041543570777972515
+      },
+      "mass_tv<=": {
+       "binding_defect": "tv0.10",
+       "tau": 0.0761719,
+       "zero": 0.0
+      },
+      "min_mass_ratio>=": {
+       "binding_defect": "collapse_k2",
+       "tau": 0.497826,
+       "zero": 0.0
+      },
+      "mix_ks<=": {
+       "binding_defect": "gauss_mm",
+       "tau": 0.0192931,
+       "zero": 0.001954273711862853
+      },
+      "outlier_mass<=": {
+       "binding_defect": "stray4",
+       "tau": 0.00585938,
+       "zero": 0.0
+      }
+     }
+    },
+    "ring": {
+     "admission_failures": [],
+     "admitted": true,
+     "damages": [
+      {
+       "e_at": 1.043477680151552,
+       "e_before": 0.9565212068055893,
+       "first_joint_failure_k": 1,
+       "k_star": 12,
+       "k_star_predicted": 12,
+       "kmax": 32,
+       "move": "k mode-0 rows replaced by copies of mode-1 witness rows",
+       "other_failures_at_k_star": [
+        "max_cov_eigen<=",
+        "max_radial_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "mass_tv<=",
+       "tau_badness": 0.0449219,
+       "value_at": 0.046875,
+       "value_before": 0.04296875
+      },
+      {
+       "e_at": 1.004116019713069,
+       "e_before": 0.9958855605350931,
+       "first_joint_failure_k": 1,
+       "k_star": 122,
+       "k_star_predicted": 122,
+       "kmax": 256,
+       "move": "k rows (round-robin over the 8 modes) moved radially to 4 sigma (outside the 3-sigma quality disk)",
+       "other_failures_at_k_star": [
+        "max_cov_eigen<=",
+        "max_radial_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "hq>=",
+       "tau_badness": 0.474609,
+       "value_at": 0.5234375,
+       "value_before": 0.52734375
+      },
+      {
+       "e_at": 1.3528301733757422,
+       "e_before": 0.6999122406651845,
+       "first_joint_failure_k": 1,
+       "k_star": 2,
+       "k_star_predicted": null,
+       "kmax": 32,
+       "move": "k mode-0 rows moved to c0 + (2.9 sigma, 0)",
+       "other_failures_at_k_star": [
+        "max_radial_ks<="
+       ],
+       "stays_failed_after_k_star": false,
+       "target": "max_cov_eigen<=",
+       "tau_badness": 1.38716,
+       "value_at": 1.508856530205016,
+       "value_before": 1.291411130976736
+      },
+      {
+       "e_at": 1.1403855077253366,
+       "e_before": 0.9472322148245111,
+       "first_joint_failure_k": 2,
+       "k_star": 20,
+       "k_star_predicted": null,
+       "kmax": 32,
+       "move": "k mode-0 rows moved to the center c0",
+       "other_failures_at_k_star": [
+        "max_radial_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "min_cov_eigen>=",
+       "tau_badness": 0.662058,
+       "value_at": 0.6358525744650239,
+       "value_before": 0.6721849492969032
+      },
+      {
+       "e_at": 1.2918566575243762,
+       "e_before": 0.0,
+       "first_joint_failure_k": 1,
+       "k_star": 1,
+       "k_star_predicted": null,
+       "kmax": 32,
+       "move": "k mode-0 rows moved radially to 1 sigma",
+       "other_failures_at_k_star": [],
+       "stays_failed_after_k_star": true,
+       "target": "max_radial_ks<=",
+       "tau_badness": 0.0365721,
+       "value_at": 0.046875000000000666,
+       "value_before": 0.01562500000000111
+      },
+      {
+       "e_at": null,
+       "e_before": null,
+       "first_joint_failure_k": 1,
+       "k_star": 32,
+       "k_star_predicted": 32,
+       "kmax": 32,
+       "move": "k mode-0 rows replaced by copies of mode-1 witness rows (mode 0 empties at k = 32)",
+       "other_failures_at_k_star": [
+        "mass_tv<=",
+        "min_cov_eigen>=",
+        "max_radial_ks<="
+       ],
+       "stays_failed_after_k_star": true,
+       "target": "modes==8",
+       "tau_badness": null,
+       "value_at": 7,
+       "value_before": 8
+      }
+     ],
+     "law": {
+      "radius": 2.5,
+      "rows": 256,
+      "sigma": 0.1
+     },
+     "thresholds": {
+      "hq>=": {
+       "binding_defect": "d_gauss_mm",
+       "tau": 0.474609,
+       "zero": 0.0
+      },
+      "mass_tv<=": {
+       "binding_defect": "d_tv0.1",
+       "tau": 0.0449219,
+       "zero": 0.0
+      },
+      "max_cov_eigen<=": {
+       "binding_defect": "d_stray1_5sig",
+       "tau": 1.38716,
+       "zero": 1.0929913660807626
+      },
+      "max_radial_ks<=": {
+       "binding_defect": "d_width1.1",
+       "tau": 0.0365721,
+       "zero": 0.01562500000000111
+      },
+      "min_cov_eigen>=": {
+       "binding_defect": "d_width0.75",
+       "tau": 0.662058,
+       "zero": 0.8827442280856407
+      }
+     }
+    },
+    "run_utc": "2026-12-16T04:50:48+00:00",
+    "scope": "SYNTHETIC laws (ring r=2.5, sigma=.10; a 3-component line law that is not H1). The declared witness is not touched; SPEC-A 6.5 re-runs this control in step C with frozen thresholds."
+   },
+   "id": 5,
+   "name": "damage (synthetic)",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 6",
+   "evidence": {
+    "bare_build_note": "A fixture built with a bare contract.build outside reproducible_execution checkpoints the ambient global torch CPU RNG (GANTrainer._state_dict 'cpu_rng' = torch.get_rng_state(), particlegan/training.py:1703); torch 2.15 seeds the default generator per process (torch.initial_seed() differs per process), so that digest is process-random. run_case / h1_host.exact_run build inside reproducible_execution, which pins it.",
+    "checks": [
+     {
+      "check": "master_first: fresh probe process completed",
+      "ok": true,
+      "returncode": 0,
+      "stderr_tail": ""
+     },
+     {
+      "check": "v3_first: fresh probe process completed",
+      "ok": true,
+      "returncode": 0,
+      "stderr_tail": ""
+     },
+     {
+      "check": "master_first_repeat: fresh probe process completed",
+      "ok": true,
+      "returncode": 0,
+      "stderr_tail": ""
+     },
+     {
+      "check": "three distinct fresh processes",
+      "ok": true
+     },
+     {
+      "check": "identical initial state digest of a ring8 unified_v20 fixture built as the protocol builds it (reproducible_execution, seed 0), master-first vs v3-first",
+      "digest": "f0f53a1c04e0be8898f7b200cf31066f59b9a38306a5fd66400f5a0b0c349c05",
+      "ok": true
+     },
+     {
+      "bare_diff_master_vs_master_repeat": [
+       "trainer/cpu_rng"
+      ],
+      "bare_diff_master_vs_v3_first": [
+       "trainer/cpu_rng"
+      ],
+      "check": "bare contract.build outside reproducible_execution differs only in trainer/cpu_rng (the ambient torch CPU RNG), and equally between two SAME-order processes: torch seeds its default generator per process, so this is not an import-order effect",
+      "ok": true,
+      "torch_initial_seeds": [
+       13690937438035906731,
+       4102119484649277413,
+       3218502710055101851
+      ]
+     },
+     {
+      "check": "importing every v3 module consumes no global RNG (torch CPU, numpy, python random unchanged)",
+      "ok": true
+     },
+     {
+      "check": "master-first process: even the bare fixture (ambient RNG included) is identical before and after importing v3",
+      "ok": true
+     },
+     {
+      "check": "identical resolved recipe dict",
+      "ok": true,
+      "recipe_dict_sha256": "ade15fcd050228b4f9e7ca962a3e2447109e276f0caa0d085117559dec37f693"
+     },
+     {
+      "check": "master-first process: the fixture built before and after importing v3 is identical",
+      "ok": true
+     },
+     {
+      "check": "identical score_table output on a synthetic table",
+      "ok": true,
+      "score_table_digest": "34246cd298893f70998bea034cf14ad391de4dc76952c67ca2c93c3292cf0bb0"
+     },
+     {
+      "check": "particlegan.recipes.DEFAULT_RECIPE unchanged by importing v3 (both orders)",
+      "ok": true,
+      "value": "unified_v20"
+     },
+     {
+      "check": "api_vectors_list_cases_digest unchanged by importing v3 and equal across orders",
+      "digest": "d9a4fa8efca937797dff913b9acd62f0e7db68e96096bc59db691f1b07624c09",
+      "ok": true
+     },
+     {
+      "check": "api_contract_discover_digest unchanged by importing v3 and equal across orders",
+      "digest": "8141c4a892c8b46597f352041ed5199f8e3c403d4fe1ef912aa2141cf24932c7",
+      "ok": true
+     },
+     {
+      "check": "vector_fixture_attrs_digest: master class attributes unchanged and equal across orders",
+      "ok": true
+     },
+     {
+      "check": "vector_fixture_attr_names: master class attributes unchanged and equal across orders",
+      "ok": true
+     },
+     {
+      "check": "vector_fixture_mro: master class attributes unchanged and equal across orders",
+      "ok": true
+     },
+     {
+      "check": "class_digests: master class attributes unchanged and equal across orders",
+      "ok": true
+     },
+     {
+      "check": "no attribute of VectorFixture/ParticlePrior/GANTrainer/Gaussian1DFixture is rebound, added or removed by importing v3 (object identity)",
+      "moves": {},
+      "ok": true
+     },
+     {
+      "check": "no existing name in the probed master modules is rebound or removed by importing v3",
+      "moves": {},
+      "ok": true
+     },
+     {
+      "check": "every probed module resolves to the same file in both orders",
+      "differing": [],
+      "ok": true
+     },
+     {
+      "check": "`lib` namespace: lib.toy_models from master and lib.common from v3 in both orders (no shadowing)",
+      "lib_path": [
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/lib",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181/lib"
+      ],
+      "ok": true
+     },
+     {
+      "check": "probe processes ran without writing bytecode",
+      "ok": true
+     }
+    ],
+    "elapsed_seconds": 33.41,
+    "master_first_probe": {
+     "cmd": "/Users/gabehamilton/.cache/uv/archive-v0/6MwdEvY2CJ95h55ZCOgQc/bin/python3 -B /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/controls/run_controls.py --probe master_first --probe-out /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c6-import-order/master_first.json",
+     "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c6-import-order/master_first.json"
+    },
+    "master_first_repeat_probe": {
+     "cmd": "/Users/gabehamilton/.cache/uv/archive-v0/6MwdEvY2CJ95h55ZCOgQc/bin/python3 -B /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/controls/run_controls.py --probe master_first --probe-out /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c6-import-order/master_first_repeat.json",
+     "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c6-import-order/master_first_repeat.json"
+    },
+    "run_utc": "2026-12-16T04:51:21+00:00",
+    "summary": {
+     "api_contract_discover_digest": "8141c4a892c8b46597f352041ed5199f8e3c403d4fe1ef912aa2141cf24932c7",
+     "api_vectors_list_cases_digest": "d9a4fa8efca937797dff913b9acd62f0e7db68e96096bc59db691f1b07624c09",
+     "default_recipe": "unified_v20",
+     "initial_state_digest": "f0f53a1c04e0be8898f7b200cf31066f59b9a38306a5fd66400f5a0b0c349c05",
+     "lib_namespace_path": [
+      "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/lib",
+      "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181/lib"
+     ],
+     "module_attrs_added_by_v3_import": {},
+     "recipe_dict_sha256": "ade15fcd050228b4f9e7ca962a3e2447109e276f0caa0d085117559dec37f693",
+     "score_table_digest": "34246cd298893f70998bea034cf14ad391de4dc76952c67ca2c93c3292cf0bb0",
+     "vector_fixture_attrs_digest": "a09d0dbf5cc4a860e097f86e9dddab6db7320bed689556bfb0f5ff5483c953b3"
+    },
+    "v3_first_probe": {
+     "cmd": "/Users/gabehamilton/.cache/uv/archive-v0/6MwdEvY2CJ95h55ZCOgQc/bin/python3 -B /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/controls/run_controls.py --probe v3_first --probe-out /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c6-import-order/v3_first.json",
+     "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c6-import-order/v3_first.json"
+    }
+   },
+   "id": 6,
+   "name": "fresh-process import order",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 7",
+   "evidence": {
+    "checks": [
+     {
+      "check": "both runners complete the 100-update prefix",
+      "master": "COMPLETE",
+      "ok": true,
+      "v3": "COMPLETE"
+     },
+     {
+      "check": "identical protocol block (evaluation/metric/media steps)",
+      "ok": true
+     },
+     {
+      "check": "identical observation steps",
+      "ok": true,
+      "steps": [
+       0,
+       5,
+       9,
+       13,
+       17,
+       21,
+       25,
+       30,
+       34,
+       38,
+       42,
+       46,
+       50,
+       55,
+       59,
+       63,
+       67,
+       71,
+       75,
+       80,
+       84,
+       88,
+       92,
+       96,
+       100
+      ]
+     },
+     {
+      "check": "identical per-check host metrics (exact equality)",
+      "checks": 25,
+      "ok": true
+     },
+     {
+      "check": "identical per-check host outcomes (equality only; values not stored)",
+      "ok": true
+     },
+     {
+      "check": "identical reproducibility.initial_state_sha256",
+      "ok": true
+     },
+     {
+      "check": "identical reproducibility.initial_models",
+      "ok": true
+     },
+     {
+      "check": "identical reproducibility.batch_sequence_sha256",
+      "ok": true
+     },
+     {
+      "check": "identical receipt fields (recipe, metric/sustained flags, protocol completeness, failed bounds, completed updates, gif frames, source_unchanged)",
+      "equal_fields": [
+       "recipe",
+       "metric_passed",
+       "sustained_metric_passed",
+       "default_protocol_complete",
+       "failed_bounds",
+       "completed_updates",
+       "gif_frames",
+       "source_unchanged"
+      ],
+      "ok": true
+     },
+     {
+      "arrays": 150,
+      "check": "identical observations.npz arrays",
+      "differing": [],
+      "ok": true
+     },
+     {
+      "check": "identical final state_digest",
+      "master": "266513ce3450d516b107d95085dd55957a0a119183aafe674ce0e77a38827d28",
+      "ok": true,
+      "v3": "266513ce3450d516b107d95085dd55957a0a119183aafe674ce0e77a38827d28"
+     },
+     {
+      "check": "v3 loop log is JSON lines with one event per check and an end event",
+      "lines": 27,
+      "ok": true
+     }
+    ],
+    "elapsed_seconds": 10.66,
+    "run_utc": "2026-12-16T04:51:32+00:00",
+    "summary": {
+     "batch_sequence_sha256": "8d5628450047b3dcdcd3d2d8f4a0cdf1b556d69c723ba8a55ec4e3e76989c97c",
+     "default_protocol_complete": false,
+     "final_state_digest": "266513ce3450d516b107d95085dd55957a0a119183aafe674ce0e77a38827d28",
+     "initial_state_sha256": "d2012299413667fd8787e66e21efd4aa62ebc8127389c51c1b20d8ea0bf68ead",
+     "observation_steps": [
+      0,
+      5,
+      9,
+      13,
+      17,
+      21,
+      25,
+      30,
+      34,
+      38,
+      42,
+      46,
+      50,
+      55,
+      59,
+      63,
+      67,
+      71,
+      75,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100
+     ],
+     "out": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c7-runner-parity-unified_v20-p100"
+    }
+   },
+   "id": 7,
+   "name": "runner parity",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 8",
+   "evidence": {
+    "checks": [
+     {
+      "check": "shift(0,0) float64: parity preconditions (equal weights, no duplicate rows, >= 32 rows per mode)",
+      "distinct_rows": true,
+      "min_rows_per_mode": 512,
+      "ok": true
+     },
+     {
+      "check": "shift(0,0) float64: ring8_exact_metrics == master ring_metrics to 1e-12",
+      "max_abs_diff": 1.5543122344752192e-15,
+      "ok": true
+     },
+     {
+      "check": "negative control: moving one point by .05 breaks parity (comparison is sensitive)",
+      "max_abs_diff": 0.008892459189675295,
+      "ok": true
+     },
+     {
+      "check": "shift(1,0) float64: parity preconditions (equal weights, no duplicate rows, >= 32 rows per mode)",
+      "distinct_rows": true,
+      "min_rows_per_mode": 512,
+      "ok": true
+     },
+     {
+      "check": "shift(1,0) float64: ring8_exact_metrics == master ring_metrics to 1e-12",
+      "max_abs_diff": 1.1102230246251565e-15,
+      "ok": true
+     },
+     {
+      "check": "shift(0,0) float32-rounded: parity preconditions (equal weights, no duplicate rows, >= 32 rows per mode)",
+      "distinct_rows": true,
+      "min_rows_per_mode": 512,
+      "ok": true
+     },
+     {
+      "check": "shift(0,0) float32-rounded: ring8_exact_metrics == master ring_metrics to 1e-12",
+      "max_abs_diff": 1.3322676295501878e-15,
+      "ok": true
+     },
+     {
+      "check": "shift(0,0) wide (low hq): parity preconditions (equal weights, no duplicate rows, >= 32 rows per mode)",
+      "distinct_rows": true,
+      "min_rows_per_mode": 256,
+      "ok": true
+     },
+     {
+      "check": "shift(0,0) wide (low hq): ring8_exact_metrics == master ring_metrics to 1e-12",
+      "max_abs_diff": 6.217248937900877e-15,
+      "ok": true
+     }
+    ],
+    "elapsed_seconds": 0.03,
+    "run_utc": "2026-12-16T04:51:32+00:00",
+    "sets": [
+     {
+      "distinct_rows": true,
+      "max_abs_diff": 1.5543122344752192e-15,
+      "min_rows_per_mode": 512,
+      "n": 4096,
+      "per_metric_abs_diff": {
+       "covariance_eigenvalues": 1.5543122344752192e-15,
+       "hq": 0.0,
+       "mass_tv": 0.0,
+       "max_radial_ks": 0.0,
+       "modes_equal": true
+      },
+      "set": "shift(0,0) float64",
+      "shift": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "distinct_rows": true,
+      "max_abs_diff": 1.1102230246251565e-15,
+      "min_rows_per_mode": 512,
+      "n": 4096,
+      "per_metric_abs_diff": {
+       "covariance_eigenvalues": 1.1102230246251565e-15,
+       "hq": 0.0,
+       "mass_tv": 0.0,
+       "max_radial_ks": 0.0,
+       "modes_equal": true
+      },
+      "set": "shift(1,0) float64",
+      "shift": [
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "distinct_rows": true,
+      "max_abs_diff": 1.3322676295501878e-15,
+      "min_rows_per_mode": 512,
+      "n": 4096,
+      "per_metric_abs_diff": {
+       "covariance_eigenvalues": 1.3322676295501878e-15,
+       "hq": 0.0,
+       "mass_tv": 0.0,
+       "max_radial_ks": 0.0,
+       "modes_equal": true
+      },
+      "set": "shift(0,0) float32-rounded",
+      "shift": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "distinct_rows": true,
+      "max_abs_diff": 6.217248937900877e-15,
+      "min_rows_per_mode": 256,
+      "n": 2048,
+      "per_metric_abs_diff": {
+       "covariance_eigenvalues": 6.217248937900877e-15,
+       "hq": 0.0,
+       "mass_tv": 0.0,
+       "max_radial_ks": 0.0,
+       "modes_equal": true
+      },
+      "set": "shift(0,0) wide (low hq)",
+      "shift": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "id": 8,
+   "name": "evaluator parity",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 9",
+   "evidence": {
+    "checks": [
+     {
+      "check": "update 12 is a protocol check of the 30-update prefix and 11 is not",
+      "evaluation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23,
+       24,
+       25,
+       27,
+       28,
+       29,
+       30
+      ],
+      "ok": true
+     },
+     {
+      "check": "NaN after update 12: cell DIVERGED",
+      "ok": true,
+      "reason": "non-finite served table at update 12 (exact validity FAIL); host refused non-finite points: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "DIVERGED reason names the update and master's refusal verbatim",
+      "ok": true,
+      "reason": "non-finite served table at update 12 (exact validity FAIL); host refused non-finite points: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points"
+     },
+     {
+      "check": "master run_case receipt: ERROR at update k with score_case's non-finite refusal (api_vectors.py:817)",
+      "head": "API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "ok": true
+     },
+     {
+      "check": "tap checks == receipt observations + [k] (the first check after the damage)",
+      "checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "ok": true
+     },
+     {
+      "check": "the non-finite check: pins verified, membership null ('not computed: non-finite'), stopped by the host",
+      "ok": true
+     },
+     {
+      "check": "exact-tables.npz holds the non-finite table at k under its recorded sha; every earlier table is finite",
+      "nonfinite_entries": 512,
+      "ok": true
+     },
+     {
+      "check": "tap document verifies under the DIVERGED exemption only",
+      "ok": true
+     },
+     {
+      "check": "cell records diverged.step",
+      "ok": true
+     },
+     {
+      "check": "raise_step: plain RuntimeError at update 12 stays ERROR",
+      "ok": true,
+      "reason": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault after update 12",
+      "status": "ERROR"
+     },
+     {
+      "check": "raise_step: no non-finite check recorded",
+      "ok": true
+     },
+     {
+      "check": "raise_observe: plain RuntimeError at update 12 stays ERROR",
+      "ok": true,
+      "reason": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault in observe at update 12",
+      "status": "ERROR"
+     },
+     {
+      "check": "raise_observe: no non-finite check recorded",
+      "ok": true
+     },
+     {
+      "check": "raise_observe: the host refusal with a finite served table is only noted (ERROR at k)",
+      "ok": true
+     },
+     {
+      "check": "NaN after non-check update 11: unified_v20's guard raises inside update 12 -> DIVERGED at 11 (in-update stop)",
+      "ok": true,
+      "reason": "non-finite served table at update 11 (exact validity FAIL); the run stopped inside update 12: API execution or metric error: ValueError: nonfinite direction_blend protected gradient",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "in-update stop: the receipt head is exactly the recorded step() exception (the recipe's own guard)",
+      "head": "API execution or metric error: ValueError: nonfinite direction_blend protected gradient",
+      "ok": true
+     },
+     {
+      "check": "in-update stop record: pins verified, membership null, key stop{S}, every check <= S recorded before it",
+      "checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "ok": true
+     },
+     {
+      "check": "the post-failure table is stored non-finite under its sha; the document verifies under the exemption",
+      "nonfinite_entries": 512,
+      "ok": true
+     },
+     {
+      "check": "raise_in_step: a finite post-failure read is only noted (step_stop); the cell stays ERROR",
+      "ok": true,
+      "status": "ERROR",
+      "step_stop": {
+       "host_error": "RuntimeError: B-0 control 9: deliberate infrastructure fault inside step entering update 13",
+       "outcome": "served table finite after the failed update (stays ERROR)",
+       "served_table_finite": true,
+       "step": 12,
+       "stopped_in_update": 13,
+       "table_sha256": "eb25daf194844f8e8cb42134fd0d0dc2af314ff387a4315f9f6cc82c49d53a49"
+      }
+     },
+     {
+      "check": "score_cells: the real DIVERGED prefix is INCOMPLETE (never scored)",
+      "ok": true,
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "score_cells: forged full-protocol copy re-verifies as DIVERGED/FAIL with no v1/U",
+      "ok": true,
+      "reason": "DIVERGED (non-finite served output) at update 12: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped by the host: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "the recorded table re-scored through exact_eval.score_table is invalid for a non-finite reason",
+      "ok": true,
+      "validity": {
+       "invalid_reasons": [
+        "non-finite table entries"
+       ],
+       "valid": false
+      }
+     },
+     {
+      "check": "rank_v3.competent: determined False on the DIVERGED gating cell",
+      "competent": [
+       false,
+       "DIVERGED (non-finite served output) on api-ring8-acquire-exact at update 12"
+      ],
+      "ok": true
+     },
+     {
+      "check": "tampered copy (finite table at k, every sha re-bound) is INVALID",
+      "ok": true,
+      "reason": "DIVERGED not verified: recorded table step12 is finite",
+      "status": "INVALID"
+     },
+     {
+      "check": "score_cells: forged full-protocol in-update copy re-verifies as DIVERGED/FAIL (stop_kind in_update)",
+      "ok": true,
+      "reason": "DIVERGED (non-finite served output) at update 11: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped inside update 12 (post-failure read): API execution or metric error: ValueError: nonfinite direction_blend protected gradient",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "rank_v3.competent: determined False on the in-update DIVERGED gating cell",
+      "ok": true
+     },
+     {
+      "check": "in-update copy, receipt head re-bound to another exception: INVALID",
+      "ok": true,
+      "reason": "DIVERGED not verified: receipt head 'API execution or metric error: RuntimeError: unrelated' is not the stop recorded by the tap (stopped_by='step'): receipt head 'API execution or metric error: RuntimeError: unrelated' is not the recorded step() exception 'ValueError: nonfinite direction_blend protected gradient' (stopped_by='step')",
+      "status": "INVALID"
+     },
+     {
+      "check": "in-update copy, stop record marked a protocol check: INVALID",
+      "ok": true,
+      "reason": "DIVERGED not verified: exact tap: step 11: in-update stop record needs protocol_check false, table_key 'stop11' and stopped_in_update 12",
+      "status": "INVALID"
+     }
+    ],
+    "elapsed_seconds": 11.1,
+    "forged_in_update_record": {
+     "candidate": "unified_v20",
+     "checks_before": 9,
+     "diverged_step": 11,
+     "fail_kind": "diverged_nonfinite",
+     "identity": "api-ring8-acquire-exact",
+     "kind": "exact",
+     "nonfinite_entries": 512,
+     "reason": "DIVERGED (non-finite served output) at update 11: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped inside update 12 (post-failure read): API execution or metric error: ValueError: nonfinite direction_blend protected gradient",
+     "receipt_present": true,
+     "recipe_name": "unified_v20",
+     "shas_verified": 3,
+     "status": "DIVERGED",
+     "stop_kind": "in_update",
+     "stopped_by": "step",
+     "stopped_in_update": 12,
+     "validity": {
+      "invalid_reasons": [
+       "non-finite table entries"
+      ],
+      "valid": false
+     },
+     "verdict": "FAIL"
+    },
+    "forged_record": {
+     "candidate": "unified_v20",
+     "checks_before": 9,
+     "diverged_step": 12,
+     "fail_kind": "diverged_nonfinite",
+     "identity": "api-ring8-acquire-exact",
+     "kind": "exact",
+     "nonfinite_entries": 512,
+     "reason": "DIVERGED (non-finite served output) at update 12: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped by the host: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+     "receipt_present": true,
+     "recipe_name": "unified_v20",
+     "shas_verified": 3,
+     "status": "DIVERGED",
+     "stop_kind": "protocol_check",
+     "stopped_by": "host",
+     "validity": {
+      "invalid_reasons": [
+       "non-finite table entries"
+      ],
+      "valid": false
+     },
+     "verdict": "FAIL"
+    },
+    "run_utc": "2026-12-16T04:51:43+00:00",
+    "runs": {
+     "c9-nan-k11-unified_v20-p30": {
+      "cell_reason": "non-finite served table at update 11 (exact validity FAIL); the run stopped inside update 12: API execution or metric error: ValueError: nonfinite direction_blend protected gradient",
+      "cell_status": "DIVERGED",
+      "completed_updates": 11,
+      "host_refusal": null,
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "receipt_head": "API execution or metric error: ValueError: nonfinite direction_blend protected gradient",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c9-nan-k11-unified_v20-p30",
+       "--steps",
+       "30",
+       "--log",
+       "controls__c9-nan-k11-unified_v20-p30"
+      ],
+      "step_stop": null,
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "tap_class": "controls.run_controls.DamageTap_nan_k11(ExactTap)",
+      "tap_diverged_step": 11,
+      "tap_status": "CLOSED"
+     },
+     "c9-nan-k12-unified_v20-p30": {
+      "cell_reason": "non-finite served table at update 12 (exact validity FAIL); host refused non-finite points: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "cell_status": "DIVERGED",
+      "completed_updates": 12,
+      "host_refusal": null,
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "receipt_head": "API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c9-nan-k12-unified_v20-p30",
+       "--steps",
+       "30",
+       "--log",
+       "controls__c9-nan-k12-unified_v20-p30"
+      ],
+      "step_stop": null,
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "tap_class": "controls.run_controls.DamageTap_nan_k12(ExactTap)",
+      "tap_diverged_step": 12,
+      "tap_status": "CLOSED"
+     },
+     "c9-raise_in_step-k12-unified_v20-p30": {
+      "cell_reason": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault inside step entering update 13",
+      "cell_status": "ERROR",
+      "completed_updates": 12,
+      "host_refusal": null,
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "receipt_head": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault inside step entering update 13",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c9-raise_in_step-k12-unified_v20-p30",
+       "--steps",
+       "30",
+       "--log",
+       "controls__c9-raise_in_step-k12-unified_v20-p30"
+      ],
+      "step_stop": {
+       "host_error": "RuntimeError: B-0 control 9: deliberate infrastructure fault inside step entering update 13",
+       "outcome": "served table finite after the failed update (stays ERROR)",
+       "served_table_finite": true,
+       "step": 12,
+       "stopped_in_update": 13,
+       "table_sha256": "eb25daf194844f8e8cb42134fd0d0dc2af314ff387a4315f9f6cc82c49d53a49"
+      },
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "tap_class": "controls.run_controls.DamageTap_raise_in_step_k12(ExactTap)",
+      "tap_diverged_step": null,
+      "tap_status": "CLOSED"
+     },
+     "c9-raise_observe-k12-unified_v20-p30": {
+      "cell_reason": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault in observe at update 12",
+      "cell_status": "ERROR",
+      "completed_updates": 12,
+      "host_refusal": {
+       "host_error": "RuntimeError: B-0 control 9: deliberate infrastructure fault in observe at update 12",
+       "served_table_finite": true,
+       "step": 12,
+       "table_sha256": "eb25daf194844f8e8cb42134fd0d0dc2af314ff387a4315f9f6cc82c49d53a49"
+      },
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "receipt_head": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault in observe at update 12",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c9-raise_observe-k12-unified_v20-p30",
+       "--steps",
+       "30",
+       "--log",
+       "controls__c9-raise_observe-k12-unified_v20-p30"
+      ],
+      "step_stop": null,
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "tap_class": "controls.run_controls.DamageTap_raise_observe_k12(ExactTap)",
+      "tap_diverged_step": null,
+      "tap_status": "CLOSED"
+     },
+     "c9-raise_step-k12-unified_v20-p30": {
+      "cell_reason": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault after update 12",
+      "cell_status": "ERROR",
+      "completed_updates": 11,
+      "host_refusal": null,
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "receipt_head": "API execution or metric error: RuntimeError: B-0 control 9: deliberate infrastructure fault after update 12",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-acquire-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c9-raise_step-k12-unified_v20-p30",
+       "--steps",
+       "30",
+       "--log",
+       "controls__c9-raise_step-k12-unified_v20-p30"
+      ],
+      "step_stop": null,
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "tap_class": "controls.run_controls.DamageTap_raise_step_k12(ExactTap)",
+      "tap_diverged_step": null,
+      "tap_status": "CLOSED"
+     }
+    }
+   },
+   "id": 9,
+   "name": "diverged outcome (deliberate damage)",
+   "status": "PASS"
+  },
+  {
+   "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -B controls/run_controls.py --only 10",
+   "evidence": {
+    "checks": [
+     {
+      "check": "update 12 is a check of the 30-update hold prefix, 11 is not; hold default budget 2400",
+      "evaluation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12,
+       13,
+       14,
+       15,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23,
+       24,
+       25,
+       27,
+       28,
+       29,
+       30
+      ],
+      "ok": true
+     },
+     {
+      "check": "hold, divergence before the forced prerequisite (update 20): DIVERGED at 12",
+      "ok": true,
+      "reason": "non-finite served table at update 12 (exact validity FAIL); host refused non-finite points: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "hold before: the non-finite served table is recorded under its sha with verified pins",
+      "ok": true
+     },
+     {
+      "check": "hold, divergence after the forced prerequisite (update 6): DIVERGED at 12",
+      "ok": true,
+      "reason": "non-finite served table at update 12 (exact validity FAIL); host refused non-finite points: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "hold after: the non-finite served table is recorded under its sha with verified pins",
+      "ok": true
+     },
+     {
+      "check": "hold, divergence at the forced prerequisite (update 11): DIVERGED at 11",
+      "ok": true,
+      "reason": "non-finite served table at update 11 (exact validity FAIL); the run stopped inside update 12: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "hold at: the non-finite served table is recorded under its sha with verified pins",
+      "ok": true
+     },
+     {
+      "check": "before: the check at k refused by master stops the run before the prerequisite is ever due",
+      "ok": true
+     },
+     {
+      "check": "after: the forced prerequisite PASSED at its update (hold-prerequisite.json) and the later check at k diverged",
+      "ok": true,
+      "prerequisite": {
+       "passed": true,
+       "step": 6
+      }
+     },
+     {
+      "check": "at: the prerequisite's in-step observe (tap in-step routing -> HoldPrerequisite.handle) hit master's non-finite refusal; hold-prerequisite.json records the error",
+      "ok": true,
+      "prerequisite_error": "ValueError: the vector gate needs nonempty, finite row-major points"
+     },
+     {
+      "check": "at: the tap's step-region read after the prerequisite's refusal records the in-update stop (DIVERGED)",
+      "ok": true,
+      "reason": "non-finite served table at update 11 (exact validity FAIL); the run stopped inside update 12: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points"
+     },
+     {
+      "check": "score_cells: a real DIVERGED hold prefix is INCOMPLETE (never scored)",
+      "ok": true,
+      "status": "INCOMPLETE"
+     },
+     {
+      "check": "score_cells: forged full-protocol hold copy (after) re-verifies DIVERGED/FAIL (protocol_check)",
+      "ok": true,
+      "reason": "DIVERGED (non-finite served output) at update 12: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped by the host: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "forged hold copy (after) with another acquire card is INVALID",
+      "ok": true
+     },
+     {
+      "check": "score_cells: forged full-protocol hold copy (at) re-verifies DIVERGED/FAIL (in_update)",
+      "ok": true,
+      "reason": "DIVERGED (non-finite served output) at update 11: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped inside update 12 (post-failure read): API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "status": "DIVERGED"
+     },
+     {
+      "check": "forged hold copy (at) with another acquire card is INVALID",
+      "ok": true
+     }
+    ],
+    "elapsed_seconds": 6.78,
+    "forged_records": {
+     "after": {
+      "candidate": "unified_v20",
+      "checks_before": 9,
+      "diverged_step": 12,
+      "fail_kind": "diverged_nonfinite",
+      "identity": "api-ring8-hold-exact",
+      "kind": "exact",
+      "nonfinite_entries": 512,
+      "reason": "DIVERGED (non-finite served output) at update 12: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped by the host: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "receipt_present": true,
+      "recipe_name": "unified_v20",
+      "shas_verified": 4,
+      "status": "DIVERGED",
+      "stop_kind": "protocol_check",
+      "stopped_by": "host",
+      "validity": {
+       "invalid_reasons": [
+        "non-finite table entries"
+       ],
+       "valid": false
+      },
+      "verdict": "FAIL"
+     },
+     "at": {
+      "candidate": "unified_v20",
+      "checks_before": 9,
+      "diverged_step": 11,
+      "fail_kind": "diverged_nonfinite",
+      "identity": "api-ring8-hold-exact",
+      "kind": "exact",
+      "nonfinite_entries": 512,
+      "reason": "DIVERGED (non-finite served output) at update 11: non-finite served table (exact validity FAIL; ['non-finite table entries']); stopped inside update 12 (post-failure read): API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "receipt_present": true,
+      "recipe_name": "unified_v20",
+      "shas_verified": 3,
+      "status": "DIVERGED",
+      "stop_kind": "in_update",
+      "stopped_by": "step",
+      "stopped_in_update": 12,
+      "validity": {
+       "invalid_reasons": [
+        "non-finite table entries"
+       ],
+       "valid": false
+      },
+      "verdict": "FAIL"
+     }
+    },
+    "run_utc": "2026-12-16T04:51:50+00:00",
+    "runs": {
+     "c10-hold-after-force6-nan-k12-unified_v20-p30": {
+      "cell_reason": "non-finite served table at update 12 (exact validity FAIL); host refused non-finite points: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "cell_status": "DIVERGED",
+      "completed_updates": 12,
+      "hold_prerequisite": {
+       "error": null,
+       "passed": true,
+       "step": 6
+      },
+      "last_stopped_by": "host",
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "receipt_head": "API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-hold-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c10-hold-after-force6-nan-k12-unified_v20-p30",
+       "--steps",
+       "30",
+       "--card",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c10-cards/permissive-acquire-card.json",
+       "--test-force-prereq-step",
+       "6",
+       "--log",
+       "controls__c10-hold-after-force6-nan-k12-unified_v20-p30"
+      ],
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "tap_class": "controls.run_controls.DamageTap_nan_k12(ExactTap)",
+      "tap_diverged_step": 12
+     },
+     "c10-hold-at-force11-nan-k11-unified_v20-p30": {
+      "cell_reason": "non-finite served table at update 11 (exact validity FAIL); the run stopped inside update 12: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "cell_status": "DIVERGED",
+      "completed_updates": 11,
+      "hold_prerequisite": {
+       "error": "ValueError: the vector gate needs nonempty, finite row-major points",
+       "passed": null,
+       "step": 11
+      },
+      "last_stopped_by": "step",
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "receipt_head": "API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-hold-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c10-hold-at-force11-nan-k11-unified_v20-p30",
+       "--steps",
+       "30",
+       "--card",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c10-cards/permissive-acquire-card.json",
+       "--test-force-prereq-step",
+       "11",
+       "--log",
+       "controls__c10-hold-at-force11-nan-k11-unified_v20-p30"
+      ],
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "tap_class": "controls.run_controls.DamageTap_nan_k11(ExactTap)",
+      "tap_diverged_step": 11
+     },
+     "c10-hold-before-force20-nan-k12-unified_v20-p30": {
+      "cell_reason": "non-finite served table at update 12 (exact validity FAIL); host refused non-finite points: API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "cell_status": "DIVERGED",
+      "completed_updates": 12,
+      "hold_prerequisite": null,
+      "last_stopped_by": "host",
+      "observation_steps": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10
+      ],
+      "receipt_head": "API execution or metric error: ValueError: the vector gate needs nonempty, finite row-major points",
+      "receipt_status": "ERROR",
+      "runner_argv": [
+       "--identity",
+       "api-ring8-hold-exact",
+       "--recipe",
+       "unified_v20",
+       "--out",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c10-hold-before-force20-nan-k12-unified_v20-p30",
+       "--steps",
+       "30",
+       "--card",
+       "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/c10-cards/permissive-acquire-card.json",
+       "--test-force-prereq-step",
+       "20",
+       "--log",
+       "controls__c10-hold-before-force20-nan-k12-unified_v20-p30"
+      ],
+      "tap_checks": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "tap_class": "controls.run_controls.DamageTap_nan_k12(ExactTap)",
+      "tap_diverged_step": 12
+     }
+    }
+   },
+   "id": 10,
+   "name": "hold diverged around the prerequisite (deliberate damage)",
+   "status": "PASS"
+  }
+ ],
+ "environment": {
+  "dont_write_bytecode": true,
+  "media": {
+   "PIL": true,
+   "matplotlib": true
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.0",
+  "torch": "2.15.0",
+  "torch_threads": 1
+ },
+ "generated_utc": "2026-12-16T04:54:03+00:00",
+ "hygiene": {
+  "elapsed_seconds": 235.8,
+  "markers": [
+   "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls/NOT-EVIDENCE.txt",
+   "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_prefix/NOT-EVIDENCE.txt"
+  ],
+  "master_files_newer_than_spec_a": {
+   "appeared_or_changed_during_this_run": [],
+   "count": 17,
+   "note": "pre-existing stray bytecode is reported, never deleted (the master worktree is read-only for step A; removal is the owner's call)",
+   "pre_existing_before_this_run": [
+    "benchmarks/toy_audit/__pycache__/api_run.cpython-312.pyc",
+    "experiments/forge/__pycache__/calibration.cpython-312.pyc",
+    "experiments/forge/__pycache__/history.cpython-312.pyc",
+    "particlegan/__pycache__/anchor_birth.cpython-312.pyc",
+    "particlegan/__pycache__/birth_phase.cpython-312.pyc",
+    "particlegan/__pycache__/cell_snapshot.cpython-312.pyc",
+    "particlegan/__pycache__/cell_statistics.cpython-312.pyc",
+    "particlegan/__pycache__/cell_transport.cpython-312.pyc",
+    "particlegan/__pycache__/feature_cells.cpython-312.pyc",
+    "particlegan/__pycache__/feature_policy.cpython-312.pyc",
+    "particlegan/__pycache__/feature_reference.cpython-312.pyc",
+    "particlegan/__pycache__/latent_geometry.cpython-312.pyc",
+    "particlegan/__pycache__/latent_lineage.cpython-312.pyc",
+    "particlegan/__pycache__/mean_transport.cpython-312.pyc",
+    "particlegan/__pycache__/output_moments.cpython-312.pyc",
+    "particlegan/__pycache__/population_continuity.cpython-312.pyc",
+    "particlegan/__pycache__/row_evidence.cpython-312.pyc"
+   ],
+   "pyc_count": 17,
+   "reference": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/SPEC-A.md mtime (find /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 -newer SPEC-A.md, .git excluded)"
+  },
+  "master_files_removed_during_this_run": [],
+  "master_files_written_or_changed_during_this_run": []
+ },
+ "log": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/logs/run_controls.log",
+ "master_commit": "03ab6ad13",
+ "master_worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181",
+ "outputs_root": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3/runs/_stepA_controls",
+ "schema": "competent_baseline_v3_controls_A_v1",
+ "sources_sha256": {
+  "controls/capacity.py": "96c85d44af257075bc6178a994c8b1b973dac031b0aff987c35acad7517fec78",
+  "controls/run_controls.py": "dc7601cc812bcd26efad6f9cd49bef02c0280adf42940dbde22dbce2b7ffeff8",
+  "lib/board_v3.py": "692544fab18238ee9afc42644c33b22d02ff4032b656aecd739b63d3d8491f0e",
+  "lib/common.py": "9792dbf487d3136ed4bf106c76712edd9d394f0fd4e63ded5095f17d723f7c6d",
+  "lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+  "lib/gap_v3.py": "057b3fd59deb62dde1cb68dae1a840f02002c6574f7c247b00b3dc2e56076e94",
+  "lib/h1_host.py": "87d8a19691464dfb4fbaf745987f1a1a390269cdc2a40a97a9f184900c130bc7",
+  "lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+  "lib/rank_v3.py": "e24ff8738b6abc02fb23e94c512521148b7a6a8597741e046ebe655705775f3b",
+  "lib/score_cells.py": "3c253ec0ebe25d5c6f254b1d96810700d139f0bc52c23806bf9c1ac158798dea",
+  "lib/served_pins.py": "99b327f4688300d87e00fc34c9cd59a87ab3161a7aa056e539e69134dcc19363",
+  "lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522",
+  "lib/tap.py": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef",
+  "run/run_exact_vector.py": "b432d2e7481e1f56ccb5a0a774eb31748410b0f2e08e87ee8fbeabc0b3e105f0",
+  "run/run_g1d_v3.py": "2fb3c853a078068628d1f3fb43b9415d6a1dfcf96cb96e1679c2bdfb32c590eb",
+  "run/run_h1.py": "1f62b788077a7c7c90459af3c5aafa540e18d70123823fbc10f0fbc365b1f32a",
+  "tests/conftest.py": "7cbc53c78418ba6d2c3adb496e0a3d4d9d0acb22f8790194d6db64059d3f5462"
+ },
+ "spec": "v3/SPEC-A.md section 6 (semantic controls), step A",
+ "status_legend": "PASS = every sub-check held; FAIL = a sub-check did not hold (real result); BLOCKED = not measurable here (reason in evidence.blocked)",
+ "summary": {
+  "BLOCKED": [],
+  "FAIL": [],
+  "PASS": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "test_suite": {
+  "all_exit_zero": true,
+  "command": "cd /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/outputs/competent-baseline/v3 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 uv run --no-project --with-editable /Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181 --with scipy --with pytest --with \"matplotlib>=3.8,<4\" --with \"Pillow>=13.0.0,<14\" python -m pytest -p no:cacheprovider -q tests/<file>",
+  "per_file": {
+   "test_board_v3.py": {
+    "counts": {
+     "passed": 128
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 21.2,
+    "summary": "128 passed in 20.37s"
+   },
+   "test_capacity.py": {
+    "counts": {
+     "passed": 13
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 35.9,
+    "summary": "13 passed in 34.79s"
+   },
+   "test_exact_eval.py": {
+    "counts": {
+     "passed": 39
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 3.9,
+    "summary": "39 passed in 3.35s"
+   },
+   "test_gap_v3.py": {
+    "counts": {
+     "passed": 37
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 4.3,
+    "summary": "37 passed in 3.67s"
+   },
+   "test_h1_host.py": {
+    "counts": {
+     "passed": 40
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 24.8,
+    "summary": "40 passed, 1 warning in 24.02s"
+   },
+   "test_line3_law.py": {
+    "counts": {
+     "passed": 47
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 3.2,
+    "summary": "47 passed in 2.66s"
+   },
+   "test_rank_v3.py": {
+    "counts": {
+     "passed": 22
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 4.0,
+    "summary": "22 passed in 3.44s"
+   },
+   "test_tables.py": {
+    "counts": {
+     "passed": 41
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 5.5,
+    "summary": "41 passed in 5.17s"
+   },
+   "test_tap.py": {
+    "counts": {
+     "passed": 35
+    },
+    "exit_code": 0,
+    "failures": [],
+    "seconds": 30.0,
+    "summary": "35 passed, 1 warning in 29.13s"
+   }
+  },
+  "total": {
+   "passed": 402
+  }
+ }
+}

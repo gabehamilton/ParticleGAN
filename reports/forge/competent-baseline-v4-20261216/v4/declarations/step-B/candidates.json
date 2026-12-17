@@ -1,0 +1,318 @@
+{
+  "added_recipe_keys": [],
+  "candidates": [
+    "ka2",
+    "k3p",
+    "bcap_adam",
+    "bispf",
+    "e22",
+    "bcap",
+    "bispf_optimized",
+    "empf",
+    "t1_prior",
+    "t2_secant",
+    "t4_arch",
+    "rhbi",
+    "rhbi_optimized",
+    "t1_coupling",
+    "rgdt",
+    "t4_nash",
+    "t4_nash_v3",
+    "unified",
+    "unified_v4",
+    "unified_v11",
+    "unified_v12",
+    "unified_v13",
+    "unified_v14",
+    "unified_v15",
+    "unified_v16",
+    "unified_v17",
+    "unified_v18",
+    "unified_v19",
+    "unified_v20",
+    "cond_fiber",
+    "minimal",
+    "axiom",
+    "axiom_v6",
+    "axiom_v7",
+    "wfr_core",
+    "atlas",
+    "e22_routed",
+    "halloween",
+    "t4_nash_v3_placement"
+  ],
+  "census": [
+    {
+      "name": "ka2",
+      "recipe_dict_sha256": "021252e320794bc93856907a2c73c3f4aac43ff2efda7e2b70969b0a0f6b1a7d",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "021252e320794bc93856907a2c73c3f4aac43ff2efda7e2b70969b0a0f6b1a7d"
+    },
+    {
+      "name": "k3p",
+      "recipe_dict_sha256": "41085f7d48b12a58b1e1a2059e273d0a93345698c7c86d9278ac9f4b8c53d0f4",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "41085f7d48b12a58b1e1a2059e273d0a93345698c7c86d9278ac9f4b8c53d0f4"
+    },
+    {
+      "name": "bcap_adam",
+      "recipe_dict_sha256": "4209ed449a32a7494bfd337df1dd83081f706da62ccd7549add5c34583ba2b83",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "4209ed449a32a7494bfd337df1dd83081f706da62ccd7549add5c34583ba2b83"
+    },
+    {
+      "name": "bispf",
+      "recipe_dict_sha256": "6bb9c45dfbdb7445461f44a9221574eb03d1b8a97714207f7d00f45580e4b206",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "6bb9c45dfbdb7445461f44a9221574eb03d1b8a97714207f7d00f45580e4b206"
+    },
+    {
+      "name": "e22",
+      "recipe_dict_sha256": "67f133d203beac5abd68ee2ca2843655e684e3e193e368787e6d1866790200b6",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "67f133d203beac5abd68ee2ca2843655e684e3e193e368787e6d1866790200b6"
+    },
+    {
+      "name": "bcap",
+      "recipe_dict_sha256": "1c0aeefa46b09d06fee5d4ae54b8ca96b964e6ff0b5401580ae47d2332ae4808",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "1c0aeefa46b09d06fee5d4ae54b8ca96b964e6ff0b5401580ae47d2332ae4808"
+    },
+    {
+      "name": "bispf_optimized",
+      "recipe_dict_sha256": "a59d78806e677b5385917b37035eef0d28b70e85dda211b997f9584778bca1f9",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "a59d78806e677b5385917b37035eef0d28b70e85dda211b997f9584778bca1f9"
+    },
+    {
+      "name": "empf",
+      "recipe_dict_sha256": "d6f95cd0dc82741e305341d27110113dda81b39f7be61a9b31d55f894ed2bc5b",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "d6f95cd0dc82741e305341d27110113dda81b39f7be61a9b31d55f894ed2bc5b"
+    },
+    {
+      "name": "t1_prior",
+      "recipe_dict_sha256": "5daa0c10a39519e6b05afb43084c2354780ae57d9e436aca7fdf3e3d2e9cf827",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "5daa0c10a39519e6b05afb43084c2354780ae57d9e436aca7fdf3e3d2e9cf827"
+    },
+    {
+      "name": "t2_secant",
+      "recipe_dict_sha256": "9b47f69e22d901e24f5ae25e9d4d6cb3f289e21a0efa5833360eb433b3554013",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "9b47f69e22d901e24f5ae25e9d4d6cb3f289e21a0efa5833360eb433b3554013"
+    },
+    {
+      "name": "t4_arch",
+      "recipe_dict_sha256": "87389f8187d561af2f9173642f32bc5610f547dcbe643c389cb27c769f7b334f",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "87389f8187d561af2f9173642f32bc5610f547dcbe643c389cb27c769f7b334f"
+    },
+    {
+      "name": "rhbi",
+      "recipe_dict_sha256": "2757b7a857ea4ec7741069ba1989ac75f8b2a5dfded9e4b17f5d43d3a2efa8a1",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "2757b7a857ea4ec7741069ba1989ac75f8b2a5dfded9e4b17f5d43d3a2efa8a1"
+    },
+    {
+      "name": "rhbi_optimized",
+      "recipe_dict_sha256": "4d2e1a49a8e1663c1e4a8f1d9815cca8675425e933db68f146c3f14e3d59626a",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "4d2e1a49a8e1663c1e4a8f1d9815cca8675425e933db68f146c3f14e3d59626a"
+    },
+    {
+      "name": "t1_coupling",
+      "recipe_dict_sha256": "71b1aa4f30adc7f8b8d23042c6c5ea8950eee4bef61fc31e122cb154b8733606",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "71b1aa4f30adc7f8b8d23042c6c5ea8950eee4bef61fc31e122cb154b8733606"
+    },
+    {
+      "name": "rgdt",
+      "recipe_dict_sha256": "a095016f90d796df715791c8ba8e6641ac86eae46c9a0887a840ab06e12661a5",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "a095016f90d796df715791c8ba8e6641ac86eae46c9a0887a840ab06e12661a5"
+    },
+    {
+      "name": "t4_nash",
+      "recipe_dict_sha256": "8aac1475ce4f70e898dc7cd71ff4054397cdaa2ea873d95ab0378b89b08d404c",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "8aac1475ce4f70e898dc7cd71ff4054397cdaa2ea873d95ab0378b89b08d404c"
+    },
+    {
+      "name": "t4_nash_v3",
+      "recipe_dict_sha256": "3be01d14bf5fba52e9521d7ceb9ea07a766d5e2e4340b5ef26aaad11214add0a",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "3be01d14bf5fba52e9521d7ceb9ea07a766d5e2e4340b5ef26aaad11214add0a"
+    },
+    {
+      "name": "unified",
+      "recipe_dict_sha256": "a81d684597a3742c0ecb22f18bc7d024f647251308f3e0060e9fc2f848082d1e",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "a81d684597a3742c0ecb22f18bc7d024f647251308f3e0060e9fc2f848082d1e"
+    },
+    {
+      "name": "unified_v4",
+      "recipe_dict_sha256": "f63c8ccf5525ed964983d26b6a3ce14b7d04e199b3b15f4cc1dd88dd5d87ecf1",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "f63c8ccf5525ed964983d26b6a3ce14b7d04e199b3b15f4cc1dd88dd5d87ecf1"
+    },
+    {
+      "name": "unified_v11",
+      "recipe_dict_sha256": "be1203cea97a58b45b2a16b65611c399f698c634764dc110dba37119a34b0444",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "be1203cea97a58b45b2a16b65611c399f698c634764dc110dba37119a34b0444"
+    },
+    {
+      "name": "unified_v12",
+      "recipe_dict_sha256": "c0e98d6731f38a9488b26c670eff94a02db3ec9da78ff1c4b26c97dea293a028",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "c0e98d6731f38a9488b26c670eff94a02db3ec9da78ff1c4b26c97dea293a028"
+    },
+    {
+      "name": "unified_v13",
+      "recipe_dict_sha256": "d3d8e8019b74761888c72f8d7a829e1c03a3edb702373f0e55d06de5fce5f7a8",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "d3d8e8019b74761888c72f8d7a829e1c03a3edb702373f0e55d06de5fce5f7a8"
+    },
+    {
+      "name": "unified_v14",
+      "recipe_dict_sha256": "0982181a6f5cc80a0e8e7f36fe9844087ba5894f90428cbc78a4f5dfc8182526",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "0982181a6f5cc80a0e8e7f36fe9844087ba5894f90428cbc78a4f5dfc8182526"
+    },
+    {
+      "name": "unified_v15",
+      "recipe_dict_sha256": "3b32812308fbd7b82991c75ce084037d8fa568acc4de0c3f197a1d64a61f11c1",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "3b32812308fbd7b82991c75ce084037d8fa568acc4de0c3f197a1d64a61f11c1"
+    },
+    {
+      "name": "unified_v16",
+      "recipe_dict_sha256": "881e707a43384aca68eb38058c8e6b21a9ec7017c8b5d212b43d7825fb9d2364",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "881e707a43384aca68eb38058c8e6b21a9ec7017c8b5d212b43d7825fb9d2364"
+    },
+    {
+      "name": "unified_v17",
+      "recipe_dict_sha256": "a0239686349c2e4c698b7900b1a035535ed3838210fc72f39fdbb090df110cba",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "a0239686349c2e4c698b7900b1a035535ed3838210fc72f39fdbb090df110cba"
+    },
+    {
+      "name": "unified_v18",
+      "recipe_dict_sha256": "a31f02fbf09d874be5ff10a6ce5e73460c4c9f8e28c09aac97661a0d8ac34354",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "a31f02fbf09d874be5ff10a6ce5e73460c4c9f8e28c09aac97661a0d8ac34354"
+    },
+    {
+      "name": "unified_v19",
+      "recipe_dict_sha256": "579f56b05539e209f217d05a14391f83ac03c7f9b4ad3f9364eccf3ed2ae8c1a",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "579f56b05539e209f217d05a14391f83ac03c7f9b4ad3f9364eccf3ed2ae8c1a"
+    },
+    {
+      "name": "unified_v20",
+      "recipe_dict_sha256": "9a06ed8483c0dd502170525d0bb304f0750b1c5165298b268fbe0c26674044e4",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "9a06ed8483c0dd502170525d0bb304f0750b1c5165298b268fbe0c26674044e4"
+    },
+    {
+      "name": "cond_fiber",
+      "recipe_dict_sha256": "b423c1baf9463f3464035c506753f2363319da68870a053ebabe6abb04b089a9",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "b423c1baf9463f3464035c506753f2363319da68870a053ebabe6abb04b089a9"
+    },
+    {
+      "name": "minimal",
+      "recipe_dict_sha256": "1f6c81598b50052046f17ecaef32a4baba72eacc4d0f1ace6a8549370ee45742",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "1f6c81598b50052046f17ecaef32a4baba72eacc4d0f1ace6a8549370ee45742"
+    },
+    {
+      "name": "axiom",
+      "recipe_dict_sha256": "46f677ee738e2f829d0f497940b9c5bc7c76ad13bf541f0c23713babd8dbb60d",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "46f677ee738e2f829d0f497940b9c5bc7c76ad13bf541f0c23713babd8dbb60d"
+    },
+    {
+      "name": "axiom_v6",
+      "recipe_dict_sha256": "13a3fe89fd2eec314b76e5f035930bb90330c8eee846f4787010a298003f00e9",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "13a3fe89fd2eec314b76e5f035930bb90330c8eee846f4787010a298003f00e9"
+    },
+    {
+      "name": "axiom_v7",
+      "recipe_dict_sha256": "5d76e09034cfdc36a9c3165ab1de1c4fd94d9c4234db2624c51b9bfd930ede4f",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "5d76e09034cfdc36a9c3165ab1de1c4fd94d9c4234db2624c51b9bfd930ede4f"
+    },
+    {
+      "name": "wfr_core",
+      "recipe_dict_sha256": "fea275268210c610ab7ead8df8850a36289564946f210de7aac2744568a6bc26",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "fea275268210c610ab7ead8df8850a36289564946f210de7aac2744568a6bc26"
+    },
+    {
+      "name": "atlas",
+      "recipe_dict_sha256": "4f9f39072e3b89b51bbc0128d2ffeb8b62145fd9f81b1409590588893eb06fae",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "4f9f39072e3b89b51bbc0128d2ffeb8b62145fd9f81b1409590588893eb06fae"
+    },
+    {
+      "name": "e22_routed",
+      "recipe_dict_sha256": "56240d05176a6316664f22fe7365ae5e13a9b47c554e321bf134517f9a274abc",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "56240d05176a6316664f22fe7365ae5e13a9b47c554e321bf134517f9a274abc"
+    },
+    {
+      "name": "halloween",
+      "recipe_dict_sha256": "bc8cedc223afdf8e7550212033c725c47139f0db9026826f7b64a75a2999aaec",
+      "unchanged": true,
+      "v3_recipe_dict_sha256": "bc8cedc223afdf8e7550212033c725c47139f0db9026826f7b64a75a2999aaec"
+    },
+    {
+      "delta_vs_t4_nash_v3": [
+        "placement_fit_steps",
+        "placement_lr",
+        "placement_lr_floor",
+        "placement_weight"
+      ],
+      "labels": {
+        "mechanism": "placement_target_table (fit mode)",
+        "note": "labels are carried on the board and in every claim about this candidate (owner D1)",
+        "optimizer_budget": "base + 16 steps/update",
+        "selection_contaminated": "ring8 (15 configs), g1d (3 configs)"
+      },
+      "name": "t4_nash_v3_placement",
+      "placement_fields_set": [
+        "placement_fit_steps",
+        "placement_lr",
+        "placement_lr_floor",
+        "placement_weight"
+      ],
+      "recipe_dict_sha256": "6572e27f89ac38146d779c4a3cc2c7b68d31cb8fc988a600970d12159a4add00",
+      "unchanged": null
+    }
+  ],
+  "checkout": {
+    "commit": "38ce16c398dbad0b1f88e8718cdf923e853f45ae"
+  },
+  "count": 39,
+  "created": "2026-12-16",
+  "labels": {
+    "t4_nash_v3_placement": {
+      "mechanism": "placement_target_table (fit mode)",
+      "note": "labels are carried on the board and in every claim about this candidate (owner D1)",
+      "optimizer_budget": "base + 16 steps/update",
+      "selection_contaminated": "ring8 (15 configs), g1d (3 configs)"
+    }
+  },
+  "policy": "competent-baseline-policy-v4",
+  "rule": "the 38 v3 candidates (unchanged on the candidate checkout: master 0.18.1 keys equal, added keys at their Recipe defaults) plus t4_nash_v3_placement; recipes named explicitly and executed exactly",
+  "schema": "competent-baseline-v4-candidates-v1",
+  "v3_candidates": {
+    "count": 38,
+    "path": "v3/declarations/step-B/candidates.json",
+    "sha256": "09a2b8693441c09277d02f069b709eb15f1f67aa12e2de50002162f6c2afa17a"
+  }
+}

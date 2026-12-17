@@ -1,0 +1,95 @@
+{
+ "id": "P1-admission-v2-declaration-addendum-1",
+ "created": "2026-11-17T12:27:19-0700",
+ "parent_sha256": "578665af88b18c4d0d27f42e26a6daa41bb5443eb7706830850ace8df9e66aa8",
+ "disclosure": "Written AFTER the 4000-replicate admission look and BEFORE any extension draw. DECLARATION.json operationalised REVISION-2's 'more for borderline cells' only as the half-width rule; this addendum adds the missing borderline rule.",
+ "borderline_rule": "A cell is borderline when its two-sided CP 95% interval contains its admission bar ((a)/(b): .95; (c): .10). Every borderline cell is raised to the declared cap of 10000 replicates (seeds 90000..99999), whichever way it may then fall; the admission decision is the declared rule applied at that count. No further extension beyond the cap.",
+ "half_width_rule": "unchanged: every other cell is raised in 500-replicate chunks until its CP half-width <= .01",
+ "borderline_cells_at_4000": [
+  {
+   "identity": "api-ring8-acquire",
+   "task": "ring8",
+   "ref": "d_width1.1",
+   "p": 0.103,
+   "ci95": [
+    0.09375,
+    0.11284
+   ],
+   "bar": 0.1,
+   "n": 4000
+  },
+  {
+   "identity": "api-mix5-aniso-unequal-gap",
+   "task": "holdout",
+   "ref": "d_stray4_10sig",
+   "p": 0.09675,
+   "ci95": [
+    0.08776,
+    0.10633
+   ],
+   "bar": 0.1,
+   "n": 4000
+  }
+ ],
+ "extension_plan": {
+  "ring8": {
+   "oracle": 4000,
+   "witness": 4000,
+   "band_witness_jit0.1": 4000,
+   "band_witness_jit0.2": 4000,
+   "band_iid256": 4000,
+   "band_iid2048": 10000,
+   "band_iid4096": 4000,
+   "d_collapse7": 4000,
+   "d_deltas8": 4000,
+   "d_gauss_mm": 4000,
+   "d_tv0.1": 4000,
+   "d_width0.9": 4000,
+   "d_width1.1": 10000,
+   "d_width0.75": 4000,
+   "d_width1.33": 4000,
+   "d_stray1_5sig": 4000,
+   "d_stray4_10sig": 4000,
+   "d_stray1_arc": 4000,
+   "s_wf_width0.9": 4000,
+   "s_wf_width1.1": 4000,
+   "s_wf_tv0.1": 4000
+  },
+  "gaussian1d": {
+   "oracle": 4000,
+   "witness": 4000,
+   "band_iid256_jit.025": 10000,
+   "d_meanshift0.1": 8000,
+   "d_meanshift0.2": 4000,
+   "d_std0.9": 4000,
+   "d_std1.1": 4000
+  },
+  "gaussian2d": {
+   "oracle": 4000,
+   "witness": 4000,
+   "band_iid20000": 4000,
+   "d_meanshift0.2": 4000,
+   "d_width0.9": 4000,
+   "d_width1.1": 4000
+  },
+  "holdout": {
+   "oracle": 4000,
+   "witness": 4000,
+   "band_iid256": 4000,
+   "band_repo_witness256": 5000,
+   "d_collapse4": 4000,
+   "d_gauss_mm": 4000,
+   "d_tv0.1": 6500,
+   "d_width0.75": 4000,
+   "d_width1.33": 4000,
+   "d_isotropic": 4000,
+   "d_width0.9": 4000,
+   "d_width1.1": 4000,
+   "d_deltas5": 4000,
+   "d_stray4_10sig": 10000,
+   "s_wf_width0.9": 4000,
+   "s_wf_width1.1": 4000,
+   "s_wf_tv0.1": 4000
+  }
+ }
+}

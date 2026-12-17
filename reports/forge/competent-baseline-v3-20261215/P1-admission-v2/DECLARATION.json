@@ -1,0 +1,303 @@
+{
+ "id": "P1-admission-v2-declaration",
+ "created": "2026-11-17T12:06:34-0700",
+ "binding": "design/REVISION-2.md section 2 (admission v2) and section 3 (ranking v2.1 B, alpha)",
+ "evaluator": "wt-master d7bc20166 unmodified benchmarks.toy_audit.api_vectors.score_case via B2-identities/b2common.py (ring8: registry api-ring8-acquire; gaussian1d: api_gaussian1d.list_cases()[0]; gaussian2d: registry api-gaussian2d; holdout: B2 proposed _case entry, law sha256 94dc1110...)",
+ "sustained_law": "host shared eval seed: one 4096-draw eval sample reused at all 5 terminal checks, so a static reference's sustained pass == its single-check pass; one check per replicate",
+ "seeds": {
+  "threshold": "80000..87999 (8000 replicates; gap-rule L/U and oracle medians x0)",
+  "admission": "90000..90000+n-1, n >= 4000 per reference, raised in 500-replicate chunks until every Clopper-Pearson 95% half-width <= 0.01 (cap 10000)",
+  "streams": "default_rng([s,1]) eval draw (paired across references), [s,2] atom table, [s,3] jitter"
+ },
+ "admission_rule": {
+  "a": "LCB(oracle joint sustained pass) >= .95",
+  "b": "LCB(witness joint sustained pass) >= .95; witness = quantile-stratified table at the task's row count with integer row allocation by mass (pure atoms), or the oracle (continuous served law)",
+  "c": "UCB(each declared defect's joint sustained pass) <= .10",
+  "bounds": "two-sided Clopper-Pearson 95% interval (LCB = .025 point, UCB = .975 point) on admission seeds",
+  "original_first": "an identity keeps its existing thresholds if admitted; otherwise the gap rule gives new thresholds under a new id (suffix -gap), whose admission is then measured on the same admission seeds"
+ },
+ "gap_rule": {
+  "G": "number of quantile gates (modes==8 and validity entries are structural, not counted, kept)",
+  "L": "per gate: the worse of oracle and witness quantile at level alpha/G on the passing side (alpha=.05): '<=' gates the (1-alpha/G) quantile (numpy method higher), '>=' gates the alpha/G quantile (method lower); hq is handled as 1-hq with the '<=' form (same scale as the exceedance)",
+  "U": "per (gate, declared defect): the defect's quantile at .10 on its pass side ('<=': .10 quantile, method lower; '>=': .90 quantile, method higher; hq via 1-hq). U_gate = the tightest declared defect (closest to L)",
+  "threshold": "if L < U (in the gate's badness direction): sqrt(L*U) when L > 0 and U > 0, else (L+U)/2; rounded to 4 significant digits, more digits if rounding would leave the open interval (L, U)",
+  "undetectable": "if L >= U for ANY (gate, declared defect) pair, that defect is undetectable at this capacity and the -gap identity is NOT admitted (no dropping); reported by name",
+  "undeclared_gates": "a quantile gate with no declared defect keeps the identity's original threshold (threshold_source 'original' for that gate); its L is reported",
+  "structural": "modes==8 kept; collapse7 is checked through (c)"
+ },
+ "catch_map": {
+  "ring8": {
+   "modes==": [
+    "d_collapse7"
+   ],
+   "hq>=": [
+    "d_gauss_mm"
+   ],
+   "mass_tv<=": [
+    "d_tv0.1"
+   ],
+   "min_cov_eigen>=": [
+    "d_deltas8",
+    "d_width0.75"
+   ],
+   "max_cov_eigen<=": [
+    "d_width1.33",
+    "d_stray1_5sig",
+    "d_stray4_10sig",
+    "d_stray1_arc"
+   ],
+   "max_radial_ks<=": [
+    "d_width0.9",
+    "d_width1.1"
+   ]
+  },
+  "gaussian1d": {
+   "mean_error_sigma<=": [
+    "d_meanshift0.1",
+    "d_meanshift0.2"
+   ],
+   "std_ratio>=": [
+    "d_std0.9"
+   ],
+   "std_ratio<=": [
+    "d_std1.1"
+   ],
+   "cdf_ks<=": []
+  },
+  "gaussian2d": {
+   "mean_error_sigma<=": [
+    "d_meanshift0.2"
+   ],
+   "min_cov_eigen>=": [
+    "d_width0.9"
+   ],
+   "max_cov_eigen<=": [
+    "d_width1.1"
+   ],
+   "radial_ks<=": [],
+   "max_projection_ks<=": []
+  },
+  "holdout": {
+   "min_mass_ratio>=": [
+    "d_collapse4"
+   ],
+   "resolved_core_min_eigen_ratio>=": [
+    "d_deltas5",
+    "d_width0.75"
+   ],
+   "hq>=": [
+    "d_gauss_mm"
+   ],
+   "mass_tv<=": [
+    "d_tv0.1"
+   ],
+   "resolved_core_covariance_error<=": [
+    "d_isotropic",
+    "d_width0.9",
+    "d_width1.1"
+   ],
+   "resolved_max_component_spill<=": [
+    "d_width1.33",
+    "d_stray4_10sig"
+   ],
+   "sw1_normalized<=": [],
+   "projection_ks<=": []
+  }
+ },
+ "catch_map_reasons": {
+  "ring8": "original threshold geometry: per-mode covariance bounds [.5, 1.5] correspond to width x.71..x1.22 and to outliers (second moments), so they are the gross-width and stray gates; max_radial_ks <= .10 is the gate that rejects +-10% width under the original design (E1 per-gate rates .02/.08); hq = mass off the modes; mass_tv = allocation; modes = coverage",
+  "gaussian1d": "task rationale (configs/forge/tasks/gaussian1d_acquisition.json): location -> mean_error_sigma, width -> std_ratio (two sides), CDF shape -> cdf_ks for point collapse / discrete impostors, which are not in REVISION-2's fixed defect list, so cdf_ks has no declared defect and keeps .05",
+  "gaussian2d": "covariance eigen range [.85, 1.15] is the width gate (x.92..x1.07), mean_error_sigma the location gate; radial_ks and max_projection_ks have no declared defect in REVISION-2's list",
+  "holdout": "vector protocol v5 metric meanings: min_mass_ratio = dropped component; resolved_core_min_eigen_ratio = narrowed/collapsed cores; hq = mass off the components; mass_tv = allocation; resolved_core_covariance_error = core shape/size error (isotropy, +-10% width); resolved_max_component_spill = mass beyond 3 Mahalanobis sigma (overspread, strays); sw1 and projection_ks are omnibus with no declared defect (keep B2 values)"
+ },
+ "original_thresholds": {
+  "ring8": [
+   [
+    "modes",
+    "==",
+    8
+   ],
+   [
+    "hq",
+    ">=",
+    0.9
+   ],
+   [
+    "mass_tv",
+    "<=",
+    0.075
+   ],
+   [
+    "min_cov_eigen",
+    ">=",
+    0.5
+   ],
+   [
+    "max_cov_eigen",
+    "<=",
+    1.5
+   ],
+   [
+    "max_radial_ks",
+    "<=",
+    0.1
+   ]
+  ],
+  "gaussian1d": [
+   [
+    "mean_error_sigma",
+    "<=",
+    0.2
+   ],
+   [
+    "std_ratio",
+    ">=",
+    0.8
+   ],
+   [
+    "std_ratio",
+    "<=",
+    1.2
+   ],
+   [
+    "cdf_ks",
+    "<=",
+    0.05
+   ]
+  ],
+  "gaussian2d": [
+   [
+    "mean_error_sigma",
+    "<=",
+    0.1
+   ],
+   [
+    "min_cov_eigen",
+    ">=",
+    0.85
+   ],
+   [
+    "max_cov_eigen",
+    "<=",
+    1.15
+   ],
+   [
+    "radial_ks",
+    "<=",
+    0.075
+   ],
+   [
+    "max_projection_ks",
+    "<=",
+    0.06
+   ]
+  ],
+  "holdout": [
+   [
+    "sw1_normalized",
+    "<=",
+    0.108
+   ],
+   [
+    "mass_tv",
+    "<=",
+    0.1065
+   ],
+   [
+    "hq",
+    ">=",
+    0.9682
+   ],
+   [
+    "resolved_core_covariance_error",
+    "<=",
+    0.3443
+   ],
+   [
+    "resolved_core_min_eigen_ratio",
+    ">=",
+    0.3583
+   ],
+   [
+    "resolved_max_component_spill",
+    "<=",
+    0.08784
+   ],
+   [
+    "min_mass_ratio",
+    ">=",
+    0.5989
+   ],
+   [
+    "projection_ks",
+    "<=",
+    0.1282
+   ]
+  ]
+ },
+ "validity": {
+  "ring8": [
+   [
+    "sample_count",
+    ">=",
+    4096
+   ]
+  ],
+  "gaussian1d": [
+   [
+    "sample_count",
+    ">=",
+    4096
+   ],
+   [
+    "finite_fraction",
+    "==",
+    1.0
+   ]
+  ],
+  "gaussian2d": [
+   [
+    "sample_count",
+    ">=",
+    1024
+   ]
+  ],
+  "holdout": [
+   [
+    "sample_count",
+    ">=",
+    4096
+   ]
+  ]
+ },
+ "G": {
+  "ring8": 5,
+  "gaussian1d": 4,
+  "gaussian2d": 5,
+  "holdout": 8
+ },
+ "alpha": 0.05,
+ "identities_in_order": [
+  "1 api-ring8-acquire (original thresholds, 256 rows): witness strat256; bands witness+.1/.2 sigma jitter, iid256/2048/4096; if admitted it is a SELECTION identity under its original id and thresholds",
+  "2 api-ring8-hold (original thresholds, 2400 updates): same static references, admission inherited; role stability",
+  "3 api-gaussian1d-acquisition (original; expected to fail (c) on std x.9/x1.1), then api-gaussian1d-acquisition-gap (witness = oracle)",
+  "4 api-gaussian2d (original): witness strat20000; band iid20000; role second_use",
+  "5 holdout: api-mix5-aniso-unequal-cal256 (B2 law, host, 256 rows, B2 gates as 'original'), then api-mix5-aniso-unequal-gap if needed"
+ ],
+ "references": {
+  "ring8": "oracle; witness = stratified_table(8 equal modes, sigma .07 I, 32 rows each) == E1 R1_ATOMS; defects: collapse7, deltas8, gauss_mm, tv0.1 (E1 mass_vec), width x.9/x1.1/x.75/x1.33 (continuous), stray1_5sig / stray4_10sig / stray1_arc (E1 moved_atoms on the witness); bands: witness + .1/.2 sigma output jitter, iid256/2048/4096 (atoms redrawn per replicate); sensitivity (not binding): stratified 256 tables of width x.9, x1.1 and TV .1 laws",
+  "gaussian1d": "oracle = witness N(2,.5^2); defects mean shift .1/.2 sigma, std x.9/x1.1; band iid256 locations + .025 jitter",
+  "gaussian2d": "oracle N((1,1),.04I); witness stratified_table(1 component, 20000 rows); defects mean shift .2 sigma along (1,1)/sqrt2, width x.9/x1.1; band iid20000",
+  "holdout": "oracle (B2 law); witness = stratified_table(means, covariances, masses .30/.22/.18/.15/.15, 256): integer allocation 77/56/46/39/38 (floor + largest remainder, ties to lower index), per component mean_k + cholesky(cov_k) s_i with s = stratified_unit(n_k); defects B2 list (collapse4, deltas5, gauss_mm, tv0.1, width x.75, x1.33, stray4_10sig = B2 hold_move4 applied to THIS witness, isotropic) plus width x.9, x1.1; bands iid256, B2's repo finite_cloud_witness table; sensitivity: stratified 256 tables of width x.9, x1.1 and TV .1 laws"
+ },
+ "ranking": {
+  "alpha": 0.05,
+  "B_rule": "B = 1000*ceil(40*m/alpha/1000), m = comparisons in the family (fixed in the comparison protocol before scoring)",
+  "B_A0_family": {
+   "m": 21,
+   "B": 17000
+  },
+  "bootstrap_seed": 110000
+ },
+ "no_training": "no training, no training seeds, no repo edits"
+}

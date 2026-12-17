@@ -1,0 +1,737 @@
+{
+  "candidates": [
+    "ka2",
+    "k3p",
+    "bcap_adam",
+    "bispf",
+    "e22",
+    "bcap",
+    "bispf_optimized",
+    "empf",
+    "t1_prior",
+    "t2_secant",
+    "t4_arch",
+    "rhbi",
+    "rhbi_optimized",
+    "t1_coupling",
+    "rgdt",
+    "t4_nash",
+    "t4_nash_v3",
+    "unified",
+    "unified_v4",
+    "unified_v11",
+    "unified_v12",
+    "unified_v13",
+    "unified_v14",
+    "unified_v15",
+    "unified_v16",
+    "unified_v17",
+    "unified_v18",
+    "unified_v19",
+    "unified_v20",
+    "cond_fiber",
+    "minimal",
+    "axiom",
+    "axiom_v6",
+    "axiom_v7",
+    "wfr_core",
+    "atlas",
+    "e22_routed",
+    "halloween"
+  ],
+  "census": [
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 0,
+      "included": false,
+      "model": "gan",
+      "name": "gan",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "duplicate of DEFAULT_RECIPE unified_v20 (0 field differences besides name)",
+      "recipe_dict_sha256": "9a06ed8483c0dd502170525d0bb304f0750b1c5165298b268fbe0c26674044e4",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 3,
+      "included": false,
+      "model": "gan",
+      "name": "mog",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "mog",
+      "reason": "prior_kind 'mog': not a finite served law",
+      "recipe_dict_sha256": "832e93bb0782eed17f227ef8210096f5917043e1ab1e6e01179caa9dc0be1eda",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 3,
+      "included": false,
+      "model": "ddgan",
+      "name": "ddgan",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "model family 'ddgan', not a GAN trainer preset",
+      "recipe_dict_sha256": "0306e86b41a3ec9f17944f3e19d626104ae0af44f22e54344fb38b93639aa4a3",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 6,
+      "included": false,
+      "model": "ddgan",
+      "name": "ddgan_mog",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "mog",
+      "reason": "model family 'ddgan', not a GAN trainer preset",
+      "recipe_dict_sha256": "86502e038c64387be7b2de3273b245987009b99c5b023845f10ba5629beaab7d",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": false,
+      "model": "gan",
+      "name": "ae_gan",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "mog",
+      "reason": "prior_kind 'mog': not a finite served law",
+      "recipe_dict_sha256": "1a81922bbde3f6a154130c4717eaafa6cfb5f2ab4f1f5071343972c8962a6705",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": false,
+      "model": "gan",
+      "name": "vae_gan",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "mog",
+      "reason": "prior_kind 'mog': not a finite served law",
+      "recipe_dict_sha256": "57f8311a8cf44b91e7956393b0a2a6f31ef7ea2a99016d8cf67633ef2a4ba4e6",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 9,
+      "included": false,
+      "model": "ddgan",
+      "name": "ae_ddgan",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "mog",
+      "reason": "model family 'ddgan', not a GAN trainer preset",
+      "recipe_dict_sha256": "b80028a0780806aa15cd6f4a6903a55c3041c0a1dd2f319592d18949cb07caa4",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 15,
+      "included": true,
+      "model": "gan",
+      "name": "ka2",
+      "output_noise": [
+        "fixed",
+        0.029
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "021252e320794bc93856907a2c73c3f4aac43ff2efda7e2b70969b0a0f6b1a7d",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 16,
+      "included": true,
+      "model": "gan",
+      "name": "k3p",
+      "output_noise": [
+        "fixed",
+        0.029
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "41085f7d48b12a58b1e1a2059e273d0a93345698c7c86d9278ac9f4b8c53d0f4",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 7,
+      "included": true,
+      "model": "gan",
+      "name": "bcap_adam",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "4209ed449a32a7494bfd337df1dd83081f706da62ccd7549add5c34583ba2b83",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 7,
+      "included": true,
+      "model": "gan",
+      "name": "bispf",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "6bb9c45dfbdb7445461f44a9221574eb03d1b8a97714207f7d00f45580e4b206",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": "dv12",
+      "eligibility_note": "continuous_policy 'dv12', serve_average 4.0: expected BLOCKED by the tap pins (DV12) at run time; eligibility is observed, not assumed",
+      "fields_differing_from_default": 29,
+      "included": true,
+      "model": "gan",
+      "name": "e22",
+      "output_noise": [
+        "learnable",
+        0.029
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "67f133d203beac5abd68ee2ca2843655e684e3e193e368787e6d1866790200b6",
+      "serve_average": 4.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 8,
+      "included": true,
+      "model": "gan",
+      "name": "bcap",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "1c0aeefa46b09d06fee5d4ae54b8ca96b964e6ff0b5401580ae47d2332ae4808",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 10,
+      "included": true,
+      "model": "gan",
+      "name": "bispf_optimized",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "a59d78806e677b5385917b37035eef0d28b70e85dda211b997f9584778bca1f9",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 12,
+      "included": true,
+      "model": "gan",
+      "name": "empf",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "d6f95cd0dc82741e305341d27110113dda81b39f7be61a9b31d55f894ed2bc5b",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 12,
+      "included": true,
+      "model": "gan",
+      "name": "t1_prior",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "5daa0c10a39519e6b05afb43084c2354780ae57d9e436aca7fdf3e3d2e9cf827",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 12,
+      "included": true,
+      "model": "gan",
+      "name": "t2_secant",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "9b47f69e22d901e24f5ae25e9d4d6cb3f289e21a0efa5833360eb433b3554013",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 11,
+      "included": true,
+      "model": "gan",
+      "name": "t4_arch",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "87389f8187d561af2f9173642f32bc5610f547dcbe643c389cb27c769f7b334f",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 12,
+      "included": true,
+      "model": "gan",
+      "name": "rhbi",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "2757b7a857ea4ec7741069ba1989ac75f8b2a5dfded9e4b17f5d43d3a2efa8a1",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 8,
+      "included": true,
+      "model": "gan",
+      "name": "rhbi_optimized",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "4d2e1a49a8e1663c1e4a8f1d9815cca8675425e933db68f146c3f14e3d59626a",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 9,
+      "included": true,
+      "model": "gan",
+      "name": "t1_coupling",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "71b1aa4f30adc7f8b8d23042c6c5ea8950eee4bef61fc31e122cb154b8733606",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 13,
+      "included": true,
+      "model": "gan",
+      "name": "rgdt",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "a095016f90d796df715791c8ba8e6641ac86eae46c9a0887a840ab06e12661a5",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 7,
+      "included": true,
+      "model": "gan",
+      "name": "t4_nash",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "8aac1475ce4f70e898dc7cd71ff4054397cdaa2ea873d95ab0378b89b08d404c",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 7,
+      "included": true,
+      "model": "gan",
+      "name": "t4_nash_v3",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "3be01d14bf5fba52e9521d7ceb9ea07a766d5e2e4340b5ef26aaad11214add0a",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 9,
+      "included": true,
+      "model": "gan",
+      "name": "unified",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "a81d684597a3742c0ecb22f18bc7d024f647251308f3e0060e9fc2f848082d1e",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v4",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "f63c8ccf5525ed964983d26b6a3ce14b7d04e199b3b15f4cc1dd88dd5d87ecf1",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v11",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "be1203cea97a58b45b2a16b65611c399f698c634764dc110dba37119a34b0444",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v12",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "c0e98d6731f38a9488b26c670eff94a02db3ec9da78ff1c4b26c97dea293a028",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v13",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "d3d8e8019b74761888c72f8d7a829e1c03a3edb702373f0e55d06de5fce5f7a8",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v14",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "0982181a6f5cc80a0e8e7f36fe9844087ba5894f90428cbc78a4f5dfc8182526",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v15",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "3b32812308fbd7b82991c75ce084037d8fa568acc4de0c3f197a1d64a61f11c1",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v16",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "881e707a43384aca68eb38058c8e6b21a9ec7017c8b5d212b43d7825fb9d2364",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v17",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "a0239686349c2e4c698b7900b1a035535ed3838210fc72f39fdbb090df110cba",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v18",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "a31f02fbf09d874be5ff10a6ce5e73460c4c9f8e28c09aac97661a0d8ac34354",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 4,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v19",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "579f56b05539e209f217d05a14391f83ac03c7f9b4ad3f9364eccf3ed2ae8c1a",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 0,
+      "included": true,
+      "model": "gan",
+      "name": "unified_v20",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "DEFAULT_RECIPE",
+      "recipe_dict_sha256": "9a06ed8483c0dd502170525d0bb304f0750b1c5165298b268fbe0c26674044e4",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 9,
+      "included": true,
+      "model": "gan",
+      "name": "cond_fiber",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "b423c1baf9463f3464035c506753f2363319da68870a053ebabe6abb04b089a9",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 7,
+      "included": true,
+      "model": "gan",
+      "name": "minimal",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "1f6c81598b50052046f17ecaef32a4baba72eacc4d0f1ace6a8549370ee45742",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 11,
+      "included": true,
+      "model": "gan",
+      "name": "axiom",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "46f677ee738e2f829d0f497940b9c5bc7c76ad13bf541f0c23713babd8dbb60d",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 11,
+      "included": true,
+      "model": "gan",
+      "name": "axiom_v6",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "13a3fe89fd2eec314b76e5f035930bb90330c8eee846f4787010a298003f00e9",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 10,
+      "included": true,
+      "model": "gan",
+      "name": "axiom_v7",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "5d76e09034cfdc36a9c3165ab1de1c4fd94d9c4234db2624c51b9bfd930ede4f",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 17,
+      "included": true,
+      "model": "gan",
+      "name": "wfr_core",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "fea275268210c610ab7ead8df8850a36289564946f210de7aac2744568a6bc26",
+      "serve_average": 0.0
+    },
+    {
+      "continuous_policy": "dv12",
+      "eligibility_note": "continuous_policy 'dv12', serve_average 4.0: expected BLOCKED by the tap pins (DV12) at run time; eligibility is observed, not assumed",
+      "fields_differing_from_default": 35,
+      "included": true,
+      "model": "gan",
+      "name": "atlas",
+      "output_noise": [
+        "learnable",
+        0.029
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "4f9f39072e3b89b51bbc0128d2ffeb8b62145fd9f81b1409590588893eb06fae",
+      "serve_average": 4.0
+    },
+    {
+      "continuous_policy": "dv12",
+      "eligibility_note": "continuous_policy 'dv12', serve_average 4.0: expected BLOCKED by the tap pins (DV12) at run time; eligibility is observed, not assumed",
+      "fields_differing_from_default": 30,
+      "included": true,
+      "model": "gan",
+      "name": "e22_routed",
+      "output_noise": [
+        "learnable",
+        0.029
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "56240d05176a6316664f22fe7365ae5e13a9b47c554e321bf134517f9a274abc",
+      "serve_average": 4.0
+    },
+    {
+      "continuous_policy": null,
+      "fields_differing_from_default": 18,
+      "included": true,
+      "model": "gan",
+      "name": "halloween",
+      "output_noise": [
+        "fixed",
+        0.0
+      ],
+      "prior_kind": "particles",
+      "reason": "named trainer preset with a finite particle prior",
+      "recipe_dict_sha256": "bc8cedc223afdf8e7550212033c725c47139f0db9026826f7b64a75a2999aaec",
+      "serve_average": 0.0
+    }
+  ],
+  "census_source": "names parsed from master get_recipe's unknown-name error; fields from get_recipe(n).to_dict()",
+  "count": 38,
+  "created": "2026-12-15",
+  "master": {
+    "commit": "03ab6ad137bbc519f9ebe3217d55690718a15888",
+    "default_recipe": "unified_v20",
+    "master_source_rule": "run_h1.master_source_sha256: one sha over every *.py under particlegan/, benchmarks/toy_audit/, experiments/forge/",
+    "master_source_sha256": "2f97bac8e3dd20ba4f1ace66f7dcd0e82f2380dd6608e14aaebf6d17ac3f2b7f",
+    "version": "0.18.1",
+    "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181"
+  },
+  "policy": "competent-baseline-policy-v3",
+  "presets": 45,
+  "rule": "every named preset on master 0.18.1 with a finite served law, plus DEFAULT_RECIPE; recipes named explicitly (--recipe NAME) and executed exactly. Excluded: model-family presets (model != 'gan'), MoG priors (not a finite served law), exact duplicates of DEFAULT_RECIPE. DV12/averaged serving is decided by the tap pins at run time (BLOCKED), never by this list",
+  "schema": "competent-baseline-v3-candidates-v1"
+}

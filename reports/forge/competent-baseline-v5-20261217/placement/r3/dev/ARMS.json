@@ -1,0 +1,513 @@
+{
+ "schema": "placement-r3-dev-arms-v1",
+ "diagnostic": true,
+ "never_selection_input": true,
+ "purpose": "Dev round for placement r3 = t4_nash_v3_placement with the base lr anneal floor (lr_floor and network_lr_floor 1.0 -> 0.01): the v2-dev BA schedule promoted to a preset, run once on four selection tasks with fidelity controls.",
+ "checkout": {
+  "worktree": "work/wt-placement-r3",
+  "branch": "gabehamilton/placement-r3",
+  "commit": "53e0c1b9da5be9492a6ffcd196ba928df1b8837c",
+  "built_from": "db0d8cd53",
+  "requirements": "HEAD == commit and a clean tree (untracked included); particlegan imported from the worktree",
+  "history": "847a3b9db (preset + tests) -> 53e0c1b9d (docs/api.md wording only: the first 721 updates at peak lr; review fix 2026-12-17, before any dev cell ran)"
+ },
+ "recipe": {
+  "name": "t4_nash_v3_placement_r3",
+  "parent": "t4_nash_v3_placement",
+  "preset": "presets['t4_nash_v3_placement_r3'] = {**presets['t4_nash_v3_placement'], 'lr_floor': 0.01, 'network_lr_floor': 0.01}",
+  "declared_delta_vs_parent": {
+   "name": "t4_nash_v3_placement_r3",
+   "lr_floor": [
+    1.0,
+    0.01
+   ],
+   "network_lr_floor": [
+    1.0,
+    0.01
+   ]
+  },
+  "unchanged": "placement revision r2 (placement_lr, placement_lr_floor 0.01, placement_lr_hold, placement_sliced_step, radial centring) and every other field; network_lr_horizon_cap None, so G, D and the prior share one learning_rate_scale multiplier",
+  "mechanism": "base-schedule change, not a placement revision: the recipe owns the anneal (learning_rate_scale(k, total, 0.6, 0.01)); no host repair"
+ },
+ "seed": 0,
+ "seed_policy": "protocol seed 0 only; no seed experiments",
+ "runtime": {
+  "python": "3.12 via uv",
+  "recipe_file": "v4-PY.txt (frozen copy of /tmp/v4-PY.txt with the checkout substituted per RUN.md; PREREG line)",
+  "torch": "2.15.0",
+  "numpy_scipy": "unpinned in the v4 recipe (as for every v4/v2-dev cell); versions recorded per cell (DIAGNOSTIC runtime, telemetry header) and in K0/K1 'runtime' (with v2-dev BA's: numpy 2.5.5); not a gate",
+  "device": "cpu",
+  "threads": 1
+ },
+ "anneal": {
+  "rule": "learning_rate_scale(k, total, start=0.6, floor) == 1.0 exactly for k <= 0.6*total (the first 721 of 1200 / 601 of 1000 updates); update u uses k = u-1",
+  "first_annealed_update": {
+   "ring8": 722,
+   "proxy": 722,
+   "preh1": 722,
+   "g1d": 602
+  }
+ },
+ "tasks": {
+  "proxy": {
+   "identity": "api-line1d-proxy-exact",
+   "kind": "proxy",
+   "total": 1200,
+   "checks": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000,
+    1050,
+    1100,
+    1150,
+    1200
+   ],
+   "terminal": [
+    1000,
+    1050,
+    1100,
+    1150,
+    1200
+   ],
+   "card": "v4/declarations/api-line1d-proxy-exact.json",
+   "card_sha256": "5535d6364131df8754cf3c0343bc17ce641df234892b251b787e32740df8f6f9",
+   "contamination": "selection task: observed at the v4 readout 2026-12-16; BA chosen on it"
+  },
+  "ring8": {
+   "identity": "api-ring8-acquire-exact",
+   "kind": "vec",
+   "total": 1200,
+   "checks": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000,
+    1050,
+    1100,
+    1150,
+    1200
+   ],
+   "terminal": [
+    1000,
+    1050,
+    1100,
+    1150,
+    1200
+   ],
+   "contamination": "selection task (B-dev, v4, v2 dev, v5)"
+  },
+  "g1d": {
+   "identity": "api-gaussian1d-acquisition-v3",
+   "kind": "vec",
+   "total": 1000,
+   "checks": [
+    0,
+    42,
+    84,
+    125,
+    167,
+    209,
+    250,
+    292,
+    334,
+    375,
+    417,
+    459,
+    500,
+    542,
+    584,
+    625,
+    667,
+    709,
+    750,
+    792,
+    834,
+    875,
+    917,
+    959,
+    1000
+   ],
+   "terminal": [
+    834,
+    875,
+    917,
+    959,
+    1000
+   ],
+   "rule": "v5 g1d robust rule (observed sustained PASS and CP95 LCB >= 0.9)",
+   "contamination": "selection task (B-dev, v4, v2 dev, v5)"
+  },
+  "preh1": {
+   "identity": "api-line1d-preh1-exact",
+   "kind": "preh1",
+   "total": 1200,
+   "checks": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000,
+    1050,
+    1100,
+    1150,
+    1200
+   ],
+   "terminal": [
+    1000,
+    1050,
+    1100,
+    1150,
+    1200
+   ],
+   "card": "v5/preh1/api-line1d-preh1-exact.json",
+   "card_sha256": "7702dc2eaa9457ac24a9cf55b5b14aa83d43fe505d2f76834bd347f654e94e5a",
+   "contamination": "selection task observed at the v5 readout 2026-12-17",
+   "wrapper": "run/preh1_child.py: the run_preh1.run calls with a dev ledger, arm recipe check, private event log, DEV labels, read-only telemetry",
+   "dev_ledger": "<root>/logs/preh1-dev-observations.jsonl",
+   "v5_ledger_guard": {
+    "path": "v5/logs/preh1-observations.jsonl",
+    "lines": 4,
+    "sha256": "d577198214e38bb15a1b0f94808db67b27927e34496568fd4ab586ec4e67600b",
+    "checked": "launcher before/after, child before/after, scorer before/after"
+   }
+  }
+ },
+ "scoring": {
+  "code": "v5/lib/score_cells.py score_cell (dispatch: proxy_law, preh1_law, exact_eval; rank_v3; g1d robust rule), imported read-only by run/score_child.py",
+  "cards": "v5 step-C bound cards via score_cells.load_cards (frozen taus)",
+  "labels": "r3 cells: master_commit DEV:<commit[:9]>, checkout_commit DEV:<commit> where recorded; pre-H1 provenance via run_preh1.cell_provenance with the dev ledger"
+ },
+ "references": {
+  "cells": {
+   "proxy__C0": {
+    "dir": "placement/v2/dev/cells/proxy__C0",
+    "resolved_recipe_sha256": "a935fcc23d2c20079a4dfce3f6727bd28c9afa4c774f8fe993ada8d2abe56652",
+    "data_files": {
+     "exact-tables.npz": "14252d13ccd0224a2beb8b3ab5bb180e64565fe0898f25179dc65f9f989f2424",
+     "exact-tap.json": "5436ff358f710d78219f997d5700bda7ba3201260b6027687311186266d297fd"
+    },
+    "telemetry_jsonl_sha256": "cd684e5510455d741206343803425cd74fba6ffa364733d9f80f91be23987f0b"
+   },
+   "proxy__BA": {
+    "dir": "placement/v2/dev/cells/proxy__BA",
+    "resolved_recipe_sha256": "706679d22e111920a5055534eb0fee48baa0f7ce6cef677231cbc059afe9c077",
+    "cell_json_sha256": "e2bfdaeb8aba53dda7431a420f3e8316535095efd2bd244af84c504dfb7603ea",
+    "data_files": {
+     "exact-tables.npz": "b39b5d34fc449716599170f1c8bdaae66d40f82a7d2f35245e2ae3521a2d73d8",
+     "exact-tap.json": "17068bc68c7e30654249a12d98cc726a1acf31b634a3a5b1e411d8052b71129c"
+    },
+    "telemetry_jsonl_sha256": "c393d4d3afaf686e33a0efdb5c94e758f6a9056974902d34e758a492bc0d65e9",
+    "telemetry_npz_sha256": "7e1fea68f87e8bf5a2f332fa6636a3f85cf0a2dad256dec6da11b9db39764539",
+    "checkout": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "recipe": "t4_nash_v3_placement + overrides {lr_floor: 0.01, network_lr_floor: 0.01}"
+   },
+   "ring8__C0": {
+    "dir": "placement/v2/dev/cells/ring8__C0",
+    "resolved_recipe_sha256": "a935fcc23d2c20079a4dfce3f6727bd28c9afa4c774f8fe993ada8d2abe56652",
+    "data_files": {
+     "exact-tables.npz": "4956f467e17db73562acc484a79dddf3eecbda84db6923b2c5891819f1f2b7e8",
+     "exact-tap.json": "a558ddf036fe6445b98f00556e099b150a46042e482dd06a923e9bc73ec39e88"
+    },
+    "telemetry_jsonl_sha256": "e373404d30654696a9a03f3c97255ec9edab8ac77f1f097fd9e83c5cc5789f45"
+   },
+   "g1d__C0": {
+    "dir": "placement/v2/dev/cells/g1d__C0",
+    "resolved_recipe_sha256": "ce816c59fa3078963ff5b63295f59d21217640bace4c3a9f5eba0c560f5c838e",
+    "data_files": {
+     "raw-draws.json": "f3773465782c099dbbf370b6b371fe4986743e4564986daba29ff89ab593fc4f",
+     "raw-draws.npz": "55101f809b3397b97a2217ac1f08a5f9d2b7f4f693fff05458b14e581ee0f362"
+    },
+    "telemetry_jsonl_sha256": "61de3c1515be7fd0ee7227ece8c4d33e6b0e51a96bcdc74ff19cfb69adfe2204"
+   },
+   "preh1__v5_parent": {
+    "dir": "v5/runs/api-line1d-preh1-exact/t4_nash_v3_placement",
+    "note": "v5 pre-H1 cell of t4_nash_v3_placement (db0d8cd53; no telemetry: table hashes and resolved_recipe only)",
+    "cell_json_sha256": "e777d997b96ba3aa53d742c9bcfebc41a490fcb8e1f5e1539ea931040c783c82",
+    "data_files": {
+     "exact-tap.json": "3d84c874d241a4208115964238b470d67dfc34c0d0cde5d6c5cf7793c7be2d0f",
+     "exact-tables.npz": "11caacbaf24b7b721d2a5641e1354a994426e3617d5f958634516252642c5b38"
+    }
+   }
+  },
+  "scorer_replay": {
+   "_rule": "the r3 scorer path (score_child -> v5 score_cell) re-scores archived cells; the observed fields must equal these exactly (v5 records: v5/selection/records.json t4_nash_v3_placement; v2-dev C0 tables equal the carried v4 tables 25/25; BA/DW from the v2 dev readout)",
+   "ring8__C0": {
+    "dir": "placement/v2/dev/cells/ring8__C0/out",
+    "identity": "api-ring8-acquire-exact",
+    "recipe": "t4_nash_v3_placement",
+    "label": "DEV:3a0742f38",
+    "commit": "DEV:3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "expect": {
+     "verdict": "PASS",
+     "terminal_passes": 5,
+     "v1_e": 0.6208122198725904,
+     "binding_gate": "max_radial_ks<="
+    }
+   },
+   "g1d__C0": {
+    "dir": "placement/v2/dev/cells/g1d__C0/out",
+    "identity": "api-gaussian1d-acquisition-v3",
+    "recipe": "t4_nash_v3_placement",
+    "label": "DEV:3a0742f38",
+    "commit": "DEV:3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "expect": {
+     "verdict": "PASS",
+     "terminal_passes": 5,
+     "v1_e": 0.28581388744512,
+     "binding_gate": "std_ratio>=",
+     "robust_lower": 0.9946037770558697
+    }
+   },
+   "proxy__C0": {
+    "dir": "placement/v2/dev/cells/proxy__C0/out",
+    "identity": "api-line1d-proxy-exact",
+    "recipe": "t4_nash_v3_placement",
+    "label": "DEV:3a0742f38",
+    "commit": "DEV:3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "expect": {
+     "verdict": "FAIL",
+     "terminal_passes": 4,
+     "v1_e": 1.0575214032989866,
+     "binding_gate": "mix_ks<="
+    }
+   },
+   "proxy__BA": {
+    "dir": "placement/v2/dev/cells/proxy__BA/out",
+    "identity": "api-line1d-proxy-exact",
+    "recipe": "t4_nash_v3_placement",
+    "label": "DEV:3a0742f38",
+    "commit": "DEV:3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "expect": {
+     "verdict": "PASS",
+     "terminal_passes": 5
+    }
+   },
+   "proxy__DW": {
+    "dir": "placement/v2/dev/cells/proxy__DW/out",
+    "identity": "api-line1d-proxy-exact",
+    "recipe": "t4_nash_v3_placement_v2",
+    "label": "DEV:3a0742f38",
+    "commit": "DEV:3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+    "expect": {
+     "verdict": "FAIL",
+     "terminal_passes": 0
+    },
+    "note": "v2 DW = t4_nash_v3_placement_v2 + placement_sliced_step 0.0 (the cell records the v2 preset name)"
+   },
+   "preh1__v5_parent": {
+    "dir": "v5/runs/api-line1d-preh1-exact/t4_nash_v3_placement",
+    "identity": "api-line1d-preh1-exact",
+    "recipe": "t4_nash_v3_placement",
+    "label": "db0d8cd53",
+    "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+    "ledger": "v5/logs/preh1-observations.jsonl",
+    "expect": {
+     "verdict": "FAIL",
+     "terminal_passes": 0,
+     "v1_e": 2.3227010750881525,
+     "binding_gate": "comp_ks<="
+    }
+   }
+  }
+ },
+ "controls": {
+  "_rule": "exact; any failure is INVALID harness (never FAIL). Smoke roots check the same items on their prefix (expected differences beyond the prefix are required absent).",
+  "reproduces_BA": {
+   "cell": "proxy__R3",
+   "ref": "proxy__BA",
+   "checks_through": 1200,
+   "first_diff_check": null,
+   "telemetry_through": 1200,
+   "first_diff_update": null,
+   "compare": "per-check exact-tap table_sha256 (25) and every telemetry record field except wall time t (1200); resolved recipe delta == {name}",
+   "why": "R3 resolves to the same to_dict as BA except name; whole-file shas differ only by recipe name, commit labels and npz timestamps"
+  },
+  "prefix_vs_C0": {
+   "proxy": {
+    "ref": "proxy__C0",
+    "checks_through": 700,
+    "first_diff_check": 750,
+    "telemetry_through": 721,
+    "first_diff_update": 722
+   },
+   "ring8": {
+    "ref": "ring8__C0",
+    "checks_through": 700,
+    "first_diff_check": 750,
+    "telemetry_through": 721,
+    "first_diff_update": 722
+   },
+   "g1d": {
+    "ref": "g1d__C0",
+    "checks_through": 584,
+    "first_diff_check": 625,
+    "telemetry_through": 601,
+    "first_diff_update": 602
+   },
+   "preh1": {
+    "ref": "preh1__v5_parent",
+    "checks_through": 700,
+    "first_diff_check": 750,
+    "telemetry_through": null,
+    "first_diff_update": null
+   },
+   "derivation": "k = u-1; scale(k) == 1.0 for k <= 0.6*total (720 / 600), so updates 1..721 (1..601) are bitwise the parent's and update 722 (602) is the first annealed one; the last check at or before it is 700 (584), the next 750 (625)"
+  },
+  "recipe_delta": {
+   "proxy__R3 vs BA header": [
+    "name"
+   ],
+   "R3 vs C0 header / v5 parent resolved_recipe": [
+    "lr_floor",
+    "name",
+    "network_lr_floor"
+   ],
+   "DW vs R3 header": [
+    "placement_sliced_step"
+   ]
+  },
+  "base_lr_validity": "every applied base group lr == initial_lrs x learning_rate_scale(k, total, 0.6, 0.01), exact, captured at the optimizer step hook, constant within the update; header total_steps/lr_anneal_start/lr_floor/network_lr_floor as declared",
+  "per_cell": [
+   "run status COMPLETE/DIVERGED with completed_updates == budget",
+   "telemetry_ok, 1 trainer, one record per update",
+   "fit lr exact at every update",
+   "_placement.updates == step",
+   "served rows == telemetry rows at every check (proxy, pre-H1)",
+   "checkout commit == ARMS commit, clean, cell master_commit DEV:<commit[:9]>",
+   "v5 ledger 4 lines + sha256 before/after",
+   "dev ledger: +1 line tagged with this attempt for pre-H1, +0 otherwise, nothing before (launcher dev_ledger.ok)",
+   "v5 scorer status COMPLETE/DIVERGED (provenance VALID)",
+   "seed 0 (ARMS, cell.json and DIAGNOSTIC)",
+   "runtime: torch as declared, 1 thread"
+  ],
+  "damaged_target": {
+   "arm": "DW",
+   "rule": "verdict FAIL with no passing check (steps >= 1); a DW PASS or any passing check is INVALID harness"
+  }
+ },
+ "arms": [
+  {
+   "id": "R3",
+   "recipe": "t4_nash_v3_placement_r3",
+   "overrides": {},
+   "role": "candidate",
+   "tasks": [
+    "proxy",
+    "ring8",
+    "g1d",
+    "preh1"
+   ],
+   "step": {
+    "proxy": 1,
+    "ring8": 2,
+    "g1d": 2,
+    "preh1": 2
+   }
+  },
+  {
+   "id": "DW",
+   "recipe": "t4_nash_v3_placement_r3",
+   "overrides": {
+    "placement_sliced_step": 0.0
+   },
+   "role": "control",
+   "control": "damaged target (as v2 DW): must FAIL",
+   "tasks": [
+    "proxy"
+   ],
+   "step": {
+    "proxy": 1
+   },
+   "control_only": true
+  }
+ ],
+ "steps": {
+  "1": "proxy__R3 and proxy__DW, then score_dev.py score -> scores/K0.json must be PASS",
+  "2": "ring8__R3, g1d__R3, preh1__R3 (launcher refuses without K0 PASS), then score_dev.py score"
+ },
+ "rules": {
+  "one_run_per_cell": true,
+  "error_retry": "a first ERROR or TIMEOUT (no numerical outcome) may be retried once with identical inputs (--retry: same recipe, overrides, steps, label and PREREG lines); the previous attempt moves to archive/<cell>__attempt<n>-<status>, never deleted. A pre-H1 retry appends its own ledger line, tagged with its attempt. A second ERROR/TIMEOUT, or a BLOCKED cell, is a final non-numeric outcome, reported under its own status (never FAIL, never INVALID)",
+  "invalid": "INVALID harness is never FAIL. Sole fix: edit only run/*.py, re-freeze only the run/ lines of PREREG.sha256 (ARMS/PREDICTIONS unchanged), then rerun only that cell with --rerun-invalid 'FIX'. The launcher accepts it only for an INVALID cell (launcher status, or a K0/K1 failed control bound to that DIAGNOSTIC.json sha), only if PREREG changed in run/ lines only, archives the cell under archive/ and appends the run and the fix to <root>/INVALID-RUNS.json. A global control failure (prereg, scorer replay, scoring child) needs a run/ fix and a rescore only",
+  "outcomes": "FAIL is distinct from BLOCKED/ERROR/INVALID/INCOMPLETE/TIMEOUT",
+  "never_edit": [
+   "v3",
+   "v4",
+   "v5",
+   "policy",
+   "placement/v2",
+   "work/wt-placement-r3 (checkout)"
+  ],
+  "barrier": [
+   "v6",
+   "placement/preh2"
+  ],
+  "runtime_drift": "an exact-control mismatch that no run/ fix can repair (e.g. R3 != BA bit for bit from numerical or runtime drift) is reported as INVALID (runtime); the round stops there; no tolerance is introduced and nothing is rerun to chase it",
+  "barrier_h1": "the H1 card/law/table/host files are never read; the frozen proxy and pre-H1 hosts import them for execution only (so they cannot be in the in-process read barrier). Children run with PYTHONWARNINGS=ignore, devlib.quiet_warnings() and tracebacklimit 0, and nobody (orchestrator included) opens logs/private/* or *.events.log; poll only the public logs/<cell>.log"
+ },
+ "executed_code": {
+  "placement/understand/dev-proto/dev_cell.py": "run by run/vec_child.py (ring8, g1d); pinned by the PREREG line ../../understand/dev-proto/dev_cell.py, checked by every launcher (prereg) and again by vec_child (exit 2 = INVALID), recorded in child-modules.json",
+  "not_executed": "placement/understand/dev-proto/dev_score.py (r3 scoring is v5 score_cells via run/score_child.py)",
+  "frozen_hosts": "v3/v4/v5 runner, host and scorer modules (read-only roots; v5 module shas recorded by preh1_child)"
+ },
+ "roles": {
+  "candidate": "the arm under test (R3): run on every task; still DIAGNOSTIC and never a selection input",
+  "control": "a fidelity control (DW, damaged target): never a candidate and never a selection input; its cells carry control_only: true and recipe_label '<recipe> + <overrides> (DW control only)' in DIAGNOSTIC and SUMMARY, because the runner's cell.json records only the preset name while the resolved recipe differs"
+ },
+ "labels": {
+  "diagnostic": "DIAGNOSTIC only; never a selection input; one seed-0 path per cell; not adoption evidence",
+  "tuning_budget": "R3 is not an untuned arm: it is v2-dev arm BA, chosen on the proxy (a selection task) among at least 6 v2-dev arms (C0, K, V2P, V2G, BA, DW; CF at the CF step). Its proxy result is the selected arm's and its other tasks are selection-contaminated (B-dev, v4, v2 dev, v5)",
+  "optimizer_budget": "R3 keeps the update budget (1200 / 1000), batch, sampling and check cadence but changes the base lr schedule (G, D and prior lrs annealed to 1% after update 721 / 601, a smaller integrated lr than the constant-base-lr t4_nash_v3 family). Its gates are therefore not comparable to qualified t4_nash_v3-family evidence and cannot fill matched comparison cells"
+ }
+}
