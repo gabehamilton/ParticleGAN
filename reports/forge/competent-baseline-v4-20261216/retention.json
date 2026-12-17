@@ -1,0 +1,12 @@
+{
+  "schema": "competent-baseline-retention-v1",
+  "reason": "superseded as the current competent-native-baseline page by reports/forge/competent-baseline-v4-20261216/leaderboard.md; bytes frozen",
+  "files": [
+    {
+      "path": "reports/forge/competent-baseline-v3-20261215/leaderboard.md",
+      "sha256": "5924acae15d281a77d291d75c3300e57e6bb2d3cc5059a5e08a11069e77a257e",
+      "git_blob": "b644130e77c7048f213811bc17caa6d5e32371d1",
+      "bytes": 26294
+    }
+  ]
+}

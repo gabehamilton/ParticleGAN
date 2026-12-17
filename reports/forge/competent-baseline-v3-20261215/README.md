@@ -1,6 +1,6 @@
 # Competent native baseline on ParticleGAN master 0.18.1
 
-> Superseded as the current page by [../competent-baseline-v4-20261216/](../competent-baseline-v4-20261216/README.md), which adds the placement candidate and a gating 1-D proxy. This report and its leaderboard are unchanged.
+> Superseded as the current page by [../competent-baseline-v4-20261216/](../competent-baseline-v4-20261216/README.md), which adds the placement candidate and a gating 1-D proxy. The v3 leaderboard and records are unchanged; only this note was added to the README.
 
 Is any named recipe preset on master a competent native baseline at seed 0? An identity is a named task with a
 pass/fail gate. A preset is competent if, run unmodified on master's own task hosts, it passes both gating identities:
