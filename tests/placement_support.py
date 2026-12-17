@@ -13,10 +13,22 @@ for ``PRESET`` on ``FLAG_ON_HOSTS`` across its fit anneal and for the ``placemen
 idea on ``FORGE_TASKS`` (``fixtures/placement/flag_on.json``), so accidental numerics drift of the
 flag-on path fails in-suite. Digests are exact floats: they are compared only on the recorded
 ``runtime`` (torch version, OS, machine); ``to_dict`` and stream bindings are compared everywhere.
+Placement revision r2 (schema-2 packet) regenerated it with
+``python tests/placement_support.py on OUT.json COMMIT OLD.json``: the v1 digests of ``OLD.json`` are kept in
+its ``superseded`` block, and generation refuses unless only state digests moved, each reproduced by
+``schema1_projection`` of the r2 state.
+
+``python tests/placement_support.py on_v2 OUT.json COMMIT`` writes ``PRESET_V2`` digests on
+``FLAG_ON_V2_HOSTS`` over ``FLAG_ON_TOTAL_STEPS`` updates (``fixtures/placement/flag_on_v2.json``):
+the fit-lr hold engages at update 15 and the centred radial step is active on ``particle2d_shift``.
 
 The synthetic laws below are test fixtures only (a ring of Gaussians, a 1-D Gaussian and a
-1-D exponential); no gate is scored on them and nothing is tuned on them.
+1-D exponential); no gate is scored on them and nothing is tuned on them. ``particle2d_shift`` is
+the ``particle2d`` host whose batches are translated by ``(3 s0, 3 s0)`` from update ``SHIFT_FROM``
+(``s0``: pooled sd of the untranslated, unscaled particle2d batches of updates 0-5), so the
+quantized seen-data origin flips from zero to non-zero inside a short run.
 """
+import functools
 import hashlib
 import json
 import math
@@ -30,12 +42,15 @@ import torch
 UPDATES = 12
 HOSTS = ("particle2d", "mog1d")
 FLAG_ON_HOSTS = ("particle2d", "mog1d", "line1d")
+FLAG_ON_V2_HOSTS = ("particle2d", "mog1d", "line1d", "particle2d_shift")
+SHIFT_FROM = 6
 FLAG_ON_TOTAL_STEPS = 16  # the fit anneal starts at update 10 of UPDATES
 FORGE_TASKS = ("gaussian1d_smoke_v2", "ring16_acquisition_v2")
 FORGE_UPDATES = 3
 CONTROL_IDEA = "t4-nash-v3"
 IDEA = "placement-target-table-v1"
 PRESET = "t4_nash_v3_placement"
+PRESET_V2 = "t4_nash_v3_placement_v2"
 PLACEMENT_STREAM = ("noise", "placement", "anchors")
 
 
@@ -96,7 +111,7 @@ def build(name, host, *, rows=64, batch=32, total_steps=40, **overrides):
     if mog:
         options.update(prior_kind="mog", sigma_rel=0, standardize=False)
     recipe = get_recipe(name, **options, **overrides)
-    out = 2 if host == "particle2d" else 1
+    out = _out(host)
     G, D = SimpleMLPGenerator(z_dim, 32, 2, out), SimpleMLPDiscriminator(out, 32, 2)
     deterministic_orthogonal_(G, seed=0)
     deterministic_orthogonal_(D, seed=1)
@@ -104,6 +119,24 @@ def build(name, host, *, rows=64, batch=32, total_steps=40, **overrides):
                               **({"sigma": .025} if mog else {}))
     deterministic_orthogonal_(prior, seed=2)
     return GANTrainer(recipe, G, D, prior=prior, seed=0)
+
+
+def _out(host):
+    return 2 if host in ("particle2d", "particle2d_shift") else 1
+
+
+@functools.cache
+def shift_offset():
+    """``3 s0`` per coordinate; ``s0`` = sqrt(mean per-coordinate variance) of the particle2d batches of updates 0-5."""
+    rows = torch.cat([torch.cat(update_batches("particle2d", update)) for update in range(SHIFT_FROM)]).double()
+    return 3 * float(rows.var(0, unbiased=False).mean().sqrt())
+
+
+def translate(host, update, rows):
+    """``particle2d_shift``: rows + (3 s0, 3 s0) from update ``SHIFT_FROM``; other hosts unchanged."""
+    if host != "particle2d_shift" or update < SHIFT_FROM:
+        return rows
+    return rows + torch.tensor(shift_offset(), dtype=rows.dtype)
 
 
 def batch(generator, out, n=32):
@@ -117,22 +150,39 @@ def batch(generator, out, n=32):
 def update_batches(host, update, *, scale_from=None, scale=3.0, n=32):
     """Critic and generator batches of one update, a pure function of the update index
     (a fresh process regenerates them); from ``scale_from`` on the data are scaled by ``scale``."""
-    out = 2 if host == "particle2d" else 1
     g = torch.Generator().manual_seed(1000 + update)
-    real, real_g = batch(g, out, n), batch(g, out, n)
+    real, real_g = batch(g, _out(host), n), batch(g, _out(host), n)
     if scale_from is not None and update >= scale_from:
         real, real_g = scale * real, scale * real_g
-    return real, real_g
+    return translate(host, update, real), translate(host, update, real_g)
 
 
-def run(name, host, updates=UPDATES, **build_options):
+def schema1_projection(state):
+    """The state with its placement packet projected to schema 1 (no update counter); placement
+    revision r2 moves a v1 state digest only through this packet change."""
+    packet = {key: value for key, value in state["placement"].items() if key != "updates"}
+    return {**state, "placement": {**packet, "schema": 1}}
+
+
+def run(name, host, updates=UPDATES, *, projected=False, origins=False, **build_options):
+    """``origins``: also record the updates after which the quantized seen-data origin is non-zero."""
     torch.manual_seed(0)
     try:
         trainer = build(name, host, **build_options)
-        out = 2 if host == "particle2d" else 1
+        out = _out(host)
         data = torch.Generator().manual_seed(0)
-        results = [trainer.step(batch(data, out), generator_real=batch(data, out)) for _ in range(updates)]
-        return {"state_sha256": digest(trainer.state_dict()), "results_sha256": digest(results)}
+        results, nonzero = [], []
+        for update in range(updates):
+            results.append(trainer.step(translate(host, update, batch(data, out)),
+                                        generator_real=translate(host, update, batch(data, out))))
+            if origins and bool(trainer._placement._origin().any()):
+                nonzero.append(update)
+        row = {"state_sha256": digest(trainer.state_dict()), "results_sha256": digest(results)}
+        if origins:
+            row["origin_nonzero_after_updates"] = nonzero
+        if projected:
+            row["schema1_state_sha256"] = digest(schema1_projection(trainer.state_dict()))
+        return row
     except Exception as error:  # noqa: BLE001 - the exact refusal is part of the identity
         return {"error": f"{type(error).__name__}: {error}"}
 
@@ -174,16 +224,19 @@ class ForgeRun:
         return keys[0] if keys else None
 
 
-def forge_snapshot(idea, task_id, updates=FORGE_UPDATES):
+def forge_snapshot(idea, task_id, updates=FORGE_UPDATES, *, projected=False):
     from experiments.forge.state import state_digest
     torch.manual_seed(0)  # the trainer checkpoints the global CPU RNG, which torch seeds randomly per process
     with tempfile.TemporaryDirectory() as folder:
         forge = ForgeRun(idea, task_id, Path(folder) / "run")
         for _ in range(updates):
             forge.step()
-        return {"manifest": json.loads(json.dumps(forge.context.streams.manifest())),
-                "streams_sha256": forge.context.streams.audit(),
-                "state_sha256": state_digest(forge.context.state_dict())}
+        state = forge.context.state_dict()
+        row = {"manifest": json.loads(json.dumps(forge.context.streams.manifest())),
+               "streams_sha256": forge.context.streams.audit(), "state_sha256": state_digest(state)}
+        if projected:
+            row["schema1_state_sha256"] = state_digest({**state, "trainer": schema1_projection(state["trainer"])})
+        return row
 
 
 def stream_bindings(manifest):
@@ -203,18 +256,62 @@ def snapshot(names=None):
             "forge": {task_id: forge_snapshot(CONTROL_IDEA, task_id) for task_id in FORGE_TASKS}}
 
 
-def flag_on_snapshot():
-    """Flag-on identity of the preset (fit mode, through its anneal) and of the idea's Forge context."""
+def flag_on_snapshot(projected=False):
+    """Flag-on identity of the preset (fit mode, through its anneal) and of the idea's Forge context.
+    ``projected`` adds each state's schema-1 projection digest (``schema1_projection``)."""
     torch.set_num_threads(1)
     return {"updates": UPDATES, "hosts": list(FLAG_ON_HOSTS), "total_steps": FLAG_ON_TOTAL_STEPS,
-            "trainers": {host: run(PRESET, host, total_steps=FLAG_ON_TOTAL_STEPS) for host in FLAG_ON_HOSTS},
-            "forge": {task_id: forge_snapshot(IDEA, task_id) for task_id in FORGE_TASKS}}
+            "trainers": {host: run(PRESET, host, total_steps=FLAG_ON_TOTAL_STEPS, projected=projected)
+                         for host in FLAG_ON_HOSTS},
+            "forge": {task_id: forge_snapshot(IDEA, task_id, projected=projected) for task_id in FORGE_TASKS}}
+
+
+R2_REASON = ("placement revision r2: the placement packet is schema 2 with an update counter; state digests move "
+             "only through that packet (schema1_projection of each r2 state reproduces the v1 digest); results, "
+             "stream digests and manifests are unchanged")
+
+
+def superseded_block(old, projected):
+    """The v1 flag-on digests kept beside the r2 ones; refuses unless only state digests moved, by schema 2."""
+    for group in ("trainers", "forge"):
+        if set(projected[group]) != set(old[group]):
+            raise SystemExit(f"{group}: host set changed")
+        for key, row in projected[group].items():
+            prior = old[group][key]
+            moved = {name for name in row if name != "schema1_state_sha256" and row[name] != prior.get(name)}
+            if moved != {"state_sha256"} or row["schema1_state_sha256"] != prior["state_sha256"]:
+                raise SystemExit(f"{group}/{key}: not a schema-2-only move ({sorted(moved)})")
+    return {"source_commit": old["source_commit"], "reason": R2_REASON, "trainers": old["trainers"],
+            "forge": {key: {"state_sha256": row["state_sha256"], "streams_sha256": row["streams_sha256"]}
+                      for key, row in old["forge"].items()}}
+
+
+def flag_on_v2_snapshot():
+    """Flag-on identity of the v2 preset over the full horizon (hold engages at the last update)."""
+    torch.set_num_threads(1)
+    return {"updates": FLAG_ON_TOTAL_STEPS, "hosts": list(FLAG_ON_V2_HOSTS), "total_steps": FLAG_ON_TOTAL_STEPS,
+            "placement_revision": "r2", "placement_schema": 2,
+            "shift": {"host": "particle2d_shift", "from_update": SHIFT_FROM, "offset": shift_offset()},
+            "trainers": {host: run(PRESET_V2, host, FLAG_ON_TOTAL_STEPS, total_steps=FLAG_ON_TOTAL_STEPS,
+                                   origins=_out(host) == 2) for host in FLAG_ON_V2_HOSTS}}
 
 
 if __name__ == "__main__":
     mode, out, commit = sys.argv[1:4]
-    body = {"off": snapshot, "on": flag_on_snapshot}[mode]()
-    result = {"source_commit": commit, "runtime": runtime(), **body}
+    superseded = None
+    if mode == "on" and len(sys.argv) > 4:  # r2 regeneration of an earlier flag-on fixture
+        old = json.loads(Path(sys.argv[4]).read_text())
+        if old["runtime"] != runtime():
+            raise SystemExit("the superseded fixture was recorded on another runtime")
+        body = flag_on_snapshot(projected=True)
+        superseded = superseded_block(old, body)
+        for group in ("trainers", "forge"):
+            for row in body[group].values():
+                row.pop("schema1_state_sha256")
+    else:
+        body = {"off": snapshot, "on": flag_on_snapshot, "on_v2": flag_on_v2_snapshot}[mode]()
+    result = {"source_commit": commit, "runtime": runtime(), **body,
+              **({"superseded": superseded} if superseded is not None else {})}
     with open(out, "w") as handle:
         json.dump(result, handle, indent=1, sort_keys=True)
         handle.write("\n")

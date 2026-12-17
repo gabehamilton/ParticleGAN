@@ -115,7 +115,7 @@
     "seed": 0,
     "version": "forge-rng-v1"
    },
-   "state_sha256": "43c0e96125188f7e1d86481211c366eae8be2e19f66fa0cd3112cb025ecd6a4e",
+   "state_sha256": "9173224a5b0add8681ba8ad37b557d1561ad7bd4a8642f8d2567c308a5272957",
    "streams_sha256": {
     "[\"data\",\"target\",\"training\",\"cpu\"]": "93d589974f6c5a1f5159bda2b1e8af1f17d162d2bfc1741157b6087ceb2dc7fe",
     "[\"eval\",\"sampler\",\"samples\",\"cpu\"]": "9488d65f11be2e232c210ae5b27c29426ac74687551e6bc1597afc56159f8726",
@@ -247,7 +247,7 @@
     "seed": 0,
     "version": "forge-rng-v1"
    },
-   "state_sha256": "6920dedd51c3eb0114fe91c6db8df42460e511d9b15a37d9c5dd2e9e4ecc9999",
+   "state_sha256": "917670e9dc5cf204972d9470ed2b24ce258fb16c4a7244f676c898eb3adb7935",
    "streams_sha256": {
     "[\"data\",\"target\",\"training\",\"cpu\"]": "1d01824d5d4c1bb57366c6c8b337bc048562781b7b7b30ea97894e693fecfce6",
     "[\"eval\",\"sampler\",\"samples\",\"cpu\"]": "9488d65f11be2e232c210ae5b27c29426ac74687551e6bc1597afc56159f8726",
@@ -275,20 +275,76 @@
   "system": "Darwin",
   "torch": "2.15.0"
  },
- "source_commit": "9b040938d6ab8fe5b0be3148fc9a5e09bcca30b5",
+ "source_commit": "4fb26cc361ffe3c1f945a22ccd29c1cf3668e0f3",
+ "superseded": {
+  "forge": {
+   "gaussian1d_smoke_v2": {
+    "state_sha256": "43c0e96125188f7e1d86481211c366eae8be2e19f66fa0cd3112cb025ecd6a4e",
+    "streams_sha256": {
+     "[\"data\",\"target\",\"training\",\"cpu\"]": "93d589974f6c5a1f5159bda2b1e8af1f17d162d2bfc1741157b6087ceb2dc7fe",
+     "[\"eval\",\"sampler\",\"samples\",\"cpu\"]": "9488d65f11be2e232c210ae5b27c29426ac74687551e6bc1597afc56159f8726",
+     "[\"eval\",\"target\",\"reference\",\"cpu\"]": "905a51801f69a4375927533ecf1199816a077aea8b3164d15b2811fae33abf02",
+     "[\"init\",\"discriminator\",\"construction\",\"cpu\"]": "64d76dbaa76672fba233264fddaf71101bd4d34f7aef740ce3663e5857063352",
+     "[\"init\",\"generator\",\"construction\",\"cpu\"]": "db76511ca6412f5e3eab2a121f416a8894c05ae07ec05382da29833582fa9ca5",
+     "[\"init\",\"prior\",\"locations\",\"cpu\"]": "a0e7a7728a0e67ab4736cf01c7e77d31ae59d267557ce7a8b415153dfc61ad36",
+     "[\"noise\",\"critic\",\"input\",\"cpu\"]": "d45c4d304b060206d27bed2cfb50b4e02d8d3a2a3ebc2bd23198f3119b34be6d",
+     "[\"noise\",\"generator\",\"output\",\"cpu\"]": "e6120399f1ed61ffb0c4cf6a35a6364a96c902b66a479e7e7e29c43e9dd67a0c",
+     "[\"noise\",\"models\",\"stochastic_layers\",\"cpu\"]": "c2f7ba3cac65f7a2c9f1da18c52f973980852aaa4a916683301b0efdbb50edf9",
+     "[\"noise\",\"penalty\",\"training\",\"cpu\"]": "e170727612c771e1a5db3740ca655a777d92c20f99fb8497de95c6cfdb6fdd84",
+     "[\"noise\",\"placement\",\"anchors\",\"cpu\"]": "62d6997372ba855d06713ca44f4d2077ec9b6ca901e241b2c9601b6d1b77fba9",
+     "[\"noise\",\"prior\",\"gaussian\",\"cpu\"]": "a1be3f288b139f5abd7108858bdc27d566b2f7e1eced76317dc178b1b408aee4",
+     "[\"prior\",\"latent\",\"indices\",\"cpu\"]": "cab8f0f7cac1beb2884ec80d5045f052a626b740895ae4c06865ccf62ebde1da"
+    }
+   },
+   "ring16_acquisition_v2": {
+    "state_sha256": "6920dedd51c3eb0114fe91c6db8df42460e511d9b15a37d9c5dd2e9e4ecc9999",
+    "streams_sha256": {
+     "[\"data\",\"target\",\"training\",\"cpu\"]": "1d01824d5d4c1bb57366c6c8b337bc048562781b7b7b30ea97894e693fecfce6",
+     "[\"eval\",\"sampler\",\"samples\",\"cpu\"]": "9488d65f11be2e232c210ae5b27c29426ac74687551e6bc1597afc56159f8726",
+     "[\"eval\",\"target\",\"reference\",\"cpu\"]": "905a51801f69a4375927533ecf1199816a077aea8b3164d15b2811fae33abf02",
+     "[\"init\",\"discriminator\",\"construction\",\"cpu\"]": "f62329f874adb228b8bdc6670c2442995c27c69ce14e24830341bbbb7b21d6ba",
+     "[\"init\",\"generator\",\"construction\",\"cpu\"]": "689832b2676b43fdcac3a78c515fbcc8076f9c458dc499db5994811d85ec1d2f",
+     "[\"init\",\"prior\",\"locations\",\"cpu\"]": "3af5d769ab6ad898049bf0f6e321963ea9459b0603fb524129619a19e8136929",
+     "[\"noise\",\"critic\",\"input\",\"cpu\"]": "d45c4d304b060206d27bed2cfb50b4e02d8d3a2a3ebc2bd23198f3119b34be6d",
+     "[\"noise\",\"generator\",\"output\",\"cpu\"]": "e6120399f1ed61ffb0c4cf6a35a6364a96c902b66a479e7e7e29c43e9dd67a0c",
+     "[\"noise\",\"models\",\"stochastic_layers\",\"cpu\"]": "c2f7ba3cac65f7a2c9f1da18c52f973980852aaa4a916683301b0efdbb50edf9",
+     "[\"noise\",\"penalty\",\"training\",\"cpu\"]": "e170727612c771e1a5db3740ca655a777d92c20f99fb8497de95c6cfdb6fdd84",
+     "[\"noise\",\"placement\",\"anchors\",\"cpu\"]": "432e03654b409903304f80c5d4be21417d88556b483156bb1c768605e94e348b",
+     "[\"noise\",\"prior\",\"gaussian\",\"cpu\"]": "58b1496e3ac2fb035071e321ba82cab8a4a962f3b6f81a60d6ef55b123d8e659",
+     "[\"prior\",\"latent\",\"indices\",\"cpu\"]": "cab8f0f7cac1beb2884ec80d5045f052a626b740895ae4c06865ccf62ebde1da"
+    }
+   }
+  },
+  "reason": "placement revision r2: the placement packet is schema 2 with an update counter; state digests move only through that packet (schema1_projection of each r2 state reproduces the v1 digest); results, stream digests and manifests are unchanged",
+  "source_commit": "9b040938d6ab8fe5b0be3148fc9a5e09bcca30b5",
+  "trainers": {
+   "line1d": {
+    "results_sha256": "db492c09f36e07890456b491a72aa578da1fac08dd831dba171fe243733e2dd9",
+    "state_sha256": "d8135f39f342df5ddd276202e7e16c1a8d9e5dc70f90dbb08e2bd1b0e0ea32d3"
+   },
+   "mog1d": {
+    "results_sha256": "a6c65bac2151b6064e59d75ab9e42098bba9abe8fc064a3e68548d45302ad868",
+    "state_sha256": "30f667d4b24f47679e1d8f9e081a7de211517dc0116698286ee4b624f01c6374"
+   },
+   "particle2d": {
+    "results_sha256": "ba8101b805d102f3a8cc3bbb56790c3816273eebd37c2fcf2aab0854df55169a",
+    "state_sha256": "4a09e33c06f43fdddec987f722bd80065bfee98be5768648bd6f2412894293c3"
+   }
+  }
+ },
  "total_steps": 16,
  "trainers": {
   "line1d": {
    "results_sha256": "db492c09f36e07890456b491a72aa578da1fac08dd831dba171fe243733e2dd9",
-   "state_sha256": "d8135f39f342df5ddd276202e7e16c1a8d9e5dc70f90dbb08e2bd1b0e0ea32d3"
+   "state_sha256": "3ce8e86ddb98144716085ae890b28cc1d98d8bbc5b8da8540734b8d854c2d3d0"
   },
   "mog1d": {
    "results_sha256": "a6c65bac2151b6064e59d75ab9e42098bba9abe8fc064a3e68548d45302ad868",
-   "state_sha256": "30f667d4b24f47679e1d8f9e081a7de211517dc0116698286ee4b624f01c6374"
+   "state_sha256": "a7595b8570dd9c53340657efc51e91a8f64b8bfb9ea6142c8d90b0a52908bcd5"
   },
   "particle2d": {
    "results_sha256": "ba8101b805d102f3a8cc3bbb56790c3816273eebd37c2fcf2aab0854df55169a",
-   "state_sha256": "4a09e33c06f43fdddec987f722bd80065bfee98be5768648bd6f2412894293c3"
+   "state_sha256": "7560f45e8e6cc23ef692e889229e6def9327210a936c10cf11bfa85eaab09f7e"
   }
  },
  "updates": 12

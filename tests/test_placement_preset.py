@@ -1,4 +1,5 @@
-"""t4_nash_v3_placement preset identity and flag-off identity against master 0.18.1 (03ab6ad13)."""
+"""t4_nash_v3_placement preset identity and flag-off identity against master 0.18.1 (03ab6ad13); the flag-on
+pins of placement revision r2 (schema 2) and the t4_nash_v3_placement_v2 preset."""
 import hashlib
 import json
 import shutil
@@ -9,13 +10,17 @@ import pytest
 import torch
 
 from particlegan import get_recipe
-from placement_support import (CONTROL_IDEA, FLAG_ON_HOSTS, FORGE_TASKS, HOSTS, IDEA, PLACEMENT_STREAM, PRESET,
-                               UPDATES, ForgeRun, accepted_names, flag_on_snapshot, runtime, snapshot, stream_bindings)
+from placement_support import (CONTROL_IDEA, FLAG_ON_HOSTS, FLAG_ON_TOTAL_STEPS, FLAG_ON_V2_HOSTS, FORGE_TASKS, HOSTS,
+                               IDEA, PLACEMENT_STREAM, PRESET, PRESET_V2, SHIFT_FROM, UPDATES, ForgeRun,
+                               accepted_names, flag_on_snapshot, flag_on_v2_snapshot, runtime, snapshot,
+                               stream_bindings)
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).with_name("fixtures") / "placement"
 FIXTURE = FIXTURES / "flag_off_0181.json"
 FLAG_ON = FIXTURES / "flag_on.json"
+FLAG_ON_V2 = FIXTURES / "flag_on_v2.json"
+FLAG_OFF_SHA256 = "28023766da41476c81e72f722aa6a1c6744ee917c26d0da579eebbbd4a2bb48f"  # byte identity of FIXTURE
 BASE = "03ab6ad137bbc519f9ebe3217d55690718a15888"
 REGENERATED = {"reports/forge/EXPERIMENT_MEMORY.md", "reports/forge/compilation.json"}  # forge compile output
 DELTA = {"placement_weight": 1000.0, "placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 16}
@@ -56,8 +61,9 @@ def test_flag_off_recipes_and_stream_bindings_match_master_0181_on_any_runtime(t
     expected = json.loads(FIXTURE.read_text())
     assert expected["source_commit"] == BASE and expected["updates"] == UPDATES and expected["hosts"] == list(HOSTS)
     # Every name get_recipe accepted on 0.18.1 (model families such as "gan" and all presets) is
-    # still accepted and resolves to the same fields; the branch adds only the placement preset.
-    assert set(accepted_names()) == set(expected["recipes"]) | {PRESET}
+    # still accepted and resolves to the same fields; the branch adds only the two placement presets.
+    assert hashlib.sha256(FIXTURE.read_bytes()).hexdigest() == FLAG_OFF_SHA256
+    assert set(accepted_names()) == set(expected["recipes"]) | {PRESET, PRESET_V2}
     assert {name: json.loads(json.dumps(get_recipe(name).to_dict())) for name in expected["recipes"]} \
         == expected["recipes"]
     for task_id in FORGE_TASKS:  # flag off: the control idea's named streams are exactly 0.18.1's
@@ -93,6 +99,47 @@ def test_flag_on_digests_match_the_pinned_fixture():
     actual = _measure(flag_on_snapshot)
     assert actual["trainers"] == expected["trainers"]
     assert actual["forge"] == expected["forge"]
+
+
+def test_flag_on_r2_moves_only_state_digests_and_only_through_the_schema_2_packet():
+    """Placement revision r2 (schema-2 update counter): every results digest, stream digest and manifest
+    equals its v1 value, and every superseded v1 state digest is reproduced by projecting the r2 state's
+    placement packet back to schema 1 (dropping ``updates``) with the fixture's own digest function."""
+    expected = json.loads(FLAG_ON.read_text())
+    old = expected["superseded"]
+    assert old["source_commit"].startswith("9b040938d") and "schema 2" in old["reason"]
+    assert set(old["trainers"]) == set(expected["trainers"]) and set(old["forge"]) == set(expected["forge"])
+    for host, row in expected["trainers"].items():
+        assert row["results_sha256"] == old["trainers"][host]["results_sha256"]
+        assert row["state_sha256"] != old["trainers"][host]["state_sha256"]
+    for task_id, row in expected["forge"].items():
+        assert row["streams_sha256"] == old["forge"][task_id]["streams_sha256"]
+        assert row["state_sha256"] != old["forge"][task_id]["state_sha256"]
+    _on_recorded_runtime(expected)
+    actual = _measure(flag_on_snapshot, True)
+    for host, row in actual["trainers"].items():
+        assert row["results_sha256"] == old["trainers"][host]["results_sha256"]
+        assert row["schema1_state_sha256"] == old["trainers"][host]["state_sha256"]
+    for task_id, row in actual["forge"].items():
+        assert row["streams_sha256"] == old["forge"][task_id]["streams_sha256"]
+        assert row["schema1_state_sha256"] == old["forge"][task_id]["state_sha256"]
+
+
+def test_flag_on_v2_digests_match_the_pinned_fixture():
+    """The v2 preset over the full horizon: the hold engages at update 15 and the centred radial step is
+    active on particle2d_shift; accidental numerics drift of either fails here."""
+    expected = json.loads(FLAG_ON_V2.read_text())
+    assert expected["hosts"] == list(FLAG_ON_V2_HOSTS) and expected["updates"] == FLAG_ON_TOTAL_STEPS
+    assert expected["shift"]["from_update"] == SHIFT_FROM and expected["placement_revision"] == "r2"
+    assert all("error" not in row for row in expected["trainers"].values())
+    assert len({row["state_sha256"] for row in expected["trainers"].values()}) == len(FLAG_ON_V2_HOSTS)
+    assert expected["trainers"]["particle2d"]["origin_nonzero_after_updates"] == []  # centred = the v4 arithmetic
+    flip = expected["trainers"]["particle2d_shift"]["origin_nonzero_after_updates"]
+    assert flip and flip[0] > SHIFT_FROM and flip == list(range(flip[0], FLAG_ON_TOTAL_STEPS))  # centring active
+    _on_recorded_runtime(expected)
+    actual = _measure(flag_on_v2_snapshot)
+    assert actual["shift"] == expected["shift"]
+    assert actual["trainers"] == expected["trainers"]
 
 
 def test_published_receipts_match_their_manifest_and_recipe():
