@@ -336,10 +336,13 @@ class V4Table(PlacementTable):
     _radial = _radial_v4
 
 
-def _uncentred_anchors_radial():
-    """Damage control 12: the centred step without moving the anchors back by the origin."""
+_TABLE_FRAME = r"Tc = T - o32\.double\(\) if shift else T"  # the table joins the centred frame
+
+
+def _rebuilt_radial(replacement):
+    """A test-local copy of PlacementTable._radial with the table-frame line replaced."""
     source = textwrap.dedent(inspect.getsource(PlacementTable._radial))
-    damaged, count = re.subn(r"\n\s*if shift:\n\s*c64 = c64 \+ o32\.double\(\)", "", source)
+    damaged, count = re.subn(_TABLE_FRAME, replacement, source)
     assert count == 1
     scope = {"math": math, "torch": torch, "_hist_quantile": _hist_quantile}
     exec(compile(damaged, placement_module.__file__, "exec"), scope)  # noqa: S102 - test-local damaged copy
@@ -347,7 +350,14 @@ def _uncentred_anchors_radial():
 
 
 class UncentredAnchorsTable(PlacementTable):
-    _radial = _uncentred_anchors_radial()
+    """Damage control 12: centred anchors against the uncentred table (neither moved by the origin)."""
+    _radial = _rebuilt_radial("Tc = T")
+
+
+class AnchorsMovedBackTable(PlacementTable):
+    """The r2 arithmetic through db0d8cd53: anchors moved back by the origin, cdist against the original table
+    (PR 4 review M1). Wrong-formula control for the large-offset test below."""
+    _radial = _rebuilt_radial("c64 = c64 + o32.double() if shift else c64; Tc = T")
 
 
 def _probe(cls, offset, centred):
@@ -375,6 +385,34 @@ def test_centred_radial_step_is_translation_invariant_on_a_narrow_off_origin_mod
         assert _translation_error(PlacementTable, offset, centred=False) > 1e-2
     # 12. Damage control: centring without moving the anchors back fails this test.
     assert _translation_error(UncentredAnchorsTable, offset) > TOLERANCE
+
+
+def _constant_coordinate_probe(cls, offset):
+    """The f6 probe's mode on a constant second coordinate, translated there by ``offset``; 64 table rows, so
+    torch.cdist takes its matmul path (> 25 rows). Returns the moved table translated back and the input table."""
+    table = cls(rows=0, memory=4096, directions=8, bins=512, inner_steps=1, sliced_step=0.0, radial_step=1.0,
+                anchors=16, radial_scale=2.0, shifts=5, shift_rows=4096, generator=torch.Generator().manual_seed(0),
+                centred=True)
+    g = torch.Generator().manual_seed(1)
+    data = torch.tensor([[0., 0.], [0.1, 0.]]).repeat(256, 1) + .01 * torch.randn(512, 2, generator=g)
+    data[:, 1] = 0.0
+    current = (data[:64] + .02 * torch.randn(64, 2, generator=g)).double()
+    move = torch.tensor([0.0, offset], dtype=torch.float64)
+    moved = table.update([data.double() + move], current + move) - move
+    assert bool(table._origin()[0]) and bool(table._origin()[1]) == bool(offset)  # the shift branch runs
+    return moved, current
+
+
+def test_centred_radial_step_keeps_table_distances_centred_at_a_large_offset():
+    """PR 4 review M1: with the origin added back to the anchors, cdist's matmul path cancelled at a 2^20 offset of
+    a constant coordinate (largest row move 3e7 instead of .011). Distances and rays are now taken on T - o."""
+    base, current = _constant_coordinate_probe(PlacementTable, 0.0)
+    assert 0 < float((base - current).abs().max()) < .02
+    moved, _ = _constant_coordinate_probe(PlacementTable, 2.0 ** 20)
+    assert float((moved - base).abs().max()) <= TOLERANCE
+    # Wrong-formula control: the pre-fix arithmetic fails the same probe by orders of magnitude.
+    wrong, _ = _constant_coordinate_probe(AnchorsMovedBackTable, 2.0 ** 20)
+    assert float((wrong - base).abs().max()) > 1.0
 
 
 def _drive(cls, law, updates, centred):

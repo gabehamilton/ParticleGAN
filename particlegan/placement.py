@@ -22,7 +22,8 @@ first ``rows`` prior rows (MoG: component means). The object
        in-ball data's midpoint distance quantiles (``radial_step``). With ``centred``
        (``Recipe.placement_radial_centred``) every radial distance is taken on rows centred at
        the quantized seen-data origin ``o = s * round(m / s)`` per coordinate (``_origin``); the
-       anchors are moved back by ``o`` before the table distances. Off (default): the v1 step.
+       table distances and rays are taken on ``T - o`` too, and the move applies to ``T``. Off (default):
+       the v1 step.
 3. returns ``T``. The trainer's term is ``weight * mean_k |G(c_k) - T_k|^2 / s^2``
    (``s^2`` = per-coordinate variance of the memory). With ``placement_lr == 0`` it
    joins the base generator loss; otherwise, after the base generator step, its own
@@ -163,7 +164,7 @@ class PlacementTable:
         if self.centred:
             o32 = self._origin().to(torch.float32)
             shift = bool(o32.any())
-            if shift:  # radial distances on centred rows; the anchors return by o below
+            if shift:  # radial distances on centred rows; the table joins this frame below
                 Y = Y - o32
         scott = math.sqrt(self.variance()) * self.count ** (-1.0 / (dim + 4))
         rho = self.radial_scale * scott
@@ -185,9 +186,10 @@ class PlacementTable:
         hist = torch.bincount((idx + offs).flatten(), minlength=self.anchors * (self.bins + 1))
         hist = hist.view(self.anchors, self.bins + 1)[:, :-1].to(torch.float64)
         c64 = c.to(torch.float64)
-        if shift:
-            c64 = c64 + o32.double()
-        dX = torch.cdist(c64, T)                                          # (A, n)
+        # Distances and rays in the anchors' frame: with the origin added back to the anchors, cdist's
+        # matmul path (> 25 rows) cancels catastrophically at large offsets. The move applies to T.
+        Tc = T - o32.double() if shift else T
+        dX = torch.cdist(c64, Tc)                                         # (A, n)
         disp = torch.zeros_like(T)
         cnt = torch.zeros(len(T), dtype=torch.float64)
         width = torch.full((1,), rho / self.bins, dtype=torch.float64)
@@ -201,7 +203,7 @@ class PlacementTable:
             dx = dX[a, sel]
             lev = (dx.argsort().argsort().to(torch.float64) + .5) / len(sel)
             q = _hist_quantile(hist[a:a + 1], zero, width, lev[None])[0]
-            ray = (T[sel] - c64[a]) / dx.clamp_min(1e-12)[:, None]
+            ray = (Tc[sel] - c64[a]) / dx.clamp_min(1e-12)[:, None]
             disp[sel] += (q - dx)[:, None] * ray
             cnt[sel] += 1
         has = cnt > 0
