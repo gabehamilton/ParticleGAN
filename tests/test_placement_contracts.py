@@ -1,4 +1,5 @@
-"""Placement restore, host and Forge contracts (PR #3 review). Each test fails on 912cbf71b.
+"""Placement restore, host and Forge contracts (PR #3 review). Each test fails on 912cbf71b; the three
+restore-history and requires_grad tests added in the refix also fail on fd660d325.
 
 CPU, seed 0, synthetic fixture batches only; nothing here is scored or tuned."""
 import json
@@ -83,6 +84,63 @@ def test_restored_placement_optimizer_is_isolated_from_the_checkpoint_and_other_
     assert digest(second.state_dict()["placement_optimizer"]) == restored
 
 
+def _damaged_packets(state):
+    """Every partial or out-of-step variant of a complete placement Adam packet."""
+    keys = list(state["placement_optimizer"]["state"])
+    for label, damage in (("all but one entry deleted", lambda s: [s.pop(k) for k in keys[1:]]),
+                          ("one entry deleted", lambda s: s.pop(keys[-1])),
+                          ("one entry a step behind", lambda s: s[keys[0]]["step"].sub_(1))):
+        damaged = deepcopy(state)
+        damage(damaged["placement_optimizer"]["state"])
+        yield label, damaged
+
+
+def test_restore_requires_every_reached_parameter_at_the_full_adam_history():
+    trainer = _fit()
+    for update in range(3):
+        _step(trainer, update)
+    saved = trainer.state_dict()
+    entries = saved["placement_optimizer"]["state"]
+    assert len(entries) == len(trainer._placement_opt.param_groups[0]["params"]) > 1
+    assert {float(v["step"]) for v in entries.values()} == {3.0 * FIT["placement_fit_steps"]}
+    for label, damaged in _damaged_packets(saved):
+        fresh = _fit()
+        before = digest(fresh.state_dict()["models"])
+        with pytest.raises(ValueError, match="placement optimizer history"):
+            fresh.load_state_dict(damaged)
+        assert digest(fresh.state_dict()["models"]) == before, label
+    _fit().load_state_dict(saved)
+
+
+def test_restore_expects_no_adam_entry_for_a_parameter_the_placement_term_does_not_reach():
+    from benchmarks.locked_shared.mlp import SimpleMLPGenerator
+
+    class Detour(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.body, self.unused = SimpleMLPGenerator(4, 32, 2, 2), nn.Linear(2, 2)  # unused: trainable, off-graph
+
+        def forward(self, z):
+            return self.body(z)
+
+    def host():
+        return _host(Detour())
+
+    trainer = host()
+    _step(trainer, 0)
+    saved = trainer.state_dict()
+    params = trainer._placement_opt.param_groups[0]["params"]
+    index = next(i for i, p in enumerate(params) if p is trainer.G.unused.weight)
+    assert index not in saved["placement_optimizer"]["state"]
+    host().load_state_dict(saved)
+    forged = deepcopy(saved)  # an entry for the unreached parameter is not a history this trainer can produce
+    entry = next(iter(saved["placement_optimizer"]["state"].values()))
+    zeros = torch.zeros_like(params[index].detach())
+    forged["placement_optimizer"]["state"][index] = {**deepcopy(entry), "exp_avg": zeros, "exp_avg_sq": zeros.clone()}
+    with pytest.raises(ValueError, match="placement"):
+        host().load_state_dict(forged)
+
+
 # ------------------------------------------------------------------ frozen generator rows (4957764070)
 def test_fit_trains_only_the_trainable_generator_parameters():
     from benchmarks.locked_shared.mlp import SimpleMLPGenerator
@@ -95,6 +153,23 @@ def test_fit_trains_only_the_trainable_generator_parameters():
     assert "placement" in result and torch.equal(frozen, value)
     assert frozen not in trainer._placement_opt.state
     assert all(p.requires_grad for p in trainer._placement_opt.param_groups[0]["params"])
+
+
+@pytest.mark.parametrize("change", ["freeze", "unfreeze"])
+def test_fit_refuses_requires_grad_changes_after_construction_before_any_update(change):
+    from benchmarks.locked_shared.mlp import SimpleMLPGenerator
+    G = SimpleMLPGenerator(4, 32, 2, 2)
+    target = next(G.parameters())
+    target.requires_grad_(change == "freeze")
+    trainer = _host(G)
+    _step(trainer, 0)
+    target.requires_grad_(change == "unfreeze")
+    target.grad = torch.ones_like(target)  # a stale gradient Adam would otherwise step a frozen tensor with
+    before, value = digest(trainer.state_dict()), target.detach().clone()
+    with pytest.raises(RuntimeError, match="placement fit parameters"):
+        _step(trainer, 1)
+    assert trainer.completed_steps == 1 and torch.equal(target, value)
+    assert digest(trainer.state_dict()) == before
 
 
 # ------------------------------------------------------------------ fit anneal horizon (4957764091)
