@@ -1473,9 +1473,10 @@ not a placement revision: the placement mechanism, its fit schedule (item 3, no 
 are the v1 preset's.
 
 - **Base anneal.** The parent inherits floors 1.0 from `t4_nash_v3`, so its base G, D and prior lrs never anneal.
-  Here every base group lr is its initial lr times `learning_rate_scale(k, total_steps, .6, .01)` at completed update
-  `k` (`network_lr_horizon_cap` is None): exactly 1.0 through update 720 of a 1200-update horizon (600 of 1000), then
-  cosine to .01 at `total_steps`. Updates before that are the parent's bit for bit.
+  Here every base group lr is its initial lr times `learning_rate_scale(k, total_steps, .6, .01)` at completed-update
+  count `k` (`network_lr_horizon_cap` is None): exactly 1.0 for the first 721 updates of a 1200-update horizon (601 of
+  1000), i.e. `k <= 720` (600), then cosine to .01 at `total_steps`; update 722 (602) is the first annealed one. The
+  updates before it are the parent's bit for bit.
 - The values are those of dev arm BA (placement v2 dev round), which was measured on the proxy task only and is
   selection-contaminated. The preset has no qualification of its own.
 
