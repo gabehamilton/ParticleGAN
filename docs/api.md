@@ -1459,16 +1459,19 @@ Nothing else differs.
   1200-update horizon (922 of 1000), then stays at `1e-3`; the fit budget is unchanged (base + 16 per update).
 - **Centred radial step.** For outputs of dimension >= 2 every radial distance is taken on rows centred at the
   quantized seen-data origin `o = s * round(m / s)` per coordinate (`m`, `s`: the seen mean and the square root of
-  the loss-scale variance, from the checkpointed moments; no new state, no RNG draw), and the anchors move back by
-  `o` before the table distances. `o` is zero whenever every `|m_j| < s / 2`, and the v1 arithmetic then runs
-  unchanged; off-origin modes keep the float32 distance error bounded by their extent instead of their offset.
+  the loss-scale variance, from the checkpointed moments; no new state, no RNG draw); the table distances and rays
+  are taken on `T - o` as well, and the move applies to `T`. `o` is zero whenever every `|m_j| < s / 2`, and the v1
+  arithmetic then runs unchanged; off-origin modes keep the distance error bounded by their extent instead of their
+  offset (before 665247fd4 the anchors moved back by `o` and `cdist`'s matmul path cancelled at large offsets).
 - The hold value .10 was selected by a pre-registered mechanical rule after .22 failed ring8 in the same
   dev round, on selection-contaminated tasks. The preset has no
   qualification of its own.
 
 **Placement revision r2.** The code revision that adds both fields (inert at their defaults) also gives every
 placement recipe a schema-2 table packet: `state_dict()["placement"]["updates"]` counts table updates and must equal
-`completed_steps` on restore. Schema-1 packets, including v1 checkpoints, are refused rather than migrated.
+`completed_steps` on restore. Schema-1 packets, including v1 checkpoints, are refused rather than migrated. The
+counter advances before the table state moves; after an update that failed past that point, `state_dict()` and
+`step()` raise until a completed checkpoint is restored with `load_state_dict()`.
 
 Placement executes only inside `GANTrainer.step`, in the
 generic generator phase (`Recipe.generic_generator_phase`): recipes whose
