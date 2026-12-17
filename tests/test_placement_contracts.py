@@ -141,6 +141,42 @@ def test_restore_expects_no_adam_entry_for_a_parameter_the_placement_term_does_n
         host().load_state_dict(forged)
 
 
+# ------------------------------------------------------------------ interrupted update (PR 4 review, 4965313370)
+@pytest.mark.parametrize("where", ["fit_adam", "table"])
+def test_an_update_interrupted_after_the_table_moved_blocks_saves_and_updates_until_restore(monkeypatch, where):
+    """A failure after the table began moving (the first fit Adam step, or inside the table update after the
+    seen rows were pushed) leaves placement.updates one ahead of completed_steps. The trainer refuses to save
+    that state and refuses further updates before mutating anything; restoring the last completed checkpoint
+    (same or fresh object) continues exactly as an uninterrupted run."""
+    trainer, reference = _fit(), _fit()
+    _step(trainer, 0)
+    _step(reference, 0)
+    good = trainer.state_dict()
+
+    def fail(*args, **kwargs):
+        raise RuntimeError("injected failure")
+
+    monkeypatch.setattr(*((trainer._placement_opt, "step") if where == "fit_adam" else (trainer._placement, "_sliced")),
+                        fail)
+    with pytest.raises(RuntimeError, match="injected failure"):
+        _step(trainer, 1)
+    monkeypatch.undo()
+    assert trainer._placement.updates == trainer.completed_steps + 1 == 2
+    with pytest.raises(RuntimeError, match="interrupted update moved the placement table"):
+        trainer.state_dict()
+    before = digest(trainer._state_dict())
+    with pytest.raises(RuntimeError, match="interrupted update moved the placement table"):
+        _step(trainer, 1)
+    assert digest(trainer._state_dict()) == before  # refused before any mutation, streams included
+    fresh = _fit()
+    for restored in (trainer, fresh):
+        restored.load_state_dict(good)
+    for update in (1, 2):
+        for each in (trainer, fresh, reference):
+            _step(each, update)
+    assert digest(trainer.state_dict()) == digest(fresh.state_dict()) == digest(reference.state_dict())
+
+
 # ------------------------------------------------------------------ frozen generator rows (4957764070)
 def test_fit_trains_only_the_trainable_generator_parameters():
     from benchmarks.locked_shared.mlp import SimpleMLPGenerator

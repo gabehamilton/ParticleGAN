@@ -80,7 +80,7 @@ class PlacementTable:
         if type(centred) is not bool:
             raise ValueError("centred must be a boolean")
         self.generator, self.centred = generator, centred
-        self.updates = 0           # completed table updates (one per trainer update)
+        self.updates = 0           # begun table updates (one per trainer update; see update)
         self.table = None          # (rows, dim) float64 target table
         self.memory = None         # (capacity, dim) float32 FIFO of seen rows
         self.count = self.cursor = 0
@@ -217,12 +217,16 @@ class PlacementTable:
 
     @torch.no_grad()
     def update(self, batches, current):
-        """Push this update's seen rows, move the table and return it on ``current``'s device/dtype."""
+        """Push this update's seen rows, move the table and return it on ``current``'s device/dtype.
+        ``updates`` counts begun updates and advances before any state moves, so an update interrupted
+        after that point leaves it ahead of the trainer's completed_steps (the trainer then refuses
+        checkpoints and further updates until a completed checkpoint is restored)."""
         data = torch.cat([b.detach().flatten(1).to("cpu", torch.float64) for b in batches])
+        if self.table is not None and current.flatten(1).shape != self.table.shape:
+            raise ValueError("placement rows/dimension changed after activation")
+        self.updates += 1
         if self.table is None:
             self._start(data, current.flatten(1))
-        if current.flatten(1).shape != self.table.shape:
-            raise ValueError("placement rows/dimension changed after activation")
         self._push(data)
         self.last_anchors_used = 0
         for _ in range(self.inner_steps):
@@ -230,7 +234,6 @@ class PlacementTable:
                 self._sliced()
             if self.radial_step and self.table.shape[1] >= 2:
                 self._radial()
-        self.updates += 1
         out = self.table.to(device=current.device, dtype=current.dtype)
         self.last_residual = float((current.detach().flatten(1) - out).square().sum(1).mean().sqrt())
         return out.view_as(current)

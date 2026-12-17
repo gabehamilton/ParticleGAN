@@ -1129,6 +1129,7 @@ class GANTrainer:
                 self.loss.bind_discrete_prior_step(False)
 
     def _step(self, real, *, generator_real=None, collect_stats=False):
+        self._check_placement_complete()
         self._serve_release()
         recipe = self.recipe
         if self.max_steps is not None and self.completed_steps >= self.max_steps:
@@ -1784,6 +1785,11 @@ class GANTrainer:
     def state_dict(self):
         """Return an independent checkpoint (the training iterate; the served average is derived); save the caller's data cursor too."""
         self._check_checkpoint_boundary()
+        self._check_placement_complete()
+        return self._boundary_state_dict()
+
+    def _boundary_state_dict(self):
+        """``state_dict`` without the placement guard: restore validation reads the expected structure from it."""
         swapped = self._fast is not None
         self._serve_release()
         try:
@@ -1839,6 +1845,13 @@ class GANTrainer:
         if self._in_training_step or self.policy._phase != "ready":
             raise RuntimeError("trainer checkpoints require a completed update boundary")
 
+    def _check_placement_complete(self):
+        """A failed update that began moving the placement table leaves its counter ahead of completed_steps;
+        its state is neither checkpointed nor updated further until a completed checkpoint is restored."""
+        if self._placement is not None and self._placement.updates > self.completed_steps:
+            raise RuntimeError("an interrupted update moved the placement table; restore the last completed "
+                               "checkpoint (load_state_dict) before saving or updating")
+
     def load_state_dict(self, state):
         """Restore a compatible checkpoint, including global PyTorch RNG state (a rejected checkpoint leaves the served model served)."""
         self._check_checkpoint_boundary()
@@ -1865,7 +1878,7 @@ class GANTrainer:
                 f"schema-{state['schema']} GANTrainer checkpoints come from an older formulation "
                 "and cannot resume under KA2; pin the release that wrote the checkpoint "
                 "(0.8.0 for K3P), or start a new run")
-        expected = (self.state_dict() if self.policy._feature_selection is None and self.policy.reopen_guard is None
+        expected = (self._boundary_state_dict() if self.policy._feature_selection is None and self.policy.reopen_guard is None
                     else self._state_dict())
         if isinstance(state, dict) and (
                 type(state.get("serial_backward", False)) is not bool
