@@ -119,7 +119,7 @@ def test_minimal_hygiene_and_zero_sibling_imports():
 
 def test_minimal_recipe_contract_and_import_order_in_fresh_process():
     assert pg.DEFAULT_RECIPE == "unified_v20"
-    assert len(dataclasses.fields(pg.Recipe)) == 179
+    assert len(dataclasses.fields(pg.Recipe)) == 196
     rec = pg.get_recipe("minimal")
     assert rec.critic_formulation == "minimal"
     assert rec.prior_regularizer == "minimal"

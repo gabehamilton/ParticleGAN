@@ -59,12 +59,27 @@ try:
         rgdt_macro_slack_weight=0.0,
         rgdt_fiber_residual_weight=0.0,
         rgdt_manifold_chart_weight=0.0,
+        # Registered here, not in recipe_compat.py: Forge task definitions bind that file's bytes.
+        placement_weight=0.0, placement_rows=0, placement_memory=524288,
+        placement_directions=128, placement_bins=8192, placement_inner_steps=2,
+        placement_sliced_step=1.0, placement_radial_step=1.0, placement_anchors=64,
+        placement_radial_scale=2.0, placement_shifts=5, placement_shift_rows=16384,
+        placement_lr=0.0, placement_lr_floor=1.0, placement_fit_steps=1,
+        placement_lr_hold=0.0, placement_radial_centred=False,
     )
 except (ImportError, ValueError):
     pass
 
 # Promote a registered trainer preset here; model-family factories inherit it.
 DEFAULT_RECIPE = "unified_v20"
+
+# prior_regularizer values whose pullback step (when t1_pullback_weight > 0) GANTrainer.step
+# may dispatch instead of its generic generator phase (training.py); kept in sync by a test.
+OWN_GENERATOR_PHASE_REGULARIZERS = frozenset({
+    "unified", "unified_v4", "unified_v11", "unified_v15", "unified_v16", "unified_v17", "unified_v18",
+    "unified_v19", "unified_v20", "axiom", "axiom_v7", "minimal", "r4_no_pullback_iso",
+    "r4_no_coalesce_ltv", "r4_no_chart_laguerre", "r4_no_sat_probe", "t4_arch", "t1_pullback",
+})
 
 
 def _reject_table_storage_owners(table, tensors):
@@ -195,6 +210,38 @@ class Recipe:
     generator_gradient_response: str = "none"
     kinetic_transport_local_weight: float = 0.0
     kinetic_transport_projections: int = 32
+    # Opt-in recipe-owned seen-data placement target table (particlegan/placement.py):
+    # weight * mean_k |G(c_k) - T_k|^2 / seen variance over the first placement_rows
+    # prior rows (0 = all). T moves by sliced midpoint-quantile matching against all
+    # seen rows plus, for outputs of dimension >= 2, a local radial quantile step
+    # around mean-shifted anchors (all but the last mean-shift iteration use a memory
+    # subsample of stride max(1, count // placement_shift_rows)). Generic generator
+    # phase only (see generic_generator_phase); executed by GANTrainer only.
+    placement_weight: float = 0.0
+    placement_rows: int = 0
+    placement_memory: int = 524288
+    placement_directions: int = 128
+    placement_bins: int = 8192
+    placement_inner_steps: int = 2
+    placement_sliced_step: float = 1.0
+    placement_radial_step: float = 1.0
+    placement_anchors: int = 64
+    placement_radial_scale: float = 2.0
+    placement_shifts: int = 5
+    placement_shift_rows: int = 16384
+    # 0: the term joins the base generator loss. >0: after the base generator step the term
+    # is minimized by placement_fit_steps iterations of its own Adam(placement_lr) over G and
+    # the prior codes, annealed by learning_rate_scale(lr_anneal_start, placement_lr_floor).
+    placement_lr: float = 0.0
+    placement_lr_floor: float = 1.0
+    placement_fit_steps: int = 1
+    # Placement revision r2. Fit lr at completed update k:
+    # placement_lr * max(learning_rate_scale(k, total_steps, lr_anneal_start, placement_lr_floor),
+    # placement_lr_hold) (placement_lr_scale); 0 = the plain anneal.
+    placement_lr_hold: float = 0.0
+    # True: centre _radial on the quantized seen-data origin o = s * round(m / s) per coordinate
+    # (m, s from the checkpointed moments; outputs of dimension >= 2 only). False: the v1 _radial.
+    placement_radial_centred: bool = False
     # AMSGrad for every recipe optimizer (G, prior and critic). Intended for a
     # G/D LR that stays high: the Adam step then shrinks with the gradient at
     # equilibrium instead of creeping up as the second moment decays. The
@@ -849,6 +896,40 @@ class Recipe:
             raise ValueError(f"kappa_radial must be finite and positive, got {self.kappa_radial}")
         if type(self.kinetic_transport_projections) is not int or self.kinetic_transport_projections < 1:
             raise ValueError("kinetic_transport_projections must be a positive integer")
+        for key in ("placement_weight", "placement_sliced_step", "placement_radial_step", "placement_radial_scale",
+                    "placement_lr"):
+            value = getattr(self, key)
+            if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                raise ValueError(f"{key} must be finite and nonnegative")
+        for key in ("placement_rows", "placement_memory", "placement_directions", "placement_bins",
+                    "placement_inner_steps", "placement_anchors", "placement_shifts", "placement_shift_rows",
+                    "placement_fit_steps"):
+            value = getattr(self, key)
+            if type(value) is not int or value < (0 if key in ("placement_rows", "placement_shifts") else 1):
+                raise ValueError(f"{key} must be a {'nonnegative' if key in ('placement_rows', 'placement_shifts') else 'positive'} integer")
+        if self.placement_bins % 4 or self.placement_bins < 8:
+            raise ValueError("placement_bins must be a multiple of 4 and at least 8")
+        if not 0 <= self.placement_lr_floor <= 1:
+            raise ValueError("placement_lr_floor must be in [0, 1]")
+        hold = self.placement_lr_hold
+        if type(hold) not in (int, float) or not math.isfinite(hold) or not 0 <= hold <= 1:
+            raise ValueError("placement_lr_hold must be a finite float in [0, 1]")
+        if hold and not self.placement_lr:
+            raise ValueError("placement_lr_hold requires fit mode (placement_lr > 0); loss mode has no fit lr")
+        if 0 < hold <= self.placement_lr_floor:
+            raise ValueError("placement_lr_hold must exceed placement_lr_floor; otherwise it never engages")
+        if type(self.placement_radial_centred) is not bool:
+            raise ValueError("placement_radial_centred must be a boolean")
+        if self.placement_radial_centred and not self.placement_weight:
+            raise ValueError("placement_radial_centred requires placement mode (placement_weight > 0)")
+        if self.placement_radial_scale <= 0:
+            raise ValueError("placement_radial_scale must be positive")
+        if self.placement_weight and self.continuous_policy is not None:
+            raise ValueError("placement places clean table rows; it does not support a continuous_policy")
+        if self.placement_weight and not self.generic_generator_phase:
+            raise ValueError("placement is wired only into GANTrainer's generic generator phase; "
+                             f"prior_regularizer {self.prior_regularizer!r} with t1_pullback_weight > 0 "
+                             "dispatches its own generator step")
         if type(self.amsgrad) is not bool:
             raise ValueError("amsgrad must be a boolean")
         for key in ("critic_r1_real", "critic_payoff_damping"):
@@ -2477,6 +2558,12 @@ class Recipe:
         return BISPFGates.from_overrides(self.bispf_shape_gates, self.bispf_gate_overrides)
 
     @property
+    def generic_generator_phase(self):
+        """Static form of GANTrainer's generator-phase dispatch: False when a pullback
+        regularizer (t1_pullback_weight > 0) may replace the generic generator step."""
+        return not (self.t1_pullback_weight > 0.0 and self.prior_regularizer in OWN_GENERATOR_PHASE_REGULARIZERS)
+
+    @property
     def effective_critic_formulation(self):
         """Explicit legacy arms retain their K3P optimizer and penalty family."""
         if self.critic_formulation in ("bcap", "bispf", "empf", "rhbi", "t1_coupling", "t2_secant", "rgdt", "t4_nash", "t4_nash_v3", "unified", "unified_v4", "unified_v11", "unified_v15", "unified_v16", "unified_v17", "unified_v18", "unified_v19", "unified_v20", "r4_autograd_critic", "cond_fiber", "minimal", "axiom", "axiom_v7", "wfr_core"):
@@ -2911,7 +2998,7 @@ class Recipe:
 
     def make_optimizers(self, generator, discriminator, prior=None, *, encoder=None, ema_critic=None,
                         require_latent_damping=False, separate_encoder_groups=False,
-                        ka2_trust_mode="compound", **adam_kwargs):
+                        ka2_trust_mode="compound", placement_owner=False, **adam_kwargs):
         """Return ``(opt_g, opt_d)`` selected by ``optimizer_family``.
 
         ``ka2_trust_mode`` reaches only the critic optimizer
@@ -2941,6 +3028,10 @@ class Recipe:
         Parameters are used as supplied; initialize fresh networks first (e.g.
         ``particlegan.init.deterministic_orthogonal_``).
 
+        A recipe with ``placement_weight > 0`` is executed only by ``GANTrainer``
+        (which passes ``placement_owner=True``); a caller-owned loop would drop the
+        placement capability silently, so it is refused here.
+
         ``opt_g.prior_mechanisms`` records prior capabilities and resolved A2
         status. Nonstandardized MoG locations are row-local and support A2;
         standardized reads do not. ``require_latent_damping=True`` rejects an
@@ -2954,6 +3045,9 @@ class Recipe:
         from .capabilities import prior_mechanisms
         if type(separate_encoder_groups) is not bool:
             raise TypeError("separate_encoder_groups must be a boolean")
+        if self.placement_weight and placement_owner is not True:
+            raise ValueError("placement_weight > 0 executes only inside GANTrainer.step; "
+                             "a caller-owned training loop cannot apply the placement capability")
         if prior is not None:
             self._validate_frozen_prior_ownership(prior, generator, discriminator, encoder, ema_critic)
             self.apply_prior_policy(prior)
@@ -3757,6 +3851,20 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
         "training_precision": "bf16_channels_last",
         "routing_temperature": 0.25, "ucd_weight": 0.02,
     }
+    # Declared delta vs t4_nash_v3: the recipe-owned placement target table
+    # (particlegan/placement.py) fitted by its own annealed Adam after the base G step
+    # (the base's thermal settling otherwise freezes the term); every other field inherited.
+    presets["t4_nash_v3_placement"] = {
+        **presets["t4_nash_v3"], "placement_weight": 1000.0, "placement_lr": 1e-2,
+        "placement_lr_floor": .01, "placement_fit_steps": 16,
+    }
+    # Placement v2 (revision r2). Declared delta vs t4_nash_v3_placement: the fit lr is held at
+    # 1e-2 * .10 once the anneal falls below it (placement_lr_hold), and the radial step is centred
+    # on the quantized seen-data origin (placement_radial_centred). Every other field inherited.
+    # Selection label: hold .10 chosen by the pre-registered dev rule (.22 failed ring8) on selection-contaminated tasks.
+    presets["t4_nash_v3_placement_v2"] = {
+        **presets["t4_nash_v3_placement"], "placement_lr_hold": 0.10, "placement_radial_centred": True,
+    }
     presets["unified"] = {
         **presets["bcap"],
         "critic_formulation": "unified",
@@ -4066,6 +4174,12 @@ def learning_rate_scale(step, total_steps, start=0.6, floor=0.05):
         return 1.0
     fraction = min(1.0, max(0.0, (step - start * total_steps) / ((1 - start) * total_steps)))
     return floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * fraction))
+
+
+def placement_lr_scale(recipe, completed_steps):
+    """Placement fit lr scale at a completed update: the recipe-horizon anneal held at placement_lr_hold."""
+    return max(learning_rate_scale(completed_steps, recipe.total_steps, recipe.lr_anneal_start,
+                                   recipe.placement_lr_floor), recipe.placement_lr_hold)
 
 
 class NetworkLRTransition:

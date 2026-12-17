@@ -41,6 +41,16 @@ def require_consistent_rng(state):
                     if (binding["family"], binding["component"], binding["purpose"]) == expected]
         if len(matching) != 1 or not torch.equal(value, named["states"][matching[0]]):
             raise ValueError("trainer and named RNG checkpoint states disagree")
+    from .api import PLACEMENT_STREAM_BINDING
+    placement = [key for key, binding in bindings.items()
+                 if (binding["family"], binding["component"], binding["purpose"]) == PLACEMENT_STREAM_BINDING]
+    if "placement" in state["trainer"]:
+        # The trainer's placement table checkpoints the same named anchor stream.
+        if len(placement) != 1 or not torch.equal(state["trainer"]["placement"]["generator"],
+                                                  named["states"][placement[0]]):
+            raise ValueError("placement and named RNG checkpoint states disagree")
+    elif placement:
+        raise ValueError("placement RNG stream bound without placement state")
 
 
 def require_optimizer_steps(state, expected):

@@ -290,7 +290,7 @@ def test_axiom_v6_ast_hygiene_dag_and_complexity() -> None:
 
 
 def test_recipe_invariants_179_fields_default_and_torch_free() -> None:
-    assert len(dataclasses.fields(pg.Recipe)) == 179
+    assert len(dataclasses.fields(pg.Recipe)) == 196
     assert pg.DEFAULT_RECIPE == "unified_v20"
     assert pg.get_recipe() == pg.get_recipe("unified_v20")
     assert pg.get_recipe("gan") == pg.get_recipe("unified_v20")
@@ -314,7 +314,7 @@ def test_recipe_invariants_179_fields_default_and_torch_free() -> None:
                 "spec = importlib.util.spec_from_file_location('r_only', 'particlegan/recipes.py'); "
                 "m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); "
                 "assert 'torch' not in sys.modules; "
-                "assert len(dataclasses.fields(m.Recipe)) == 179; "
+                "assert len(dataclasses.fields(m.Recipe)) == 196; "
                 "assert m.DEFAULT_RECIPE == 'unified_v20'; "
                 "assert m.get_recipe_fields('axiom')['critic_formulation'] == 'axiom'"
             ),

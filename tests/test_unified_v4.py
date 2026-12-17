@@ -110,7 +110,7 @@ class _ToyCondDisc(nn.Module):
 
 def test_unified_v4_preset_and_frozen_baseline_invariants() -> None:
     assert DEFAULT_RECIPE == "unified_v20"
-    assert len(fields(Recipe)) == 179
+    assert len(fields(Recipe)) == 196
 
     rec = get_recipe("unified_v4")
     assert rec.critic_formulation == "unified_v4"

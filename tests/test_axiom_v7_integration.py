@@ -241,7 +241,7 @@ def test_axiom_v7_static_hygiene_dag_and_complexity() -> None:
 
 
 def test_recipe_179_fields_torch_free_and_axiom_v6_untouched() -> None:
-    assert len(dataclasses.fields(pg.Recipe)) == 179
+    assert len(dataclasses.fields(pg.Recipe)) == 196
     assert pg.DEFAULT_RECIPE == "unified_v20"
     diff = subprocess.run(
         ["git", "diff", "--", "particlegan/_axiom/", "particlegan/axiom.py", "configs/forge/ideas/axiom-v6.json"],

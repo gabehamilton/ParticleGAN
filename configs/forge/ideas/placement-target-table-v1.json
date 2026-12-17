@@ -1,0 +1,42 @@
+{
+  "api_changes": [
+    "particlegan/placement.py",
+    "particlegan/recipes.py",
+    "particlegan/training.py",
+    "experiments/forge/api.py",
+    "experiments/forge/boundaries.py",
+    "experiments/forge/planning.py",
+    "experiments/forge/techniques.py",
+    "tests/conftest.py"
+  ],
+  "api_version": "forge-api-v1",
+  "changed_factors": [
+    "Recipe-owned seen-data store (all-seen directional histograms, FIFO of the last 524288 real rows, moments) fed only by each update's critic batch and, when distinct, generator batch.",
+    "Recipe-owned target table T, one row per prior row (MoG: per kernel centre), moved twice per update by sliced midpoint-quantile matching and, for output dim >= 2, a local radial quantile step around mean-shifted anchors.",
+    "After the base generator step: 16 Adam(.9, .999) iterations on `1000 * mean_k |G(c_k) - T_k|^2 / s^2` over all G parameters and trainable prior rows, lr 1e-2, cosine to .01 after `lr_anneal_start` (.6) of `total_steps`.",
+    "The fit is outside the base thermal, trust-band and peak-RMS controllers, evaluates `G.forward` on the clean fp32 map (the served function; no training autocast, no top-level G hooks), and does not report its row moves to `policy.observe_sampled_rows`.",
+    "One new RNG stream (anchor draws, `seed + 10`). Optimizer-step budget per update: base + 16."
+  ],
+  "claim_contract": {
+    "sampling_law": "task_declared",
+    "schedule": "scheduled",
+    "scoring_weights": "live"
+  },
+  "execution_path": "public_trainer",
+  "guide": "EXPERIMENTATION.md",
+  "id": "placement-target-table-v1",
+  "mechanism_class": "structural",
+  "mechanism_rationale": "On master 0.18.1 (03ab6ad13) the v3 competent-baseline selection found NO_COMPETENT native baseline at seed 0 (38 presets, 35 eligible, 0 competent). A no-GAN free-atom feasibility study found that every isotropic placement objective converges to shell packings that fail the exact ring8 radial gate (0/22), while sliced midpoint-quantile matching plus a local radial quantile step around mean-shift anchors passes. Wiring that table into t4_nash_v3 as a generator-loss term (loss mode) is a faithful FAIL on ring8 (0/5 terminal checks across weights 100-10000 and residual/variance/anneal variants). Fit mode, a recipe-owned annealed Adam regression of G(c_k) onto the table after the base generator step, passed the ring8 exact dev cell 5/5 (worst max_radial_ks .0265) and g1d (robust LCB .9946 vs base .9921) at 389cb886d; fit steps 4/16 and lr 3e-3/1e-2 all pass. Tuning budget: 15 ring8 + 3 g1d configurations for this design and 12 cells for the alternative pullback design; selected on ring8/g1d seed 0, so those tasks are selection-contaminated and the 1-D line host (H1) is the only untouched check. Known costs: 16 extra optimizer steps per update (unequal budget), passes only in the annealed tail, the radial step assumes isotropic modes and recipe-owned mean shift finds the modes; on MoG priors the table places kernel centres, unmeasured above sigma .025. Claim scope: within-mode placement is set by the recipe's annealed regression fit, not learned by the adversarial loss.",
+  "parent": "t4-nash-v3",
+  "prior_art": [
+    "t4-nash-v3"
+  ],
+  "recipe_overrides": {},
+  "recipe_preset": "t4_nash_v3_placement",
+  "requires_capabilities": [
+    "learned_locations",
+    "named_rng",
+    "checkpoint"
+  ],
+  "schema_version": 3
+}

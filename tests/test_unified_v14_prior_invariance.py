@@ -54,7 +54,7 @@ def test_unified_v14_preset_registration_and_immutability_invariants() -> None:
     assert "unified_v14_equil" in NORMALIZED_FAMILIES
     assert DEFAULT_RECIPE == "unified_v20"
     assert get_recipe() == get_recipe("unified_v20") == get_recipe("gan")
-    assert len(fields(Recipe)) == 179
+    assert len(fields(Recipe)) == 196
 
     r12 = get_recipe("unified_v12")
     r13 = get_recipe("unified_v13")
