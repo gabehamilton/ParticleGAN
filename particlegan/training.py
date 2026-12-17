@@ -10,7 +10,7 @@ from torch import nn
 
 from .particle_prior import MoGParticlePrior, ParticlePrior
 from .priors import unwrap_prior
-from .recipes import Recipe, learning_rate_scale, learning_rate_scales
+from .recipes import Recipe, learning_rate_scales, placement_lr_scale
 from .policy import UpdatePolicy, _state_to_device, _validate_optimizer_state, input_noise_std as input_noise_std, output_noise_std
 
 _VALID_TRAINING_PRECISIONS = ("float32", "bf16_channels_last")
@@ -837,7 +837,8 @@ class GANTrainer:
                 inner_steps=recipe.placement_inner_steps, sliced_step=recipe.placement_sliced_step,
                 radial_step=recipe.placement_radial_step, anchors=recipe.placement_anchors,
                 radial_scale=recipe.placement_radial_scale, shifts=recipe.placement_shifts,
-                shift_rows=recipe.placement_shift_rows, generator=placement_generator)
+                shift_rows=recipe.placement_shift_rows, centred=recipe.placement_radial_centred,
+                generator=placement_generator)
         self._placement_opt = None
         if recipe.placement_weight and recipe.placement_lr:
             self._placement_opt = torch.optim.Adam(self._placement_params(), lr=recipe.placement_lr)
@@ -889,8 +890,7 @@ class GANTrainer:
         params = self._placement_opt.param_groups[0]["params"]  # the parameters bound at construction
         saved = [p.grad for p in params]
         # The recipe horizon, as for the base schedule: max_steps/extend_execution do not move it.
-        scale = learning_rate_scale(self.completed_steps, self.recipe.total_steps, self.recipe.lr_anneal_start,
-                                    self.recipe.placement_lr_floor)
+        scale = placement_lr_scale(self.recipe, self.completed_steps)
         for group in self._placement_opt.param_groups:
             group["lr"] = self.recipe.placement_lr * scale
         target = first = None
@@ -1988,7 +1988,7 @@ class GANTrainer:
         if self.row_evidence is not None:
             self.row_evidence.check_state(state["row_evidence"])
         if self._placement is not None:
-            self._placement.check_state(state["placement"], rows=len(self._placement_codes()[1]))
+            self._placement.check_state(state["placement"], rows=len(self._placement_codes()[1]), updates=steps)
             if ("table" in state["placement"]) != (steps > 0):  # every completed update moves the table
                 raise ValueError("checkpoint placement activation does not match completed_steps")
         if self._placement_opt is not None:

@@ -68,7 +68,7 @@ HYPERPARAMETER_RECIPE_FIELDS = TUNABLE_FIELDS | {
     "placement_inner_steps", "placement_sliced_step", "placement_radial_step",
     "placement_anchors", "placement_radial_scale", "placement_shifts", "placement_shift_rows",
     "placement_lr", "placement_lr_floor",
-    "placement_fit_steps",
+    "placement_fit_steps", "placement_lr_hold", "placement_radial_centred",
     "ucd_weight", "alpha_bar", "ema_decay", "network_lr_horizon_cap",
     "reg_anchor_min_decay", "reg_anchor_weight", "d_guard_ratio", "d_guard_min_steps",
     "latent_damping_max_rate", "direct_particle_betas", "input_noise_std",

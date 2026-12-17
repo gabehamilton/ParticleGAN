@@ -19,7 +19,10 @@ first ``rows`` prior rows (MoG: component means). The object
        iteration use a memory subsample of stride ``max(1, count // shift_rows)``,
        the last one the whole memory). Inside each ball the
        atoms, ranked by distance to the anchor, move along their rays to the
-       in-ball data's midpoint distance quantiles (``radial_step``).
+       in-ball data's midpoint distance quantiles (``radial_step``). With ``centred``
+       (``Recipe.placement_radial_centred``) every radial distance is taken on rows centred at
+       the quantized seen-data origin ``o = s * round(m / s)`` per coordinate (``_origin``); the
+       anchors are moved back by ``o`` before the table distances. Off (default): the v1 step.
 3. returns ``T``. The trainer's term is ``weight * mean_k |G(c_k) - T_k|^2 / s^2``
    (``s^2`` = per-coordinate variance of the memory). With ``placement_lr == 0`` it
    joins the base generator loss; otherwise, after the base generator step, its own
@@ -28,13 +31,14 @@ first ``rows`` prior rows (MoG: component means). The object
 No labels, target law, mode count or task scale enters. In one dimension the
 single-direction sliced step is already exact midpoint-quantile placement, so
 step (b) is declared inactive there (folding about a centre would lose sign).
-State (memory, histograms, table, moments, anchor stream) is checkpointed.
+State (memory, histograms, table, moments, anchor stream, update counter) is checkpointed.
+Schema 2 (placement revision r2) adds the update counter; schema-1 packets are refused.
 """
 import math
 
 import torch
 
-SCHEMA = 1
+SCHEMA = 2  # r2: the packet records the number of table updates; schema 1 is refused
 
 
 def _frame(dim, count, dtype):
@@ -67,13 +71,16 @@ class PlacementTable:
     """Checkpointed placement state; see the module docstring."""
 
     def __init__(self, *, rows, memory, directions, bins, inner_steps, sliced_step, radial_step,
-                 anchors, radial_scale, shifts, shift_rows, generator):
+                 anchors, radial_scale, shifts, shift_rows, generator, centred=False):
         if not isinstance(generator, torch.Generator) or generator.device.type != "cpu":
             raise ValueError("the placement stream must be a CPU torch.Generator")
         self.rows, self.capacity, self.directions, self.bins = rows, memory, directions, bins
         self.inner_steps, self.sliced_step, self.radial_step = inner_steps, sliced_step, radial_step
         self.anchors, self.radial_scale, self.shifts, self.shift_rows = anchors, radial_scale, shifts, shift_rows
-        self.generator = generator
+        if type(centred) is not bool:
+            raise ValueError("centred must be a boolean")
+        self.generator, self.centred = generator, centred
+        self.updates = 0           # completed table updates (one per trainer update)
         self.table = None          # (rows, dim) float64 target table
         self.memory = None         # (capacity, dim) float32 FIFO of seen rows
         self.count = self.cursor = 0
@@ -131,6 +138,14 @@ class PlacementTable:
         mean = self.moments[1:1 + dim] / n
         return float((self.moments[1 + dim:] / n - mean.square()).mean().clamp_min(1e-12))
 
+    def _origin(self):
+        """Quantized seen-data origin ``s * round(m / s)`` per coordinate (float64, (dim,)); zero when
+        every ``|m_j| < s / 2``. A pure function of the checkpointed moments."""
+        dim = self.table.shape[1]
+        mean = self.moments[1:1 + dim] / self.moments[0].clamp_min(1)
+        s = math.sqrt(self.variance())
+        return s * torch.round(mean / s)
+
     # ---------------------------------------------------------------- table moves
     def _sliced(self):
         T = self.table
@@ -144,6 +159,12 @@ class PlacementTable:
         T = self.table
         dim = T.shape[1]
         Y = self.memory[:self.count]
+        shift = False
+        if self.centred:
+            o32 = self._origin().to(torch.float32)
+            shift = bool(o32.any())
+            if shift:  # radial distances on centred rows; the anchors return by o below
+                Y = Y - o32
         scott = math.sqrt(self.variance()) * self.count ** (-1.0 / (dim + 4))
         rho = self.radial_scale * scott
         seeds = torch.randint(self.count, (self.anchors,), generator=self.generator)
@@ -164,6 +185,8 @@ class PlacementTable:
         hist = torch.bincount((idx + offs).flatten(), minlength=self.anchors * (self.bins + 1))
         hist = hist.view(self.anchors, self.bins + 1)[:, :-1].to(torch.float64)
         c64 = c.to(torch.float64)
+        if shift:
+            c64 = c64 + o32.double()
         dX = torch.cdist(c64, T)                                          # (A, n)
         disp = torch.zeros_like(T)
         cnt = torch.zeros(len(T), dtype=torch.float64)
@@ -207,6 +230,7 @@ class PlacementTable:
                 self._sliced()
             if self.radial_step and self.table.shape[1] >= 2:
                 self._radial()
+        self.updates += 1
         out = self.table.to(device=current.device, dtype=current.dtype)
         self.last_residual = float((current.detach().flatten(1) - out).square().sum(1).mean().sqrt())
         return out.view_as(current)
@@ -215,17 +239,24 @@ class PlacementTable:
     def state_dict(self):
         active = self.table is not None
         return {"schema": SCHEMA, "generator": self.generator.get_state(),
-                "count": self.count, "cursor": self.cursor,
+                "count": self.count, "cursor": self.cursor, "updates": self.updates,
                 **({"table": self.table.clone(), "memory": self.memory[:self.count].clone(),
                     "frame": self.frame.clone(), "lo": self.lo.clone(), "width": self.width.clone(),
                     "hist": self.hist.clone(), "moments": self.moments.clone()} if active else {})}
 
-    def check_state(self, state, *, rows=None):
-        """Validate a checkpoint without mutating; ``rows`` is the trainer's placed row count."""
-        keys = {"schema", "generator", "count", "cursor"}
+    def check_state(self, state, *, rows=None, updates=None):
+        """Validate a checkpoint without mutating; ``rows`` is the trainer's placed row count and
+        ``updates`` its completed update count (the packet must come from that update)."""
+        if isinstance(state, dict) and state.get("schema") == 1:
+            raise ValueError("placement checkpoint schema 1 predates the update counter; incompatible")
+        keys = {"schema", "generator", "count", "cursor", "updates"}
         full = keys | {"table", "memory", "frame", "lo", "width", "hist", "moments"}
         if not isinstance(state, dict) or set(state) not in (keys, full) or state["schema"] != SCHEMA:
             raise ValueError("invalid placement checkpoint state")
+        if type(state["updates"]) is not int or state["updates"] < 0 or (set(state) == full) != (state["updates"] > 0):
+            raise ValueError("invalid placement update counter")
+        if updates is not None and state["updates"] != updates:
+            raise ValueError("placement table packet is from another update")
         count, cursor = state["count"], state["cursor"]
         if type(count) is not int or type(cursor) is not int or not 0 <= cursor < max(1, self.capacity) \
                 or not 0 <= count <= self.capacity or (count < self.capacity and cursor != count):
@@ -254,7 +285,7 @@ class PlacementTable:
     def load_state_dict(self, state):
         self.check_state(state)
         self.generator.set_state(state["generator"])
-        self.count, self.cursor = state["count"], state["cursor"]
+        self.count, self.cursor, self.updates = state["count"], state["cursor"], state["updates"]
         if "table" not in state:
             self.table = self.memory = self.frame = self.lo = self.width = self.hist = self.moments = None
             return

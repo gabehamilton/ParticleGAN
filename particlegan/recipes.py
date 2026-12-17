@@ -65,6 +65,7 @@ try:
         placement_sliced_step=1.0, placement_radial_step=1.0, placement_anchors=64,
         placement_radial_scale=2.0, placement_shifts=5, placement_shift_rows=16384,
         placement_lr=0.0, placement_lr_floor=1.0, placement_fit_steps=1,
+        placement_lr_hold=0.0, placement_radial_centred=False,
     )
 except (ImportError, ValueError):
     pass
@@ -234,6 +235,13 @@ class Recipe:
     placement_lr: float = 0.0
     placement_lr_floor: float = 1.0
     placement_fit_steps: int = 1
+    # Placement revision r2. Fit lr at completed update k:
+    # placement_lr * max(learning_rate_scale(k, total_steps, lr_anneal_start, placement_lr_floor),
+    # placement_lr_hold) (placement_lr_scale); 0 = the plain anneal.
+    placement_lr_hold: float = 0.0
+    # True: centre _radial on the quantized seen-data origin o = s * round(m / s) per coordinate
+    # (m, s from the checkpointed moments; outputs of dimension >= 2 only). False: the v1 _radial.
+    placement_radial_centred: bool = False
     # AMSGrad for every recipe optimizer (G, prior and critic). Intended for a
     # G/D LR that stays high: the Adam step then shrinks with the gradient at
     # equilibrium instead of creeping up as the second moment decays. The
@@ -903,6 +911,17 @@ class Recipe:
             raise ValueError("placement_bins must be a multiple of 4 and at least 8")
         if not 0 <= self.placement_lr_floor <= 1:
             raise ValueError("placement_lr_floor must be in [0, 1]")
+        hold = self.placement_lr_hold
+        if type(hold) not in (int, float) or not math.isfinite(hold) or not 0 <= hold <= 1:
+            raise ValueError("placement_lr_hold must be a finite float in [0, 1]")
+        if hold and not self.placement_lr:
+            raise ValueError("placement_lr_hold requires fit mode (placement_lr > 0); loss mode has no fit lr")
+        if 0 < hold <= self.placement_lr_floor:
+            raise ValueError("placement_lr_hold must exceed placement_lr_floor; otherwise it never engages")
+        if type(self.placement_radial_centred) is not bool:
+            raise ValueError("placement_radial_centred must be a boolean")
+        if self.placement_radial_centred and not self.placement_weight:
+            raise ValueError("placement_radial_centred requires placement mode (placement_weight > 0)")
         if self.placement_radial_scale <= 0:
             raise ValueError("placement_radial_scale must be positive")
         if self.placement_weight and self.continuous_policy is not None:
@@ -3839,6 +3858,13 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
         **presets["t4_nash_v3"], "placement_weight": 1000.0, "placement_lr": 1e-2,
         "placement_lr_floor": .01, "placement_fit_steps": 16,
     }
+    # Placement v2 (revision r2). Declared delta vs t4_nash_v3_placement: the fit lr is held at
+    # 1e-2 * .22 once the anneal falls below it (placement_lr_hold), and the radial step is centred
+    # on the quantized seen-data origin (placement_radial_centred). Every other field inherited.
+    # Selection label: hold chosen near a nominal parity estimate on selection-contaminated tasks.
+    presets["t4_nash_v3_placement_v2"] = {
+        **presets["t4_nash_v3_placement"], "placement_lr_hold": 0.22, "placement_radial_centred": True,
+    }
     presets["unified"] = {
         **presets["bcap"],
         "critic_formulation": "unified",
@@ -4148,6 +4174,12 @@ def learning_rate_scale(step, total_steps, start=0.6, floor=0.05):
         return 1.0
     fraction = min(1.0, max(0.0, (step - start * total_steps) / ((1 - start) * total_steps)))
     return floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * fraction))
+
+
+def placement_lr_scale(recipe, completed_steps):
+    """Placement fit lr scale at a completed update: the recipe-horizon anneal held at placement_lr_hold."""
+    return max(learning_rate_scale(completed_steps, recipe.total_steps, recipe.lr_anneal_start,
+                                   recipe.placement_lr_floor), recipe.placement_lr_hold)
 
 
 class NetworkLRTransition:
