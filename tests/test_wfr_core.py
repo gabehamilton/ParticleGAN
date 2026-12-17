@@ -131,7 +131,7 @@ def test_wfr_core_loc_budget_dag_and_static_hygiene():
 
 
 def test_wfr_core_recipe_forge_contracts_and_clockfree():
-    assert len(fields(Recipe)) == 194
+    assert len(fields(Recipe)) == 196
     assert DEFAULT_RECIPE == "unified_v20"
     recipe = get_recipe("wfr_core")
     assert recipe.critic_formulation == "wfr_core"

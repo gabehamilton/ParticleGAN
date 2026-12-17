@@ -58,8 +58,8 @@ def test_scoped_adapter_reaches_subprocess_program_and_restores_on_failure(tmp_p
             receipt = json.loads((tmp_path / "adapter-receipt.json").read_text())
             checked = receipt["checked_inactive_defaults"]
             # 19 archived/review defaults, two later scalar defaults, 37 inactive RHBI defaults, plus 5 t1_prior, 7 t1c,
-            # 4 rgdt and 15 placement inactive defaults.
-            assert len(checked) == 89
+            # 4 rgdt and 17 placement inactive defaults (placement revision r2 adds two).
+            assert len(checked) == 91
             assert checked["ebi_beta"] == 30.0 and checked["kappa_radial"] == 1.0
             assert checked["training_precision"] == "float32"
             assert checked["bispf_gate_overrides"] == [] and defaults["bispf_gate_overrides"] == ()

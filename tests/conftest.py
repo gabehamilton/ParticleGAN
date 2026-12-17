@@ -119,6 +119,8 @@ def _archived_inactive_comparison_scope(module, directory):
         "placement_lr": 0.0,
         "placement_lr_floor": 1.0,
         "placement_fit_steps": 1,
+        "placement_lr_hold": 0.0,
+        "placement_radial_centred": False,
     }
     tail = '    "training_precision": "float32",\n}\n'
     assert adapted.decode().count(tail) == 1
