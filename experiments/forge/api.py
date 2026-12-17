@@ -959,5 +959,12 @@ class FormulationContext:
             key = next((key for key, registered in self.streams._streams.items() if registered is stream), None)
             if key is None or key not in state["streams"]["states"] or not torch.equal(value, state["streams"]["states"][key]):
                 raise ValueError("trainer/named RNG checkpoint mismatch")
+        placement = getattr(self._trainer, "_placement", None)
+        if placement is not None and "placement" in state["trainer"]:
+            key = next((key for key, registered in self.streams._streams.items()
+                        if registered is placement.generator), None)
+            if (key is None or key not in state["streams"]["states"]
+                    or not torch.equal(state["trainer"]["placement"]["generator"], state["streams"]["states"][key])):
+                raise ValueError("trainer/named RNG checkpoint mismatch")
         self._trainer.load_state_dict(state["trainer"])
         self.streams.load_state_dict(state["streams"])

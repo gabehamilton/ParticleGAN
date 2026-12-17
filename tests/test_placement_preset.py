@@ -9,10 +9,13 @@ import pytest
 import torch
 
 from particlegan import get_recipe
-from placement_support import CANDIDATES, HOSTS, PRESET, UPDATES, snapshot
+from placement_support import (CONTROL_IDEA, FLAG_ON_HOSTS, FORGE_TASKS, HOSTS, IDEA, PLACEMENT_STREAM, PRESET,
+                               UPDATES, ForgeRun, accepted_names, flag_on_snapshot, runtime, snapshot, stream_bindings)
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = Path(__file__).with_name("fixtures") / "placement" / "flag_off_0181.json"
+FIXTURES = Path(__file__).with_name("fixtures") / "placement"
+FIXTURE = FIXTURES / "flag_off_0181.json"
+FLAG_ON = FIXTURES / "flag_on.json"
 BASE = "03ab6ad137bbc519f9ebe3217d55690718a15888"
 REGENERATED = {"reports/forge/EXPERIMENT_MEMORY.md", "reports/forge/compilation.json"}  # forge compile output
 DELTA = {"placement_weight": 1000.0, "placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 16}
@@ -30,19 +33,66 @@ def test_preset_is_t4_nash_v3_plus_the_declared_delta_only():
     assert recipe.generic_generator_phase
 
 
-def test_flag_off_identity_matches_master_0181_fixture():
-    expected = json.loads(FIXTURE.read_text())
-    assert expected["source_commit"] == BASE and expected["updates"] == UPDATES
-    assert expected["hosts"] == list(HOSTS) and sorted(expected["recipes"]) == sorted(CANDIDATES)
-    if expected["torch"] != torch.__version__:
-        pytest.skip(f"fixture recorded with torch {expected['torch']}")
+def _forge_bindings(idea, task_id, tmp_path):
+    forge = ForgeRun(idea, task_id, tmp_path / idea / task_id)
+    return stream_bindings(forge.context.streams.manifest())
+
+
+def _on_recorded_runtime(expected):
+    """Digests are exact floats: compare them only on the recorded torch version, OS and machine."""
+    if expected["runtime"] != runtime():
+        pytest.skip(f"digests recorded on {expected['runtime']}, running on {runtime()}")
+
+
+def _measure(function, *args):
     threads = torch.get_num_threads()
     try:
-        actual = snapshot()
+        return function(*args)
     finally:
         torch.set_num_threads(threads)
+
+
+def test_flag_off_recipes_and_stream_bindings_match_master_0181_on_any_runtime(tmp_path):
+    expected = json.loads(FIXTURE.read_text())
+    assert expected["source_commit"] == BASE and expected["updates"] == UPDATES and expected["hosts"] == list(HOSTS)
+    # Every name get_recipe accepted on 0.18.1 (model families such as "gan" and all presets) is
+    # still accepted and resolves to the same fields; the branch adds only the placement preset.
+    assert set(accepted_names()) == set(expected["recipes"]) | {PRESET}
+    assert {name: json.loads(json.dumps(get_recipe(name).to_dict())) for name in expected["recipes"]} \
+        == expected["recipes"]
+    for task_id in FORGE_TASKS:  # flag off: the control idea's named streams are exactly 0.18.1's
+        assert _forge_bindings(CONTROL_IDEA, task_id, tmp_path) == stream_bindings(expected["forge"][task_id]["manifest"])
+
+
+def test_flag_off_trainer_and_forge_digests_match_master_0181_fixture():
+    expected = json.loads(FIXTURE.read_text())
+    _on_recorded_runtime(expected)
+    actual = _measure(snapshot, tuple(expected["recipes"]))
     assert actual["recipes"] == expected["recipes"]
     assert actual["trainers"] == expected["trainers"]
+    assert actual["forge"] == expected["forge"]  # manifest, consumed-stream digests and state digest
+
+
+def test_flag_on_stream_binding_is_the_control_bindings_plus_the_anchor_stream(tmp_path):
+    expected = json.loads(FLAG_ON.read_text())
+    off = json.loads(FIXTURE.read_text())["forge"]
+    for task_id in FORGE_TASKS:
+        bindings = _forge_bindings(IDEA, task_id, tmp_path)
+        assert bindings == stream_bindings(expected["forge"][task_id]["manifest"])
+        added = {key: b for key, b in bindings.items() if key not in stream_bindings(off[task_id]["manifest"])}
+        assert [tuple(b[k] for k in ("family", "component", "purpose")) for b in added.values()] == [PLACEMENT_STREAM]
+
+
+def test_flag_on_digests_match_the_pinned_fixture():
+    """Accidental numerics drift of the flag-on path (preset hosts through the fit anneal and
+    the idea's Forge context) fails here, not only in the out-of-suite dev-loop anchors."""
+    expected = json.loads(FLAG_ON.read_text())
+    assert expected["hosts"] == list(FLAG_ON_HOSTS) and expected["updates"] == UPDATES
+    assert all("error" not in row for row in expected["trainers"].values())
+    _on_recorded_runtime(expected)
+    actual = _measure(flag_on_snapshot)
+    assert actual["trainers"] == expected["trainers"]
+    assert actual["forge"] == expected["forge"]
 
 
 def test_published_receipts_match_their_manifest_and_recipe():

@@ -126,8 +126,11 @@ def test_one_dimension_has_no_radial_step_and_draws_no_placement_rng(host):
         assert result["placement_anchors_used"] == 0
     assert torch.equal(trainer._placement.generator.get_state(), fresh)
     ring = build(PRESET, "particle2d", total_steps=16, **_mode("fit"))
-    real, real_g = update_batches("particle2d", 0)
-    assert ring.step(real, generator_real=real_g)["placement_anchors_used"] > 0
+    used = []
+    for update in range(12):  # 2-D: the radial pass moves rows on every update of a real run
+        real, real_g = update_batches("particle2d", update)
+        used.append(ring.step(real, generator_real=real_g)["placement_anchors_used"])
+    assert min(used) > 0, used
     assert not torch.equal(ring._placement.generator.get_state(), fresh)
 
 
@@ -260,21 +263,30 @@ def _ring_law(update, n=32):
     return draw(), draw()
 
 
-def _ring_gate(rows):
-    """Synthetic ring8-style gate: mass TV + worst per-mode radial KS against the Rayleigh law."""
+def _ring_centres(dtype=torch.float32):
     angles = torch.arange(RING["modes"]) * (2 * math.pi / RING["modes"])
-    centres = RING["radius"] * torch.stack([angles.cos(), angles.sin()], 1).to(rows.dtype)
+    return RING["radius"] * torch.stack([angles.cos(), angles.sin()], 1).to(dtype)
+
+
+def _ring_modes(rows):
+    """Mass TV and each mode's radial KS about its true centre against the Rayleigh law (inf if empty)."""
+    centres = _ring_centres(rows.dtype)
     label = torch.cdist(rows, centres).argmin(1)
     mass = torch.bincount(label, minlength=RING["modes"]).double() / len(rows)
-    worst = 0.0
+    ks = []
     for k in range(RING["modes"]):
         r = (rows[label == k] - centres[k]).norm(dim=1).double().sort().values
-        if len(r) == 0:
-            return math.inf
-        cdf = 1 - torch.exp(-r.square() / (2 * RING["sigma"] ** 2))
         n = len(r)
-        worst = max(worst, float(torch.maximum(torch.arange(1, n + 1) / n - cdf, cdf - torch.arange(n) / n).max()))
-    return .5 * float((mass - 1 / RING["modes"]).abs().sum()) + worst
+        cdf = 1 - torch.exp(-r.square() / (2 * RING["sigma"] ** 2))
+        ks.append(math.inf if n == 0 else
+                  float(torch.maximum(torch.arange(1, n + 1) / n - cdf, cdf - torch.arange(n) / n).max()))
+    return .5 * float((mass - 1 / RING["modes"]).abs().sum()), ks
+
+
+def _ring_gate(rows):
+    """Synthetic ring8-style gate: mass TV + worst per-mode radial KS against the Rayleigh law."""
+    tv, ks = _ring_modes(rows)
+    return tv + max(ks)
 
 
 def test_damage_control_perturbed_generator_or_permuted_table_worsens_the_ring_gate():
@@ -296,6 +308,88 @@ def test_damage_control_perturbed_generator_or_permuted_table_worsens_the_ring_g
     for trainer in (control, permuted):
         trainer.step(real, generator_real=real_g)
     assert _ring_gate(_served(permuted)) > _ring_gate(_served(control)) + .1
+
+
+# ------------------------------------------------------------------ d >= 2 table formulas (GAN-free)
+def _table(**overrides):
+    """A free PlacementTable with the preset's placement_* values; no generator is involved."""
+    recipe = get_recipe(PRESET)
+    names = ("rows", "memory", "directions", "bins", "inner_steps", "sliced_step", "radial_step", "anchors",
+             "radial_scale", "shifts", "shift_rows")
+    options = {name: getattr(recipe, f"placement_{name}") for name in names}
+    return PlacementTable(**{**options, **overrides, "generator": torch.Generator().manual_seed(10)})
+
+
+def _drive_ring(monkeypatch, updates=40, rows=64, **overrides):
+    """Feed the 4-mode ring fixture (2 x 128 rows per update) to a free 64-row table. Returns the
+    table, each update's ``last_anchors_used`` and the mean-shift anchors of the last radial pass
+    (read from the ``torch.cdist(anchors, table)`` call; None if no radial pass ran)."""
+    table, used, anchors = _table(**overrides), [], []
+    original = torch.cdist
+
+    def spy(a, b, *args, **kwargs):
+        anchors.append(a.clone())
+        return original(a, b, *args, **kwargs)
+
+    current = .01 * torch.randn(rows, 2, generator=torch.Generator().manual_seed(1))
+    with monkeypatch.context() as patch:
+        patch.setattr(torch, "cdist", spy)
+        for update in range(updates):
+            current = table.update(list(_ring_law(update, n=128)), current)
+            used.append(table.last_anchors_used)
+    return table, used, (anchors[-1] if anchors else None)
+
+
+def test_radial_step_moves_ring_rows_to_seen_radial_quantiles_about_mean_shift_anchors(monkeypatch):
+    radial, used, anchors = _drive_ring(monkeypatch)
+    sliced, used_off, anchors_off = _drive_ring(monkeypatch, radial_step=0.0)
+    # Mean shift: every anchor of the last radial pass sits on a mode, and every mode has anchors.
+    nearest = torch.cdist(anchors.double(), _ring_centres(torch.float64)).min(1)
+    assert float(nearest.values.max()) < .2 * RING["sigma"]
+    assert set(nearest.indices.tolist()) == set(range(RING["modes"]))
+    # Telemetry: every update's radial pass moved rows; without the radial step nothing is drawn.
+    assert min(used) > 0 and used_off == [0] * len(used_off) and anchors_off is None
+    assert torch.equal(sliced.generator.get_state(), torch.Generator().manual_seed(10).get_state())
+    # The radial step places each mode's rows at the seen radial quantiles: per-mode radial KS
+    # about the true centres drops from the sliced-only level to near the 16-row floor (1/32).
+    tv_on, ks_on = _ring_modes(radial.table)
+    tv_off, ks_off = _ring_modes(sliced.table)
+    assert tv_on <= 1 / 32 and tv_off <= 1 / 32
+    ks_on, ks_off = sorted(ks_on), sorted(ks_off)
+    assert (ks_on[1] + ks_on[2]) / 2 <= .07 and (ks_off[1] + ks_off[2]) / 2 >= .09, (ks_on, ks_off)
+    assert max(ks_on) < max(ks_off) and sum(ks_on) < .6 * sum(ks_off), (ks_on, ks_off)
+
+
+def test_sliced_step_reaches_projected_midpoint_quantiles_in_two_dimensions(monkeypatch):
+    # One direction, frame (0, 1): step = sliced_step * dim / L = 1, so one move lands every
+    # atom's y on the seen midpoint quantiles and leaves x where it was.
+    table = _table(directions=1, sliced_step=.5, radial_step=0.0, inner_steps=1)
+    data = torch.cat(_ring_law(0, n=8192))
+    start = .01 * torch.randn(16, 2, generator=torch.Generator().manual_seed(1))
+    target = table.update([data], start)
+    levels = (torch.arange(16, dtype=torch.float64) + .5) / 16
+    expected = torch.quantile(data[:, 1].double(), levels)
+    assert torch.allclose(target[:, 1].double().sort().values, expected, atol=2e-3)
+    assert torch.allclose(target[:, 0], start[:, 0], atol=1e-6)
+    # All 128 directions (preset): every projection of the table matches the seen data's
+    # projection far better than 64 iid draws of the same data do.
+    sliced, _, _ = _drive_ring(monkeypatch, radial_step=0.0)
+    seen = torch.cat([torch.cat(_ring_law(update, n=128)) for update in range(40)]).double()
+
+    def projected_ks(rows):
+        proj, ref = rows @ sliced.frame, (seen @ sliced.frame).sort(0).values
+        out = []
+        for j in range(proj.shape[1]):
+            p = proj[:, j].sort().values
+            n = len(p)
+            cdf = torch.searchsorted(ref[:, j].contiguous(), p.contiguous(), right=True).double() / len(ref)
+            out.append(float(torch.maximum(torch.arange(1, n + 1) / n - cdf, cdf - torch.arange(n) / n).max()))
+        return out
+
+    table_ks = projected_ks(sliced.table)
+    iid_ks = projected_ks(seen[torch.randperm(len(seen), generator=torch.Generator().manual_seed(3))[:64]])
+    assert sum(table_ks) / len(table_ks) <= .045 and max(table_ks) <= .07, (min(table_ks), max(table_ks))
+    assert sum(table_ks) < .6 * sum(iid_ks)
 
 
 def test_rng_isolation_anchor_count_changes_no_trainer_stream():
@@ -342,6 +436,54 @@ def test_placement_module_is_blind_to_the_target_law():
     assert public == {"update", "variance", "state_dict", "check_state", "load_state_dict", "wrapped"}
     update = next(n for n in table.body if isinstance(n, ast.FunctionDef) and n.name == "update")
     assert [a.arg for a in update.args.args] == ["self", "batches", "current"]
+
+
+# ------------------------------------------------------------------ Forge public-trainer context
+@pytest.mark.parametrize("task_id", ["gaussian1d_smoke_v2", "ring16_acquisition_v2"])
+def test_forge_context_binds_checkpoints_and_restores_the_named_anchor_stream(tmp_path, task_id):
+    """The idea through the Forge context exactly as the transfer_vector adapter runs it (CPU,
+    protocol seed 0): the trainer draws anchors from the named stream, the checkpoint carries
+    both copies consistently, and a fresh context continues bit for bit."""
+    from experiments.forge.state import require_consistent_rng, require_same_formulation, state_digest
+    from placement_support import CONTROL_IDEA, FORGE_UPDATES, IDEA, ForgeRun, stream_bindings
+    forge = ForgeRun(IDEA, task_id, tmp_path / "run")
+    key = forge.placement_key()
+    stream = forge.context.streams._streams[key]
+    assert forge.trainer._placement.generator is stream
+    initial = stream.get_state().clone()
+    control = ForgeRun(CONTROL_IDEA, task_id, tmp_path / "control")
+    assert control.placement_key() is None and control.trainer._placement is None
+    on, off = (stream_bindings(run.context.streams.manifest()) for run in (forge, control))
+    assert {k: v for k, v in on.items() if k != key} == off
+    for _ in range(FORGE_UPDATES):
+        forge.step()
+    two_d = forge.trainer._placement.table.shape[1] >= 2
+    assert two_d == (task_id == "ring16_acquisition_v2")
+    assert torch.equal(stream.get_state(), initial) != two_d  # 1-D: no radial step, no draws
+    torch.save(forge.context.state_dict(), tmp_path / "state.pt")
+    saved = torch.load(tmp_path / "state.pt", weights_only=True)
+    require_consistent_rng(saved)
+    assert torch.equal(saved["trainer"]["placement"]["generator"], saved["streams"]["states"][key])
+    fresh = ForgeRun(IDEA, task_id, tmp_path / "fresh")
+    fresh.context.load_state_dict(saved)
+    require_same_formulation(saved, fresh.context.state_dict())
+    assert state_digest(fresh.context.state_dict()) == state_digest(saved)
+    for run in (forge, fresh):
+        for _ in range(2):
+            run.step()
+    assert state_digest(fresh.context.state_dict()) == state_digest(forge.context.state_dict())
+    assert fresh.context.streams.audit() == forge.context.streams.audit()
+    # A checkpoint whose two copies of the anchor stream disagree, or that drops the binding, is refused.
+    damaged = deepcopy(saved)
+    damaged["trainer"]["placement"]["generator"] = torch.Generator().manual_seed(99).get_state()
+    with pytest.raises(ValueError, match="placement"):
+        require_consistent_rng(damaged)
+    with pytest.raises(ValueError, match="mismatch"):
+        ForgeRun(IDEA, task_id, tmp_path / "damaged").context.load_state_dict(damaged)
+    unbound = deepcopy(saved)
+    del unbound["streams"]["manifest"]["bindings"][key], unbound["streams"]["states"][key]
+    with pytest.raises(ValueError, match="placement"):
+        require_consistent_rng(unbound)
 
 
 def test_flag_off_trainer_has_zero_placement_footprint():

@@ -1,11 +1,18 @@
-"""Shared hosts, data and digests for the placement tests; also the flag-off fixture generator.
+"""Shared hosts, data and digests for the placement tests; also the identity fixture generator.
 
-``python tests/placement_support.py OUT.json COMMIT`` with ``PYTHONPATH`` set to a ParticleGAN
-checkout writes, for every preset of the v3 38-candidate set, ``get_recipe(name).to_dict()``
-and sha256 digests of the trainer state and per-update results after ``UPDATES`` updates on
-a 2-D ParticlePrior host and a 1-D MoGParticlePrior host (or the exact construction/step
-error). The frozen fixture ``fixtures/placement/flag_off_0181.json`` was written once from
-the master 0.18.1 checkout (03ab6ad13); ``test_placement_preset.py`` recomputes it here.
+``python tests/placement_support.py off OUT.json COMMIT`` with ``PYTHONPATH`` set to a ParticleGAN
+checkout writes, for every recipe name ``get_recipe`` accepts there, ``get_recipe(name).to_dict()``
+and sha256 digests of the trainer state and per-update results after ``UPDATES`` updates on a 2-D
+ParticlePrior host and a 1-D MoGParticlePrior host (or the exact construction/step error), plus
+the Forge public-trainer context of the ``t4-nash-v3`` idea on ``FORGE_TASKS`` (named-stream
+manifest, consumed-stream digests and state digest). The frozen fixture
+``fixtures/placement/flag_off_0181.json`` was written from the master 0.18.1 checkout (03ab6ad13).
+
+``python tests/placement_support.py on OUT.json COMMIT`` (this branch) writes the same digests
+for ``PRESET`` on ``FLAG_ON_HOSTS`` across its fit anneal and for the ``placement-target-table-v1``
+idea on ``FORGE_TASKS`` (``fixtures/placement/flag_on.json``), so accidental numerics drift of the
+flag-on path fails in-suite. Digests are exact floats: they are compared only on the recorded
+``runtime`` (torch version, OS, machine); ``to_dict`` and stream bindings are compared everywhere.
 
 The synthetic laws below are test fixtures only (a ring of Gaussians, a 1-D Gaussian and a
 1-D exponential); no gate is scored on them and nothing is tuned on them.
@@ -13,20 +20,37 @@ The synthetic laws below are test fixtures only (a ring of Gaussians, a 1-D Gaus
 import hashlib
 import json
 import math
+import platform
 import sys
+import tempfile
+from pathlib import Path
 
 import torch
 
-CANDIDATES = (
-    "atlas", "axiom", "axiom_v6", "axiom_v7", "bcap", "bcap_adam", "bispf", "bispf_optimized", "cond_fiber",
-    "e22", "e22_routed", "empf", "halloween", "k3p", "ka2", "minimal", "rgdt", "rhbi", "rhbi_optimized",
-    "t1_coupling", "t1_prior", "t2_secant", "t4_arch", "t4_nash", "t4_nash_v3", "unified", "unified_v11",
-    "unified_v12", "unified_v13", "unified_v14", "unified_v15", "unified_v16", "unified_v17", "unified_v18",
-    "unified_v19", "unified_v20", "unified_v4", "wfr_core",
-)
 UPDATES = 12
 HOSTS = ("particle2d", "mog1d")
+FLAG_ON_HOSTS = ("particle2d", "mog1d", "line1d")
+FLAG_ON_TOTAL_STEPS = 16  # the fit anneal starts at update 10 of UPDATES
+FORGE_TASKS = ("gaussian1d_smoke_v2", "ring16_acquisition_v2")
+FORGE_UPDATES = 3
+CONTROL_IDEA = "t4-nash-v3"
+IDEA = "placement-target-table-v1"
 PRESET = "t4_nash_v3_placement"
+PLACEMENT_STREAM = ("noise", "placement", "anchors")
+
+
+def accepted_names():
+    """Every name ``get_recipe`` accepts (model families and presets), from its own refusal."""
+    from particlegan import get_recipe
+    try:
+        get_recipe("\0")
+    except ValueError as error:
+        return tuple(str(error).split("; choose ", 1)[1].split(", "))
+    raise AssertionError("get_recipe accepted an invalid name")
+
+
+def runtime():
+    return {"torch": torch.__version__, "system": platform.system(), "machine": platform.machine()}
 
 
 def digest(value):
@@ -101,10 +125,10 @@ def update_batches(host, update, *, scale_from=None, scale=3.0, n=32):
     return real, real_g
 
 
-def run(name, host, updates=UPDATES):
+def run(name, host, updates=UPDATES, **build_options):
     torch.manual_seed(0)
     try:
-        trainer = build(name, host)
+        trainer = build(name, host, **build_options)
         out = 2 if host == "particle2d" else 1
         data = torch.Generator().manual_seed(0)
         results = [trainer.step(batch(data, out), generator_real=batch(data, out)) for _ in range(updates)]
@@ -113,16 +137,84 @@ def run(name, host, updates=UPDATES):
         return {"error": f"{type(error).__name__}: {error}"}
 
 
-def snapshot():
+class ForgeRun:
+    """A Forge public-trainer context exactly as the ``transfer_vector`` adapter builds and steps it
+    (``experiments.forge.adapters._vector``), on CPU with protocol seed 0, for a few updates."""
+
+    def __init__(self, idea, task_id, output, root=None):
+        from experiments.forge.adapters import _Run
+        from experiments.forge.api import task_formulation_context
+        from experiments.forge.planning import load_idea
+        from experiments.forge import precision
+        from experiments.forge.vectorprofiles import build_vector_models, resolve_vector_spec
+        if task_id == "gaussian1d_smoke_v2":
+            from benchmarks.toy_audit.gaussian1d_quality import sample_target
+        else:
+            from benchmarks.transfer_suite.vector_tasks import sample_target
+        import particlegan
+        root = Path(particlegan.__file__).resolve().parents[1] if root is None else Path(root)
+        self.task = json.loads((root / "configs/forge/tasks" / f"{task_id}.json").read_text())
+        self.spec = resolve_vector_spec(self.task)
+        protocol = json.loads((root / "configs/forge/protocols/screening.json").read_text())
+        self.context = task_formulation_context(load_idea(root, idea), self.task, protocol, device="cpu", root=root)
+        g, d = build_vector_models(self.context, self.spec)
+        precision.prepare(self.context, self.task, g, d)
+        self.trainer = self.context.build_trainer(g, d, max_steps=self.task["execution"]["steps"])
+        self.run = _Run(self.context, self.trainer, output, self.task)
+        self.data = self.context.streams.generator("data", component="target", purpose="training", device="cpu")
+        self.sample_target = sample_target
+
+    def step(self):
+        completed = self.trainer.completed_steps
+        self.run.step(self.sample_target(self.spec, self.context.recipe.batch_size, self.data, completed))
+
+    def placement_key(self):
+        bindings = self.context.streams.manifest()["bindings"]
+        keys = [key for key, b in bindings.items() if (b["family"], b["component"], b["purpose"]) == PLACEMENT_STREAM]
+        return keys[0] if keys else None
+
+
+def forge_snapshot(idea, task_id, updates=FORGE_UPDATES):
+    from experiments.forge.state import state_digest
+    torch.manual_seed(0)  # the trainer checkpoints the global CPU RNG, which torch seeds randomly per process
+    with tempfile.TemporaryDirectory() as folder:
+        forge = ForgeRun(idea, task_id, Path(folder) / "run")
+        for _ in range(updates):
+            forge.step()
+        return {"manifest": json.loads(json.dumps(forge.context.streams.manifest())),
+                "streams_sha256": forge.context.streams.audit(),
+                "state_sha256": state_digest(forge.context.state_dict())}
+
+
+def stream_bindings(manifest):
+    """The torch-independent part of a stream manifest: names, devices and derived seeds."""
+    return {key: {k: v for k, v in binding.items() if k != "initial_state_sha256"}
+            for key, binding in manifest["bindings"].items()}
+
+
+def snapshot(names=None):
+    """Flag-off identity: every accepted recipe name, both hosts, and the control idea's Forge context."""
     from particlegan import get_recipe
+    names = accepted_names() if names is None else names
     torch.set_num_threads(1)
     return {"updates": UPDATES, "hosts": list(HOSTS),
-            "recipes": {name: json.loads(json.dumps(get_recipe(name).to_dict())) for name in CANDIDATES},
-            "trainers": {name: {host: run(name, host) for host in HOSTS} for name in CANDIDATES}}
+            "recipes": {name: json.loads(json.dumps(get_recipe(name).to_dict())) for name in names},
+            "trainers": {name: {host: run(name, host) for host in HOSTS} for name in names},
+            "forge": {task_id: forge_snapshot(CONTROL_IDEA, task_id) for task_id in FORGE_TASKS}}
+
+
+def flag_on_snapshot():
+    """Flag-on identity of the preset (fit mode, through its anneal) and of the idea's Forge context."""
+    torch.set_num_threads(1)
+    return {"updates": UPDATES, "hosts": list(FLAG_ON_HOSTS), "total_steps": FLAG_ON_TOTAL_STEPS,
+            "trainers": {host: run(PRESET, host, total_steps=FLAG_ON_TOTAL_STEPS) for host in FLAG_ON_HOSTS},
+            "forge": {task_id: forge_snapshot(IDEA, task_id) for task_id in FORGE_TASKS}}
 
 
 if __name__ == "__main__":
-    result = {"source_commit": sys.argv[2], "torch": torch.__version__, **snapshot()}
-    with open(sys.argv[1], "w") as handle:
+    mode, out, commit = sys.argv[1:4]
+    body = {"off": snapshot, "on": flag_on_snapshot}[mode]()
+    result = {"source_commit": commit, "runtime": runtime(), **body}
+    with open(out, "w") as handle:
         json.dump(result, handle, indent=1, sort_keys=True)
         handle.write("\n")
