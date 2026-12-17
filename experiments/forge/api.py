@@ -330,8 +330,9 @@ def placement_blockers(task, candidate, recipe):
     if not recipe.placement_weight:
         return []
     execution, name = task.get("execution", {}), task.get("id", "<task>")
+    # Resolve the path as task_formulation_context does: the task's declaration, else the candidate's.
     if (task.get("adapter") not in PLACEMENT_ADAPTERS
-            or execution.get("execution_path", "public_trainer") != "public_trainer"):
+            or execution.get("execution_path", candidate.get("execution_path", "public_trainer")) != "public_trainer"):
         return [f"{name}: placement executes only inside GANTrainer.step on an audited public-trainer "
                 f"vector host; adapter {task.get('adapter')!r} is not one"]
     if (execution.get("prior", {}).get("kind") not in ("mog", "particle_cloud")

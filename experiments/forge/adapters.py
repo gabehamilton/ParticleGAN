@@ -779,6 +779,12 @@ class _Run:
         mechanisms = self.mechanism_audit.receipt()
         hooks = trainer.opt_d.record.observed_steps == trainer.completed_steps and (
             not a2["requested"] or (a2["enabled"] and trainer.latent_history is not None)) and not mechanism_blockers(mechanisms)
+        placement = getattr(trainer, "_placement_opt", None)
+        if placement is not None:
+            # The recipe's placement fit is its own optimizer role (flag-off receipts keep three roles):
+            # its observed Adam steps enter the measured cost and must equal the declared fit budget.
+            counts["placement"] = updates(placement, placement.param_groups[0]["params"])
+            hooks = hooks and counts["placement"] == trainer.completed_steps * self.context.recipe.placement_fit_steps
         guards = {"all_finite": self.finite, "optimizer_updates": counts,
                   "hooks_exercised": hooks, "mechanism_audit": mechanisms,
                   "unintended_rng_deviations": sum(a["unintended_rng_deviations"] for a in self.rng_audits)}
