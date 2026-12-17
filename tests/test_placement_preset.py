@@ -11,7 +11,7 @@ import torch
 
 from particlegan import get_recipe
 from placement_support import (CONTROL_IDEA, FLAG_ON_HOSTS, FLAG_ON_TOTAL_STEPS, FLAG_ON_V2_HOSTS, FORGE_TASKS, HOSTS,
-                               IDEA, PLACEMENT_STREAM, PRESET, PRESET_V2, SHIFT_FROM, UPDATES, ForgeRun,
+                               IDEA, PLACEMENT_STREAM, PRESET, PRESET_R3, PRESET_V2, SHIFT_FROM, UPDATES, ForgeRun,
                                accepted_names, flag_on_snapshot, flag_on_v2_snapshot, runtime, snapshot,
                                stream_bindings)
 
@@ -61,9 +61,9 @@ def test_flag_off_recipes_and_stream_bindings_match_master_0181_on_any_runtime(t
     expected = json.loads(FIXTURE.read_text())
     assert expected["source_commit"] == BASE and expected["updates"] == UPDATES and expected["hosts"] == list(HOSTS)
     # Every name get_recipe accepted on 0.18.1 (model families such as "gan" and all presets) is
-    # still accepted and resolves to the same fields; the branch adds only the two placement presets.
+    # still accepted and resolves to the same fields; the branch adds only the three placement presets.
     assert hashlib.sha256(FIXTURE.read_bytes()).hexdigest() == FLAG_OFF_SHA256
-    assert set(accepted_names()) == set(expected["recipes"]) | {PRESET, PRESET_V2}
+    assert set(accepted_names()) == set(expected["recipes"]) | {PRESET, PRESET_V2, PRESET_R3}
     assert {name: json.loads(json.dumps(get_recipe(name).to_dict())) for name in expected["recipes"]} \
         == expected["recipes"]
     for task_id in FORGE_TASKS:  # flag off: the control idea's named streams are exactly 0.18.1's

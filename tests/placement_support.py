@@ -51,6 +51,7 @@ CONTROL_IDEA = "t4-nash-v3"
 IDEA = "placement-target-table-v1"
 PRESET = "t4_nash_v3_placement"
 PRESET_V2 = "t4_nash_v3_placement_v2"
+PRESET_R3 = "t4_nash_v3_placement_r3"  # base-schedule change, not a placement revision
 PLACEMENT_STREAM = ("noise", "placement", "anchors")
 
 
