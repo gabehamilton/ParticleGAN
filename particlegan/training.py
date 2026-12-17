@@ -820,6 +820,10 @@ class GANTrainer:
         if recipe.placement_weight:
             if self.prior is not base_prior:
                 raise ValueError("placement requires an unmanipulated ParticlePrior or MoGParticlePrior")
+            if any(isinstance(module, (nn.modules.batchnorm._BatchNorm, nn.modules.dropout._DropoutNd))
+                   for module in self.G.modules()):
+                raise ValueError("placement fits the served clean map; generators with dropout or batch-norm "
+                                 "layers have different training and serving forwards")
             # One CPU stream (anchor draws only), seed + 10 unless the caller binds a named stream.
             if placement_generator is None:
                 placement_generator = torch.Generator().manual_seed(seed + 10)
@@ -839,7 +843,14 @@ class GANTrainer:
             self._placement_opt = torch.optim.Adam(self._placement_params(), lr=recipe.placement_lr)
 
     def _placement_params(self):
-        return list(self.G.parameters()) + [p for p in unwrap_prior(self.prior).parameters() if p.requires_grad]
+        return self._trainable_generator_params() + [p for p in unwrap_prior(self.prior).parameters() if p.requires_grad]
+
+    @staticmethod
+    def _placement_batches(real, real_g):
+        """This update's distinct seen batches: a reused real batch (same tensor, view or callable result) counts once."""
+        same = real_g is real or (real_g.data_ptr() == real.data_ptr() and real_g.shape == real.shape
+                                  and real_g.stride() == real.stride())
+        return [real] if same else [real, real_g]
 
     def _placement_codes(self):
         """The placed rows: the first placement_rows prior rows (MoG: component means)."""
@@ -858,7 +869,7 @@ class GANTrainer:
             rows = torch.arange(len(codes), device=indices.device)
             self.policy.observe_sampled_rows(torch.cat((indices.reshape(-1), rows)))
         generated = self._postprocess(self.prior, self._generate(self.G, codes, 0.0, noise)).flatten(1)
-        target = self._placement.update([real] if real_g is real else [real, real_g], generated.detach())
+        target = self._placement.update(self._placement_batches(real, real_g), generated.detach())
         return self._placement_error(generated, target)
 
     def _placement_fit(self, real, real_g):
@@ -867,8 +878,8 @@ class GANTrainer:
         base recipe's instrumentation hooks on G do not observe the fit; base gradients are kept."""
         params = self._placement_params()
         saved = [p.grad for p in params]
-        total = self.max_steps if self.max_steps is not None else self.recipe.total_steps
-        scale = learning_rate_scale(self.completed_steps, total, self.recipe.lr_anneal_start,
+        # The recipe horizon, as for the base schedule: max_steps/extend_execution do not move it.
+        scale = learning_rate_scale(self.completed_steps, self.recipe.total_steps, self.recipe.lr_anneal_start,
                                     self.recipe.placement_lr_floor)
         for group in self._placement_opt.param_groups:
             group["lr"] = self.recipe.placement_lr * scale
@@ -877,7 +888,7 @@ class GANTrainer:
             _, codes = self._placement_codes()
             generated = self._postprocess(self.prior, self.G.forward(codes)).flatten(1)
             if target is None:
-                target = self._placement.update([real] if real_g is real else [real, real_g], generated.detach())
+                target = self._placement.update(self._placement_batches(real, real_g), generated.detach())
             loss = self._placement_error(generated, target)
             first = loss.detach() if first is None else first
             for p, g in zip(params, torch.autograd.grad(loss, params, allow_unused=True)):
@@ -1113,6 +1124,8 @@ class GANTrainer:
         if self.max_steps is not None and self.completed_steps >= self.max_steps:
             raise RuntimeError("recipe training budget exhausted")
         real = self._batch(real, "real")
+        if self._placement is not None and real.ndim != 2:
+            raise ValueError("placement stores vector rows (batch, dim); image or tensor batches are unsupported")
         if generator_real is not None and not callable(generator_real):
             generator_real = self._batch(generator_real, "generator_real")
             if generator_real.shape[1:] != real.shape[1:]:
@@ -1733,7 +1746,8 @@ class GANTrainer:
         if type(output_noise) is not bool:
             raise ValueError("output_noise must be a boolean")
         stream = self.eval_generator if generator is None else self._stream(generator, 0)
-        if stream in tuple(getattr(self, name) for name in self._STREAMS if name != "eval_generator"):
+        training = tuple(getattr(self, name) for name in self._STREAMS if name != "eval_generator")
+        if stream in training + ((self._placement.generator,) if self._placement is not None else ()):
             raise ValueError("sampling requires a stream separate from training")
         model, prior = (self.ema_G, self.ema_prior) if ema else (self.G, self.prior)
         modes = [(module, module.training) for root in (model, prior) for module in root.modules()]
@@ -1960,8 +1974,17 @@ class GANTrainer:
             self.row_evidence.check_state(state["row_evidence"])
         if self._placement is not None:
             self._placement.check_state(state["placement"], rows=len(self._placement_codes()[1]))
+            if ("table" in state["placement"]) != (steps > 0):  # every completed update moves the table
+                raise ValueError("checkpoint placement activation does not match completed_steps")
         if self._placement_opt is not None:
-            torch.optim.Adam(self._placement_params()).load_state_dict(state["placement_optimizer"])
+            try:
+                _validate_optimizer_state(self._placement_opt, state["placement_optimizer"])
+                history = [float(values["step"]) for values in state["placement_optimizer"]["state"].values()]
+            except (KeyError, TypeError, ValueError, RuntimeError, AttributeError) as error:
+                raise ValueError("invalid checkpoint placement Adam state") from error
+            budget = steps * self.recipe.placement_fit_steps  # each update takes placement_fit_steps iterations
+            if max(history, default=0.0) != budget:
+                raise ValueError("checkpoint placement optimizer history does not match completed_steps")
         if self.policy.surprise is not None:
             deepcopy(self.policy.surprise).load_state_dict(_state_to_device(state["surprise"], self.device))
         if self.policy.loss_surprise is not None and "loss_surprise" in state:
@@ -2013,7 +2036,7 @@ class GANTrainer:
         if self._placement is not None:
             self._placement.load_state_dict(state["placement"])
         if self._placement_opt is not None:
-            self._placement_opt.load_state_dict(state["placement_optimizer"])
+            self._placement_opt.load_state_dict(deepcopy(state["placement_optimizer"]))
         if self.policy.surprise is not None:
             self.policy.surprise.load_state_dict(_state_to_device(state["surprise"], self.device))
         if self.policy.loss_surprise is not None:

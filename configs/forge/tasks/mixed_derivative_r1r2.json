@@ -86,7 +86,7 @@
       "particlegan/k3p.py": "0cbb09526d22a14e6df35c5a3dc94e21158d93d3fec882a41f82445668952564",
       "particlegan/grad_regularizers.py": "b5a30170a2f739985c8298c10978afab5445cf69600926f3f04ed04ffcb1720d",
       "particlegan/recipe_schedules.py": "8ab9d074f42054d27b5c538da61823b404a4375f79f3f6b5dfbb3e650f97c9a1",
-      "particlegan/training.py": "4c945ae7771eb5d4ef953758fd4cf298226e52001d087b767829f49bbf9dc9ae"
+      "particlegan/training.py": "60cf4b254c6c5a1ce8baa6716574c5de40e2be878815bcb6a2fa9c5ea13d0a2a"
     }
   },
   "resources": {
