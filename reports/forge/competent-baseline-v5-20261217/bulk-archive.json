@@ -1,9 +1,9 @@
 {
  "schema": "competent-baseline-v5-bulk-archive-v1",
  "date": "2026-12-17",
- "note": "Bulk evidence kept out of Git per AGENTS.md (per-check served tables, raw draws, receipts, host state, checkpoints, JSONL/stdout logs, dev cells). Identities are sha256 of the local files under the original output root outputs/competent-baseline/ (paths relative to it). Retrieval: held locally by the report author; request the files by path and verify each sha256. Inputs of the v5 verification (placement/v5-verify) are the v5/runs/<identity>/<candidate>/ files and v5/selection/records.json listed here; carried v3/v4 cells are listed in ../competent-baseline-v3-20261215/bulk-archive.json and ../competent-baseline-v4-20261216/bulk-archive.json.",
- "count": 683,
- "total_bytes": 264248538,
+ "note": "Bulk evidence kept out of Git per AGENTS.md (per-check served tables, raw draws, receipts, host state, checkpoints, JSONL/stdout logs, dev cells). Identities are sha256 of the local files under the original output root outputs/competent-baseline/ (paths relative to it). Retrieval: held locally by the report author; request the files by path and verify each sha256. Inputs of the v5 verification (placement/v5-verify) are the v5/runs/<identity>/<candidate>/ files and v5/selection/records.json listed here; carried v3/v4 cells are listed in ../competent-baseline-v3-20261215/bulk-archive.json and ../competent-baseline-v4-20261216/bulk-archive.json. The pre-freeze integrity list placement/preh1/SHA-v3-v4-policy.txt covers 2,192 files under v3/, v4/ and policy/: 120 are committed in the v3, v4 or v5 report directories, 2,044 are listed in the v3 and v4 bulk inventories, and the remaining 28 are listed here.",
+ "count": 712,
+ "total_bytes": 265901277,
  "groups": [
   {
    "label": "v5 logs and JSONL streams",
@@ -85,9 +85,30 @@
    ],
    "count": 8,
    "bytes": 62320
+  },
+  {
+   "label": "pre-freeze integrity inputs: the v3/v4/policy sha256 list (2,192 entries; RUN-v5.md sections 0 and 7) and the 28 entries of that list held in neither Git nor the v3/v4 bulk inventories",
+   "roots": [
+    "placement/preh1/SHA-v3-v4-policy.txt",
+    "policy/policy-calibrated-v1.json",
+    "policy/policy-calibrated-v1.sha256",
+    "policy/policy-calibrated-v2.sha256",
+    "v3/FINAL-v3.md",
+    "v3/lib/__pycache__",
+    "v3/run/__pycache__",
+    "v3/tests/__pycache__",
+    "v4/SPEC-A.md"
+   ],
+   "count": 29,
+   "bytes": 1652739
   }
  ],
  "files": [
+  {
+   "bytes": 273938,
+   "path": "placement/preh1/SHA-v3-v4-policy.txt",
+   "sha256": "ba9ace5f38d5060a5aa4ab2ac533b7b0dad1c562e5805c5127d6481294b061b0"
+  },
   {
    "bytes": 2850,
    "path": "placement/v2/dev/cells/g1d__C0/DIAGNOSTIC.json",
@@ -2502,6 +2523,146 @@
    "bytes": 8368,
    "path": "placement/v5-verify/scratch/rescore_all.out",
    "sha256": "da76fc66b3e515d0f416de55e954bc5eccbee9726842307ec70fb7aa31398680"
+  },
+  {
+   "bytes": 52507,
+   "path": "policy/policy-calibrated-v1.json",
+   "sha256": "c684746532f2da11720cc77b4650c807bbf519fc1552c6a91476cd48b7de0a55"
+  },
+  {
+   "bytes": 92,
+   "path": "policy/policy-calibrated-v1.sha256",
+   "sha256": "2027bf114703f88efcc3b385a41ead57ade6f283be242cbdab4efbcff4c4936d"
+  },
+  {
+   "bytes": 92,
+   "path": "policy/policy-calibrated-v2.sha256",
+   "sha256": "3634955c7d681fce88eb7bd28e86b821c7f9a7a663d44f5e4e4fc731b2e78ae1"
+  },
+  {
+   "bytes": 6275,
+   "path": "v3/FINAL-v3.md",
+   "sha256": "4786d1065f4097d30f2ea10262f7df24d13533bfd0995a938be0536278c917b6"
+  },
+  {
+   "bytes": 21371,
+   "path": "v3/lib/__pycache__/board_v3.cpython-312.pyc",
+   "sha256": "dd265db465b5bbc1a69f92c6e2f9de5dbf0e6c03a4f5a2f1c1a1d75916b4a8b0"
+  },
+  {
+   "bytes": 5444,
+   "path": "v3/lib/__pycache__/common.cpython-312.pyc",
+   "sha256": "1cf13bb6863ba617e614f39d372bdca69489090fdf60ab457c64b3f98a6db291"
+  },
+  {
+   "bytes": 37583,
+   "path": "v3/lib/__pycache__/exact_eval.cpython-312.pyc",
+   "sha256": "716db87ef8b972fcd8ff72e3825dc733c0f5c3262b45ac2bd515e6ebdca88f38"
+  },
+  {
+   "bytes": 39297,
+   "path": "v3/lib/__pycache__/exact_eval.cpython-315.pyc",
+   "sha256": "5223816208561a930300b9059e82e4cc2bd3ed085514e03a2952359fb25d6c7b"
+  },
+  {
+   "bytes": 39287,
+   "path": "v3/lib/__pycache__/gap_v3.cpython-312.pyc",
+   "sha256": "74081019883116ea949e4a0244dac372f45634077d9f35ac85a5329d05dce821"
+  },
+  {
+   "bytes": 68653,
+   "path": "v3/lib/__pycache__/h1_host.cpython-312.pyc",
+   "sha256": "d84ee13f35823bf525a8467447002032e456d44d86be04f24f4e9a08ea8244d0"
+  },
+  {
+   "bytes": 32518,
+   "path": "v3/lib/__pycache__/line3_law.cpython-312.pyc",
+   "sha256": "3d2bb78f35eb0df78f393db733d937c6eb8f2853411332b1d9438ab8f6fa2eb6"
+  },
+  {
+   "bytes": 26237,
+   "path": "v3/lib/__pycache__/rank_v3.cpython-312.pyc",
+   "sha256": "c390b1b7e9dd71f934fd82993d6f405cae1d6a46d4eb1565838f0621bcc81a29"
+  },
+  {
+   "bytes": 40186,
+   "path": "v3/lib/__pycache__/score_cells.cpython-312.pyc",
+   "sha256": "064c3e92160e44aaf568172c08e233e36bc483dcd0b86a148d9ca521a466bb91"
+  },
+  {
+   "bytes": 48757,
+   "path": "v3/lib/__pycache__/tables.cpython-312.pyc",
+   "sha256": "73a08d6046290542a8d3a0ac5bdb4980a978ad3c4553100a7240e28b91a6c631"
+  },
+  {
+   "bytes": 28589,
+   "path": "v3/lib/__pycache__/tap.cpython-312.pyc",
+   "sha256": "2feccdcca85bcd68a0e27e997c84e888d2b6478ee41461bcefeeadadd4f148b5"
+  },
+  {
+   "bytes": 38588,
+   "path": "v3/run/__pycache__/run_exact_vector.cpython-312.pyc",
+   "sha256": "713893ff73994e27d49bca468da387a7d7e1730bf7ee87d7597aeeddf11bda6c"
+  },
+  {
+   "bytes": 20632,
+   "path": "v3/run/__pycache__/run_g1d_v3.cpython-312.pyc",
+   "sha256": "0d8526e10fd0210696435f14321eaa46ff9941fa90bc9503f98b22ad7f44a3cf"
+  },
+  {
+   "bytes": 22504,
+   "path": "v3/run/__pycache__/run_h1.cpython-312.pyc",
+   "sha256": "6c7712f40553c58b4bdb77321ebe1cb32a98c4c2364e2de582f22927cdf2e093"
+  },
+  {
+   "bytes": 56944,
+   "path": "v3/tests/__pycache__/test_board_v3.cpython-312-pytest-9.2.0.pyc",
+   "sha256": "6efedc92ec427ecb2e8c58fabe7fcb260775848d48a28dd1f2102c3a6e56f3a6"
+  },
+  {
+   "bytes": 17765,
+   "path": "v3/tests/__pycache__/test_board_v3.cpython-312.pyc",
+   "sha256": "7c4323c1953fba701698ecb9af939ef23a71c5fc0b7b92d6fbd8c7d50d6a3430"
+  },
+  {
+   "bytes": 150542,
+   "path": "v3/tests/__pycache__/test_exact_eval.cpython-312-pytest-9.2.0.pyc",
+   "sha256": "13576d65f84c763e29ccec92bbfb86ae8a873bf2c4bc2eb41ab8ff39e1b66d95"
+  },
+  {
+   "bytes": 80622,
+   "path": "v3/tests/__pycache__/test_gap_v3.cpython-312-pytest-9.2.0.pyc",
+   "sha256": "d4733c72eaa6e70154a81296ae5547091247bf7fbd368d9d0de7def0443ea5cc"
+  },
+  {
+   "bytes": 44204,
+   "path": "v3/tests/__pycache__/test_h1_host.cpython-312.pyc",
+   "sha256": "be80d7f6547a1ef99b4d1ecb0d23c2fa09d769a1c689178a47f9e019032e5d4a"
+  },
+  {
+   "bytes": 89615,
+   "path": "v3/tests/__pycache__/test_line3_law.cpython-312-pytest-9.2.0.pyc",
+   "sha256": "bb90e7ad78866708009741450c718c6604e9bd11488a1d4433a3945e3d005c10"
+  },
+  {
+   "bytes": 73741,
+   "path": "v3/tests/__pycache__/test_rank_v3.cpython-312-pytest-9.2.0.pyc",
+   "sha256": "dabb9fee1117be1dcfd8b190903b7313160537fc80cdf747694b9fb4ba4134fe"
+  },
+  {
+   "bytes": 219848,
+   "path": "v3/tests/__pycache__/test_tables.cpython-312-pytest-9.2.0.pyc",
+   "sha256": "659979f5fc042136cd76171206b6e8108caf5d5e4de46477211b639d28954756"
+  },
+  {
+   "bytes": 89927,
+   "path": "v3/tests/__pycache__/test_tap.cpython-312-pytest-9.2.0.pyc",
+   "sha256": "96e0e6cd3e93e46f40fa10e426ff79878d63bcd535c772c627d85bcf970e3d88"
+  },
+  {
+   "bytes": 26981,
+   "path": "v4/SPEC-A.md",
+   "sha256": "80375660cc9f287d17e7bcc5b9a13b25b92f723fff54119ecac219f84346b1f5"
   },
   {
    "bytes": 396,
