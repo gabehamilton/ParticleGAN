@@ -3859,11 +3859,11 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
         "placement_lr_floor": .01, "placement_fit_steps": 16,
     }
     # Placement v2 (revision r2). Declared delta vs t4_nash_v3_placement: the fit lr is held at
-    # 1e-2 * .22 once the anneal falls below it (placement_lr_hold), and the radial step is centred
+    # 1e-2 * .10 once the anneal falls below it (placement_lr_hold), and the radial step is centred
     # on the quantized seen-data origin (placement_radial_centred). Every other field inherited.
-    # Selection label: hold chosen near a nominal parity estimate on selection-contaminated tasks.
+    # Selection label: hold .10 chosen by the pre-registered dev rule (.22 failed ring8) on selection-contaminated tasks.
     presets["t4_nash_v3_placement_v2"] = {
-        **presets["t4_nash_v3_placement"], "placement_lr_hold": 0.22, "placement_radial_centred": True,
+        **presets["t4_nash_v3_placement"], "placement_lr_hold": 0.10, "placement_radial_centred": True,
     }
     presets["unified"] = {
         **presets["bcap"],

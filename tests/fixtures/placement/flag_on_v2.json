@@ -17,21 +17,21 @@
   "host": "particle2d_shift",
   "offset": 6.353986647606643
  },
- "source_commit": "4fb26cc361ffe3c1f945a22ccd29c1cf3668e0f3",
+ "source_commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
  "total_steps": 16,
  "trainers": {
   "line1d": {
    "results_sha256": "a086e68bcd9aa6ba1d4ba89bfec7a576d3ddc4a9a1f872072b150a01ea5cbc1d",
-   "state_sha256": "8a36e0eb04a26223b3abba9cb85b9134448efa0bdc432b2234063c090aaf7c3b"
+   "state_sha256": "0772c94acd1d5332c46af4e2417eb95b58ae1d0e80fae8e53d4b7a26cb6431b0"
   },
   "mog1d": {
    "results_sha256": "7bcb513bb4289ad1fd928346795686f337865351bc295948637c1be2aefdee66",
-   "state_sha256": "d2c682e74d6e189b62a8bb2cdde4da7c31bb481cabdf3e5111ba6b593d275f7d"
+   "state_sha256": "f8861bee98c06068e7a99806bd5105805c4b77c003e6f59a63fac938d745bc00"
   },
   "particle2d": {
    "origin_nonzero_after_updates": [],
    "results_sha256": "9ac059b0e45454564452791daa11d3a20f68cbb0734495274bb581a53bd7d941",
-   "state_sha256": "1a9ae41671287adc0bf25e0781b2bf8bebc4cd1087afbc583ea272e22f6da114"
+   "state_sha256": "266588e5ebc1604c3d47235fd1be0ce7775b43ac27c6c3178f5da71bb57fec91"
   },
   "particle2d_shift": {
    "origin_nonzero_after_updates": [
@@ -45,7 +45,7 @@
     15
    ],
    "results_sha256": "93fcc8005693f2541c07b56beb0ecfe3b8d8c86785f17f335a278f825a4332d4",
-   "state_sha256": "496992dc33a926d3737b55c2191826bc0e5469aa2a85b7516c94a7df63388995"
+   "state_sha256": "0fc01e692caa6b0dac7b27be869f32cc0e6cc27b597990486b034435ddfedccc"
   }
  },
  "updates": 16

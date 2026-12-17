@@ -25,7 +25,8 @@ from placement_support import IDEA, PRESET, PRESET_V2, ForgeRun, build, digest, 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).with_name("fixtures") / "placement"
-V2_DELTA = {"placement_lr_hold": 0.22, "placement_radial_centred": True}
+V2_DELTA = {"placement_lr_hold": 0.10, "placement_radial_centred": True}
+HOLD_LR = 1e-2 * V2_DELTA["placement_lr_hold"]
 V1_PACKET = {"schema", "generator", "count", "cursor"}  # placement packet keys at 3ca4ab4d4 (schema 1)
 V1_ACTIVE = V1_PACKET | {"table", "memory", "frame", "lo", "width", "hist", "moments"}
 HOLD_PREFIX = {(0.22, 1200): 1053, (0.22, 1000): 878, (0.10, 1200): 1106, (0.10, 1000): 922}
@@ -128,7 +129,7 @@ def test_applied_fit_lr_follows_the_hold_and_the_state_prefix_is_v4s():
     recipe = trainers[PRESET_V2].recipe
     # 4. the applied Adam lr is exactly 1e-2 * placement_lr_scale at every update; base lrs unchanged
     assert [row["fit_lr"] for row in v2] == [1e-2 * placement_lr_scale(recipe, k) for k in range(16)]
-    assert v2[14]["fit_lr"] > 2.2e-3 and v2[15]["fit_lr"] == 1e-2 * .22 and v4[15]["fit_lr"] < 2.2e-3
+    assert v2[14]["fit_lr"] > HOLD_LR and v2[15]["fit_lr"] == HOLD_LR and v4[15]["fit_lr"] < HOLD_LR
     assert [row["fit_lr"] for row in v2[:15]] == [row["fit_lr"] for row in v4[:15]]
     assert [row["base_lrs"] for row in v2] == [row["base_lrs"] for row in v4]
     # 5. states (recipe packet aside) are v4's after updates 0-14 and differ after update 15
@@ -182,7 +183,7 @@ def test_recipe_check_binds_the_centring_flag_and_the_hold():
     _step(flat, 0)
     for state, other in ((trainer.state_dict(), _v2(placement_radial_centred=False)),
                          (flat.state_dict(), _v2()),
-                         (trainer.state_dict(), _v2(placement_lr_hold=0.10)),
+                         (trainer.state_dict(), _v2(placement_lr_hold=0.22)),
                          (trainer.state_dict(), build(PRESET, "particle2d", total_steps=16, placement_memory=150,
                                                       placement_fit_steps=2))):
         with pytest.raises(ValueError, match="recipe does not match"):
@@ -248,7 +249,7 @@ def test_v2_exact_continuation_in_a_fresh_process_across_boundaries(tmp_path, ho
     assert [r["placement_wrapped"] for r in results].index(True) == 2              # FIFO wrap at update 2
     assert torch.equal(widths[4], widths[5]) and bool((widths[6] > widths[5]).all())  # range doubling at 6
     assert lrs[9] == 1e-2 and lrs[10] < 1e-2                                       # anneal starts at update 10
-    assert lrs[14] > 2.2e-3 and lrs[15] == 1e-2 * .22                              # hold engages at update 15
+    assert lrs[14] > HOLD_LR and lrs[15] == HOLD_LR                              # hold engages at update 15
     if host == "particle2d_shift":  # the quantized origin flips between splits 5 and 14 (centring active)
         assert not bool(origins[5].any()) and bool(origins[14].all())
     elif host == "particle2d":

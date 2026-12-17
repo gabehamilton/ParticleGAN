@@ -1452,17 +1452,18 @@ placement_lr_floor: .01, placement_fit_steps: 16}`. Declared delta vs `t4_nash_v
 
 Nothing else differs.
 
-`t4_nash_v3_placement_v2` = `t4_nash_v3_placement` + `{placement_lr_hold: 0.22, placement_radial_centred: true}`
+`t4_nash_v3_placement_v2` = `t4_nash_v3_placement` + `{placement_lr_hold: 0.10, placement_radial_centred: true}`
 (its `to_dict()` differs from the v1 preset in exactly `name` and these two fields):
 
-- **Hold.** The fit lr is `1e-2 * max(a(k), .22)`, where `a(k)` is the v1 anneal of item 3. It equals the v1 schedule through completed update 1053 of a
-  1200-update horizon (878 of 1000), then stays at `2.2e-3`; the fit budget is unchanged (base + 16 per update).
+- **Hold.** The fit lr is `1e-2 * max(a(k), .10)`, where `a(k)` is the v1 anneal of item 3. It equals the v1 schedule through completed update 1106 of a
+  1200-update horizon (922 of 1000), then stays at `1e-3`; the fit budget is unchanged (base + 16 per update).
 - **Centred radial step.** For outputs of dimension >= 2 every radial distance is taken on rows centred at the
   quantized seen-data origin `o = s * round(m / s)` per coordinate (`m`, `s`: the seen mean and the square root of
   the loss-scale variance, from the checkpointed moments; no new state, no RNG draw), and the anchors move back by
   `o` before the table distances. `o` is zero whenever every `|m_j| < s / 2`, and the v1 arithmetic then runs
   unchanged; off-origin modes keep the float32 distance error bounded by their extent instead of their offset.
-- The hold value was chosen near a nominal parity estimate on selection-contaminated tasks. The preset has no
+- The hold value .10 was selected by a pre-registered mechanical rule after .22 failed ring8 in the same
+  dev round, on selection-contaminated tasks. The preset has no
   qualification of its own.
 
 **Placement revision r2.** The code revision that adds both fields (inert at their defaults) also gives every
