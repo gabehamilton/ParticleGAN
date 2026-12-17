@@ -3865,6 +3865,14 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
     presets["t4_nash_v3_placement_v2"] = {
         **presets["t4_nash_v3_placement"], "placement_lr_hold": 0.10, "placement_radial_centred": True,
     }
+    # Placement r3: a base-schedule change, NOT a placement revision (placement mechanism, revision r2 code
+    # and fit schedule exactly as in t4_nash_v3_placement; no hold, no radial centring). Declared delta vs
+    # t4_nash_v3_placement: lr_floor and network_lr_floor 1.0 -> .01, so the base G, D and prior lrs follow
+    # the cosine from lr_anneal_start (.6) to 1% instead of staying at their peak. Provenance: dev arm BA of
+    # the placement v2 dev round (proxy task only; selection-contaminated); no qualification of its own.
+    presets["t4_nash_v3_placement_r3"] = {
+        **presets["t4_nash_v3_placement"], "lr_floor": 0.01, "network_lr_floor": 0.01,
+    }
     presets["unified"] = {
         **presets["bcap"],
         "critic_formulation": "unified",

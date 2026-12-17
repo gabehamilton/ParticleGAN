@@ -1394,6 +1394,7 @@ for the full set and the [changelog](../CHANGELOG.md) for past defaults.
 | `e22`, `e22_routed` | [E22 policies](#e22-policies) with independent particles or a caller-owned conditional routing loop |
 | `t4_nash_v3_placement` | `t4_nash_v3` plus the opt-in [placement target table](#placement-target-table); `GANTrainer` only |
 | `t4_nash_v3_placement_v2` | `t4_nash_v3_placement` with the fit-lr hold and the centred radial step ([placement revision r2](#placement-target-table)); `GANTrainer` only |
+| `t4_nash_v3_placement_r3` | `t4_nash_v3_placement` with the base G, D and prior lrs cosine-annealed to 1% ([a base-schedule change, not a placement revision](#placement-target-table)); `GANTrainer` only |
 
 **BISPF checkpoint compatibility.** Current checkpoints store transport
 residual and data-scale moving averages and the exact thermal scale.
@@ -1465,6 +1466,18 @@ Nothing else differs.
 - The hold value .10 was selected by a pre-registered mechanical rule after .22 failed ring8 in the same
   dev round, on selection-contaminated tasks. The preset has no
   qualification of its own.
+
+`t4_nash_v3_placement_r3` = `t4_nash_v3_placement` + `{lr_floor: .01, network_lr_floor: .01}`
+(its `to_dict()` differs from the v1 preset in exactly `name` and these two fields). It is a base-schedule change,
+not a placement revision: the placement mechanism, its fit schedule (item 3, no hold) and the uncentred radial step
+are the v1 preset's.
+
+- **Base anneal.** The parent inherits floors 1.0 from `t4_nash_v3`, so its base G, D and prior lrs never anneal.
+  Here every base group lr is its initial lr times `learning_rate_scale(k, total_steps, .6, .01)` at completed update
+  `k` (`network_lr_horizon_cap` is None): exactly 1.0 through update 720 of a 1200-update horizon (600 of 1000), then
+  cosine to .01 at `total_steps`. Updates before that are the parent's bit for bit.
+- The values are those of dev arm BA (placement v2 dev round), which was measured on the proxy task only and is
+  selection-contaminated. The preset has no qualification of its own.
 
 **Placement revision r2.** The code revision that adds both fields (inert at their defaults) also gives every
 placement recipe a schema-2 table packet: `state_dict()["placement"]["updates"]` counts table updates and must equal
