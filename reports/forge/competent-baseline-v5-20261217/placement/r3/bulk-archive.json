@@ -1,0 +1,2519 @@
+{
+ "schema": "bulk-archive-r3-dev-v1",
+ "root": "<output root>/placement (author-local; not in Git)",
+ "note": "r3 dev round bulk runs, logs and scratch; listed by path, bytes and sha256; never force-added",
+ "count": 502,
+ "bytes": 125768124,
+ "files": [
+  {
+   "path": "placement/r3/build/logs/fixes-guard.log",
+   "bytes": 40,
+   "sha256": "09d8f151778b77a27e24f3a69aec6654411b97aab6711e9303f723768fb9446f"
+  },
+  {
+   "path": "placement/r3/build/logs/fixes-tests.log",
+   "bytes": 619,
+   "sha256": "7d0f03b1d2626bb56ae6a6ae8811526a05b723c3eaff1384e9ff22223fe35427"
+  },
+  {
+   "path": "placement/r3/build/logs/placement-all.log",
+   "bytes": 1951,
+   "sha256": "6d27f51a223c2af9e9fe752246307e62045d88cd3375c5104e3bc3414200ed24"
+  },
+  {
+   "path": "placement/r3/build/logs/r3-tests-1.log",
+   "bytes": 3014,
+   "sha256": "399f1f6b49d54f32434b3d67db21f9ab69b0bc0c96b7b801f9d9692a94f6429f"
+  },
+  {
+   "path": "placement/r3/build/logs/r3-tests-2.log",
+   "bytes": 2009,
+   "sha256": "ed48f206324ee6cf54df26eb93505291a1b0b696b390ccde845309dfbe1a62ab"
+  },
+  {
+   "path": "placement/r3/build/logs/schema-suites.log",
+   "bytes": 14686,
+   "sha256": "4d3178a07fa0fdfa70c4540387886d611e1616ec70cc7df0e166e97343256bbd"
+  },
+  {
+   "path": "placement/r3/build/logs/schema-suites.txt",
+   "bytes": 762,
+   "sha256": "9e5c4b28681539c7b4c27a6590bb5b81e13a1d8e62c7510b878706fc11e97437"
+  },
+  {
+   "path": "placement/r3/build/logs/verify-guard.log",
+   "bytes": 40,
+   "sha256": "09d8f151778b77a27e24f3a69aec6654411b97aab6711e9303f723768fb9446f"
+  },
+  {
+   "path": "placement/r3/build/logs/verify-placement.log",
+   "bytes": 701,
+   "sha256": "e0d44ebf5a27253849908fa907c8ee736d8827090144726aeb246ea72f44d5d9"
+  },
+  {
+   "path": "placement/r3/build/logs/verify-registry.log",
+   "bytes": 25037,
+   "sha256": "76e98244d6060b8eb6ba598cf448ad44d27c3e87c10a6f5ca14e272ce0eb173c"
+  },
+  {
+   "path": "placement/r3/build/logs/verify-smoke-v1.log",
+   "bytes": 4658,
+   "sha256": "678409b9c873890a2d27a358c68bf6f2451bb327d8dca45a040035d36afae808"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/DIAGNOSTIC.json",
+   "bytes": 5253,
+   "sha256": "1940eea256133d02083a6e7cd400ab12563e96d6bdd8c18d523cc0c70d709220"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/child-modules.json",
+   "bytes": 299,
+   "sha256": "a94eccd08584bfd011de933c4b9275eec69e72f0751177f713e58563ec5e71f4"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/logs/dev__g1d__t4_nash_v3_placement_r3.log",
+   "bytes": 4724,
+   "sha256": "36bd5b8fff62f3b9fac3ff1824a900fd85f33d8048e3f5d5ac0afe835e33cebf"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/out/cell.json",
+   "bytes": 6123,
+   "sha256": "dc3331a260482183d2dfc2564645fa7daaef8bf578f810db9cfcd32d8420417f"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/out/host/final-state.pt",
+   "bytes": 1235531,
+   "sha256": "0fcc514842a88aeda4e1f98956293d594681d179328af980ddad9426e8005b76"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/out/host/goal.gif",
+   "bytes": 256990,
+   "sha256": "431ea29c7e94c6cb053d0dc5b34b4ba3080b3303c76a9e62c3177bbd158e88f6"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/out/host/observations.npz",
+   "bytes": 15065,
+   "sha256": "0c2d6ba2ecd4e664740b451fe90b21d8b11d2b43f5fcc613a802ceb59afeccc3"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/out/host/receipt.json",
+   "bytes": 107954,
+   "sha256": "d19d0cb49be7edeee36250118ce5df7c833720db9561e9c478cc3d67071d53cc"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/out/raw-draws.json",
+   "bytes": 21932,
+   "sha256": "fe4858f000a26fc197819f2c90bdd6d1d07f2b439415ddc9e93b9da40df5c1c4"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/out/raw-draws.npz",
+   "bytes": 416466,
+   "sha256": "dfdd699def683152c37a5aac7a976cb58fd0e37407005db51e4081077bb6f177"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/telemetry-header.json",
+   "bytes": 3511,
+   "sha256": "679682efa297d2eeece38b1364974f67866489318a8eacfc124f01dc5044188f"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/telemetry-summary.json",
+   "bytes": 350,
+   "sha256": "e66ec3a9b2bc47c60c85c5e4dc9a9721a38e72dba685d466777196d3ca801190"
+  },
+  {
+   "path": "placement/r3/dev/cells/g1d__R3/telemetry.jsonl",
+   "bytes": 1033546,
+   "sha256": "d9d359451224580a74545f28bbae1a63a7997d6a8c05226e96f1438720fe42b8"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/DIAGNOSTIC.json",
+   "bytes": 5349,
+   "sha256": "09f85fe2d688c5a0485a7a22f3ec74b6e80ba219b8f880bdefb339ea079a3e65"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/child-modules.json",
+   "bytes": 611,
+   "sha256": "209d8cbe83f18b6c272e471ca0dd0eb43a3bab31bb7e26a025231fe0283fee0a"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/out/cell.json",
+   "bytes": 5568,
+   "sha256": "856650858984f05fb705c6a51031fa2c5d0bf6e3f5572a1f0a724d4e7385631e"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/out/exact-tables.npz",
+   "bytes": 31776,
+   "sha256": "fc4ae3968da6ac2d27557a3bc8f4947276298ac9c285518dd776f0e3648d9f26"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/out/exact-tap.json",
+   "bytes": 39111,
+   "sha256": "91c3a045617dc2c7bc7a2de89619f80784da36805807e9313bb57e3c3d955d13"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/out/host/final-state.pt",
+   "bytes": 2105145,
+   "sha256": "336fa81cbd4df116c04552fd2e8318454bed77ec73072ef90b1c4862124994ce"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/out/host/goal.gif",
+   "bytes": 585195,
+   "sha256": "fbdd48963408e9f86d3966f5bd74b59facbbc4ffda0a65367706b0828686501f"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/out/host/observations.npz",
+   "bytes": 782874,
+   "sha256": "446bfefbd5e7103b1b42529d9f8550241b6912aca59ade8b25a5d0335ea634de"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/out/host/receipt.json",
+   "bytes": 130798,
+   "sha256": "ad070401fd6c42ce5d186ebaec1240a3b3f1c7fa73303b97c42985cb20673e82"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/telemetry-header.json",
+   "bytes": 3520,
+   "sha256": "2494d66a1e718ccd1ba87ef8d7c069c7804e64bd533266ba0199b3ecbe475d09"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/telemetry-summary.json",
+   "bytes": 437,
+   "sha256": "402324536a7bcbc88f0c04223caabfef923866ce0d9f2fad801090a0f35637bf"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/telemetry.jsonl",
+   "bytes": 1233456,
+   "sha256": "667b7ccb233f77aaf6a4614ff5eee58d5d792991cf47c3f1761e7df2fc78f373"
+  },
+  {
+   "path": "placement/r3/dev/cells/preh1__R3/telemetry.npz",
+   "bytes": 3696738,
+   "sha256": "e7b50a429bdc042418bc10cb1311ab7438caaec279654eef29c0fd963582b5d2"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/DIAGNOSTIC.json",
+   "bytes": 5460,
+   "sha256": "5e2ed0cf5d66807041f606b4ba2147f82ac66f5777e43112d9a3ed7a2151ff38"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/child-modules.json",
+   "bytes": 229,
+   "sha256": "0225b4703ab8a1abf5004984b0f1c9d785b0f62b0b2112586f1207f46ebc4068"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/out/cell.json",
+   "bytes": 4339,
+   "sha256": "5a7fb975555bfb4974173687028f116a8722d2720d80f325a2fa5c55d00d9c33"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/out/exact-tables.npz",
+   "bytes": 31776,
+   "sha256": "a1d2dfebd92f4364eeed2c2e0ce649cc9b8a66aeffb48111b955948d5cb3af81"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/out/exact-tap.json",
+   "bytes": 38572,
+   "sha256": "1b658c18cced342f8aac380196bbbcdfe2011977c3b1417459d1e7df9dcfc0bc"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/out/host/final-state.pt",
+   "bytes": 2105209,
+   "sha256": "55176e78991370b0258c083f15ab5bac90a4b1d0dbebd298ccb2b3df1cc0c13b"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/out/host/goal.gif",
+   "bytes": 585786,
+   "sha256": "e0aa3e515caad774f25b254bae1619fb826ad78e03482e143e0289a0b73970e1"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/out/host/observations.npz",
+   "bytes": 791582,
+   "sha256": "1d59f18e71bc6a13d5099f6dafef49de6578a5cf9ccd4446eb6dc0b178ec0790"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/out/host/receipt.json",
+   "bytes": 127739,
+   "sha256": "874cf54e243e405fe54ff8c9de6f0ca0f7ff0129102032f4341f0ab528129e92"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/telemetry-header.json",
+   "bytes": 3628,
+   "sha256": "0f6234d79031457778566666858f70c8e9f8c717cd0566c99e2c8e7fedf5679c"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/telemetry-summary.json",
+   "bytes": 437,
+   "sha256": "bae2c89388ab94492f1d20f831ddd4f96c6c617bc0ecf0d9451966aa59b27009"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/telemetry.jsonl",
+   "bytes": 1252785,
+   "sha256": "d0327672658e676218088c53903b04e30efef7f3f938b3bee32f5a13bf0abe71"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__DW/telemetry.npz",
+   "bytes": 3696738,
+   "sha256": "4f250a5026940c37750a358e4aed0fbd864cde985f810deb211edec864c86c2a"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/DIAGNOSTIC.json",
+   "bytes": 5348,
+   "sha256": "e6e9d8a38c1ac76d42227ccb451d50a6c3fa4075ddd77f9c77ba693bd6268492"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/child-modules.json",
+   "bytes": 229,
+   "sha256": "0225b4703ab8a1abf5004984b0f1c9d785b0f62b0b2112586f1207f46ebc4068"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/out/cell.json",
+   "bytes": 4055,
+   "sha256": "22fc71b6e7f914fab5c653e9187f0547050ba54fa2bd613f5a5296a397b36509"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/out/exact-tables.npz",
+   "bytes": 31776,
+   "sha256": "b39b5d34fc449716599170f1c8bdaae66d40f82a7d2f35245e2ae3521a2d73d8"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/out/exact-tap.json",
+   "bytes": 38546,
+   "sha256": "1bce9f7e38cf2e1d57f2ae5660dfa502328ae556a4339c1e7776910a6958d161"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/out/host/final-state.pt",
+   "bytes": 2105145,
+   "sha256": "a8c389b232614a0a55a84abface204a1e909a99021a9b4cfc165717c90b8f377"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/out/host/goal.gif",
+   "bytes": 582770,
+   "sha256": "1a943f26e523fbaa937508d1a5d533312efa89d59961803e9b6c8902757263f3"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/out/host/observations.npz",
+   "bytes": 783861,
+   "sha256": "26974df4bac85c80354e4d2c5e690247303c18b6c3b67692645bcf37c3a5c8ef"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/out/host/receipt.json",
+   "bytes": 124004,
+   "sha256": "9dfce375c269dc7e59cac0b0f390fe44c7cca20dad18c1c1f0e30b072c9a5ede"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/telemetry-header.json",
+   "bytes": 3520,
+   "sha256": "968fe36bf83edf65b40b78ec29bb99112d4fea8d35162fed325f122ca7a0b1e8"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/telemetry-summary.json",
+   "bytes": 437,
+   "sha256": "3f04847ab4e4a82a9da6eac439d82dc67be74a321db7f17e60a9ac750a6ecf10"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/telemetry.jsonl",
+   "bytes": 1283419,
+   "sha256": "40e8fbae8cc9ea467dd121eb23491b8e52426c7adac82554e3fbfee4c11e8eec"
+  },
+  {
+   "path": "placement/r3/dev/cells/proxy__R3/telemetry.npz",
+   "bytes": 3696738,
+   "sha256": "7e1fea68f87e8bf5a2f332fa6636a3f85cf0a2dad256dec6da11b9db39764539"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/DIAGNOSTIC.json",
+   "bytes": 5262,
+   "sha256": "b58c92852bfd32c51c28a876198b643235db39537a4d33d2a0b9df0936bdc7d4"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/child-modules.json",
+   "bytes": 299,
+   "sha256": "a94eccd08584bfd011de933c4b9275eec69e72f0751177f713e58563ec5e71f4"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/logs/dev__ring8__t4_nash_v3_placement_r3.log",
+   "bytes": 5790,
+   "sha256": "1384e069f5e9d10bab3385f2b5953bf4802f589319ec204866dcdaf253a1483a"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/out/cell.json",
+   "bytes": 5300,
+   "sha256": "be2b9227a348a333e823f5271a6cd1b3f65753174f167d6270d8fc4f33837803"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/out/exact-tables.npz",
+   "bytes": 57376,
+   "sha256": "7e599e21f1f90826ab043a55d2cfb3bcf4668dc2e8c6165d6c9af6af75fe49ad"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/out/exact-tap.json",
+   "bytes": 38129,
+   "sha256": "231ba1e38f0f14ffaa9932e473b5f79a2c7b87f296495c64e2cbe738cfdb5d4e"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/out/host/final-state.pt",
+   "bytes": 11674041,
+   "sha256": "7d801f0a613a972b3114684664a22df4d7372c474c8bd4503c9c58dbf87ea771"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/out/host/goal.gif",
+   "bytes": 455193,
+   "sha256": "7dc5a9fa1194c4a7f1f64d1695f4b37fc96c95e30104eedeac2204ced7e9bdef"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/out/host/observations.npz",
+   "bytes": 1938856,
+   "sha256": "6626ba7751664dd8fe0c09f05da0a6316a7387c34d9574c18928adbdb223d82e"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/out/host/receipt.json",
+   "bytes": 92348,
+   "sha256": "0489aaebd9d1d52caaf12d1333436693ea4e39a7d8844fcfd64e1100d86c6fc1"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/telemetry-header.json",
+   "bytes": 3520,
+   "sha256": "f5c3202332297c70da340494d1d21d7d2ce508179fcc58f0936840862b37dee3"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/telemetry-summary.json",
+   "bytes": 354,
+   "sha256": "9014d11f7de307226bef3c68e975e6882953383ef5af84422669d9d6aa1ca6a0"
+  },
+  {
+   "path": "placement/r3/dev/cells/ring8__R3/telemetry.jsonl",
+   "bytes": 1301181,
+   "sha256": "e2eb5d07cf4e9ca7bc5ea5f207a2947b1b7ea0277c3842cdeb6c069f3cb431fc"
+  },
+  {
+   "path": "placement/r3/dev/logs/g1d__R3.log",
+   "bytes": 58252,
+   "sha256": "b1559d12cd784db636c6d1d675f43496ef5be139089ff1a5ad9961c7b87a1f50"
+  },
+  {
+   "path": "placement/r3/dev/logs/launch-g1d__R3.out",
+   "bytes": 437,
+   "sha256": "31231a1c34b2c115c171af697af6d8b7efbd7207f866a37569f6fd9678a62251"
+  },
+  {
+   "path": "placement/r3/dev/logs/launch-preh1__R3.out",
+   "bytes": 443,
+   "sha256": "b5e85ac1ac234df2b5041a5e8d3ffdcf5ea0b321282b0b437d8bb8c77d9e9af2"
+  },
+  {
+   "path": "placement/r3/dev/logs/launch-proxy__DW.out",
+   "bytes": 443,
+   "sha256": "c139a1bc49beffb4910f1aba191bd8ba1a0e724a354c3e3eefdbd03eb118c4a4"
+  },
+  {
+   "path": "placement/r3/dev/logs/launch-proxy__R3.out",
+   "bytes": 443,
+   "sha256": "9df5b1be7f02a9233a0a27a151358bb7f51a25bae50e77670f2d0e410402487c"
+  },
+  {
+   "path": "placement/r3/dev/logs/launch-ring8__R3.out",
+   "bytes": 443,
+   "sha256": "78a93082db3de6012654c7629b6deb6df53b67ac9e04921d49590628e04669c3"
+  },
+  {
+   "path": "placement/r3/dev/logs/preh1-dev-observations.jsonl",
+   "bytes": 901,
+   "sha256": "357e418f76795e40024edeca208ab231d55235718bba3b4ab5e96b1749efb16f"
+  },
+  {
+   "path": "placement/r3/dev/logs/preh1__R3.log",
+   "bytes": 69674,
+   "sha256": "3440dff9fe42ba65ff69f17a1de60e1e943e23b2e1753472649c501ab414929f"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/g1d__R3.log",
+   "bytes": 3625,
+   "sha256": "f1ba99edaee8e36a94d57e9d6a0498041bf8c532ebcfdf8efacee41326572fd2"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/preh1__R3.events.log",
+   "bytes": 8850,
+   "sha256": "057ad45e71794f0ff0475faa1b4360ac747977c4a16142b7300726c04e512b4b"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/preh1__R3.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/proxy__DW.events.log",
+   "bytes": 7877,
+   "sha256": "75f87d96d0ca2f9d34bd5dbadd2263049971dac34615e56c92d01e4d5f9d29f1"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/proxy__DW.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/proxy__R3.events.log",
+   "bytes": 5350,
+   "sha256": "cc6afdbc856195e66afe6cc6f32b9707d4a573f1c88051766083b6cd9ce2d039"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/proxy__R3.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/ring8__R3.log",
+   "bytes": 3880,
+   "sha256": "893f96fb85b42d5b83a0e4d0e83473ff8165e1da24cf05439a2275ca66dc83eb"
+  },
+  {
+   "path": "placement/r3/dev/logs/private/score.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/logs/proxy__DW.log",
+   "bytes": 67884,
+   "sha256": "44198885fdaffce75fc7c9ec7d1c2451fa40d66b1e1830bdb9a6e95075082e7d"
+  },
+  {
+   "path": "placement/r3/dev/logs/proxy__R3.log",
+   "bytes": 69736,
+   "sha256": "7938181b26a82fb205c26197f5dd9c4dd6e9a00395c8801e6913078d02af7c7d"
+  },
+  {
+   "path": "placement/r3/dev/logs/ring8__R3.log",
+   "bytes": 77193,
+   "sha256": "f764fbee134eab6219bc3957ea572e87449cf0585aeb3c8c4b68697a1d02aff6"
+  },
+  {
+   "path": "placement/r3/dev/logs/score-step1.out",
+   "bytes": 193,
+   "sha256": "73ac0735b104fcde776b7972f9a3d425ee47529da21ee33898195cf56605be3f"
+  },
+  {
+   "path": "placement/r3/dev/logs/score-step2.out",
+   "bytes": 186,
+   "sha256": "12974437e234d9e1817a621a12b1c18cab5c5f5f126afa8efa9c1c6cea407913"
+  },
+  {
+   "path": "placement/r3/dev/scores/tmp/score-request.json",
+   "bytes": 5568,
+   "sha256": "da59246bb5f74730ab01b8e10347a84604b02830d4cc72dc3c4b9ba083b3d4ba"
+  },
+  {
+   "path": "placement/r3/dev/scores/tmp/score-result.json",
+   "bytes": 293742,
+   "sha256": "50f6d5fc0f1d23d55b57bfbd5b6057676d2c0582c2b35bd6fefc0a1159a08fc1"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/bar/f.txt",
+   "bytes": 6,
+   "sha256": "2bb80d537b1da3e38bd30361aa855686bde0eacd7162fef6a25fe97bf527a25b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/guard-tests.json",
+   "bytes": 6400,
+   "sha256": "16be37fd3b570b53fdfc43f3b9fbb68d05fc32a5d33c8896d60ce30342f025fa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/k0_wrong_arms_sha_refused/scores/K0.json",
+   "bytes": 120,
+   "sha256": "984626cca03143b1c40efc3f2a3b954fa6cdd9229ecc5f38d7d3ed7194f2f568"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/k0_wrong_synthetic_refused/scores/K0.json",
+   "bytes": 121,
+   "sha256": "684961088412c6de6b837e176b05681d671b4df9d9ef52be1507754cb4edefa6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/ok/w.txt",
+   "bytes": 1,
+   "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/ro/f.txt",
+   "bytes": 2,
+   "sha256": "7ef9ec0cf2c4facafddd03ab96eca0939d6749b49952bd816f1e0cc6901941d5"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/root2/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 18,
+   "sha256": "3998957578622bde7d5a1b7af89eec46644d610a08f9d9e3605acb6ecaeea142"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/root3/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 1474,
+   "sha256": "c77be32297f651c3b0c3a33ef4a620ea2e3a89b6c071cd0ee440d7e29b929296"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/root4/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 1488,
+   "sha256": "1f5c8e3e533aae703fa577432e93049b2f7a4e3956d88b4037918e2aa5b4d8d6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/root5/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 1491,
+   "sha256": "29108a40c190b4696c59cc65c0779ced20c0161d9f554d38d43ffb3b8aedad47"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/root6/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 1493,
+   "sha256": "be445784b750761aa4ac1552c02b7238463c29f99720869e64c856ee5678c9d8"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard/warnmod.py",
+   "bytes": 71,
+   "sha256": "290e42a63c9c555c53ccc48ee84a9ae33983a99e443f29e026fa288025d6504a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/guard_tests.py",
+   "bytes": 18275,
+   "sha256": "0c17214f7896508f82ba04337b79fcc93a87aae46f9d70a72401a2db790a5b1c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/pipeline.zsh",
+   "bytes": 1678,
+   "sha256": "de4e42743dddeab26b28569c8788b263d7dd15564dad2d57988c4ea30771e547"
+  },
+  {
+   "path": "placement/r3/dev/smoke/retry_check.py",
+   "bytes": 2391,
+   "sha256": "213446c148b9543dce69be1683e92dca49b13e31a7a982d466844fc161d24586"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 3742,
+   "sha256": "bf8e7ec380cfdf5164d441e754c007a6a30d741e20de2a930e3b50bc8c3b3118"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/child-modules.json",
+   "bytes": 189,
+   "sha256": "b8e2a298d39a070efdd8a01a5b0863beede0cb600565412e785c8b8c059a4a13"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/logs/dev__g1d__t4_nash_v3_placement_r3.log",
+   "bytes": 4783,
+   "sha256": "58a91635da31b84874105398bd14f81d611580e7572c8c7eb8086dc58bae6ccf"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/out/cell.json",
+   "bytes": 6261,
+   "sha256": "af54422c2f471435a3c950c974441c48a4980ad26fbc95a74fd93d9acf7500a9"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/out/host/final-state.pt",
+   "bytes": 313995,
+   "sha256": "71cdfcf8e98284fc22946be74ad061f2d879d301f57bb46cf6677e80baa60221"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/out/host/goal.gif",
+   "bytes": 258767,
+   "sha256": "59c71951fcf2226df7e2340c9018ed008f8a38b77fb68b93a12bd8b63923a981"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/out/host/observations.npz",
+   "bytes": 14925,
+   "sha256": "23094f91aa4c522ff580378f0e4a3fee5aaabc396ec229d25f3f2dc7f9df4c9d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/out/host/receipt.json",
+   "bytes": 108021,
+   "sha256": "5d7535063fd99973c48fe8f71ac0685060899a962a84c9864aa49d8b48dcf8c7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/out/raw-draws.json",
+   "bytes": 21884,
+   "sha256": "5bc9c5e3ab67cbc263bcc05b0b1939e43be3e7bf690b91c4b086ade249c914f8"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/out/raw-draws.npz",
+   "bytes": 416418,
+   "sha256": "c86b22c0c9761b3e945f55bb3df56329e6f59b651856b114b3c6290192592323"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/telemetry-header.json",
+   "bytes": 3495,
+   "sha256": "fcea4e8fae044ba622431085dd577eaa5563708f8c733ce82bf21b7f15dac6e4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/telemetry-summary.json",
+   "bytes": 355,
+   "sha256": "a81a6bdcc64d73b849dca0baf5a4dca1f6d7632fab56fe187257fe3122b61823"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/g1d__R3-smoke/telemetry.jsonl",
+   "bytes": 97207,
+   "sha256": "16a8e912d4aed6f85681ece5bc8d19d12d046066c9b49c8cfac7c2a7aaceb3eb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 3844,
+   "sha256": "e1277005a5d49314637c3b79d7d1e58dc81ed2816f45868b082f1ba16d54e763"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/child-modules.json",
+   "bytes": 612,
+   "sha256": "5dd4d39dbfb9058449c3dcd74c649d6b874882ee3720c580e9ad383fc5e67dc3"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/out/cell.json",
+   "bytes": 5688,
+   "sha256": "196a727bd1e5de9347ed030c0fe23e039b8b9e0331f7e7edd313dacf23d83e42"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "997b64975364e092549741e52e8819873c0b3822f56196df0928049ff162d458"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/out/exact-tap.json",
+   "bytes": 39087,
+   "sha256": "eb8e99dfecaab5e5656bcb183dd12abb58f9ad856a6d7dc898d084c1a6c8b38c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "ce6531a0696ab087d4eb740f80d1ebb9b9e66b963dd2c9ee99414f676d71d868"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/out/host/goal.gif",
+   "bytes": 592025,
+   "sha256": "2731b0bc12132193bfa82adea4fbc5f76811bfb8cc1f8678f50f53358d5ea3e6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/out/host/observations.npz",
+   "bytes": 782498,
+   "sha256": "6810c55722a03f11277a41e7fe59ddb22de6d63d1de2f54f4e99045fa9245952"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/out/host/receipt.json",
+   "bytes": 131771,
+   "sha256": "89a9ccf1dbd15533f991fe4891a59242d8bb7265c1e0e9b89f521e14f2f36e9a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/telemetry-header.json",
+   "bytes": 3504,
+   "sha256": "40c39a141106d328c2cb7bd2de23413475415bb50209c980106a3ab4afc9ae3a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "9322d6b22649c2688b3db03aba18f35339527252ae4447dfa34d19e3911bfbbf"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/telemetry.jsonl",
+   "bytes": 96738,
+   "sha256": "9eb2b39f479060e012fb9ce2ac9d322e4e51812c5c4c5dd32bce0b5fdb6ebeca"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/preh1__R3-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "f8ca99ab0b955471035a46ebe6481f607aede3611675c6614c65c671007f2839"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/DIAGNOSTIC.json",
+   "bytes": 3911,
+   "sha256": "ab6f2d69658625e62bad5df495b9b9763f9d775517fea5e4971ab7c39486ccfe"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/child-modules.json",
+   "bytes": 230,
+   "sha256": "99cd96506b2cd8c2ad6ffe1af308c459d8c00e9271ede135ed33b03c24faed48"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/out/cell.json",
+   "bytes": 4399,
+   "sha256": "a548350d443662d860c6c3991b229e588b34ea3117102504b036ceb6cac3e1bb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "cb4fc1bad27bcd9945baf03c9c57cc2e687959483089865a885f191e97b015fa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/out/exact-tap.json",
+   "bytes": 38576,
+   "sha256": "3aaaebd701818d59999cb26e7b057947b3300c76f0e42e180fcf008bd342c4c1"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/out/host/final-state.pt",
+   "bytes": 978809,
+   "sha256": "ca23c058397e17d44521c7867ea34f1caf824b68b20950215de35bad054bebaa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/out/host/goal.gif",
+   "bytes": 588870,
+   "sha256": "5aa5c5bf574488dcf0ec30559ff05bfc542b5f6050fd84a2e750e016a07fce3e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/out/host/observations.npz",
+   "bytes": 783793,
+   "sha256": "1bf8347f61411228b6987786f48e02ebb6ecbdf8e835a215b6c3e32f6a4ea4d6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/out/host/receipt.json",
+   "bytes": 127753,
+   "sha256": "a38d773eac1a8ac589a41bbbdf3564a80dae3add1120804951e9904bf5895b4f"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/telemetry-header.json",
+   "bytes": 3612,
+   "sha256": "e76cc64c5c61ce41f632c919bb24da142a2864b8cc1e24ba460d24a5db0da5d8"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "bcc57f9c81175eebf912ec20ba9884e76ec2da45f7283e5471a5c43925b76ee6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/telemetry.jsonl",
+   "bytes": 98561,
+   "sha256": "fbe2a7706c09f6a4bab3e8d39db7fa89d70691a9cd89bd9f447874b62cd510db"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__DW-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "108678ce2eadbadeb49846e6d1d9fc9707b074f13551b6ee4790ff7156dd7507"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 3845,
+   "sha256": "d42ff4c08b06e85df4d6a4990a3fc7ddeaa693b47aff0e192c876b3eb3b96da0"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/child-modules.json",
+   "bytes": 230,
+   "sha256": "99cd96506b2cd8c2ad6ffe1af308c459d8c00e9271ede135ed33b03c24faed48"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/out/cell.json",
+   "bytes": 4212,
+   "sha256": "c9c48c1308328391a524a3fdbc11eddbcad5a5cb71a533ac51f250276ed710f9"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "4c4def6fca7c61f314a5c0f1ba5030c326740f97247648b983803fd65aa53199"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/out/exact-tap.json",
+   "bytes": 38523,
+   "sha256": "7b3d629bb22dbea62108ba3d780c4a3c1b2e534dc275954a67218e607d3a350e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "05fd71e4782c402ad141005b2bb6447de8869001cd43f953402f9dd2f5b7fdae"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/out/host/goal.gif",
+   "bytes": 588098,
+   "sha256": "fe390266f3f44db838249e2f68b94b46aa895fb5ba33d499863a7f1a871f915a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/out/host/observations.npz",
+   "bytes": 783054,
+   "sha256": "4dd0f6577a4e3bfbfb353cc33bdb3d1afbcf004b9780fc216dfbc245fceaacd7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/out/host/receipt.json",
+   "bytes": 124619,
+   "sha256": "642a9797a41d881c911535b08f26f79fe10ec40add7aa97811351117a8807728"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/telemetry-header.json",
+   "bytes": 3504,
+   "sha256": "0bd64b0e05ed9a6c8377fca2d7eafad126fc6bb9203b201bbf2979ab7fcd530e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "09096763392aaaeb0dfadac12715ab7e3ba2105a9b17d85012c208d82a710ca1"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/telemetry.jsonl",
+   "bytes": 101028,
+   "sha256": "a22304242c137e4ca31febce1ae6d4663fbc8dc30f5a839aafd7e6e4996e2ee4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/proxy__R3-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "a20b17f87a3a4337e9c0f51b87116fdac89f5a31bc684830d76fa00cb91368fa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 3753,
+   "sha256": "f1bd1e1905635daebdccae17e01be448c26e8bffe02f7fd4721a264f1a663e02"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/child-modules.json",
+   "bytes": 189,
+   "sha256": "b8e2a298d39a070efdd8a01a5b0863beede0cb600565412e785c8b8c059a4a13"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/logs/dev__ring8__t4_nash_v3_placement_r3.log",
+   "bytes": 5845,
+   "sha256": "d7a9aa7b3b9b812079cc6a4a4e92479618aaab4d6be58dfc7a0078edac821bdf"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/out/cell.json",
+   "bytes": 5380,
+   "sha256": "fb4b01a8e7939270af9b05865dabdb384b199732a8c6f7162f27750dd9ab425c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/out/exact-tables.npz",
+   "bytes": 57318,
+   "sha256": "a9d05bde7e0d4040fb2b886d3d22b0b7a9425b21b06fa065aea538e08140a685"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/out/exact-tap.json",
+   "bytes": 38071,
+   "sha256": "dddb032cd434cc02a3a1801bfbdd5f99a55a3307d9b4c13099c3683e1155c359"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/out/host/final-state.pt",
+   "bytes": 9421241,
+   "sha256": "cc55e00943117cd5322443c79393f556453cad1db7f5469acdc5a720c509deb0"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/out/host/goal.gif",
+   "bytes": 458362,
+   "sha256": "9f305f79fbfa4dfdfdae93dfb7682e708102b725599a8d965a50e374ee73e47a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/out/host/observations.npz",
+   "bytes": 1938643,
+   "sha256": "59dc19cef4a8c28549fdc9d7d02816c7d59c7d6fa9a0eb007935a912ea04ad64"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/out/host/receipt.json",
+   "bytes": 92887,
+   "sha256": "160db93fbf68465fbacc9c6340df41a049c14cafc59d371b1d1c2cdb72551817"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/telemetry-header.json",
+   "bytes": 3504,
+   "sha256": "5771b8acdd2ee92789c2361ba30b4e570adc638e35194a6a5ece3f1ae1de4ac3"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/telemetry-summary.json",
+   "bytes": 359,
+   "sha256": "d0c32e3f22129194b4f1d1e0923eb4bbed54992895d8612e7ca1ec134803caf8"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/cells/ring8__R3-smoke/telemetry.jsonl",
+   "bytes": 102125,
+   "sha256": "549f8017b024ae83bd6a58d0d5eb64a1dcc4ac80d2ef1455ce861623c0a351cc"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/g1d__R3-smoke.log",
+   "bytes": 3412,
+   "sha256": "d530259b1d17aa8d545b41bee5d800f7dafc3c90c40c201424d5c766d4aae761"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/preh1-dev-observations.jsonl",
+   "bytes": 902,
+   "sha256": "db2f2c9b56ba387794a10bcd0212ae911f665a27bbb0dc7ea2de0e5fedba67c3"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/preh1__R3-smoke.log",
+   "bytes": 3428,
+   "sha256": "04cbd0490e1b601e52dd0a3c6d4873c83a9d839c644ddb19cb6e412e9d6e0cbe"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/g1d__R3-smoke.log",
+   "bytes": 3945,
+   "sha256": "e0fdc9fb720f5f1d90f217ece6f4ec9b84b9f09352039ebba490ce0c04f63ba5"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/preh1__R3-smoke.events.log",
+   "bytes": 9221,
+   "sha256": "b6b0b25b0cdf3519c4ec0f20538be8b540247889953f994934e6abe5c374d279"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/preh1__R3-smoke.log",
+   "bytes": 237,
+   "sha256": "1b26803fa04496d5f17b8ea8c60b8b52a17db147721dd1825bc97dad4bb99d07"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/proxy__DW-smoke.events.log",
+   "bytes": 7870,
+   "sha256": "4dfa05d160403f6a287bb081a147962f6f5a814f0ee34b4c7b352ee5c8e990fe"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/proxy__DW-smoke.log",
+   "bytes": 237,
+   "sha256": "1b26803fa04496d5f17b8ea8c60b8b52a17db147721dd1825bc97dad4bb99d07"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/proxy__R3-smoke.events.log",
+   "bytes": 5579,
+   "sha256": "43c719f325648dcf6c07fd6a1c9d61eb644d5c303ff3fd3e7db4bf08d02ad435"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/proxy__R3-smoke.log",
+   "bytes": 237,
+   "sha256": "1b26803fa04496d5f17b8ea8c60b8b52a17db147721dd1825bc97dad4bb99d07"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/ring8__R3-smoke.log",
+   "bytes": 4398,
+   "sha256": "a3ab0a57ed4d871a5df567fdf3283a89122d5fe12a41a3f6d9b82ca5d04cc08a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/private/score.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/proxy__DW-smoke.log",
+   "bytes": 3397,
+   "sha256": "e0317d9c82bd5f664af5100832a8157a69397805119268e819459add15ba3ced"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/proxy__R3-smoke.log",
+   "bytes": 3437,
+   "sha256": "c2614a38ebd676fa084cbfc3842e85024f750d0000d03f5bcb30a5237e7945d7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/logs/ring8__R3-smoke.log",
+   "bytes": 3747,
+   "sha256": "05019321a03432e1234340066c2e830bc7beae09be2b523669c05fe8378752f6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/pipeline.log",
+   "bytes": 2920,
+   "sha256": "af7486b123c5b41bc0bb0466b2c866411f1b53d65b99e2db0d9ea5c1c50e51a6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/K0.json",
+   "bytes": 5031,
+   "sha256": "d5eab3f41dc6d27f296a4193630105663508a267448cfd5a80873affe772ea88"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/K1.json",
+   "bytes": 3175,
+   "sha256": "56acba34ea7f9a6e2d40c100b9bec664844a5de052a655a7f79ec6e802fc8bec"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/SUMMARY.json",
+   "bytes": 3534,
+   "sha256": "f133b69d7bd58af72a4c19571c6b16291356d8edbfd4ea1dd3fa0f861a2503f9"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/SUMMARY.md",
+   "bytes": 1089,
+   "sha256": "66f7f89e8504b71734473629d74924fcfb35b378a2ccaa0551246acd859576f7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/cells/g1d__R3-smoke.json",
+   "bytes": 10985,
+   "sha256": "0a1ee894a6d02cb355ef4b265d447cb302330210fa5f0e514b4b5c2c32f6a697"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/cells/preh1__R3-smoke.json",
+   "bytes": 31677,
+   "sha256": "c2ae69ffccb72a5979561c8338ff68f536d8c360308dff86bad013aeae561902"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/cells/proxy__DW-smoke.json",
+   "bytes": 18402,
+   "sha256": "336a5ef75cfeb8f6cfe6e1ab74cf988544b38e7f3ab3440e278e8087d8b881f5"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/cells/proxy__R3-smoke.json",
+   "bytes": 20984,
+   "sha256": "ba4695f70fa48d7ea2104cc48167eb60b273e2f0798621ef27924b045869c73c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/cells/ring8__R3-smoke.json",
+   "bytes": 15706,
+   "sha256": "408000e38145f386512e7a37604659e6c74e64327db18298d1be8cf512d387fb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/tmp/score-request.json",
+   "bytes": 5757,
+   "sha256": "69847f38458602d8ec4c909244ec79af5f1bc0f7a6320cc8af50cc543fe36b2d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s3/scores/tmp/score-result.json",
+   "bytes": 247811,
+   "sha256": "a0db5f0e716593cc4aa29bfaf76c972fba641e36a93e1c45f6534fdb3e1ba444"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/archive/preh1__R3-f0__attempt1-error/DIAGNOSTIC.json",
+   "bytes": 4391,
+   "sha256": "d42fd60a5e725eb40af98c4196801c11f01bb5fe8eca74bb28fc5a339b540e19"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/archive/preh1__R3-f0__attempt1-error/child-status.json",
+   "bytes": 134,
+   "sha256": "aed0ae2807cbeaa9ab6d55219c9dafe97d95fbd92e47e286dec0b54c33cfb625"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/archive/preh1__R3-f0__attempt1-error/telemetry.jsonl",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/archive/preh1__R3-f1__attempt1-error/DIAGNOSTIC.json",
+   "bytes": 4390,
+   "sha256": "f958923d8819db59489a6e0445384069f6f629e49b749a573ce9eb0a8a0f5f96"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/archive/preh1__R3-f1__attempt1-error/child-status.json",
+   "bytes": 134,
+   "sha256": "ec0381e93db9f9c8042a47cf13a46354317808408e9dd608f8814addc1b98047"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/archive/preh1__R3-f1__attempt1-error/telemetry.jsonl",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5321,
+   "sha256": "c18a0d2d15cf7ac6a0da56fe33c297155d0147e14c1cfbfb9eae519dce25bb5d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/child-modules.json",
+   "bytes": 300,
+   "sha256": "137833aaaaaca3f9da1500b659f4fe443028fb4bb8794f1f92219f5bc009c97b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/logs/dev__g1d__t4_nash_v3_placement_r3.log",
+   "bytes": 4783,
+   "sha256": "b3cc6a2800969df0ec3e43f6dc93ee58ca49dc0d9a23c5fdcd69f35cbbdcbf0f"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/out/cell.json",
+   "bytes": 6262,
+   "sha256": "e649b7b4d659a15f164934fe01e0f44cf55978aa0b6e522758382f19c7516d0a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/out/host/final-state.pt",
+   "bytes": 313995,
+   "sha256": "71cdfcf8e98284fc22946be74ad061f2d879d301f57bb46cf6677e80baa60221"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/out/host/goal.gif",
+   "bytes": 258767,
+   "sha256": "59c71951fcf2226df7e2340c9018ed008f8a38b77fb68b93a12bd8b63923a981"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/out/host/observations.npz",
+   "bytes": 14925,
+   "sha256": "23094f91aa4c522ff580378f0e4a3fee5aaabc396ec229d25f3f2dc7f9df4c9d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/out/host/receipt.json",
+   "bytes": 108020,
+   "sha256": "5e5ef097eec843222fb93145ecb615430414e941c30cf677fa01bbf526395926"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/out/raw-draws.json",
+   "bytes": 21884,
+   "sha256": "6c99760eac6edf574daa6be5d3d265c722ebce598d53f29fc26ff7b83604e95a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/out/raw-draws.npz",
+   "bytes": 416418,
+   "sha256": "c86b22c0c9761b3e945f55bb3df56329e6f59b651856b114b3c6290192592323"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/telemetry-header.json",
+   "bytes": 3517,
+   "sha256": "3d0cf8504ad077891489d39929ef9ea36396bce4d66b7e3ac3d59781737d0425"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/telemetry-summary.json",
+   "bytes": 355,
+   "sha256": "a3ac70e89746f12d31bc2d0c4eaf509e4b751baba81c6a16ac0b9e1cc7c38a64"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/g1d__R3-smoke/telemetry.jsonl",
+   "bytes": 97256,
+   "sha256": "f56ff947a9fe1f87909e5f9d0e4d655691885fc99af6521a9b67b0e415078a1b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/DIAGNOSTIC.json",
+   "bytes": 5417,
+   "sha256": "e550967f1a2307dcab71360c7947c55618ceeef002d3cc548dd7bb87b3ce908a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/child-modules.json",
+   "bytes": 612,
+   "sha256": "55fd4b8d3788cb90a09c94a5a0830d130ece97d96e92c3e269c73bda2da9b0b4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/out/cell.json",
+   "bytes": 5701,
+   "sha256": "fbe54f997b27d560220e6b75256a4c364e51dea3cb0f7a45365748b93dc63ac6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "997b64975364e092549741e52e8819873c0b3822f56196df0928049ff162d458"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/out/exact-tap.json",
+   "bytes": 39087,
+   "sha256": "78f69f246f98991f81ddb7962064aa9aeaf140d80d8dee1a1beb76a45240ee27"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "ce6531a0696ab087d4eb740f80d1ebb9b9e66b963dd2c9ee99414f676d71d868"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/out/host/goal.gif",
+   "bytes": 592025,
+   "sha256": "2731b0bc12132193bfa82adea4fbc5f76811bfb8cc1f8678f50f53358d5ea3e6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/out/host/observations.npz",
+   "bytes": 782498,
+   "sha256": "6810c55722a03f11277a41e7fe59ddb22de6d63d1de2f54f4e99045fa9245952"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/out/host/receipt.json",
+   "bytes": 131762,
+   "sha256": "6b3d58521ca7ede13af948fa4a6a73823a0ad66d0a46ce6f464798d8d47e6714"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/telemetry-header.json",
+   "bytes": 3523,
+   "sha256": "354777a5b106abec8b007af58a2d556e131842de5b917c09f34996a0136eca94"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/telemetry-summary.json",
+   "bytes": 439,
+   "sha256": "72a048124e0884f981a817154b1099bf3c9d2f1ee35d79159f1416fac99ed305"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/telemetry.jsonl",
+   "bytes": 96834,
+   "sha256": "8071276e28a725666b33a50cd2b93eea684576f5ab3752004099e9da780cb9de"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f0/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "f8ca99ab0b955471035a46ebe6481f607aede3611675c6614c65c671007f2839"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/DIAGNOSTIC.json",
+   "bytes": 5416,
+   "sha256": "0aae109b6e8fbe1b0680bd81c73d888bbfa8bc670add0c2dfca1c5e50e460822"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/child-modules.json",
+   "bytes": 612,
+   "sha256": "55fd4b8d3788cb90a09c94a5a0830d130ece97d96e92c3e269c73bda2da9b0b4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/out/cell.json",
+   "bytes": 5701,
+   "sha256": "71940b000f04bdb6f14c21d0ea30bc42efc09cdc2f7750d57e9c19ffde8eada3"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "997b64975364e092549741e52e8819873c0b3822f56196df0928049ff162d458"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/out/exact-tap.json",
+   "bytes": 39087,
+   "sha256": "78f69f246f98991f81ddb7962064aa9aeaf140d80d8dee1a1beb76a45240ee27"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "ce6531a0696ab087d4eb740f80d1ebb9b9e66b963dd2c9ee99414f676d71d868"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/out/host/goal.gif",
+   "bytes": 592025,
+   "sha256": "2731b0bc12132193bfa82adea4fbc5f76811bfb8cc1f8678f50f53358d5ea3e6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/out/host/observations.npz",
+   "bytes": 782498,
+   "sha256": "6810c55722a03f11277a41e7fe59ddb22de6d63d1de2f54f4e99045fa9245952"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/out/host/receipt.json",
+   "bytes": 131768,
+   "sha256": "da61a007bda6bf6c52ebc3cc93acea5f58ef6959772d1874a3676129f4cae4e4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/telemetry-header.json",
+   "bytes": 3523,
+   "sha256": "9bb534b4b539ee1a022b7ce0fbd07f52fcbdcb0e34e1e0ca95732988353849ea"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/telemetry-summary.json",
+   "bytes": 439,
+   "sha256": "b17fae740dead91382aa5ee31fc817761cb1aaa45d69333e9e66bd8a5d5380c6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/telemetry.jsonl",
+   "bytes": 96758,
+   "sha256": "d6d72a9b6fef5dd9709bb669a2d00d6e32f23a0744dfb04126153ce7ebb16113"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-f1/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "f8ca99ab0b955471035a46ebe6481f607aede3611675c6614c65c671007f2839"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5422,
+   "sha256": "1d0fc5f30665f675b5604a2b3a68cda9d3b0f1b237f688dbc865d04b41bea9ac"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/child-modules.json",
+   "bytes": 612,
+   "sha256": "55fd4b8d3788cb90a09c94a5a0830d130ece97d96e92c3e269c73bda2da9b0b4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/out/cell.json",
+   "bytes": 5704,
+   "sha256": "2e50f9c7feb28c5ae2ba9d7047b4e97e2b261ed76f41dced6f3715ac64711300"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "997b64975364e092549741e52e8819873c0b3822f56196df0928049ff162d458"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/out/exact-tap.json",
+   "bytes": 39087,
+   "sha256": "78f69f246f98991f81ddb7962064aa9aeaf140d80d8dee1a1beb76a45240ee27"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "ce6531a0696ab087d4eb740f80d1ebb9b9e66b963dd2c9ee99414f676d71d868"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/out/host/goal.gif",
+   "bytes": 592025,
+   "sha256": "2731b0bc12132193bfa82adea4fbc5f76811bfb8cc1f8678f50f53358d5ea3e6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/out/host/observations.npz",
+   "bytes": 782498,
+   "sha256": "6810c55722a03f11277a41e7fe59ddb22de6d63d1de2f54f4e99045fa9245952"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/out/host/receipt.json",
+   "bytes": 131763,
+   "sha256": "d8a18f2f730c17b3130d61f9f0ad6e03ac3500c1c8b6d762b4fe06825fd3549b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/telemetry-header.json",
+   "bytes": 3526,
+   "sha256": "c95906d756ddb1219b79ae0dd3146b35640d8420bb33c932d5c1ce2fd69f99ab"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "b5dfa478d913716a9a111a31a422f77f02c586d3bec16d60f2e66ec8eec99ff9"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/telemetry.jsonl",
+   "bytes": 96771,
+   "sha256": "7b4399c1cdcd73a8dbd6e8cb1b920fcd68d0c7f583fc160fb61f2f480b0997e0"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/preh1__R3-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "f8ca99ab0b955471035a46ebe6481f607aede3611675c6614c65c671007f2839"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/DIAGNOSTIC.json",
+   "bytes": 5532,
+   "sha256": "72a2c51aac2f1aa5ac1f187194065293e07a0c16791f0d0d7b373255b930fe4d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/child-modules.json",
+   "bytes": 230,
+   "sha256": "e9873f9f7abcf67ad33e8fe7525b3278a563b2428ac8f30c8520be10d877c0ed"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/out/cell.json",
+   "bytes": 4398,
+   "sha256": "b1b9f5ccefe22344a6be73b54c4a960c3134790b7df2fd2104a76d758ac08ea2"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "cb4fc1bad27bcd9945baf03c9c57cc2e687959483089865a885f191e97b015fa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/out/exact-tap.json",
+   "bytes": 38576,
+   "sha256": "941a27b1ae121b4f9c2d9ff277c33049d4ec33ae68f64e361b9e9a44539ada28"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/out/host/final-state.pt",
+   "bytes": 978809,
+   "sha256": "ca23c058397e17d44521c7867ea34f1caf824b68b20950215de35bad054bebaa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/out/host/goal.gif",
+   "bytes": 588870,
+   "sha256": "5aa5c5bf574488dcf0ec30559ff05bfc542b5f6050fd84a2e750e016a07fce3e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/out/host/observations.npz",
+   "bytes": 783793,
+   "sha256": "1bf8347f61411228b6987786f48e02ebb6ecbdf8e835a215b6c3e32f6a4ea4d6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/out/host/receipt.json",
+   "bytes": 127751,
+   "sha256": "4c244401a97bd1f58fccf41b318e59c1f0c782a1275e8282fbba6e910d396aad"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/telemetry-header.json",
+   "bytes": 3634,
+   "sha256": "3753bc1de2427df96842ff8840ff36eb7bdcce0252e2eda3a82d92a415ffa2e2"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "729159bd21689b36d4629f02e520eaf0721b6ef64a344b9cb16076350c6dcdaa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/telemetry.jsonl",
+   "bytes": 98633,
+   "sha256": "7baa09d1ae1acf5785e53c20c4f77ed1202ca1aaa9e91acda0c9b95a8bf32d1c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__DW-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "108678ce2eadbadeb49846e6d1d9fc9707b074f13551b6ee4790ff7156dd7507"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5423,
+   "sha256": "d79dc9f1989b283a7dd27d76c037194dd68b85972a550f080aae3e69cf6bdd25"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/child-modules.json",
+   "bytes": 230,
+   "sha256": "e9873f9f7abcf67ad33e8fe7525b3278a563b2428ac8f30c8520be10d877c0ed"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/out/cell.json",
+   "bytes": 4211,
+   "sha256": "bc5c0011eb4ba35db02f24ca8747c6f1a014ad77c2f830d0c9fbc28ad99a5a6e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "4c4def6fca7c61f314a5c0f1ba5030c326740f97247648b983803fd65aa53199"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/out/exact-tap.json",
+   "bytes": 38523,
+   "sha256": "4be18f36369d0a7877ba09476e059eccbfe80604ec6ecdbe562c46b3c273c027"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "05fd71e4782c402ad141005b2bb6447de8869001cd43f953402f9dd2f5b7fdae"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/out/host/goal.gif",
+   "bytes": 588098,
+   "sha256": "fe390266f3f44db838249e2f68b94b46aa895fb5ba33d499863a7f1a871f915a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/out/host/observations.npz",
+   "bytes": 783054,
+   "sha256": "4dd0f6577a4e3bfbfb353cc33bdb3d1afbcf004b9780fc216dfbc245fceaacd7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/out/host/receipt.json",
+   "bytes": 124612,
+   "sha256": "8457762c4c2d398982b9ce5b6a1ef4fab589ea31d5bc997a7174c0f76de06b7e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/telemetry-header.json",
+   "bytes": 3526,
+   "sha256": "873876768b7ab0f171182566b0fd70ea71d814c2cb8b4beb242f0c0d0a7777f7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "46f5ac928fa7eeae49e024e5c89caf6f3aaa14f16ca0074559714f34ec6909d6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/telemetry.jsonl",
+   "bytes": 101089,
+   "sha256": "069e50b15f20a20622fa86770d3de3af6bdad70bce5c26a4acc6af0bf3b4e906"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/proxy__R3-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "a20b17f87a3a4337e9c0f51b87116fdac89f5a31bc684830d76fa00cb91368fa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5331,
+   "sha256": "6702054dd75b1cd74f3c0e78b52b6980190744452f99a0747e229cd16c6413ee"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/child-modules.json",
+   "bytes": 300,
+   "sha256": "137833aaaaaca3f9da1500b659f4fe443028fb4bb8794f1f92219f5bc009c97b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/logs/dev__ring8__t4_nash_v3_placement_r3.log",
+   "bytes": 5845,
+   "sha256": "481695b75076fdd761713f0d24b9f956d4697c132e892f1ab5da2bba7ee3caf2"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/out/cell.json",
+   "bytes": 5380,
+   "sha256": "31e10b2f2d08ff7cff35d95da2f093c75bf804baa807aedc8fefaf4774cad6b6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/out/exact-tables.npz",
+   "bytes": 57318,
+   "sha256": "a9d05bde7e0d4040fb2b886d3d22b0b7a9425b21b06fa065aea538e08140a685"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/out/exact-tap.json",
+   "bytes": 38071,
+   "sha256": "9368c15eee83a68bc96e51300ef95c29d7fad0684c4439d023655044d554b5ae"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/out/host/final-state.pt",
+   "bytes": 9421241,
+   "sha256": "cc55e00943117cd5322443c79393f556453cad1db7f5469acdc5a720c509deb0"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/out/host/goal.gif",
+   "bytes": 458362,
+   "sha256": "9f305f79fbfa4dfdfdae93dfb7682e708102b725599a8d965a50e374ee73e47a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/out/host/observations.npz",
+   "bytes": 1938643,
+   "sha256": "59dc19cef4a8c28549fdc9d7d02816c7d59c7d6fa9a0eb007935a912ea04ad64"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/out/host/receipt.json",
+   "bytes": 92884,
+   "sha256": "786dfe9c261a7841744e192e545443cdd061587cb2b88bef3e2714c2d8123eec"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/telemetry-header.json",
+   "bytes": 3526,
+   "sha256": "abfcd68fd57d875eb0d1aa7b1e664de139b6bc5926e2eb6b68f2d7b0fe61c55a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/telemetry-summary.json",
+   "bytes": 359,
+   "sha256": "4d1ce30536ab6a0391ea12819099f1c81626c5ddb41b582ac0c9c2eec728b59f"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/cells/ring8__R3-smoke/telemetry.jsonl",
+   "bytes": 102150,
+   "sha256": "dedf0555c41bbf865c1da96c8b082513fc80acac652df64c0dba59a696fe2b93"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/g1d__R3-smoke.log",
+   "bytes": 3522,
+   "sha256": "d743138575ecaac6cc65bce65363b9ad0e9651be6910b831ba1a64846eb221a8"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/preh1-dev-observations.jsonl",
+   "bytes": 3655,
+   "sha256": "7952dee6731fcedb145408aabe992fcd2f9fdd0c7f117f7de9f5d2f8e8fa40db"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/preh1__R3-f0.log",
+   "bytes": 3944,
+   "sha256": "11efb15e9acf9ab775f48669cef09c1502dc2a9af0398afcf16a47244d5d63a6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/preh1__R3-f1.log",
+   "bytes": 3930,
+   "sha256": "f8d22c9e41ca30606715910fcb88dcaf1da8d1e340b0dc894dea6ae74e4da375"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/preh1__R3-smoke.log",
+   "bytes": 3535,
+   "sha256": "439d441d82df0973a36d137669c10850e2a1b62148fe5805d3d301384826b77c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/g1d__R3-smoke.log",
+   "bytes": 3708,
+   "sha256": "584b7dabff8206cb14b8152bfc591185c590f4132caf282c491c019bd6169dbf"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-f0.attempt2.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-f0.events.log",
+   "bytes": 9211,
+   "sha256": "17b628f5f0dcdf014290b07e0521a04b041fada435a7a52df32ece52ac73c9ee"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-f0.log",
+   "bytes": 13,
+   "sha256": "322b146981dab2cfb5d3fa8f9ca464906c4b01c451a2fa74e1a8e818f62c923a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-f1.attempt2.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-f1.events.log",
+   "bytes": 9216,
+   "sha256": "10c46027dc411e8170e6646864b177715d17528bda472bbcc2c09e47800b5468"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-f1.log",
+   "bytes": 13,
+   "sha256": "322b146981dab2cfb5d3fa8f9ca464906c4b01c451a2fa74e1a8e818f62c923a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-smoke.events.log",
+   "bytes": 9218,
+   "sha256": "078b1ea9037f8025604158a0b2ab36e4ff36007c57d4557cfeda1a10fe1acc6d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/preh1__R3-smoke.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/proxy__DW-smoke.events.log",
+   "bytes": 7870,
+   "sha256": "c09b36ba2a5f33970f2050557a88a901eae59d76372b269d4eb600c3b923e1e8"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/proxy__DW-smoke.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/proxy__R3-smoke.events.log",
+   "bytes": 5579,
+   "sha256": "ed98b1c39f5268339f305c712e19ab299af8700933448df0264becc6c23f4c1c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/proxy__R3-smoke.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/ring8__R3-smoke.log",
+   "bytes": 4158,
+   "sha256": "8a3a07f1457c77cf5973f0f2c09fdf1b9d6568ae5590b8e6d91e6d04ab8a2ebb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/private/score.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/proxy__DW-smoke.log",
+   "bytes": 3551,
+   "sha256": "6d810c695f2c08ffb9e09fa9b1ce323b4cd9c27c940f4629c14b1c7088d51a89"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/proxy__R3-smoke.log",
+   "bytes": 3544,
+   "sha256": "8442b8338236fd4f6102ebe9c9d6ba6a4299363f9be126e77dc47f9152556128"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/logs/ring8__R3-smoke.log",
+   "bytes": 3848,
+   "sha256": "60261e70fed96f3fd95af9866413f3ce69f1b25938290b60ec2fdbb45964643a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/pipeline.log",
+   "bytes": 4658,
+   "sha256": "8424dc8676a10e3a212a40bc00df4ce1a0d7f4025ad76cb720c8bde7966db5e9"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/retry-check.json",
+   "bytes": 545,
+   "sha256": "90a46c2a726a2c6bbfc4a8857de859ce2593b8dec6a395f3f942e354e9a33305"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/K0.json",
+   "bytes": 6476,
+   "sha256": "bbf3b009b52549f9b2fdcf8ebb88b22ad756ef7df8b6fbce40be45b114056cef"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/K1.json",
+   "bytes": 4854,
+   "sha256": "bdb9902879193e5cc746c0d0e5f5f72db4284a75209ee85c3a6b92c6079a21dd"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/SUMMARY.json",
+   "bytes": 5654,
+   "sha256": "09cb197936038e0e49a01fe33f1ef5d75e931c7160e7a2ce38265994a54ee99d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/SUMMARY.md",
+   "bytes": 2324,
+   "sha256": "f904309837ae225a3e45eef39710977672ef2766ba8d559ae375829d7e8395ad"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/cells/g1d__R3-smoke.json",
+   "bytes": 10985,
+   "sha256": "0a1ee894a6d02cb355ef4b265d447cb302330210fa5f0e514b4b5c2c32f6a697"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/cells/preh1__R3-f0.json",
+   "bytes": 31674,
+   "sha256": "50185423be9514fc0435b3c018e9c909b6840034b68dbcc8501676c453e57155"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/cells/preh1__R3-f1.json",
+   "bytes": 31674,
+   "sha256": "c45df5e0efba2eb0577e0bdd2b365b92a5c72f99b90b249eaba2c1508e20d709"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/cells/preh1__R3-smoke.json",
+   "bytes": 31677,
+   "sha256": "c2ae69ffccb72a5979561c8338ff68f536d8c360308dff86bad013aeae561902"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/cells/proxy__DW-smoke.json",
+   "bytes": 18402,
+   "sha256": "336a5ef75cfeb8f6cfe6e1ab74cf988544b38e7f3ab3440e278e8087d8b881f5"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/cells/proxy__R3-smoke.json",
+   "bytes": 20984,
+   "sha256": "ba4695f70fa48d7ea2104cc48167eb60b273e2f0798621ef27924b045869c73c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/cells/ring8__R3-smoke.json",
+   "bytes": 15706,
+   "sha256": "408000e38145f386512e7a37604659e6c74e64327db18298d1be8cf512d387fb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/tmp/score-request.json",
+   "bytes": 7233,
+   "sha256": "dcee587e34fd142f27d58197c940f6f5b58769028e7bdd96896d66d064ab6aac"
+  },
+  {
+   "path": "placement/r3/dev/smoke/s4/scores/tmp/score-result.json",
+   "bytes": 313289,
+   "sha256": "cb222e61dccd432bde6fa0c64a3f60b897fd4bdc5022a3e5b40345850979690f"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/archive/preh1__R3-f0__attempt1-error/DIAGNOSTIC.json",
+   "bytes": 4390,
+   "sha256": "af6cf7303a24c9ee01a144b0718632b430359b2748b1e6d468da2e6edba84106"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/archive/preh1__R3-f0__attempt1-error/child-status.json",
+   "bytes": 134,
+   "sha256": "aed0ae2807cbeaa9ab6d55219c9dafe97d95fbd92e47e286dec0b54c33cfb625"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/archive/preh1__R3-f0__attempt1-error/telemetry.jsonl",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/archive/preh1__R3-f1__attempt1-error/DIAGNOSTIC.json",
+   "bytes": 4389,
+   "sha256": "bb626526e20aa06f24bd3e4041850f08ec42def5bd0e2e3f485d38e014df7c27"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/archive/preh1__R3-f1__attempt1-error/child-status.json",
+   "bytes": 134,
+   "sha256": "ec0381e93db9f9c8042a47cf13a46354317808408e9dd608f8814addc1b98047"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/archive/preh1__R3-f1__attempt1-error/telemetry.jsonl",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5322,
+   "sha256": "8f26f5aae7aa854d1cad51fa36bb2bf7ad2fdcab11be549fb4aef02f0927684b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/child-modules.json",
+   "bytes": 300,
+   "sha256": "137833aaaaaca3f9da1500b659f4fe443028fb4bb8794f1f92219f5bc009c97b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/logs/dev__g1d__t4_nash_v3_placement_r3.log",
+   "bytes": 4785,
+   "sha256": "8fa9ef6fd90e75180267c9e772c9ede9ae167804e50864ae15819edbe293ae42"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/out/cell.json",
+   "bytes": 6261,
+   "sha256": "2f29b33869d99401e3eb623ac26028219167c59f944630698aff57b986bb35e0"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/out/host/final-state.pt",
+   "bytes": 313995,
+   "sha256": "71cdfcf8e98284fc22946be74ad061f2d879d301f57bb46cf6677e80baa60221"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/out/host/goal.gif",
+   "bytes": 258767,
+   "sha256": "59c71951fcf2226df7e2340c9018ed008f8a38b77fb68b93a12bd8b63923a981"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/out/host/observations.npz",
+   "bytes": 14925,
+   "sha256": "23094f91aa4c522ff580378f0e4a3fee5aaabc396ec229d25f3f2dc7f9df4c9d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/out/host/receipt.json",
+   "bytes": 108019,
+   "sha256": "66219eccd3f7cc3dbafdf66e6e1cade03b58cbddf33a7bcca2cfd6d0adf62902"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/out/raw-draws.json",
+   "bytes": 21884,
+   "sha256": "6c99760eac6edf574daa6be5d3d265c722ebce598d53f29fc26ff7b83604e95a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/out/raw-draws.npz",
+   "bytes": 416418,
+   "sha256": "c86b22c0c9761b3e945f55bb3df56329e6f59b651856b114b3c6290192592323"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/telemetry-header.json",
+   "bytes": 3517,
+   "sha256": "3d0cf8504ad077891489d39929ef9ea36396bce4d66b7e3ac3d59781737d0425"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/telemetry-summary.json",
+   "bytes": 355,
+   "sha256": "259fbc325ce4fdab6702885e5719574c1b034ebb3c16d108e17f21a43c416a62"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/g1d__R3-smoke/telemetry.jsonl",
+   "bytes": 97294,
+   "sha256": "b4f16faecccd6fc6110ad00547fe9623b0b859feac860e77146c8cb83c2dcf37"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/DIAGNOSTIC.json",
+   "bytes": 5416,
+   "sha256": "fbdce679eacc020fb2b00846ea913cc8a94ee0ea6f9ca07f03522f72339cfff1"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/child-modules.json",
+   "bytes": 612,
+   "sha256": "55fd4b8d3788cb90a09c94a5a0830d130ece97d96e92c3e269c73bda2da9b0b4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/out/cell.json",
+   "bytes": 5702,
+   "sha256": "4d8835fb23da3121dbb8f07a61b4414094d8303084b762c92d2117478ec9b3eb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "997b64975364e092549741e52e8819873c0b3822f56196df0928049ff162d458"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/out/exact-tap.json",
+   "bytes": 39087,
+   "sha256": "78f69f246f98991f81ddb7962064aa9aeaf140d80d8dee1a1beb76a45240ee27"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "ce6531a0696ab087d4eb740f80d1ebb9b9e66b963dd2c9ee99414f676d71d868"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/out/host/goal.gif",
+   "bytes": 592025,
+   "sha256": "2731b0bc12132193bfa82adea4fbc5f76811bfb8cc1f8678f50f53358d5ea3e6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/out/host/observations.npz",
+   "bytes": 782498,
+   "sha256": "6810c55722a03f11277a41e7fe59ddb22de6d63d1de2f54f4e99045fa9245952"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/out/host/receipt.json",
+   "bytes": 131779,
+   "sha256": "0f173d59ec5b6018a8946446ed6cb05009e137ddf98b01fec4d213d03add44ff"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/telemetry-header.json",
+   "bytes": 3523,
+   "sha256": "354777a5b106abec8b007af58a2d556e131842de5b917c09f34996a0136eca94"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/telemetry-summary.json",
+   "bytes": 439,
+   "sha256": "8132eba8896a6d4ca32dcd8f4677b34936323faed751c4c9f8f93a65c0a275ec"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/telemetry.jsonl",
+   "bytes": 96751,
+   "sha256": "1482c1b9466ce959c781f4711daecef3798f85118878707b53b60c5f96acf13d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f0/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "f8ca99ab0b955471035a46ebe6481f607aede3611675c6614c65c671007f2839"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/DIAGNOSTIC.json",
+   "bytes": 5416,
+   "sha256": "1cc492fba70371c762405eb5689d603ee459350117e332b8cccb19ac99bb212b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/child-modules.json",
+   "bytes": 612,
+   "sha256": "55fd4b8d3788cb90a09c94a5a0830d130ece97d96e92c3e269c73bda2da9b0b4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/out/cell.json",
+   "bytes": 5701,
+   "sha256": "3119e4a81c0883201a70ce952a96dc19dfbd5175ddef8f35e5d90acde0ebc776"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "997b64975364e092549741e52e8819873c0b3822f56196df0928049ff162d458"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/out/exact-tap.json",
+   "bytes": 39087,
+   "sha256": "78f69f246f98991f81ddb7962064aa9aeaf140d80d8dee1a1beb76a45240ee27"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "ce6531a0696ab087d4eb740f80d1ebb9b9e66b963dd2c9ee99414f676d71d868"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/out/host/goal.gif",
+   "bytes": 592025,
+   "sha256": "2731b0bc12132193bfa82adea4fbc5f76811bfb8cc1f8678f50f53358d5ea3e6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/out/host/observations.npz",
+   "bytes": 782498,
+   "sha256": "6810c55722a03f11277a41e7fe59ddb22de6d63d1de2f54f4e99045fa9245952"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/out/host/receipt.json",
+   "bytes": 131772,
+   "sha256": "f44ab3d74bcd59b62050609bd60b713d849c09b3a6e8f981b4fcc2d775a5066f"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/telemetry-header.json",
+   "bytes": 3523,
+   "sha256": "9bb534b4b539ee1a022b7ce0fbd07f52fcbdcb0e34e1e0ca95732988353849ea"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/telemetry-summary.json",
+   "bytes": 439,
+   "sha256": "1080a42529206aec863990b56edd5dc78e9e4172c0b975e9c3652f215ad0050c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/telemetry.jsonl",
+   "bytes": 96741,
+   "sha256": "db8d674cad8500191dcf540b0cb1f8dbd4edbf3e6942a30094eebd23d46d9ded"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-f1/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "f8ca99ab0b955471035a46ebe6481f607aede3611675c6614c65c671007f2839"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5424,
+   "sha256": "1fa717004bf09403334eee2d4501645c5c410a8f82ac29c2cfa9a4d09335eba9"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/child-modules.json",
+   "bytes": 612,
+   "sha256": "55fd4b8d3788cb90a09c94a5a0830d130ece97d96e92c3e269c73bda2da9b0b4"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/out/cell.json",
+   "bytes": 5706,
+   "sha256": "1174debdcdef5c7b44ea87f8ee6ac91bdb9b8c776f914a80a38a310e47432cd2"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "997b64975364e092549741e52e8819873c0b3822f56196df0928049ff162d458"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/out/exact-tap.json",
+   "bytes": 39087,
+   "sha256": "78f69f246f98991f81ddb7962064aa9aeaf140d80d8dee1a1beb76a45240ee27"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "ce6531a0696ab087d4eb740f80d1ebb9b9e66b963dd2c9ee99414f676d71d868"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/out/host/goal.gif",
+   "bytes": 592025,
+   "sha256": "2731b0bc12132193bfa82adea4fbc5f76811bfb8cc1f8678f50f53358d5ea3e6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/out/host/observations.npz",
+   "bytes": 782498,
+   "sha256": "6810c55722a03f11277a41e7fe59ddb22de6d63d1de2f54f4e99045fa9245952"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/out/host/receipt.json",
+   "bytes": 131773,
+   "sha256": "88154b7068dd42c65bfff8554086baf976a76f6cbe8475a685bf04ef0170d25a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/telemetry-header.json",
+   "bytes": 3526,
+   "sha256": "c95906d756ddb1219b79ae0dd3146b35640d8420bb33c932d5c1ce2fd69f99ab"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "026df51bb676d66b5a0393ec903546506a06fc0c0ef85b9642b461faa516ffed"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/telemetry.jsonl",
+   "bytes": 96783,
+   "sha256": "7154d4a46d0f27b5537a44dbf56687281fb6a1598e9829c294c8074860ae710a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/preh1__R3-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "f8ca99ab0b955471035a46ebe6481f607aede3611675c6614c65c671007f2839"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/DIAGNOSTIC.json",
+   "bytes": 5533,
+   "sha256": "7195960cfacc40c78660d2f5d5ea78ae1bb1dd07795b2ace221d310006b1ac46"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/child-modules.json",
+   "bytes": 230,
+   "sha256": "e9873f9f7abcf67ad33e8fe7525b3278a563b2428ac8f30c8520be10d877c0ed"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/out/cell.json",
+   "bytes": 4397,
+   "sha256": "5ff3613ac856488ae749a8bd5e7c01bf88bcf9497c1241b4317f7e041599c484"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "cb4fc1bad27bcd9945baf03c9c57cc2e687959483089865a885f191e97b015fa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/out/exact-tap.json",
+   "bytes": 38576,
+   "sha256": "941a27b1ae121b4f9c2d9ff277c33049d4ec33ae68f64e361b9e9a44539ada28"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/out/host/final-state.pt",
+   "bytes": 978809,
+   "sha256": "ca23c058397e17d44521c7867ea34f1caf824b68b20950215de35bad054bebaa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/out/host/goal.gif",
+   "bytes": 588870,
+   "sha256": "5aa5c5bf574488dcf0ec30559ff05bfc542b5f6050fd84a2e750e016a07fce3e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/out/host/observations.npz",
+   "bytes": 783793,
+   "sha256": "1bf8347f61411228b6987786f48e02ebb6ecbdf8e835a215b6c3e32f6a4ea4d6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/out/host/receipt.json",
+   "bytes": 127747,
+   "sha256": "dd0c4bf4774af76dfe35b454fbc2a20707d5713cbea76632492791c166969dd3"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/telemetry-header.json",
+   "bytes": 3634,
+   "sha256": "3753bc1de2427df96842ff8840ff36eb7bdcce0252e2eda3a82d92a415ffa2e2"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "bfd7ed088db345d66d5df37c033517cfd73a32cd6a72eb1087fbf86d6ff89fb3"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/telemetry.jsonl",
+   "bytes": 98642,
+   "sha256": "067db6067e673a3990eac346c60b6a8315647754850ef87feca86e6d45e7cec0"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__DW-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "108678ce2eadbadeb49846e6d1d9fc9707b074f13551b6ee4790ff7156dd7507"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5423,
+   "sha256": "c0809b5c3b23aac9a011c6fa9bb0ccc3343b7a24db10d6a5aa314a92cefc0aab"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/child-modules.json",
+   "bytes": 230,
+   "sha256": "e9873f9f7abcf67ad33e8fe7525b3278a563b2428ac8f30c8520be10d877c0ed"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/out/cell.json",
+   "bytes": 4211,
+   "sha256": "af8defd78f48361a677d3c2acf55364c05f78dd4796301f476787ef2087c0d19"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/out/exact-tables.npz",
+   "bytes": 31718,
+   "sha256": "4c4def6fca7c61f314a5c0f1ba5030c326740f97247648b983803fd65aa53199"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/out/exact-tap.json",
+   "bytes": 38523,
+   "sha256": "4be18f36369d0a7877ba09476e059eccbfe80604ec6ecdbe562c46b3c273c027"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/out/host/final-state.pt",
+   "bytes": 978745,
+   "sha256": "05fd71e4782c402ad141005b2bb6447de8869001cd43f953402f9dd2f5b7fdae"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/out/host/goal.gif",
+   "bytes": 588098,
+   "sha256": "fe390266f3f44db838249e2f68b94b46aa895fb5ba33d499863a7f1a871f915a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/out/host/observations.npz",
+   "bytes": 783054,
+   "sha256": "4dd0f6577a4e3bfbfb353cc33bdb3d1afbcf004b9780fc216dfbc245fceaacd7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/out/host/receipt.json",
+   "bytes": 124615,
+   "sha256": "dc1b57300f692691ad58b4289a6c9d84a2f7da1f6f87033a4dd5a2f050a5c460"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/telemetry-header.json",
+   "bytes": 3526,
+   "sha256": "873876768b7ab0f171182566b0fd70ea71d814c2cb8b4beb242f0c0d0a7777f7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/telemetry-summary.json",
+   "bytes": 442,
+   "sha256": "c854b0a2b6d4c248ca2c41c334031751ab8749560bf7dbe63953240a4746f00f"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/telemetry.jsonl",
+   "bytes": 101090,
+   "sha256": "a53092c721c26e0a439da9b5992fbf14e978828d5e821da3cd0d103556017088"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/proxy__R3-smoke/telemetry.npz",
+   "bytes": 308738,
+   "sha256": "a20b17f87a3a4337e9c0f51b87116fdac89f5a31bc684830d76fa00cb91368fa"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/DIAGNOSTIC.json",
+   "bytes": 5331,
+   "sha256": "289d6fdca2e8a2757caa16f8a53f130d74cf3256b82d4f3ce237da0d2e1b5bc2"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/child-modules.json",
+   "bytes": 300,
+   "sha256": "137833aaaaaca3f9da1500b659f4fe443028fb4bb8794f1f92219f5bc009c97b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/child-status.json",
+   "bytes": 29,
+   "sha256": "a65fff85713cea14226140e2cd101f0d210ff5fae0eac71545c95ceab4f7866e"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/logs/dev__ring8__t4_nash_v3_placement_r3.log",
+   "bytes": 5844,
+   "sha256": "e2191042bf2b6d75e3374039b054c30d48ddcb9907d135a0edd151aee90e56ba"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/out/cell.json",
+   "bytes": 5379,
+   "sha256": "c6613a2ae64d8028990335e11a7bd2500d7bf1b08b5ea72627e1c97d19eec59a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/out/exact-tables.npz",
+   "bytes": 57318,
+   "sha256": "a9d05bde7e0d4040fb2b886d3d22b0b7a9425b21b06fa065aea538e08140a685"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/out/exact-tap.json",
+   "bytes": 38071,
+   "sha256": "9368c15eee83a68bc96e51300ef95c29d7fad0684c4439d023655044d554b5ae"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/out/host/final-state.pt",
+   "bytes": 9421241,
+   "sha256": "cc55e00943117cd5322443c79393f556453cad1db7f5469acdc5a720c509deb0"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/out/host/goal.gif",
+   "bytes": 458362,
+   "sha256": "9f305f79fbfa4dfdfdae93dfb7682e708102b725599a8d965a50e374ee73e47a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/out/host/observations.npz",
+   "bytes": 1938643,
+   "sha256": "59dc19cef4a8c28549fdc9d7d02816c7d59c7d6fa9a0eb007935a912ea04ad64"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/out/host/receipt.json",
+   "bytes": 92885,
+   "sha256": "570cb9a42d07e2fc9549a604eb89c2576afe494795be88966bb0ed2f76055b4b"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/telemetry-header.json",
+   "bytes": 3526,
+   "sha256": "abfcd68fd57d875eb0d1aa7b1e664de139b6bc5926e2eb6b68f2d7b0fe61c55a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/telemetry-summary.json",
+   "bytes": 359,
+   "sha256": "b7ccc9070e2d992101514df524fdee081e3e69bbfc796c83d47710f256d123c6"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/cells/ring8__R3-smoke/telemetry.jsonl",
+   "bytes": 102164,
+   "sha256": "cd076fb26111bccc05ef14fd8c51a2b28f9b47e89b8fb419a213f7d51aa06bad"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/g1d__R3-smoke.log",
+   "bytes": 3526,
+   "sha256": "0b520618c8ab05cf8e33170551053e13ba0534944285dfe52684901b86259df7"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/preh1-dev-observations.jsonl",
+   "bytes": 3655,
+   "sha256": "62170cf68f1f86a55d8139b5094e946c03a74267d47b64343bf7ae43c2ce4591"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/preh1__R3-f0.log",
+   "bytes": 3935,
+   "sha256": "91a61d73fe8e89d276c7094f1daf833cb867436fdb813d04750416d16a335238"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/preh1__R3-f1.log",
+   "bytes": 3933,
+   "sha256": "92101f61a4d6722f3fa6b03b3d29f04f6c7ef54eb222fe3976286ab8418014a8"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/preh1__R3-smoke.log",
+   "bytes": 3537,
+   "sha256": "3a0e403dac1802f3f74e9b759a51bc9cf8a63d3f9cad5d150273f8b4828115f5"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/g1d__R3-smoke.log",
+   "bytes": 3707,
+   "sha256": "d42c674cc6a4909c980b3579b0ecea2843b12b2c1461614a4493cf9f66edcbc5"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-f0.attempt2.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-f0.events.log",
+   "bytes": 9215,
+   "sha256": "87ee58aae2b2f68e3d967e89160b28496e3326d8af9e9b95a0bcb3632a4078bb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-f0.log",
+   "bytes": 13,
+   "sha256": "322b146981dab2cfb5d3fa8f9ca464906c4b01c451a2fa74e1a8e818f62c923a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-f1.attempt2.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-f1.events.log",
+   "bytes": 9211,
+   "sha256": "f9c5d8d500ee9eabe3caacff111d86ac532dbce9f6cead0a3f58e007b0b658ee"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-f1.log",
+   "bytes": 13,
+   "sha256": "322b146981dab2cfb5d3fa8f9ca464906c4b01c451a2fa74e1a8e818f62c923a"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-smoke.events.log",
+   "bytes": 9221,
+   "sha256": "4470e6858757bcd49a9974e879663ad45ec42a59426f04a13d360700df8c8432"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/preh1__R3-smoke.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/proxy__DW-smoke.events.log",
+   "bytes": 7869,
+   "sha256": "68433563c45a939304161d9fa36b654516f59280256b326ef23d7710a34623ee"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/proxy__DW-smoke.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/proxy__R3-smoke.events.log",
+   "bytes": 5579,
+   "sha256": "1a10ce03ae12f74fbb204e7c273b953bac2aa36873be3b32f704c1c83533483f"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/proxy__R3-smoke.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/ring8__R3-smoke.log",
+   "bytes": 4159,
+   "sha256": "a1d74a76aec95b87c76551adffe514bae2db08dad88b580a5051214aca19c43c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/private/score.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/proxy__DW-smoke.log",
+   "bytes": 3552,
+   "sha256": "6fc507e7df7be0de45b7b11c20ca956076b26c1dafbf825c4517d707fc75fd9d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/proxy__R3-smoke.log",
+   "bytes": 3546,
+   "sha256": "f41e24d9261c380353a821abbcde664bae5e5a4671bad1d7d7001e0e06c36230"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/logs/ring8__R3-smoke.log",
+   "bytes": 3852,
+   "sha256": "0026586f4295b1d705a4e035e71ffa3ec58f2a75a06138bf75a6c7248814ef3d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/retry-check.json",
+   "bytes": 545,
+   "sha256": "90a46c2a726a2c6bbfc4a8857de859ce2593b8dec6a395f3f942e354e9a33305"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/K0.json",
+   "bytes": 6476,
+   "sha256": "01c87d1ef7eb53a5d0ef0c75f79e660d7ba14068b71d9f7ee78b58b75b8d5139"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/K1.json",
+   "bytes": 4854,
+   "sha256": "da95af88c2265df856985383c844063efbd1f875224dd0fef02cfd226d2c58d2"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/SUMMARY.json",
+   "bytes": 5654,
+   "sha256": "09cb197936038e0e49a01fe33f1ef5d75e931c7160e7a2ce38265994a54ee99d"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/SUMMARY.md",
+   "bytes": 2324,
+   "sha256": "f904309837ae225a3e45eef39710977672ef2766ba8d559ae375829d7e8395ad"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/cells/g1d__R3-smoke.json",
+   "bytes": 10985,
+   "sha256": "0a1ee894a6d02cb355ef4b265d447cb302330210fa5f0e514b4b5c2c32f6a697"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/cells/preh1__R3-f0.json",
+   "bytes": 31674,
+   "sha256": "50185423be9514fc0435b3c018e9c909b6840034b68dbcc8501676c453e57155"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/cells/preh1__R3-f1.json",
+   "bytes": 31674,
+   "sha256": "c45df5e0efba2eb0577e0bdd2b365b92a5c72f99b90b249eaba2c1508e20d709"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/cells/preh1__R3-smoke.json",
+   "bytes": 31677,
+   "sha256": "c2ae69ffccb72a5979561c8338ff68f536d8c360308dff86bad013aeae561902"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/cells/proxy__DW-smoke.json",
+   "bytes": 18402,
+   "sha256": "336a5ef75cfeb8f6cfe6e1ab74cf988544b38e7f3ab3440e278e8087d8b881f5"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/cells/proxy__R3-smoke.json",
+   "bytes": 20984,
+   "sha256": "ba4695f70fa48d7ea2104cc48167eb60b273e2f0798621ef27924b045869c73c"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/cells/ring8__R3-smoke.json",
+   "bytes": 15706,
+   "sha256": "408000e38145f386512e7a37604659e6c74e64327db18298d1be8cf512d387fb"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/tmp/score-request.json",
+   "bytes": 7233,
+   "sha256": "3f371800a75d0498ece1930bf369d50ebd7df8f6dc98dd2b16875f91c72b2846"
+  },
+  {
+   "path": "placement/r3/dev/smoke/v1/scores/tmp/score-result.json",
+   "bytes": 313289,
+   "sha256": "cb222e61dccd432bde6fa0c64a3f60b897fd4bdc5022a3e5b40345850979690f"
+  },
+  {
+   "path": "placement/r3/review/logs/guard.log",
+   "bytes": 27,
+   "sha256": "d636fd006e75311c1c3e3687a88165c64b4b77791c4a783f613fbcf3225610b6"
+  },
+  {
+   "path": "placement/r3/review/logs/r3-tests.log",
+   "bytes": 619,
+   "sha256": "c8e577694a69e9f7e1bf59349f80d4711df16e80986c7523345549cb753a5773"
+  }
+ ]
+}

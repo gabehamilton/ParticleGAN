@@ -1,0 +1,230 @@
+{
+ "K0": "PASS",
+ "K0_failed": [],
+ "K1": "PASS",
+ "K1_failed": [],
+ "arms_sha256": "545f46605992f2a6e9e7f0d3d3345ed440d44f133b21786ac01e607d0c4c086b",
+ "cells": {
+  "g1d__R3": {
+   "attempt": 1,
+   "binding_gate": "std_ratio>=",
+   "control_only": false,
+   "recipe_label": "t4_nash_v3_placement_r3",
+   "robust_lower": 0.9941464952247236,
+   "status": "COMPLETE",
+   "terminal_passes": 5,
+   "v1_e": 0.2868604201700546,
+   "v1_step": 834,
+   "verdict": "PASS"
+  },
+  "preh1__R3": {
+   "attempt": 1,
+   "binding_gate": "comp_ks<=",
+   "control_only": false,
+   "recipe_label": "t4_nash_v3_placement_r3",
+   "robust_lower": null,
+   "status": "COMPLETE",
+   "terminal_passes": 3,
+   "v1_e": 1.1927021306221566,
+   "v1_step": 1050,
+   "verdict": "FAIL"
+  },
+  "proxy__DW": {
+   "attempt": 1,
+   "binding_gate": "comp_w1_rel<=",
+   "control_only": true,
+   "recipe_label": "t4_nash_v3_placement_r3 + placement_sliced_step=0.0 (DW control only)",
+   "robust_lower": null,
+   "status": "COMPLETE",
+   "terminal_passes": 0,
+   "v1_e": Infinity,
+   "v1_step": 1000,
+   "verdict": "FAIL"
+  },
+  "proxy__R3": {
+   "attempt": 1,
+   "binding_gate": "mix_ks<=",
+   "control_only": false,
+   "recipe_label": "t4_nash_v3_placement_r3",
+   "robust_lower": null,
+   "status": "COMPLETE",
+   "terminal_passes": 5,
+   "v1_e": 0.42990163809834603,
+   "v1_step": 1000,
+   "verdict": "PASS"
+  },
+  "ring8__R3": {
+   "attempt": 1,
+   "binding_gate": "max_radial_ks<=",
+   "control_only": false,
+   "recipe_label": "t4_nash_v3_placement_r3",
+   "robust_lower": null,
+   "status": "COMPLETE",
+   "terminal_passes": 5,
+   "v1_e": 0.6762400096442416,
+   "v1_step": 1000,
+   "verdict": "PASS"
+  }
+ },
+ "checkout_commit": "53e0c1b9da5be9492a6ffcd196ba928df1b8837c",
+ "diagnostic": true,
+ "gating_verdicts": {
+  "g1d": "PASS",
+  "preh1": "FAIL",
+  "proxy": "PASS",
+  "ring8": "PASS"
+ },
+ "interpretation_labels": [
+  "pre-H1 fails with offsets within .0035: not the coherent offset (shape or other)"
+ ],
+ "label": "dev",
+ "limits": {
+  "diagnostic": "DIAGNOSTIC only; never a selection input; one seed-0 path per cell; not adoption evidence",
+  "optimizer_budget": "R3 keeps the update budget (1200 / 1000), batch, sampling and check cadence but changes the base lr schedule (G, D and prior lrs annealed to 1% after update 721 / 601, a smaller integrated lr than the constant-base-lr t4_nash_v3 family). Its gates are therefore not comparable to qualified t4_nash_v3-family evidence and cannot fill matched comparison cells",
+  "tuning_budget": "R3 is not an untuned arm: it is v2-dev arm BA, chosen on the proxy (a selection task) among at least 6 v2-dev arms (C0, K, V2P, V2G, BA, DW; CF at the CF step). Its proxy result is the selected arm's and its other tasks are selection-contaminated (B-dev, v4, v2 dev, v5)"
+ },
+ "never_selection_input": true,
+ "nonnumeric": {},
+ "overall": "FAIL",
+ "overall_prediction": {
+  "claim": "all four gating R3 cells PASS",
+  "outcome": "FALSIFIED",
+  "probability": 0.25
+ },
+ "predictions": {
+  "DW": {
+   "confirm_values": [
+    [
+     "FAIL"
+    ],
+    [
+     0
+    ]
+   ],
+   "outcome": "CONFIRMED"
+  },
+  "G1D": {
+   "confirm_values": [
+    [
+     "PASS"
+    ],
+    [
+     0.9941464952247236
+    ]
+   ],
+   "outcome": "CONFIRMED"
+  },
+  "PRE": {
+   "confirm_values": [
+    [
+     "FAIL"
+    ],
+    [
+     3
+    ]
+   ],
+   "outcome": "FALSIFIED"
+  },
+  "PRE-offset": {
+   "confirm_values": [
+    [
+     0.00334305352977919,
+     0.0015508709457482887,
+     0.00017445261253342428,
+     0.000400750683358561,
+     0.00013881663604341463
+    ],
+    [
+     0.001856038737848634,
+     0.0027171771236960173,
+     3.4338109163671337e-05,
+     1.9424558385911496e-05,
+     6.230953819616632e-05
+    ]
+   ],
+   "outcome": "CONFIRMED"
+  },
+  "PX": {
+   "confirm_values": [
+    [
+     "PASS"
+    ],
+    [
+     5
+    ],
+    [
+     0.0053515133597951126,
+     0.0042109720410838936,
+     0.005003138362519449,
+     0.004907345994737522,
+     0.0036381514019930283
+    ]
+   ],
+   "outcome": "CONFIRMED"
+  },
+  "R8": {
+   "confirm_values": [
+    [
+     "PASS"
+    ],
+    [
+     5
+    ],
+    [
+     0.027771180119416372,
+     0.025168064606644558,
+     0.025119815673704138,
+     0.02580106851074726,
+     0.024174766465608677
+    ]
+   ],
+   "outcome": "CONFIRMED"
+  }
+ },
+ "predictions_sha256": "ad17d9337549af99b3729b373150cdff1a5dace032de5e99d6aa472544cb0364",
+ "prereg_ok": true,
+ "scoring_child": {
+  "cards": {
+   "api-gaussian1d-acquisition-v3": {
+    "bound": true,
+    "sha256": "1d3acd79726defb2f7ecad29e23b6fd8d8ca218aa7d2a29b278d2f22197e02ea",
+    "state": "ADMITTED"
+   },
+   "api-line1d-preh1-exact": {
+    "bound": true,
+    "sha256": "7702dc2eaa9457ac24a9cf55b5b14aa83d43fe505d2f76834bd347f654e94e5a",
+    "state": "ADMITTED"
+   },
+   "api-line1d-proxy-exact": {
+    "bound": true,
+    "sha256": "5535d6364131df8754cf3c0343bc17ce641df234892b251b787e32740df8f6f9",
+    "state": "ADMITTED"
+   },
+   "api-ring8-acquire-exact": {
+    "bound": true,
+    "sha256": "379a0b39f4f47ef3e4402fd76670f88188af139a1b9e524e4edbf5ade39a030b",
+    "state": "ADMITTED"
+   }
+  },
+  "error_type": null,
+  "exit": 0,
+  "px_manifest": "cbabe069ada33fc45f8eb685320aff72c69ce93a6ee2817399b5fc8457683be6",
+  "stage": "done",
+  "v5_score_cells_sha256": "44b85b93952d350228d42efe505e0367e8b92c4845148d9b49350d2fc72334ce"
+ },
+ "selection_contaminated": {
+  "api-gaussian1d-acquisition-v3": "selection task (B-dev, v4, v2 dev, v5)",
+  "api-line1d-preh1-exact": "selection task observed at the v5 readout 2026-12-17",
+  "api-line1d-proxy-exact": "selection task: observed at the v4 readout 2026-12-16; BA chosen on it",
+  "api-ring8-acquire-exact": "selection task (B-dev, v4, v2 dev, v5)"
+ },
+ "stop_r3": true,
+ "stop_rule": "One arm (R3), one run per cell, seed 0. Any gating dev FAIL (proxy, ring8, g1d, pre-H1) on a cell whose own and global K0 controls pass stops r3 and is published as a numerical FAIL, even if another cell has no numerical outcome. No floor retune, no hold, no seed search. A first ERROR or TIMEOUT may be retried once with identical inputs; a final TIMEOUT/BLOCKED/ERROR is reported under its own status. INVALID harness is fixed only in run/ and the invalid cell rerun (ARMS.json rules). An irreducible exact-control mismatch (R3 != BA from numerical/runtime drift) is reported as INVALID (runtime) and the round stops; no tolerance is introduced.",
+ "synthetic": false,
+ "valid_gating_verdicts": {
+  "g1d": "PASS",
+  "preh1": "FAIL",
+  "proxy": "PASS",
+  "ring8": "PASS"
+ }
+}

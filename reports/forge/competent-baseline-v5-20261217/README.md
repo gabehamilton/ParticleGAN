@@ -16,8 +16,10 @@ executed; the candidate-set line says manifest entry `None`). The bytes stay, an
 [retention.json](retention.json). The generated page says the v4 page is kept "under `superseded/`"; that is the
 author's local output root. In this tree, the v4 page is the path above.
 
-The next candidate (an r3 base-lr anneal preset plus a fresh pre-registered pre-H2 identity) is in progress. It is not
-part of this report, and nothing from it is included here.
+**Addendum 2026-12-17: the next candidate, r3, failed its dev round.** r3 is a base-lr anneal preset, and it got a
+numerical FAIL in its pre-registered DIAGNOSTIC dev round ([below](#addendum-r3-dev-round-numerical-fail)). Under its
+frozen stop rule it was not carried to a pre-H2 identity. The v5 board, its verdict and every file listed above are
+unchanged.
 
 ## What was tested
 
@@ -205,6 +207,40 @@ Option 1 is the candidate now in progress (see above).
   `v5/selection/records.json` (2.0 MB; the board regenerates from it), the placement v2 dev cells, logs, smoke runs,
   scores and harness, the v5-verify scratch outputs, and the pre-freeze integrity inputs above. The files are held
   locally by the author; request them by path and verify each sha256.
+
+## Addendum: r3 dev round (numerical FAIL)
+
+[placement/r3/RESULT-dev.md](placement/r3/RESULT-dev.md) is the report and
+[placement/r3/VERIFY-dev.md](placement/r3/VERIFY-dev.md) is its post-run verification (9 findings, all fixed).
+
+- **Candidate:** `t4_nash_v3_placement_r3` = `t4_nash_v3_placement` + `{lr_floor: .01, network_lr_floor: .01}`.
+  - G, D and prior lrs are at peak for 721 updates (601 on g1d), then follow a cosine to 1%.
+  - Branch `gabehamilton/placement-r3` at `53e0c1b9d` on the fork.
+  - It is v2-dev arm BA and is selection-contaminated.
+- **Pre-registration:** [ARMS](placement/r3/dev/ARMS.json) `545f4660…`,
+  [PREDICTIONS](placement/r3/dev/PREDICTIONS.json) `ad17d933…`. [PREREG.sha256](placement/r3/dev/PREREG.sha256)
+  verifies from this tree.
+- **Controls:**
+  - K0 PASS: R3 reproduces BA on 25/25 checks and 1200/1200 telemetry rows.
+  - K1 PASS: prefixes are equal up to the first annealed update.
+  - The damaged control DW FAILs, as required.
+- **Result:**
+  - proxy PASS (v1 .430), ring8 PASS (.676), g1d PASS (LCB .994).
+  - **pre-H1 FAIL 3/5:** comp_ks .0230/.0241/.0135/.0135/.0131 against τ .0209, and v1 1.193 at step 1050. v2 was
+    0/5 at .043–.057.
+  - The misses come at checks 1000 and 1050, in the middle of the anneal. The post-hoc single-path reading is in the
+    report.
+- **Scores:** [placement/r3/dev/scores/](placement/r3/dev/scores/SUMMARY.md). The harness is
+  [placement/r3/dev/run/](placement/r3/dev/run/), and the executed proto cell is
+  [placement/understand/dev-proto/dev_cell.py](placement/understand/dev-proto/dev_cell.py). Build and reviews:
+  [placement/r3/build/BUILD.md](placement/r3/build/BUILD.md) and [placement/r3/review/](placement/r3/review/).
+- **Bulk files** (cells, smoke runs, logs including the dev observation ledger, and scratch) are not in Git.
+  [placement/r3/bulk-archive.json](placement/r3/bulk-archive.json) lists them: 502 files, 126 MB, each with path,
+  bytes and sha256.
+- **Paths.** As above, the copies are byte-identical. `placement/r3/dev/{RUN.md,v4-PY.txt}` and
+  `placement/r3/dev/run/devlib.py` keep author-local absolute roots.
+- **Next**, chosen by the owner: a new declared candidate r4 = r3 + `network_lr_horizon_cap` 950. It gets its own
+  pre-registered dev round, then the fresh pre-H2 identity, then H1 once.
 
 ## Errata and scope corrections
 
