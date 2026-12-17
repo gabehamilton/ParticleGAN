@@ -143,6 +143,30 @@ def test_flag_on_v2_digests_match_the_pinned_fixture():
     assert actual["trainers"] == expected["trainers"]
 
 
+def test_flag_on_v2_m1_repin_moves_only_the_centred_hosts_state(monkeypatch):
+    """PR 4 review M1 (declared numerical change): the re-pin moved only particle2d_shift's state digest (its float64
+    table); its results digest and every other host are unchanged, and the pre-fix arithmetic (anchors moved back by
+    the origin, cdist against T) reproduces the superseded digest on the recorded runtime."""
+    from placement_support import run
+    from test_placement_v2 import AnchorsMovedBackTable
+    expected = json.loads(FLAG_ON_V2.read_text())
+    old = expected["superseded"]
+    assert old["source_commit"].startswith("db0d8cd53") and "M1" in old["reason"]
+    assert set(old["trainers"]) == {"particle2d_shift"}
+    assert old["trainers"]["particle2d_shift"]["state_sha256"] != expected["trainers"]["particle2d_shift"]["state_sha256"]
+    _on_recorded_runtime(expected)
+    monkeypatch.setattr("particlegan.placement.PlacementTable._radial", AnchorsMovedBackTable._radial)
+
+    def pre_fix():
+        torch.set_num_threads(1)  # as flag_on_v2_snapshot
+        return run(PRESET_V2, "particle2d_shift", FLAG_ON_TOTAL_STEPS, total_steps=FLAG_ON_TOTAL_STEPS, origins=True)
+
+    row = _measure(pre_fix)
+    assert row["state_sha256"] == old["trainers"]["particle2d_shift"]["state_sha256"]
+    assert {k: v for k, v in row.items() if k != "state_sha256"} == {
+        k: v for k, v in expected["trainers"]["particle2d_shift"].items() if k != "state_sha256"}
+
+
 def test_flag_on_v2_source_commit_carries_the_preset_it_pins():
     """PR 4 review (4965313389): the recorded source commit is the checkout that wrote the digests, so its v2 preset
     holds the fit lr at the current value (3a0742f38, recorded before, resolves .22; the digests were written at .10)."""

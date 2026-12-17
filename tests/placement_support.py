@@ -21,6 +21,9 @@ its ``superseded`` block, and generation refuses unless only state digests moved
 ``python tests/placement_support.py on_v2 OUT.json COMMIT`` writes ``PRESET_V2`` digests on
 ``FLAG_ON_V2_HOSTS`` over ``FLAG_ON_TOTAL_STEPS`` updates (``fixtures/placement/flag_on_v2.json``):
 the fit-lr hold engages at update 15 and the centred radial step is active on ``particle2d_shift``.
+``python tests/placement_support.py on_v2 OUT.json COMMIT OLD.json`` re-pins it after the PR 4 review M1 fix (centred
+table distances on ``T - o``): the old digests go to its ``superseded`` block, and generation refuses unless only
+the ``particle2d_shift`` state digest moved.
 
 The synthetic laws below are test fixtures only (a ring of Gaussians, a 1-D Gaussian and a
 1-D exponential); no gate is scored on them and nothing is tuned on them. ``particle2d_shift`` is
@@ -286,6 +289,23 @@ def superseded_block(old, projected):
                       for key, row in old["forge"].items()}}
 
 
+M1_REASON = ("PR 4 review M1: the centred radial step takes the table distances and rays on T - o instead of adding o "
+             "back to the anchors (cdist's matmul path cancelled at large offsets); only particle2d_shift, whose origin "
+             "is non-zero from update 8, can move; its results digest is unchanged")
+
+
+def superseded_v2_block(old, new):
+    """The pre-M1 v2 digests kept beside the re-pinned ones; refuses unless only particle2d_shift's state digest moved."""
+    if set(new["trainers"]) != set(old["trainers"]) or new["shift"] != old["shift"]:
+        raise SystemExit("hosts or shift changed")
+    moved = sorted((host, key) for host, row in new["trainers"].items() for key in row | old["trainers"][host]
+                   if row.get(key) != old["trainers"][host].get(key))
+    if moved != [("particle2d_shift", "state_sha256")]:
+        raise SystemExit(f"not a particle2d_shift state-only move ({moved})")
+    return {"source_commit": old["source_commit"], "reason": M1_REASON,
+            "trainers": {"particle2d_shift": {"state_sha256": old["trainers"]["particle2d_shift"]["state_sha256"]}}}
+
+
 def flag_on_v2_snapshot():
     """Flag-on identity of the v2 preset over the full horizon (hold engages at the last update)."""
     torch.set_num_threads(1)
@@ -308,6 +328,12 @@ if __name__ == "__main__":
         for group in ("trainers", "forge"):
             for row in body[group].values():
                 row.pop("schema1_state_sha256")
+    elif mode == "on_v2" and len(sys.argv) > 4:  # M1 re-pin of the v2 fixture
+        old = json.loads(Path(sys.argv[4]).read_text())
+        if old["runtime"] != runtime():
+            raise SystemExit("the superseded fixture was recorded on another runtime")
+        body = flag_on_v2_snapshot()
+        superseded = superseded_v2_block(old, body)
     else:
         body = {"off": snapshot, "on": flag_on_snapshot, "on_v2": flag_on_v2_snapshot}[mode]()
     result = {"source_commit": commit, "runtime": runtime(), **body,

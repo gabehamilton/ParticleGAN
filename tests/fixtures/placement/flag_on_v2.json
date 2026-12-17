@@ -17,7 +17,16 @@
   "host": "particle2d_shift",
   "offset": 6.353986647606643
  },
- "source_commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+ "source_commit": "665247fd4914a760f73c4b4245e7756749c6baaf",
+ "superseded": {
+  "reason": "PR 4 review M1: the centred radial step takes the table distances and rays on T - o instead of adding o back to the anchors (cdist's matmul path cancelled at large offsets); only particle2d_shift, whose origin is non-zero from update 8, can move; its results digest is unchanged",
+  "source_commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+  "trainers": {
+   "particle2d_shift": {
+    "state_sha256": "0fc01e692caa6b0dac7b27be869f32cc0e6cc27b597990486b034435ddfedccc"
+   }
+  }
+ },
  "total_steps": 16,
  "trainers": {
   "line1d": {
@@ -45,7 +54,7 @@
     15
    ],
    "results_sha256": "93fcc8005693f2541c07b56beb0ecfe3b8d8c86785f17f335a278f825a4332d4",
-   "state_sha256": "0fc01e692caa6b0dac7b27be869f32cc0e6cc27b597990486b034435ddfedccc"
+   "state_sha256": "cc13914308a7c21a6008f0ce6cc1486a42574171bfd01213da53e5f157cb24fe"
   }
  },
  "updates": 16
