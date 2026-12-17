@@ -338,14 +338,21 @@
     },
     {
       "goal": "competent-native-baseline",
-      "current": "reports/forge/competent-baseline-v4-20261216/leaderboard.md",
-      "description": "Whether any master 0.18.1 preset or the opt-in t4_nash_v3_placement recipe is a competent native baseline at seed 0: none is (NO_COMPETENT; placement passes ring8 and g1d, misses the 1-D proxy at its last check); the ring8 and proxy identities sit outside the Forge board.",
+      "current": "reports/forge/competent-baseline-v5-20261217/leaderboard.md",
+      "description": "Whether any master 0.18.1 preset or the opt-in t4_nash_v3_placement / t4_nash_v3_placement_v2 recipes is a competent native baseline at seed 0 under policy v5: none is (NO_COMPETENT; placement v2 passes ring8, g1d and the 1-D proxy, fails the pre-registered pre-H1 identity on comp_ks); the ring8, proxy and pre-H1 identities sit outside the Forge board.",
       "superseded": [
         {
           "path": "reports/forge/competent-baseline-v3-20261215/leaderboard.md",
           "disposition": "frozen",
           "pinned_by": [
             "reports/forge/competent-baseline-v4-20261216/retention.json"
+          ]
+        },
+        {
+          "path": "reports/forge/competent-baseline-v4-20261216/leaderboard.md",
+          "disposition": "frozen",
+          "pinned_by": [
+            "reports/forge/competent-baseline-v5-20261217/retention.json"
           ]
         }
       ]

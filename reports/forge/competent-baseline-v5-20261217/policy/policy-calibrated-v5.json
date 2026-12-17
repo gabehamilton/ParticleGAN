@@ -1,0 +1,187 @@
+{
+  "anchors": "9 (v4's 6 + t4_nash_v3_placement x R8A, G1D, PX), run first; any mismatch -> INVALID",
+  "carried": "156 cells (114 v3 via v4, 39 v4 PX, 3 v4 placement), re-scored read only",
+  "checkouts": {
+    "candidate": {
+      "clean": true,
+      "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+      "default_recipe": "unified_v20",
+      "label": "db0d8cd53",
+      "particlegan_file": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v5/particlegan/__init__.py",
+      "python_prefix": {
+        "path": "v5/py-v5.txt",
+        "sha256": "0450621b66658d2b715dbbce0915744be23f3cd7d34b8bab9adf791ee5aea961"
+      },
+      "role": "every new v5 cell (pre-H1, anchors, v2) and H1",
+      "source_rule": "common.source_sha256 (every *.py under particlegan/, benchmarks/toy_audit/, experiments/forge/)",
+      "source_sha256": "6d771b4f714ea6482036f25c170b64bca9d30ece4a2212493b4c6c5df13c3279",
+      "version": "0.18.1",
+      "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v5"
+    },
+    "carried_source": {
+      "commit": "03ab6ad137bbc519f9ebe3217d55690718a15888",
+      "label": "03ab6ad13",
+      "role": "carried v3 cells (via v4)"
+    },
+    "v2_repo": {
+      "base": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+      "head": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+      "path": "../../work/wt-placement-v2"
+    },
+    "v4_source": {
+      "commit": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+      "label": "38ce16c39",
+      "role": "carried v4 cells and the pre-H1 admission"
+    }
+  },
+  "competent": "exact sustained PASS on api-ring8-acquire-exact AND robust PASS on api-gaussian1d-acquisition-v3 AND exact sustained PASS on api-line1d-proxy-exact AND exact sustained PASS on api-line1d-preh1-exact",
+  "created": "2026-12-17",
+  "decisions": [
+    "plan (b) (orchestrator)",
+    "queue order: anchors first (critique I1)"
+  ],
+  "gating": [
+    "api-ring8-acquire-exact",
+    "api-gaussian1d-acquisition-v3",
+    "api-line1d-proxy-exact",
+    "api-line1d-preh1-exact"
+  ],
+  "h1": {
+    "locks": [
+      "v5/confirmation",
+      "v4/confirmation",
+      "v3/confirmation"
+    ],
+    "pass_wording": "competent native baseline at seed 0, confirmed once on H1; screen-level evidence, calibration provisional, optimizer budget unequal",
+    "requires": "a verified SELECTED record (run/run_h1.py verify_selection)",
+    "run_once": true
+  },
+  "id": "competent-baseline-policy-v5",
+  "identities": {
+    "api-gaussian1d-acquisition-v3": {
+      "cohort": "continuous",
+      "role": "gating selection identity (continuous cohort)"
+    },
+    "api-line1d-preh1-exact": {
+      "cohort": "atoms",
+      "role": "v5 pre-registered pre-H1 gating 1-D pure-atom identity; never a Forge holdout; never the H1 confirmation"
+    },
+    "api-line1d-proxy-exact": {
+      "cohort": "atoms",
+      "role": "gating selection identity (D5): proxy 1-D zero-sigma table; never H1, never a Forge holdout"
+    },
+    "api-line3-shapes-exact": {
+      "cohort": "atoms",
+      "role": "competent-baseline confirmation stage (D1), never a Forge holdout; run once in step E"
+    },
+    "api-ring8-acquire-exact": {
+      "cohort": "atoms",
+      "role": "gating selection identity"
+    },
+    "api-ring8-hold-exact": {
+      "cohort": "atoms",
+      "role": "stability only (non-gating); reported beside the selection"
+    }
+  },
+  "labels": {
+    "t4_nash_v3": {
+      "preh1_role": "reference: calibration only, no selection value"
+    },
+    "t4_nash_v3_placement": {
+      "mechanism": "placement_target_table (fit mode)",
+      "note": "labels are carried on the board and in every claim about this candidate (owner D1)",
+      "optimizer_budget": "base + 16 steps/update",
+      "preh1_role": "reference: calibration only, no selection value",
+      "selection_contaminated": "ring8 (15 configs), g1d (3 configs)"
+    },
+    "t4_nash_v3_placement_v2": {
+      "delta_vs_t4_nash_v3_placement": {
+        "placement_lr_hold": 0.1,
+        "placement_radial_centred": true
+      },
+      "hold": 0.1,
+      "label_source": {
+        "note": "diagnostic, never a selection input",
+        "path": "placement/v2/dev/scores/SUMMARY.json",
+        "sha256": "12fcbda7dccb9ba5bc0e881faf0172d7e35e721754d747ea0033f592f38de9bf"
+      },
+      "mechanism": "placement_target_table (fit mode), r2: fit-lr hold + centred radial step",
+      "mechanism_status": "dev gates passed, mechanism unconfirmed (M1 falsified), diagnostic",
+      "optimizer_budget": "base + 16/update",
+      "placement_revision": "r2",
+      "placement_schema": 2,
+      "preh1": "no recorded observation before v5; barrier residual: the orchestrator read the law (BARRIER-LOG 1, 4)",
+      "selection_contaminated": {
+        "api-gaussian1d-acquisition-v3": [
+          "B-dev (3 configs)",
+          "v4",
+          "V2P",
+          "V2G",
+          "CF"
+        ],
+        "api-line1d-proxy-exact": [
+          "v4",
+          "V2P",
+          "V2G",
+          "BA",
+          "DW",
+          "CF"
+        ],
+        "api-ring8-acquire-exact": [
+          "B-dev (15 configs)",
+          "v4",
+          "V2P",
+          "V2G",
+          "CF"
+        ]
+      },
+      "tuning": "2 hold values chosen near nominal parity estimates"
+    },
+    "unified_v20": {
+      "preh1_role": "reference: calibration only, no selection value"
+    }
+  },
+  "owner_documents": {
+    "placement/RESULT-v4.md": "b7c90346b47686a0afb7355dad44f703a1ef4091ad6598d8d498243edbe72273",
+    "placement/design/OWNER-DECISIONS-placement-2026-12-16.md": "7a74cb3aebaf1f9b7127c4ee396297041566dd7bbc8265f285d1b5f235dd7852",
+    "placement/design/OWNER-DECISIONS-placement-2026-12-16.sha256": "69503dcb7c095cb81d266786945f880f480e912f9b960bac2c4b8e757b9c7a58",
+    "placement/design/OWNER-DECISIONS-v4-followup-2026-12-16.md": "82173df1b31b1292350c2afe259e82c2a126a8725c8a66b5d691ebc905e003a1",
+    "placement/design/OWNER-DECISIONS-v4-followup-2026-12-16.sha256": "30c998a5d45e55cfa6419d62dfdf73d82dc3aa7ac8649f1d3643ec01a4ca2aa0",
+    "placement/preh1/DESIGN.md": "3168c35894a14ac0597a5eacceb7efc860d6e388132e9298efc91802f9bf97d4",
+    "placement/v2/RESULT-dev.md": "081b577437012d99fabdc49194f07d7395d47343fea4f13f43b9c2e6038f398b",
+    "placement/v2/dev/scores/SUMMARY.json": "12fcbda7dccb9ba5bc0e881faf0172d7e35e721754d747ea0033f592f38de9bf",
+    "v5/BUILD-v5.md": "845946da6971772f8e033851e7fdcf74d3fd4e67f1d7e6d0943a23d6854a8b26",
+    "v5/FREEZE-PLAN-v5.md": "bf975f7e0b84579d0ac5582f8c295937d248bdffaccdf58baa014b3e9071b214",
+    "v5/RUN-v5.md": "07df20892bc884ccb79c9f4b9e38c2c6ebbce1b7de635e386c3f2553ee3ff88c",
+    "v5/SPEC-v5.md": "c13c73ab34cc9b85218b4124800de3be1f4efd33da9612f53b1b8a6d260bec97"
+  },
+  "preh1": {
+    "card": "7702dc2eaa9457ac24a9cf55b5b14aa83d43fe505d2f76834bd347f654e94e5a",
+    "cells": [
+      "t4_nash_v3_placement_v2",
+      "t4_nash_v3_placement",
+      "t4_nash_v3",
+      "unified_v20"
+    ],
+    "no_cell_rule": "a NO_CELL attempt is moved aside and recorded; one retry is a disclosed second ledger line reconciled with the attempt record",
+    "plan": "b",
+    "receipt": "edf07c7d01f9532050b58676ef68401df8dfec4d220afae266fe504719f8d7ec",
+    "step_b_manifest": "073f41aefd4c83e2a887ead64325fd2fb945df7a20ef3a31cba3e1fc38e7dc83",
+    "step_c_manifest": "f648c67ede439ceab43e4c8436d7e2bc660e9f475a552ea712e6ebf05fd8e0c8"
+  },
+  "protocol": {
+    "checks": 24,
+    "device": "cpu",
+    "no_seed_search": "one protocol seed (0); no seed-only experiments",
+    "seed": 0,
+    "terminal": 5,
+    "threads": 1
+  },
+  "schema": "competent-baseline-policy-v5",
+  "selection": "rank_v3 order, 4-identity gating tuple (lib/rank_v5.py)",
+  "supersedes": {
+    "file": "policy/policy-calibrated-v4.json",
+    "note": "v4 stays byte for byte",
+    "sha256": "e1a083763da2ef79826b4ed0785d80f6ab08197ae8a59a8c76a704cc8ecbae40"
+  }
+}

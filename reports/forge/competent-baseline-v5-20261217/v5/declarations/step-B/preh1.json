@@ -1,0 +1,41 @@
+{
+  "card": {
+    "path": "v5/preh1/api-line1d-preh1-exact.json",
+    "sha256": "7702dc2eaa9457ac24a9cf55b5b14aa83d43fe505d2f76834bd347f654e94e5a"
+  },
+  "cells": [
+    "t4_nash_v3_placement_v2",
+    "t4_nash_v3_placement",
+    "t4_nash_v3",
+    "unified_v20"
+  ],
+  "check_v2": {
+    "base": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+    "failures": [],
+    "head": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+    "repo": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-placement-v2",
+    "result": "ok"
+  },
+  "created": "2026-12-17",
+  "identity": "api-line1d-preh1-exact",
+  "ledger_state": {
+    "exists": false,
+    "lines": 0,
+    "path": "v5/logs/preh1-observations.jsonl"
+  },
+  "order": "anchors first (critique I1), then v2 alone, then the 3 references, then the v2 cells",
+  "plan": "b",
+  "receipt": {
+    "path": "v5/preh1/FREEZE-RECEIPT.json",
+    "sha256": "edf07c7d01f9532050b58676ef68401df8dfec4d220afae266fe504719f8d7ec"
+  },
+  "rederivation": {
+    "derivation_sha256": "e15e3587889d9797c0c8aca0363782d2e9ad2a632e9d9628ea2eb60dc8b4692a",
+    "references_sha256": "9b1e25072cf31ed09a89a4a8e2e57dedce3dc20ef069b1ccdc9c2bc3bbfe1732",
+    "result": "equal",
+    "tables": 13
+  },
+  "schema": "competent-baseline-v5-preh1-decl-v1",
+  "step_b_manifest_sha256": "073f41aefd4c83e2a887ead64325fd2fb945df7a20ef3a31cba3e1fc38e7dc83",
+  "step_c_manifest_sha256": "f648c67ede439ceab43e4c8436d7e2bc660e9f475a552ea712e6ebf05fd8e0c8"
+}

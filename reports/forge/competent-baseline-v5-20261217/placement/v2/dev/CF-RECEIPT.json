@@ -1,0 +1,19 @@
+{
+ "clean": true,
+ "commit": "db0d8cd532ef845076cd5a343724a823ad703f6a",
+ "delta": {
+  "name": "t4_nash_v3_placement_v2",
+  "placement_lr_hold": 0.1,
+  "placement_radial_centred": true
+ },
+ "delta_ok": true,
+ "files": [
+  "docs/api.md",
+  "particlegan/recipes.py",
+  "tests/fixtures/placement/flag_on_v2.json",
+  "tests/test_placement_v2.py"
+ ],
+ "ok": true,
+ "parent": "3a0742f382a8d4f9796adf5da8eaac58817baf1b",
+ "phase1_commit": "3a0742f382a8d4f9796adf5da8eaac58817baf1b"
+}

@@ -1,0 +1,32 @@
+{
+ "code": {
+  "line3_law.py": {
+   "path": "v4/lib/line3_law.py",
+   "sha256": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9"
+  },
+  "preh1_draw.py": {
+   "path": "v5/lib/preh1_draw.py",
+   "sha256": "aac8648f216cff2c51bebb1becd12e7874171d26290c6af83a6e9619c042264d"
+  },
+  "tables.py": {
+   "path": "v4/lib/tables.py",
+   "sha256": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522"
+  }
+ },
+ "declared_utc": "2026-12-17T05:12:50Z",
+ "identity": "api-line1d-preh1-exact",
+ "rule": "preh1-law-draw-v1",
+ "schema": "preh1-rule-receipt-v1",
+ "seed": {
+  "sha256": "82173df1b31b1292350c2afe259e82c2a126a8725c8a66b5d691ebc905e003a1",
+  "source": "placement/design/OWNER-DECISIONS-v4-followup-2026-12-16.md",
+  "used": false
+ },
+ "statement": "rule and rejection criteria fixed before the owner-seed draw; tested on synthetic seeds only",
+ "tests": {
+  "file": "v5/tests/test_preh1_draw.py",
+  "result": "6 passed",
+  "seeds": "sha256(b\"synthetic-preh1-seed-%d\"), i=0..11 only",
+  "sha256": "05a1c4d0b94d92f80d8a16034fc1247db018c5435564c74bbbde9597acb3afd7"
+ }
+}

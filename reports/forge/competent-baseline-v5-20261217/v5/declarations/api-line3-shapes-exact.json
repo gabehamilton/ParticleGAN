@@ -1,0 +1,742 @@
+{
+  "admission": {
+    "admitted": true,
+    "capacity_control": {
+      "declared": {
+        "hidden_dim": 96,
+        "init_seed": 0,
+        "latent_seed": 0,
+        "latent_std": 0.5,
+        "lr": 0.001,
+        "n_hidden": 3,
+        "out_dim": 1,
+        "schedule": "CosineAnnealingLR(T_max=steps, eta_min=0)",
+        "steps": 20000,
+        "z_dim": 4
+      },
+      "failed": [],
+      "fitted_file_sha256": "acf40c8cbcd859325e195abb3a1d2da1c974f6b8a9211b5c55d21f0f2214b324",
+      "fitted_table_sha256": "4557bf48da52921de3b206cf8433e46a83f4628eeec30d0eadcac0510695230e",
+      "gate_values": {
+        "comp_ks<=": 0.00987862762470848,
+        "comp_w1<=": 0.04154365726899508,
+        "mass_tv<=": 0.0,
+        "min_mass_ratio>=": 1.0,
+        "mix_ks<=": 0.0033380815404421282,
+        "outlier_mass<=": 0.0
+      },
+      "identity": "api-line3-shapes-exact",
+      "loss_trace": [
+        [
+          1,
+          3.6202337741851807
+        ],
+        [
+          10,
+          3.063400983810425
+        ],
+        [
+          100,
+          0.182719886302948
+        ],
+        [
+          1000,
+          0.008198237977921963
+        ],
+        [
+          2000,
+          0.000945577397942543
+        ],
+        [
+          4000,
+          6.821763963671401e-05
+        ],
+        [
+          6000,
+          2.2075633751228452e-05
+        ],
+        [
+          8000,
+          8.804103345028125e-06
+        ],
+        [
+          10000,
+          3.762465667023207e-06
+        ],
+        [
+          12000,
+          0.00035754696000367403
+        ],
+        [
+          14000,
+          9.60214965743944e-05
+        ],
+        [
+          16000,
+          2.294544003689225e-07
+        ],
+        [
+          18000,
+          6.955443865308553e-08
+        ],
+        [
+          20000,
+          5.30612673799169e-08
+        ]
+      ],
+      "max_abs_error": 0.0024862289428710938,
+      "passed": true,
+      "steps": 20000,
+      "structural_values": {},
+      "target_sha256": "f9b436f52525a092e9747ea3318bb7a5fa7d090cd58bae1f65619a6c9bd888d0",
+      "valid": true
+    },
+    "derivation": "api-line3-shapes-exact-derivation.json",
+    "derivation_sha256": "54a0bf119b1d3226591c68a3e20c7f8c1fa7c6013854221b1274f93b3172872c",
+    "edge_margins": {
+      "bridge6": {
+        "edge": 1.02,
+        "margin": 0.025194783210754412,
+        "ok": true
+      },
+      "collapse_k2": {
+        "edge": 1.02,
+        "margin": 0.0241666626930237,
+        "ok": true
+      },
+      "deltas3": {
+        "edge": 1.02,
+        "margin": 0.4199999761581421,
+        "ok": true
+      },
+      "edge_blur": {
+        "edge": 1.02,
+        "margin": 0.007316727638244647,
+        "ok": true
+      },
+      "gauss_mm": {
+        "edge": 1.88,
+        "margin": 0.00278710842132579,
+        "ok": true
+      },
+      "shape_swap": {
+        "edge": 1.02,
+        "margin": 0.006247262954711896,
+        "ok": true
+      },
+      "stray4": {
+        "edge": 1.02,
+        "margin": 0.025194783210754412,
+        "ok": true
+      },
+      "tv0.10": {
+        "edge": 0.18,
+        "margin": 0.026249997019767768,
+        "ok": true
+      },
+      "width0.75": {
+        "edge": 1.02,
+        "margin": 0.12389608144760134,
+        "ok": true
+      },
+      "width0.9": {
+        "edge": 0.18,
+        "margin": 0.06467532336711884,
+        "ok": true
+      },
+      "width1.1": {
+        "edge": 0.18,
+        "margin": 0.00285714149475097,
+        "ok": true
+      },
+      "width1.33": {
+        "edge": 0.18,
+        "margin": 0.005454547405242927,
+        "ok": true
+      },
+      "witness": {
+        "edge": 1.02,
+        "margin": 0.025194783210754412,
+        "ok": true
+      }
+    },
+    "failures": [],
+    "label": null,
+    "references": {
+      "file": "api-line3-shapes-exact-references.npz",
+      "meta": "api-line3-shapes-exact-references.json",
+      "meta_sha256": "3062ed03acf061e22544fd518de139fcf477cb13d2b5550b77976be2311a033d",
+      "sha256": "47e9f89edb881c95f2e510a05840f91a89e02b6f1cf1219e485d1fa04207d10a"
+    },
+    "semantic_controls": {
+      "all_pass": true,
+      "damage": {
+        "failed": [
+          "comp_w1<="
+        ],
+        "flipping_k": 1,
+        "passed": true
+      },
+      "damage_flips_joint_gate": true,
+      "nan_row_fails_validity": true,
+      "oracle_dict_refused": true,
+      "row_order_invariant": true,
+      "witness_passes_joint_gate": true,
+      "wrong_sha_refused": true
+    }
+  },
+  "capacity_control": {
+    "assignment": "monotone: rows sorted by z[:, 0] ascending receive the canonical witness values sorted ascending (stable sort)",
+    "cohort": "diagnostic (explicit separate cohort): never a candidate cell, never evidence of learned quality",
+    "decision": "D3: a stationary capacity control is pre-registered (the frozen G class must be able to place the quantile table)",
+    "fit": "torch.optim.Adam(G.parameters(), lr=1e-3) with CosineAnnealingLR(T_max=20000, eta_min=0), full-batch MSE(G(z), target), 20000 steps, float32, CPU, torch.set_num_threads(1)",
+    "generator": "master lib.toy_models.SimpleMLPGenerator(z_dim=4, hidden_dim=96, n_hidden=3, out_dim=1), initialised with the public deterministic_orthogonal_(G, seed=0) (the H1 host's G and init)",
+    "id": "h1-capacity-v1",
+    "latents": "z = 0.5 * torch.randn(256, 4, generator=torch.Generator().manual_seed(0)), float32, frozen",
+    "module": "v3/controls/capacity.py (capacity.run(api-line3-shapes-exact, ...))",
+    "on_fail": "H1 NOT_ADMITTED (D3 capacity): 'no independent holdout' (D5: not_measured, never FAIL, no fallback; the Fourier count and widths are never retuned)",
+    "pass_rule": "the fitted table G(z) (256 x 1, float32) scored by exact_eval.score_table passes the frozen H1 joint gate (gap_v3.joint_gate). Reported: max |G(z) - target|, every gate value",
+    "procedure_calibration": "disclosed: the schedule was chosen in step B on the synthetic test law SYN_A only (tests/test_line3_law.py; 256 rows, allocation 128/77/51), never on the declared law: constant lr 1e-3 left Adam's final iterate oscillating (max |error| .011); cosine annealing gave max |error| .0025, comp_ks .00980 -> .00996, mix_ks .00196 -> .00337",
+    "scope": "a PASS shows the G class can represent the witness (capacity), not that any trainer can reach it",
+    "when": "step C, after the H1 thresholds are derived and before the H1 admission verdict is frozen; no candidate trainer and no H1 data sampler is used"
+  },
+  "catch_map": {
+    "comp_ks<=": [
+      "shape_swap",
+      "edge_blur"
+    ],
+    "comp_w1<=": [
+      "deltas3",
+      "width0.75",
+      "width0.9",
+      "width1.1",
+      "width1.33"
+    ],
+    "mass_tv<=": [
+      "tv0.10"
+    ],
+    "min_mass_ratio>=": [
+      "collapse_k2"
+    ],
+    "mix_ks<=": [
+      "gauss_mm"
+    ],
+    "outlier_mass<=": [
+      "stray4",
+      "bridge6"
+    ]
+  },
+  "catch_map_source": "SPEC-A 3.3 (OPTIONS section 4 catalog)",
+  "claims": {
+    "DIVERGED": "not confirmed at seed 0 (diverged)",
+    "FAIL": "not confirmed at seed 0",
+    "NOT_ADMITTED": "no independent holdout",
+    "PASS": "confirmed at seed 0"
+  },
+  "cohort": "atoms",
+  "created": "2026-12-15",
+  "declared_law_check": {
+    "line3_law.DECLARED.sha256": "28f1801672655807c9c07b583da8e63535cb3bd8faeb09bb3193b9040ee93ad4",
+    "rule": "h1_host.check_declared_law: DECLARED parameters equal the case LAW (parameters only)"
+  },
+  "defects": {
+    "bridge6": {
+      "constructor": "tables.line3_move",
+      "params": {
+        "moves": [
+          [
+            0,
+            3,
+            -0.55
+          ],
+          [
+            2,
+            3,
+            1.7
+          ]
+        ],
+        "require_same_cell": true
+      }
+    },
+    "collapse_k2": {
+      "constructor": "tables.line3_collapse",
+      "params": {
+        "drop": 2
+      }
+    },
+    "deltas3": {
+      "constructor": "tables.line3_deltas",
+      "params": {}
+    },
+    "edge_blur": {
+      "constructor": "tables.line3_edge_blur",
+      "params": {
+        "k": 1,
+        "s": 0.08,
+        "tol": 1e-12
+      }
+    },
+    "gauss_mm": {
+      "constructor": "tables.line3_gauss_mm",
+      "params": {}
+    },
+    "shape_swap": {
+      "constructor": "tables.line3_shape_swap",
+      "params": {
+        "components": [
+          1,
+          2
+        ]
+      }
+    },
+    "stray4": {
+      "constructor": "tables.line3_move",
+      "params": {
+        "moves": [
+          [
+            0,
+            2,
+            -5.0
+          ],
+          [
+            2,
+            2,
+            4.3
+          ]
+        ]
+      }
+    },
+    "tv0.10": {
+      "constructor": "tables.line3_tv",
+      "params": {
+        "masses": [
+          0.6,
+          0.25,
+          0.15
+        ]
+      }
+    },
+    "width0.75": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 0.75
+      }
+    },
+    "width0.9": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 0.9
+      }
+    },
+    "width1.1": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 1.1
+      }
+    },
+    "width1.33": {
+      "constructor": "tables.line3_width",
+      "params": {
+        "f": 1.33
+      }
+    }
+  },
+  "dim": 1,
+  "edge_margin_rule": "before the derivation every reference table's float32 rows must lie at least line3_law.EDGE_MARGIN_MIN = 1e-06 from every cell and core edge (Line3Law.edge_margin); any row closer makes H1 NOT ADMITTED (INDETERMINATE: a reference verdict on the float32 edge grid)",
+  "evaluator": {
+    "file": "v3/lib/exact_eval.py",
+    "file_sha256": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+    "function": "exact_eval.line3_exact_metrics",
+    "kwargs": {
+      "law": "line3_law.DECLARED",
+      "rows": 256
+    },
+    "kwargs_binding": "score_table calls the evaluator with these values (module constants); step B asserts equality, so they are bound, not decorative",
+    "version": "v3-exact-eval-1",
+    "via": "exact_eval.score_table (sha256 provenance guard)"
+  },
+  "frozen": {
+    "date": "2026-12-15",
+    "rule": "the step-B card plus thresholds (gap_v3.thresholds_block) and admission; nothing else changed",
+    "step": "C",
+    "step_b_card_sha256": "1a538db6fa15c042afc6dae9174beaae44f7cfc5ed8bdf962c33cbba89d6ac9d",
+    "step_b_manifest_sha256": "62e06d752f7770c900464d9a99e95299489f1c848b35fbe8904332c1d6816144"
+  },
+  "gates": [
+    {
+      "badness": "x",
+      "catches": [
+        "tv0.10"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "kind": "multiples",
+        "step": 0.00390625
+      },
+      "metric": "mass_tv",
+      "op": "<="
+    },
+    {
+      "badness": "1-x",
+      "catches": [
+        "collapse_k2"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "alloc": [
+          128,
+          77,
+          51
+        ],
+        "kind": "ratios",
+        "rows": 256
+      },
+      "metric": "min_mass_ratio",
+      "op": ">="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "deltas3",
+        "width0.75",
+        "width0.9",
+        "width1.1",
+        "width1.33"
+      ],
+      "class": "scale",
+      "eps_g": "witness",
+      "eps_g_reason": "the witness's own constructive W1 (D2)",
+      "lattice": null,
+      "metric": "comp_w1",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "shape_swap",
+        "edge_blur"
+      ],
+      "class": "scale",
+      "eps_g": 0.00980392156862745,
+      "eps_g_reason": "1/(2n) for the 51-row component table",
+      "lattice": null,
+      "metric": "comp_ks",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "stray4",
+        "bridge6"
+      ],
+      "class": "mass",
+      "eps_g": null,
+      "lattice": {
+        "kind": "multiples",
+        "step": 0.00390625
+      },
+      "metric": "outlier_mass",
+      "op": "<="
+    },
+    {
+      "badness": "x",
+      "catches": [
+        "gauss_mm"
+      ],
+      "class": "scale",
+      "eps_g": 0.001953125,
+      "eps_g_reason": "1/(2n) for the 256-row table",
+      "lattice": null,
+      "metric": "mix_ks",
+      "op": "<="
+    }
+  ],
+  "host": {
+    "architecture": {
+      "D": {
+        "class": "lib.toy_models.SimpleMLPDiscriminator",
+        "fourier": 3,
+        "hidden_dim": 96,
+        "in_dim": 1,
+        "n_hidden": 3
+      },
+      "G": {
+        "class": "lib.toy_models.SimpleMLPGenerator",
+        "hidden_dim": 96,
+        "n_hidden": 3,
+        "out_dim": 1,
+        "z_dim": 4
+      },
+      "data_streams": "cpu torch.Generator seeds seed (critic batch) and seed+101 (generator batch)",
+      "initialization": "ring-branch order of api_vectors.VectorFixture: make_prior, G, D, then deterministic_orthogonal_(G, seed), (prior, seed+2), (D, seed+1)",
+      "prior": "recipe.make_prior(generator=Generator.manual_seed(seed), init_std=.5); 256 rows, z_dim 4",
+      "trainer": "GANTrainer(recipe, G, D, prior=prior, seed=seed, max_steps=execution_steps, serial_backward=True, optimizer_options={'foreach': False, 'fused': False})"
+    },
+    "case": {
+      "batch_size": 128,
+      "default_steps": 1200,
+      "eval_samples": 4096,
+      "evaluation_observations": 24,
+      "id": "api-line3-shapes-exact",
+      "kind": "line3",
+      "label_on_fail": "not confirmed at seed 0",
+      "label_on_pass": "confirmed at seed 0",
+      "law_sha256": "144baecf902e3964e42c54b0175762b3efe8b5645597510a30c8fc2141dc9df8",
+      "particles": 256,
+      "protocol_seed": 0,
+      "role": "competent-baseline confirmation stage",
+      "terminal_observations": 5,
+      "z_dim": 4
+    },
+    "module": "v3/lib/h1_host.py",
+    "module_sha256": "87d8a19691464dfb4fbaf745987f1a1a390269cdc2a40a97a9f184900c130bc7",
+    "recipe_rule": "the frozen selection's resolved recipe, executed exactly",
+    "run_once": {
+      "lock": "v3/confirmation/H1-RUN-LOCK.json",
+      "max_attempts": 2,
+      "retry": "D-opus 1.4 step 5: a run that ERRORs before it produces any check metric may be retried once with identical inputs; any run that produced a metric is final"
+    },
+    "runner": "v3/run/run_h1.py",
+    "runner_sha256": "1f62b788077a7c7c90459af3c5aafa540e18d70123823fbc10f0fbc365b1f32a"
+  },
+  "id": "api-line3-shapes-exact",
+  "law": {
+    "allocation": [
+      128,
+      77,
+      51
+    ],
+    "cell_rule": "c0 = (-inf, -0.30), c1 = [-0.30, 1.46), c2 = [1.46, inf)",
+    "cells": [
+      [
+        null,
+        -0.3
+      ],
+      [
+        -0.3,
+        1.46
+      ],
+      [
+        1.46,
+        null
+      ]
+    ],
+    "component_sd": [
+      0.3,
+      0.23094010767585033,
+      0.16970562748477142
+    ],
+    "components": [
+      {
+        "family": "normal",
+        "loc": -2.0,
+        "scale": 0.3
+      },
+      {
+        "family": "uniform",
+        "high": 1.0,
+        "low": 0.2
+      },
+      {
+        "b": 0.12,
+        "family": "laplace",
+        "loc": 2.6
+      }
+    ],
+    "cores": [
+      [
+        -3.2,
+        -0.8
+      ],
+      [
+        0.18,
+        1.02
+      ],
+      [
+        1.88,
+        3.32
+      ]
+    ],
+    "formula": ".50 N(-2.00, .30^2) + .30 U[0.20, 1.00] + .20 Laplace(2.60, b=.12)",
+    "kind": "line3_mixture",
+    "law_args": {
+      "law": "line3_law.DECLARED",
+      "rows": 256
+    },
+    "law_sha256": "144baecf902e3964e42c54b0175762b3efe8b5645597510a30c8fc2141dc9df8",
+    "law_sha256_note": "law_sha256 = common.json_sha256(h1_host.LAW) (the case declaration); declared_law_check carries line3_law.DECLARED.sha256() (the evaluator's law object); two different hashes of two representations, bound together by h1_host.check_declared_law",
+    "mass_reference": "allocation a_k/256 (D1 binding), never .5/.3/.2",
+    "masses": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "module_law": "line3_law.DECLARED",
+    "rows": 256,
+    "sampler": "line3_law.sample_line3(n, generator): u = rand(n), v = rand(n), g = randn(n) in this order; component 0 if u < .5, 1 if .5 <= u < .8, else 2; x0 = -2 + .3 g; x1 = .2 + .8 v; x2 = 2.6 - .12 sign(v - .5) log(max(1 - 2|v - .5|, 2**-24))"
+  },
+  "master": {
+    "commit": "03ab6ad137bbc519f9ebe3217d55690718a15888",
+    "default_recipe": "unified_v20",
+    "master_source_rule": "run_h1.master_source_sha256: one sha over every *.py under particlegan/, benchmarks/toy_audit/, experiments/forge/",
+    "master_source_sha256": "2f97bac8e3dd20ba4f1ace66f7dcd0e82f2380dd6608e14aaebf6d17ac3f2b7f",
+    "version": "0.18.1",
+    "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181"
+  },
+  "oracle": {
+    "function": "exact_eval.line3_oracle_metrics",
+    "kwargs": {
+      "grid_points": 200001,
+      "law": "line3_law.DECLARED",
+      "tail": 1e-17
+    },
+    "note": "the mix_ks error bound is conservative (a Lipschitz grid bound, not the value's accuracy); admission (a) requires a pass at the value moved by its stated bound, so the bound can only make admission stricter",
+    "use": "admission check (a) only"
+  },
+  "outcome_labels": {
+    "BLOCKED": "cell level: the served law is not the declared one (tap pin failure, D7); not a numerical result. Selection level: a gating identity is NOT_ADMITTED (D5 allows BLOCKED or not_measured, never FAIL)",
+    "DIVERGED": "numerical FAIL: non-finite served output at a protocol check (a NaN never passes validity; the host stops the deterministic run, so the terminal window can never PASS)",
+    "ERROR": "infrastructure or code failure with finite output; not a numerical result (undetermined)",
+    "FAIL": "numerical FAIL of the declared criterion (v1 and binding gate shown)",
+    "INCOMPLETE": "protocol not complete (prefix or interrupted); never scored",
+    "INELIGIBLE": "candidate level: a BLOCKED gating pure-atom cell whose pin failure is a declared served-law configuration (DV12/latent perturbation, routed row control, non-particle prior, output postprocessing) is outside the cohort: excluded from the competence determination and listed in the scope line, never FAIL and never undetermined. The scorer grants it only when the master recipe declaration (get_recipe(name)) independently implies the recorded category, the block happened before any update or observation, and provenance verifies; otherwise INVALID. Master's build-time refusal of routed rows (exact ValueError text in the read-only master training.py, zero updates, tap never attached) is recorded as the same config BLOCK, category 'routed' (Fixer B-1 extension, awaiting owner ratification). A runtime pin failure (membership, served state, serve call) or any other build error stays BLOCKED/ERROR and leaves competence undetermined",
+    "INVALID": "provenance, sha, protocol or receipt mismatch; never scored",
+    "NOT_ADMITTED": "identity card not admitted in step C (D5: no fallback); its cells are NOT_MEASURED, never FAIL",
+    "NOT_MEASURED": "card not frozen or not admitted; cells are not scored",
+    "PASS": "numerical PASS of the declared criterion",
+    "PREREQ_FAIL": "hold only: the exact acquire joint gate failed at update 1200, so the hold phase is not run",
+    "TIMEOUT": "runner exceeded its wall-clock budget; not a numerical result",
+    "UNDETERMINED": "selection-level: some candidate's competence is not determined and none is competent"
+  },
+  "policy": "competent-baseline-policy-v3",
+  "reference_scoring": "Each reference table (canonical witness and every declared defect) is built by tables.build(spec, **law_args), cast to float32 (common.TABLE_DTYPE), hashed with common.table_sha256 and scored through exact_eval.score_table(identity, table, sha) with uniform weights: the same evaluator path that scores candidate tables. The derivation runs once, in step C, before any candidate run.",
+  "role": "competent-baseline confirmation stage (D1), never a Forge holdout; run once in step E",
+  "rows": 256,
+  "sampling": {
+    "host_sampling": "Pure-atom served law: the 256-row particle table (code_law table, sigma 0, DV12 off, no routed/feature control, no postprocessing) pushed through the live served generator (ema=False) with output_noise=False; weights 1/256 by row position. Exact scoring reads the fixed_first_n table trainer.sample(256, generator=Generator.manual_seed(0), output_noise=False, fixed_first_n=True); 4096 served draws at the check seed are display/membership only.",
+    "on_nonfinite": "DIVERGED (numerical FAIL) when pins verify and the served table at a check is non-finite",
+    "on_pin_failure": "BLOCKED (no sampled fallback, D7)",
+    "pins": [
+      "prior: finite code_law table (particles), sigma 0 / eps 0",
+      "output_noise False",
+      "DV12 off",
+      "served state named (live or averaged)",
+      "no routed/feature control, no postprocessing",
+      "weights uniform by row position",
+      "4096 host draws at the check seed are members of the table (|x - row| <= 1e-5 (1 + max|x|)); display/membership only"
+    ],
+    "pins_module": "v3/lib/served_pins.py",
+    "pins_sha256": "99b327f4688300d87e00fc34c9cd59a87ab3161a7aa056e539e69134dcc19363",
+    "reader": "v3/lib/tap.py",
+    "reader_sha256": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef",
+    "sampling_law": "enumerated_prior_without_output_noise (D7): the 256-row particle table pushed through the live served generator; weights 1/256 by row position",
+    "serve_call": {
+      "ema": false,
+      "fixed_first_n": true,
+      "n": 256,
+      "output_noise": false,
+      "seed": 0
+    }
+  },
+  "schema": "competent-baseline-v3-identity-card-v1",
+  "structural": [],
+  "thresholds": {
+    "admission_failures": [],
+    "admitted": true,
+    "branch": "exact",
+    "derivation_sha256": "5c3f2381f7b31338d15538ee84124d1492cb1e1154fa54ea0d3a67abb7032563",
+    "gates": {
+      "comp_ks<=": {
+        "L": 0.009804378459517982,
+        "U": 0.04128094022343687,
+        "badness": "x",
+        "binding_defect": "edge_blur",
+        "cls": "scale",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 0.020118,
+        "tau": 0.020118,
+        "zero": 0.009804378459517982
+      },
+      "comp_w1<=": {
+        "L": 0.041543570780422964,
+        "U": 0.08708455304736584,
+        "badness": "x",
+        "binding_defect": "width1.1",
+        "cls": "scale",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 0.0601482,
+        "tau": 0.0601482,
+        "zero": 0.041543570780422964
+      },
+      "mass_tv<=": {
+        "L": 0.0,
+        "U": 0.1015625,
+        "badness": "x",
+        "binding_defect": "tv0.10",
+        "cls": "mass",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 0.0488281,
+        "tau": 0.0488281,
+        "zero": 0.0
+      },
+      "min_mass_ratio>=": {
+        "L": 0.0,
+        "U": 1.0,
+        "badness": "1-x",
+        "binding_defect": "collapse_k2",
+        "cls": "mass",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 0.503247,
+        "tau": 0.496753,
+        "zero": 0.0
+      },
+      "mix_ks<=": {
+        "L": 0.001953287757694322,
+        "U": 0.21925457133911774,
+        "badness": "x",
+        "binding_defect": "gauss_mm",
+        "cls": "scale",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 0.0206946,
+        "tau": 0.0206946,
+        "zero": 0.001953287757694322
+      },
+      "outlier_mass<=": {
+        "L": 0.0,
+        "U": 0.015625,
+        "badness": "x",
+        "binding_defect": "stray4",
+        "cls": "mass",
+        "digits": 6,
+        "op_badness": "<=",
+        "raw_threshold": 0.00585938,
+        "tau": 0.00585938,
+        "zero": 0.0
+      }
+    },
+    "rule": "gap_v3_typed_canonical_witness"
+  },
+  "validity": [
+    "rows==256",
+    "sum_w==1",
+    "finite"
+  ],
+  "verdict_rule": "exact sustained PASS at the last 5 of 24 checks (D4)",
+  "witness": {
+    "constructor": "tables.line3_witness",
+    "note": "x_{k,i} = Q_k((i+.5)/a_k), a = (128, 77, 51), component-major",
+    "params": {}
+  },
+  "witness_code_sha256": {
+    "v3/lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+    "v3/lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+    "v3/lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522"
+  }
+}

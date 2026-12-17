@@ -1,5 +1,7 @@
 # Competent native baseline: placement candidate (NO_COMPETENT, near miss)
 
+> Superseded as the current page by [../competent-baseline-v5-20261217/](../competent-baseline-v5-20261217/README.md), which adds placement v2 and the pre-registered pre-H1 identity. The v4 leaderboard and records are unchanged; only this note was added to the README.
+
 **Result:** no competent native baseline at seed 0 on checkout `38ce16c39`, which is the master 0.18.1 presets plus
 the new recipe `t4_nash_v3_placement`.
 - The placement recipe is the first to pass the exact ring8 bar. It also passes the 1-D Gaussian gate.

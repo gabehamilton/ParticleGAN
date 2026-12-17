@@ -1,0 +1,346 @@
+{
+ "code": {
+  "line3_law.py": {
+   "path": "v4/lib/line3_law.py",
+   "sha256": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9"
+  },
+  "preh1_draw.py": {
+   "path": "v5/lib/preh1_draw.py",
+   "sha256": "aac8648f216cff2c51bebb1becd12e7874171d26290c6af83a6e9619c042264d"
+  },
+  "tables.py": {
+   "path": "v4/lib/tables.py",
+   "sha256": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522"
+  }
+ },
+ "finished_utc": "2026-12-17T05:12:51Z",
+ "identity": "api-line1d-preh1-exact",
+ "platform": {
+  "machine": "arm64",
+  "numpy": "2.5.5",
+  "python": "3.12.0",
+  "scipy": "1.18.1"
+ },
+ "result": {
+  "accepted_attempt": 0,
+  "criteria": {
+   "allocation": [
+    90,
+    51,
+    115
+   ],
+   "edge_margin_min": 0.0017221641540525745,
+   "gaps": [
+    0.46999999999999975,
+    1.17
+   ],
+   "ks": {
+    "h1": 0.24938936489227492,
+    "h1_mirror": 0.31622197074751734,
+    "proxy": 0.34999165418504113,
+    "proxy_mirror": 0.29304679818229395
+   },
+   "leak_mass": 2.621911984973524e-06,
+   "mass_ratio": 2.25,
+   "sd": [
+    0.2713546265191241,
+    0.18,
+    0.15556349186104046
+   ],
+   "tail_mass": 0.0011280935725447973,
+   "twins": [],
+   "width_ratio": 1.7443336047092328
+  },
+  "derived": {
+   "allocation": [
+    90,
+    51,
+    115
+   ],
+   "catch_map": {
+    "comp_ks<=": [
+     "shape_swap",
+     "edge_blur"
+    ],
+    "comp_w1<=": [
+     "deltas3",
+     "width0.75",
+     "width0.9",
+     "width1.1",
+     "width1.33"
+    ],
+    "mass_tv<=": [
+     "tv0.10"
+    ],
+    "min_mass_ratio>=": [
+     "collapse_k1"
+    ],
+    "mix_ks<=": [
+     "gauss_mm"
+    ],
+    "outlier_mass<=": [
+     "stray4",
+     "bridge6"
+    ]
+   },
+   "comp_ks_eps_g": 0.00980392156862745,
+   "damage_x": -4.07,
+   "defects": {
+    "bridge6": {
+     "constructor": "tables.line3_move",
+     "params": {
+      "moves": [
+       [
+        0,
+        3,
+        -1.98
+       ],
+       [
+        2,
+        3,
+        0.69
+       ]
+      ],
+      "require_same_cell": true
+     }
+    },
+    "collapse_k1": {
+     "constructor": "tables.line3_collapse",
+     "params": {
+      "drop": 1
+     }
+    },
+    "deltas3": {
+     "constructor": "tables.line3_deltas",
+     "params": {}
+    },
+    "edge_blur": {
+     "constructor": "tables.line3_edge_blur",
+     "params": {
+      "k": 0,
+      "s": 0.094,
+      "tol": 1e-12
+     }
+    },
+    "gauss_mm": {
+     "constructor": "tables.line3_gauss_mm",
+     "params": {}
+    },
+    "shape_swap": {
+     "constructor": "tables.line3_shape_swap",
+     "params": {
+      "components": [
+       0,
+       2
+      ]
+     }
+    },
+    "stray4": {
+     "constructor": "tables.line3_move",
+     "params": {
+      "moves": [
+       [
+        0,
+        2,
+        -5.29
+       ],
+       [
+        2,
+        2,
+        3.21
+       ]
+      ]
+     }
+    },
+    "tv0.10": {
+     "constructor": "tables.line3_tv",
+     "params": {
+      "masses": [
+       0.3,
+       0.15,
+       0.55
+      ]
+     }
+    },
+    "width0.75": {
+     "constructor": "tables.line3_width",
+     "params": {
+      "f": 0.75
+     }
+    },
+    "width0.9": {
+     "constructor": "tables.line3_width",
+     "params": {
+      "f": 0.9
+     }
+    },
+    "width1.1": {
+     "constructor": "tables.line3_width",
+     "params": {
+      "f": 1.1
+     }
+    },
+    "width1.33": {
+     "constructor": "tables.line3_width",
+     "params": {
+      "f": 1.33
+     }
+    }
+   },
+   "witness": {
+    "constructor": "tables.line3_witness",
+    "params": {}
+   }
+  },
+  "draws": {
+   "core_widths_c": [
+    98,
+    144,
+    132
+   ],
+   "gaps_c": [
+    47,
+    117
+   ],
+   "left_c": -307,
+   "masses_pct": [
+    35,
+    20,
+    45
+   ],
+   "order": [
+    "uniform",
+    "normal",
+    "laplace"
+   ],
+   "r_hex": [
+    "e5fec253cb45e7f1",
+    "83b4e440cd534df9",
+    "a5e8cc3c94614e3d",
+    "59a784cd534ee314",
+    "450dc0b84dcea128",
+    "1912c0c014ff6193",
+    "f64630b0e7041af7",
+    "4a7e0ae6dc9f65c1"
+   ],
+   "span_c": 538,
+   "target_sd_c": [
+    27,
+    18,
+    16
+   ]
+  },
+  "formula": ".35 U[-3.05, -2.11] + .20 N(-0.90, 0.18^2) + .45 Laplace(1.65, b=0.11)",
+  "identity": "api-line1d-preh1-exact",
+  "law": {
+   "allocation": [
+    90,
+    51,
+    115
+   ],
+   "boundaries": [
+    -1.86,
+    0.4
+   ],
+   "cells": "c0=(-inf,b0), ck=[b_{k-1},b_k), c_last=[b_last,inf)",
+   "components": [
+    {
+     "a": -3.05,
+     "b": -2.11,
+     "kind": "uniform"
+    },
+    {
+     "a": -0.9,
+     "b": 0.18,
+     "kind": "normal"
+    },
+    {
+     "a": 1.65,
+     "b": 0.11,
+     "kind": "laplace"
+    }
+   ],
+   "cores": [
+    [
+     -3.07,
+     -2.09
+    ],
+    [
+     -1.62,
+     -0.18
+    ],
+    [
+     0.99,
+     2.31
+    ]
+   ],
+   "family": "line3",
+   "masses": [
+    0.35,
+    0.2,
+    0.45
+   ],
+   "name": "api-line1d-preh1-exact",
+   "rows": 256,
+   "sampler": "u=rand(n), v=rand(n), g=randn(n) float32; component by u vs cumsum(masses); normal a+b*g, uniform a+(b-a)*v, laplace a-b*sign(v-.5)*log(max(1-2|v-.5|,2**-24)); float64 arithmetic, float32 output (n,1)"
+  },
+  "law_sha256": "fed92f2054d61cee0b9506ab5b9b98cb454a53fc35041d2eea0815a9451a6179",
+  "rejected": [],
+  "rejected_counts": {},
+  "rule": "preh1-law-draw-v1",
+  "spec": {
+   "boundaries_c": [
+    -186,
+    40
+   ],
+   "cores_c": [
+    [
+     -307,
+     -209
+    ],
+    [
+     -162,
+     -18
+    ],
+    [
+     99,
+     231
+    ]
+   ],
+   "families": [
+    "uniform",
+    "normal",
+    "laplace"
+   ],
+   "masses_pct": [
+    35,
+    20,
+    45
+   ],
+   "params_c": [
+    [
+     -305,
+     -211
+    ],
+    [
+     -90,
+     18
+    ],
+    [
+     165,
+     11
+    ]
+   ]
+  },
+  "status": "ACCEPTED"
+ },
+ "result_sha256": "2d71a381aa3a840b22e0e4336fa163f265643e00961408360148cd0703761152",
+ "rule": "preh1-law-draw-v1",
+ "rule_receipt_sha256": "7aa764bb6a2bb2fe3f1328458fcf703cfd3227189d499590240c89c40b18e60d",
+ "schema": "preh1-draw-result-v1",
+ "seed": {
+  "sha256": "82173df1b31b1292350c2afe259e82c2a126a8725c8a66b5d691ebc905e003a1",
+  "source": "placement/design/OWNER-DECISIONS-v4-followup-2026-12-16.md"
+ },
+ "started_utc": "2026-12-17T05:12:50Z"
+}
