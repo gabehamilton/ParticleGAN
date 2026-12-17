@@ -1,0 +1,94 @@
+{
+  "anchors": "t4_nash_v3, minimal, unified_v20 x {ring8 acquire, gaussian1d} re-run; any mismatch -> INVALID",
+  "carried": "v3 ring8 acquire / gaussian1d / hold cells of the 38 unchanged presets, bound by sha (carried.json)",
+  "checkouts": {
+    "candidate": {
+      "clean": true,
+      "commit": "38ce16c398dbad0b1f88e8718cdf923e853f45ae",
+      "default_recipe": "unified_v20",
+      "label": "38ce16c39",
+      "particlegan_file": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v4/particlegan/__init__.py",
+      "role": "execution checkout of every new v4 cell (anchors, proxy, the new candidate) and of H1",
+      "source_rule": "common.source_sha256: one sha over every *.py under particlegan/, benchmarks/toy_audit/, experiments/forge/ (v3 run_h1.master_source_sha256 rule)",
+      "source_sha256": "12a75bf4c2d4793cf1533a797e28cc05d17eae9bd321155c8e12d4ab9110e3b9",
+      "version": "0.18.1",
+      "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-candidate-v4"
+    },
+    "carried_source": {
+      "commit": "03ab6ad137bbc519f9ebe3217d55690718a15888",
+      "label": "03ab6ad13",
+      "role": "source of the carried v3 cells (never executed in v4)",
+      "worktree": "/Users/gabehamilton/Documents/Codex/2026-11-10/i-m-thinking-about-what-would/work/wt-master-0181"
+    }
+  },
+  "competent": "exact sustained PASS on api-ring8-acquire-exact AND robust PASS on api-gaussian1d-acquisition-v3 AND exact sustained PASS on api-line1d-proxy-exact",
+  "created": "2026-12-16",
+  "decisions": "placement owner decisions D1-D6 (placement/design/OWNER-DECISIONS-placement-2026-12-16.md)",
+  "gating": [
+    "api-ring8-acquire-exact",
+    "api-gaussian1d-acquisition-v3",
+    "api-line1d-proxy-exact"
+  ],
+  "h1": {
+    "lock": "v4/confirmation/H1-RUN-LOCK.json (a v3 lock also refuses)",
+    "pass_wording": "competent native baseline at seed 0, confirmed once on H1; screen-level evidence, calibration provisional, optimizer budget unequal",
+    "requires": "a verified SELECTED record (run/run_h1.py verify_selection)",
+    "run_once": true
+  },
+  "hold": "ring8 hold runs as declared for the new candidate, non-gating (owner D6)",
+  "id": "competent-baseline-policy-v4",
+  "identities": {
+    "api-gaussian1d-acquisition-v3": {
+      "cohort": "continuous",
+      "role": "gating selection identity (continuous cohort)"
+    },
+    "api-line1d-proxy-exact": {
+      "cohort": "atoms",
+      "role": "gating selection identity (D5): proxy 1-D zero-sigma table; never H1, never a Forge holdout"
+    },
+    "api-line3-shapes-exact": {
+      "cohort": "atoms",
+      "role": "competent-baseline confirmation stage (D1), never a Forge holdout; run once in step E"
+    },
+    "api-ring8-acquire-exact": {
+      "cohort": "atoms",
+      "role": "gating selection identity"
+    },
+    "api-ring8-hold-exact": {
+      "cohort": "atoms",
+      "role": "stability only (non-gating); reported beside the selection"
+    }
+  },
+  "labels": {
+    "t4_nash_v3_placement": {
+      "mechanism": "placement_target_table (fit mode)",
+      "note": "labels are carried on the board and in every claim about this candidate (owner D1)",
+      "optimizer_budget": "base + 16 steps/update",
+      "selection_contaminated": "ring8 (15 configs), g1d (3 configs)"
+    }
+  },
+  "owner_documents": {
+    "placement/BRIEF.md": "083f57bf751f60c78bcd265b22b0717eb1a9352c2aa879df369ac33928b9492b",
+    "placement/design/BUILD-BRIEF.md": "3a0b3f30abbbdfaf2425f3c1c77d19f02a9b2f71722abde78af8596ac0a668ba",
+    "placement/design/DECISION.md": "474bdab19d8b6a1b7818ca9ebb36a74e3c7cf037e8b51ad6458a5880ae571500",
+    "placement/design/DESIGN-BRIEF.md": "ca114fc31e426ba277f842f6448020d53bdbc0684f79e7def5bec8a63a5cef9c",
+    "placement/design/OWNER-DECISIONS-placement-2026-12-16.md": "7a74cb3aebaf1f9b7127c4ee396297041566dd7bbc8265f285d1b5f235dd7852",
+    "v4/FREEZE-PLAN.md": "2a95c49544ff9613314a6d27a65a9bfbc70fa74c0a02ef237348836e67452a05",
+    "v4/SPEC-B.md": "138e46222eb6d58a1c7acfd8737de8d9b618cee8720bf1f38485b6aaa1702ecd"
+  },
+  "protocol": {
+    "checks": 24,
+    "device": "cpu",
+    "no_seed_search": "one protocol seed (0); no seed-only experiments",
+    "seed": 0,
+    "terminal": 5,
+    "threads": 1
+  },
+  "schema": "competent-baseline-policy-v4",
+  "selection": "rank_v3 order with the gating tuple widened to three identities (lib/rank_v4.py)",
+  "supersedes": {
+    "file": "policy/policy-calibrated-v3.json",
+    "note": "v3 stays byte-for-byte; v4 is a new policy version, never a regrade of v3 results",
+    "sha256": "fb4e92ef67974345687fc3eda3db1bd8583d79c5eb2c6f881c31953225852556"
+  }
+}
