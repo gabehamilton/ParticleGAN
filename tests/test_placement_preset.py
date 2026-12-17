@@ -2,6 +2,7 @@
 pins of placement revision r2 (schema 2) and the t4_nash_v3_placement_v2 preset."""
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -140,6 +141,20 @@ def test_flag_on_v2_digests_match_the_pinned_fixture():
     actual = _measure(flag_on_v2_snapshot)
     assert actual["shift"] == expected["shift"]
     assert actual["trainers"] == expected["trainers"]
+
+
+def test_flag_on_v2_source_commit_carries_the_preset_it_pins():
+    """PR 4 review (4965313389): the recorded source commit is the checkout that wrote the digests, so its v2 preset
+    holds the fit lr at the current value (3a0742f38, recorded before, resolves .22; the digests were written at .10)."""
+    commit = json.loads(FLAG_ON_V2.read_text())["source_commit"]
+    if shutil.which("git") is None or not (ROOT / ".git").exists():
+        pytest.skip("git checkout unavailable")
+    shown = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:particlegan/recipes.py"], capture_output=True,
+                           text=True)
+    if shown.returncode:
+        pytest.skip("source commit unavailable")
+    hold = re.search(r'presets\["t4_nash_v3_placement_v2"\] = \{[^}]*?"placement_lr_hold": ([0-9.]+)', shown.stdout)
+    assert hold is not None and float(hold.group(1)) == get_recipe(PRESET_V2).placement_lr_hold
 
 
 def test_published_receipts_match_their_manifest_and_recipe():
