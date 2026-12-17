@@ -80,6 +80,8 @@ def technique_signature(value):
         mechanisms["kinetic_transport"] = True
     if recipe.kinetic_transport_local_weight > 0:
         mechanisms["kinetic_transport_local"] = True
+    if recipe.placement_weight > 0:
+        mechanisms["placement_target_table"] = True
     if recipe.rhbi_weight > 0:
         mechanisms["rhbi_transport"] = True
     if recipe.rhbi_critic_weight > 0:
@@ -377,6 +379,8 @@ def recipe_field_active(name, value, *, task=None):
         return recipe.kinetic_transport_local_weight > 0
     if name == "kinetic_transport_projections":
         return recipe.kinetic_transport_weight > 0 or recipe.kinetic_transport_local_weight > 0
+    if name.startswith("placement_"):
+        return recipe.placement_weight > 0
     active_bi_weight = recipe.rhbi_weight > 0 or recipe.t1c_weight > 0 or recipe.effective_critic_formulation in {"unified", "unified_v4", "unified_v11", "unified_v15", "unified_v16", "unified_v17", "unified_v18", "unified_v19", "unified_v20", "r4_autograd_critic", "cond_fiber", "axiom", "axiom_v7"}
     active_bi_form = recipe.effective_critic_formulation in {"rhbi", "t1_coupling", "unified", "unified_v4", "unified_v11", "unified_v15", "unified_v16", "unified_v17", "unified_v18", "unified_v19", "unified_v20", "r4_autograd_critic", "cond_fiber", "axiom", "axiom_v7"}
     if name == "rhbi_weight":

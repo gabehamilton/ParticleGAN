@@ -85,7 +85,7 @@ def _forbid(*_args, **_kwargs):
 def test_law4_energy_registration_and_recipe_invariants() -> None:
     assert "law4_energy_v1" in NORMALIZED_FAMILIES
     assert DEFAULT_RECIPE == "unified_v20"
-    assert len(fields(Recipe)) == 179
+    assert len(fields(Recipe)) == 194
 
     rec = get_recipe("unified_v11", optimizer_family="law4_energy_v1")
     assert rec.optimizer_family == "law4_energy_v1"

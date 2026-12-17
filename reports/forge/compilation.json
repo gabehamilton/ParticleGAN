@@ -2,7 +2,7 @@
   "automation_digest": "975631e907a1ca668dde96bd2837db3d6c54dadeacaf628069d8333c4539ee33",
   "conflicts": [],
   "import_gap_count": 7,
-  "input_digest": "e8ecf085545bca939bc3b3203c183bf06530df6aca2c291e08aab0caa5b67cbc",
+  "input_digest": "dc9e6a685e10b12ce0115163d05b44c65386cc12afb6eecbb70a560b8e6f4796",
   "input_hashes": {
     "configs/forge/cadence-studies/bispf-lazy-cadence-v1.json": "fc7302ac06b61fa093a39265d440545fdab176852a588c40b750be16adc1e58b",
     "configs/forge/calibration-lane-template.json": "65f10d3061aa487bb32da43bb97cb91934a25d763f6bb634f1d3316fdcc6d9e5",
@@ -744,6 +744,7 @@
     "configs/forge/ideas/law4-energy-v9.json": "689e3649449ab610253345f109de0127b90e0dff59811861e01f079310a6d4f6",
     "configs/forge/ideas/minimal-v1.json": "645b566a7aed3f8470a1bee373cf6e913d0d5a81bdfb660de299677cc8da2aeb",
     "configs/forge/ideas/minimal-v2.json": "f74b3f0f167e4a7cbd0de28501afd45f4990b06bb512cd88d488e2a2353a2438",
+    "configs/forge/ideas/placement-target-table-v1.json": "44ddd517d9bac689a09c70adf0b06f6b832fe3149671a9d0d1737dcc7ba69fef",
     "configs/forge/ideas/r1r2-global-repair-v1.json": "85af1689b8c2e33f5462b7787c5305452ccdc3841a79ae5de025322521039add",
     "configs/forge/ideas/r1r2-repair-control-20261022.json": "065bd8d9f86220439e2702c56018cc191291c71a9e5c535889bb39b4d573f11a",
     "configs/forge/ideas/r1r2-repair-r1cycle-20261022.json": "a88dbdc698e621b54d8530bf8cdb454de43048064e80ff61176ce8f1dd17b2af",
@@ -1408,6 +1409,7 @@
     "configs/forge/studies/particle-interp-stretch-ka2.json": "acbb93331b18289bb31e0d2dbaafe4a45285ff23239192a00686aed5457a28fa",
     "configs/forge/studies/particle-interp-stretch-r1r2.json": "12c7b633b1d63045fc55155a4e285eca20b07dd5871e7acd6e622a51b520022e",
     "configs/forge/studies/particle-interp-stretch-release07-gan-v3.json": "bbb99703a76f168f463d8eb699f7002a7b2f4716299c83e0b9c6f1fd5879f3b0",
+    "configs/forge/studies/placement-target-table-v1-study.json": "89dc68add664bc5d69290f44a22dda9c561c7e845886e46ccc1a04bb0619044a",
     "configs/forge/studies/prior-ablation-a1-learned.json": "31ea7f2cb5f9c2d2c528f79965a19c352bbdd0fefa87774a0f64e015010c5f9a",
     "configs/forge/studies/prior-ablation-a1-requal-ordinary.json": "1faf88258947e4e4ad0f23f9558f082ea5684f42921950346d3a96cae2815f8c",
     "configs/forge/studies/prior-ablation-a2-frozen.json": "4ea968e6d4be9140ddd175f42547c39379f349f4ee23ee2f1b295cb6f4bc871d",
@@ -1863,7 +1865,7 @@
     "configs/forge/tasks/interp_saddle_barycentric.json": "1a17c7521b728f0954eb897ea1d51dc3190807c1c0ee4f2813c1fa36ac7008dd",
     "configs/forge/tasks/interp_sparse_arc.json": "be49876c9255cdcf8d148eec28c17a67545cf4ffb3089d6f14df6df98cf2b45a",
     "configs/forge/tasks/matched_hex_codebook_noise.json": "aa94ba1dacd9dc6bc17631f859aa3c3e7747f19acb28281c67188dd102f20715",
-    "configs/forge/tasks/mixed_derivative_r1r2.json": "6bbac6649ba00b8d836c9471b23e028ca324db1482902801a0ed481680279acc",
+    "configs/forge/tasks/mixed_derivative_r1r2.json": "4947d933d6f6c67ba3a7115598aafc14a0e588c89fa5c256aac89909246868fd",
     "configs/forge/tasks/model_ae_gan_multimodal.json": "29e7bfd255002c01bc8d97b57d53ddb2711312aa934d61a08acab88945140a25",
     "configs/forge/tasks/model_ae_reconstruction.json": "e3f52a2d6e7e0b86d31d9a20c7bfed46022d9b2c0546494e99760817bf959728",
     "configs/forge/tasks/model_misgan_four_mode.json": "7639e3e717e3f28a0b89a0f1f690b7d06dde0408cc7e105b533e4f30f1f2f97e",
@@ -9132,7 +9134,7 @@
   },
   "operational_lifecycle_digest": "a9af4314073c4377eb6fc81c5cb20417930f4e0c3e36165961fca921a04ab15b",
   "output_hashes": {
-    "reports/forge/EXPERIMENT_MEMORY.md": "5280c557edafbc2cee172731aa941b664e72bd56f01367870b2505fc134b77ef",
+    "reports/forge/EXPERIMENT_MEMORY.md": "0663474aecd8072dad535d18ec2a73876793ec4b4a7d37a7280efd5e378522b7",
     "reports/forge/publication-records.json": "5174449ad10c00a8d22dee09d3ef50c8fb0fc76f196d85197271ee7c0766c9d8"
   },
   "pending_readout": [],

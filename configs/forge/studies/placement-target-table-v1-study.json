@@ -1,0 +1,76 @@
+{
+  "campaign": {
+    "budget_seconds": 7200,
+    "candidate_budget_seconds": 7200,
+    "id": "placement-target-table-v1-study"
+  },
+  "candidate": "placement-target-table-v1",
+  "competing_explanation": "The table places MoG kernel centres at data quantiles, so with sigma .1 the served law (centres plus the pushed kernel) is over-dispersed and the task fails where the control passes; that would bound the capability to atom/narrow-kernel hosts rather than refute placement on tables.",
+  "control": {
+    "candidate_id": "t4-nash-v3",
+    "task_map": {}
+  },
+  "falsifier": {
+    "metric": "cdf_ks",
+    "op": ">",
+    "phase": "final",
+    "task_id": "gaussian1d_smoke_v2",
+    "threshold": 0.05
+  },
+  "hypothesis": "Adding the recipe-owned placement target table (fit mode) to t4_nash_v3 does not break a MoG host whose kernel is wider than g1d-v3's (gaussian1d_smoke_v2, sigma .1): the final cdf_ks stays <= .05.",
+  "id": "placement-target-table-v1-study",
+  "max_rounds": 1,
+  "prediction": {
+    "metric": "cdf_ks",
+    "op": "<=",
+    "phase": "final",
+    "task_id": "gaussian1d_smoke_v2",
+    "threshold": 0.05
+  },
+  "prior_evidence": [
+    {
+      "identity": {
+        "record_id": "competent_baseline_v3"
+      },
+      "path": "reports/forge/placement-target-table-20261216/evidence.json",
+      "selector": [
+        "v3_selection"
+      ],
+      "use": "motivation_only"
+    },
+    {
+      "identity": {
+        "commit": "389cb886d",
+        "record_id": "placement-b-dev-389cb886d"
+      },
+      "path": "reports/forge/placement-target-table-20261216/evidence.json",
+      "selector": [
+        "b_dev_cells"
+      ],
+      "use": "motivation_only"
+    },
+    {
+      "identity": {
+        "record_id": "placement-free-atom-feasibility-20261216"
+      },
+      "path": "reports/forge/placement-target-table-20261216/evidence.json",
+      "selector": [
+        "free_atom_feasibility"
+      ],
+      "use": "motivation_only"
+    }
+  ],
+  "schema_version": 1,
+  "scope": {
+    "execution_backend": "cpu",
+    "through_tier": 1,
+    "view": "discriminator_stability"
+  },
+  "status": "ready",
+  "terminal_rules": {
+    "falsified": "stop_revision",
+    "incomplete": "request_missing_evidence",
+    "inconclusive": "stop_and_readout",
+    "prediction_observed": "review_saved_diagnostics"
+  }
+}

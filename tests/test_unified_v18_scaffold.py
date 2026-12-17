@@ -85,7 +85,7 @@ def _assert_state_equal(a: dict, b: dict, path: str = "") -> None:
 
 def test_unified_v18_preset_idea_and_exports():
     assert DEFAULT_RECIPE == "unified_v20"
-    assert len(fields(Recipe)) == 179
+    assert len(fields(Recipe)) == 194
     assert get_recipe_fields("unified_v18") == asdict(get_recipe("unified_v18"))
 
     idea = json.loads((REPO_ROOT / "configs/forge/ideas/unified-v18.json").read_text())

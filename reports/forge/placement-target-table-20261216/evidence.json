@@ -1,0 +1,62 @@
+{
+ "b_dev_cells": {
+  "cells": {
+   "g1d__t4_nash_v3": {
+    "raw_draws_sha256": "0ae959ee22e63838114583557d3cf93ae656879ffc05c610942aa17359658b6d",
+    "robust_lcb": 0.992142153417877,
+    "terminal_passes": 5,
+    "verdict": "PASS"
+   },
+   "g1d__t4_nash_v3_placement": {
+    "raw_draws_sha256": "ae4ea9b0170afcb27f13b83806ba1c877255fb3a30735556131a9e9b88df665a",
+    "robust_lcb": 0.9946037770558697,
+    "terminal_passes": 5,
+    "verdict": "PASS"
+   },
+   "ring8__t4_nash_v3": {
+    "binding": "max_cov_eigen<=",
+    "exact_tap_sha256": "62a124bbeeac6bf7e375962a0f12b1e820528e0dc136d357502475a10fcb7ddf",
+    "terminal_passes": 0,
+    "v1_e": 4.156003154043239,
+    "verdict": "FAIL"
+   },
+   "ring8__t4_nash_v3_placement": {
+    "binding": "max_radial_ks<=",
+    "exact_tap_sha256": "7a8efb96483c36a30c901bab0936f977a10cc30cb61703259219eba9ed5e552f",
+    "terminal_passes": 5,
+    "v1_e": 0.6208122198725904,
+    "verdict": "PASS"
+   }
+  },
+  "commit": "389cb886d",
+  "diagnostic": true,
+  "loss_mode": "FAIL: placement term in the base generator loss (weights 100-10000, residual/variance/anneal variants), 0/5 terminal ring8 checks",
+  "record_id": "placement-b-dev-389cb886d",
+  "tuning_budget": "15 ring8 configurations + 3 g1d configurations (design B); 12 cells for design A; selected on ring8/g1d seed 0"
+ },
+ "decision": {
+  "owner_decisions": "placement/design/OWNER-DECISIONS-placement-2026-12-16.md",
+  "owner_decisions_sha256": "7a74cb3aebaf1f9b7127c4ee396297041566dd7bbc8265f285d1b5f235dd7852",
+  "source": "placement/design/DECISION.md",
+  "source_sha256": "474bdab19d8b6a1b7818ca9ebb36a74e3c7cf037e8b51ad6458a5880ae571500"
+ },
+ "free_atom_feasibility": {
+  "record_id": "placement-free-atom-feasibility-20261216",
+  "result": "0/22 isotropic placement objectives reach the exact ring8 gate with 256 free atoms (best max_radial_ks .102); sliced midpoint-quantile matching plus local radial quantile matching around mean-shift anchors sustains an exact PASS in 3/4 settings",
+  "source": "placement/understand/feasibility.md",
+  "source_sha256": "81a256f53b3841378a1d64ab147b9017002cc3ef88fdceb033394bfbd2f857d6"
+ },
+ "note": "Compact source-bound summary of diagnostic evidence held outside Git (paths relative to the competent-baseline output root). Selected on ring8/g1d at seed 0; not qualification evidence.",
+ "schema": "placement-target-table-prior-evidence-v1",
+ "use": "motivation_only",
+ "v3_selection": {
+  "candidates": 38,
+  "competent": [],
+  "eligible": 35,
+  "headline": "no competent native baseline on master 0.18.1 at seed 0 (NO_COMPETENT)",
+  "master_commit": "03ab6ad13",
+  "record_id": "competent_baseline_v3",
+  "source": "v3/selection/records.json",
+  "source_sha256": "dd0423ea31762721f66e9e0f92e25d19a5a27fbbb677ae100356507e95563136"
+ }
+}
