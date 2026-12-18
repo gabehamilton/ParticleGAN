@@ -172,6 +172,32 @@ def test_capped_run_applies_the_capped_network_and_full_prior_schedules_then_lea
     assert any(a["result"] != b["result"] for a, b in zip(r3[NET_FIRST_ANNEALED:], r4[NET_FIRST_ANNEALED:]))
 
 
+@pytest.mark.parametrize("host", FLAG_ON_HOSTS)
+@pytest.mark.parametrize("total, prior_last_full", [(1200, 720), (1000, 600)])
+def test_the_preset_cap_reaches_the_applied_group_lrs_at_the_dev_budgets(host, total, prior_last_full):
+    """The preset's own cap (950) at the 1200/1000-update budgets, through GANTrainer.step -> UpdatePolicy.begin_step
+    -> the recipe schedule hook, without running 1200 updates: each fresh trainer's clock is set to k (a test device;
+    only the lrs applied by the one update that consumes k are asserted). G/D: initial x learning_rate_scale(k, 950);
+    prior: initial x learning_rate_scale(k, total); every group equals r3's through k = 570, the prior always."""
+    for k in (0, 570, 571, prior_last_full, prior_last_full + 1, CAP - 1, CAP, total - 1):
+        applied = {}
+        for name in (PRESET_R3, PRESET_R4):
+            torch.manual_seed(0)
+            trainer = build(name, host, total_steps=total, **FAST)
+            trainer.completed_steps = k
+            real, real_g = update_batches(host, 0)
+            trainer.step(real, generator_real=real_g)
+            assert trainer.completed_steps == k + 1
+            applied[name] = [g["lr"] for opt in trainer.policy.optimizers for g in opt.param_groups]
+        initial = [rate for rates in trainer.policy.initial_lrs for rate in rates]
+        roles = [role for row in trainer.policy.roles for role in row]
+        assert "table" in roles and {"generator", "critic"} <= set(roles)
+        assert applied[PRESET_R4] == [rate * learning_rate_scale(k, total if role == "table" else CAP, .6, .01)
+                                      for rate, role in zip(initial, roles)]
+        same = [a == b for a, b in zip(applied[PRESET_R3], applied[PRESET_R4])]
+        assert same == [role == "table" or k <= 570 for role in roles]
+
+
 def test_r4_without_a_binding_cap_reproduces_r3_bit_for_bit():
     """Semantic control: the cap is the whole behavioural delta (cap None, or the preset's 950 >= 16 updates)."""
     assert _changed(_packet(PRESET_R3), _packet(PRESET_R4, network_lr_horizon_cap=None)) == {"name"}

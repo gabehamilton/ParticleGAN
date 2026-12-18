@@ -3877,8 +3877,9 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
     # in r3 and t4_nash_v3_placement). Declared delta vs t4_nash_v3_placement_r3: network_lr_horizon_cap
     # None -> 950 (vs t4_nash_v3_placement: that, plus r3's lr_floor and network_lr_floor 1.0 -> .01). G and D
     # anneal over min(total_steps, 950): peak lr through completed update 570, cosine to 1% at 950, held at
-    # 1% from update 951. The prior keeps r3's full-budget cosine to 1%. Provenance: chosen after r3's pre-H1
-    # dev FAIL at mid-anneal checks (selection-contaminated; one value, no search); no qualification of its own.
+    # 1% from update 951 (update u uses k = u-1 completed updates; first annealed update 572, first at 1% 951).
+    # The prior keeps r3's full-budget cosine to 1%. Provenance: chosen after r3's pre-H1 dev FAIL at mid-anneal
+    # checks (selection-contaminated; one value, no search); no qualification of its own.
     presets["t4_nash_v3_placement_r4"] = {
         **presets["t4_nash_v3_placement_r3"], "network_lr_horizon_cap": 950,
     }
