@@ -1395,6 +1395,7 @@ for the full set and the [changelog](../CHANGELOG.md) for past defaults.
 | `t4_nash_v3_placement` | `t4_nash_v3` plus the opt-in [placement target table](#placement-target-table); `GANTrainer` only |
 | `t4_nash_v3_placement_v2` | `t4_nash_v3_placement` with the fit-lr hold and the centred radial step ([placement revision r2](#placement-target-table)); `GANTrainer` only |
 | `t4_nash_v3_placement_r3` | `t4_nash_v3_placement` with the base G, D and prior lrs cosine-annealed to 1% ([a base-schedule change, not a placement revision](#placement-target-table)); `GANTrainer` only |
+| `t4_nash_v3_placement_r4` | `t4_nash_v3_placement_r3` with the G and D anneal capped at 950 updates ([a base-schedule change, not a placement revision](#placement-target-table)); `GANTrainer` only |
 
 **BISPF checkpoint compatibility.** Current checkpoints store transport
 residual and data-scale moving averages and the exact thermal scale.
@@ -1479,6 +1480,18 @@ are the v1 preset's.
   updates before it are the parent's bit for bit.
 - The values are those of dev arm BA (placement v2 dev round), which was measured on the proxy task only and is
   selection-contaminated. The preset has no qualification of its own.
+
+`t4_nash_v3_placement_r4` = `t4_nash_v3_placement_r3` + `{network_lr_horizon_cap: 950}` (its `to_dict()` differs
+from r3 in exactly `name` and this field, and from the v1 preset in `name`, the two floors and this field). It is a
+base-schedule change, not a placement revision: the placement mechanism and its fit schedule are r3's (the v1 preset's).
+
+- **Capped network anneal.** G and D lrs are their initial lrs times `learning_rate_scale(k, min(total_steps, 950),
+  .6, .01)`: exactly 1.0 for `k <= 570` (the first 571 updates; update 572 is the first annealed one), cosine to .01
+  at `k = 950`, then held at .01 from update 951 on. The prior keeps r3's full-budget cosine,
+  `learning_rate_scale(k, total_steps, .6, .01)` (first annealed update 722 of 1200, 602 of 1000). Updates before 572
+  are r3's bit for bit; with `total_steps <= 950` the cap is inert and every update is r3's.
+- The cap was chosen after r3's pre-H1 dev FAIL at mid-anneal checks: one value, no search, selection-contaminated.
+  The preset has no qualification of its own.
 
 **Placement revision r2.** The code revision that adds both fields (inert at their defaults) also gives every
 placement recipe a schema-2 table packet: `state_dict()["placement"]["updates"]` counts table updates and must equal
