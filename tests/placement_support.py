@@ -52,6 +52,7 @@ IDEA = "placement-target-table-v1"
 PRESET = "t4_nash_v3_placement"
 PRESET_V2 = "t4_nash_v3_placement_v2"
 PRESET_R3 = "t4_nash_v3_placement_r3"  # base-schedule change, not a placement revision
+PRESET_R4 = "t4_nash_v3_placement_r4"  # r3 + G/D anneal horizon cap 950; not a placement revision
 PLACEMENT_STREAM = ("noise", "placement", "anchors")
 
 

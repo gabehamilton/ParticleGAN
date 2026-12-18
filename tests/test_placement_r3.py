@@ -15,7 +15,8 @@ import torch
 
 from particlegan import Recipe, get_recipe
 from particlegan.recipes import learning_rate_scale, learning_rate_scales, placement_lr_scale
-from placement_support import FLAG_ON_HOSTS, PRESET, PRESET_R3, PRESET_V2, accepted_names, build, digest, update_batches
+from placement_support import (FLAG_ON_HOSTS, PRESET, PRESET_R3, PRESET_R4, PRESET_V2, accepted_names, build, digest,
+                               update_batches)
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).with_name("fixtures") / "placement"
@@ -67,7 +68,7 @@ def test_r3_delta_holds_under_the_frozen_v4_task_options():
 
 # ------------------------------------------------------------------ 2. every other preset unchanged
 def test_parent_v2_and_every_other_preset_are_unchanged():
-    names = accepted_names()
+    names = [name for name in accepted_names() if name != PRESET_R4]  # later presets pin this set in their own tests
     assert len(names) == 48 and names.count(PRESET_R3) == 1
     packets = {name: _packet(name) for name in names if name != PRESET_R3}
     assert _sha(packets) == BASE_NAMES_SHA256
