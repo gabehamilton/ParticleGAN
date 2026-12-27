@@ -1,0 +1,37 @@
+--- v6/preh2/admit_preh2.py
++++ v7/holdout/lib/admit_preh2.py
+@@ -30,11 +30,10 @@
+ from pathlib import Path
+ 
+ sys.dont_write_bytecode = True
+-V6 = Path(__file__).resolve().parents[1]
+-for _p in (V6 / "lib", V6 / "run", V6 / "controls"):
+-    if str(_p) not in sys.path:
+-        sys.path.insert(0, str(_p))
+-import common  # noqa: E402
++import common  # noqa: E402  (v7: the bound v7 common; holdout_v7.bind put it and the paths on sys.path)
++if getattr(common, "HOLDOUT_LIB", None) is None:
++    raise ImportError("v7 copy: import only after holdout_v7.bind (common has no holdout binding)")
++V6 = common.V6   # v7: the bound common's root (O/v7)
+ 
+ import numpy as np  # noqa: E402
+ 
+@@ -46,7 +45,7 @@
+ PREH2 = common.PREH2_DIR
+ STEP_B = common.PREH2_STEP_B
+ ADM = PREH2 / "admission"
+-LOG = V6 / "logs" / "preh2-admission.log"
++LOG = common.HOLDOUT_ADMISSION_LOG     # v7: v7/logs/holdout-<kind>-admission.log
+ H1_LAW_SHA256 = "28f1801672655807c9c07b583da8e63535cb3bd8faeb09bb3193b9040ee93ad4"
+ H1_EXACT_IDS = sorted([common.ID_R8A, common.ID_R8H, common.ID_H1])
+ SAMPLER_N = 4096
+@@ -195,7 +194,8 @@
+     """Control 10 in a fresh interpreter on this process's declared checkout: import order leaves H1's law and the
+     exact identity table unchanged, pre-H1's law rebuilds, the fixture's scorer is the guarded one, and (``score``, P3
+     only) both scoring paths give equal metrics on the declared witness. Tests call it with score=False."""
+-    proc = subprocess.run([sys.executable, "-B", "-c", FRESH, str(V6 / "lib"), str(common.MASTER),
++    proc = subprocess.run([sys.executable, "-B", str(common.HOLDOUT_LIB / "holdout_v7.py"), "fresh",   # v7: bind, then FRESH
++                           common.HOLDOUT_KIND, str(common.HOLDOUT_V7), str(common.MASTER),
+                            common.MASTER_COMMIT_FULL, common.MASTER_SOURCE_SHA256, "score" if score else "imports"],
+                           capture_output=True, text=True, timeout=600)
+     if proc.returncode != 0:

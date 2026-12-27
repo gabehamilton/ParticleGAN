@@ -1,0 +1,127 @@
+--- v6/run/run_preh2.py
++++ v7/harness/run/run_preh2.py
+@@ -40,11 +40,10 @@
+ from pathlib import Path
+ 
+ sys.dont_write_bytecode = True
+-V6 = Path(__file__).resolve().parents[1]
+-for _p in (V6 / "lib", V6 / "run", V6 / "preh2"):
+-    if str(_p) not in sys.path:
+-        sys.path.insert(0, str(_p))
+-import common  # noqa: E402
++import common  # noqa: E402  (v7: the bound v7 common; the importer (holdout_v7.bind / floor_v7.bind_v6) sets sys.path)
++if Path(common.__file__).resolve() != (Path(__file__).resolve().parents[2] / "lib" / "common.py").resolve():
++    raise ImportError(f"v7 run_preh2 copy: common is {common.__file__}, not O/v7/lib/common.py")
++V6 = common.V6   # v7: the bound common's root (O/v7)
+ import preh2_chain as C  # noqa: E402
+ 
+ common.ensure_master_on_path()
+@@ -52,6 +51,8 @@
+ CELL_SCHEMA = "v6-preh2-cell-v1"
+ MANIFEST_DIR = common.PREH2_DIR                       # pre-H2 step-C manifest (frozen card)
+ RECEIPT = common.PREH2_DIR / "FREEZE-RECEIPT.json"
++FIELD = None    # v7: callable(candidates_dir) -> {names, census, candidates_sha256, manifest_sha256, commit[,
++#                 observation_field, r4_binding]}: the FC field replaces the v6 step-B set and eligibility; None refuses
+ BOUND_SOURCES = ("run/run_preh2.py", "lib/common.py", "lib/h1_host.py", "lib/preh2_host.py", "lib/preh2_law.py",
+                  "lib/line3_law.py", "lib/exact_eval.py", "lib/gap_v3.py", "lib/served_pins.py")
+ HOST_CLASS = "preh2_host.PreH2Fixture"
+@@ -67,6 +68,19 @@
+     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+ 
+ 
++def _field(candidates_dir):
++    """v7: the field commitment (FC candidates + r4, census at the FC commit) replaces the v6 eligibility."""
++    if FIELD is None:
++        raise PreH2RunRefused("no v7 field commitment bound (FIELD is None)")
++    return FIELD(candidates_dir)
++
++
++def _plan(field, card):
++    """v7: (observation field, r4 binding) from FIELD when it names them, else the card's (v6 rule)."""
++    return (field["observation_field"] if "observation_field" in field else card["observation_plan"]["field"],
++            field["r4_binding"] if "r4_binding" in field else card["r4_binding"])
++
++
+ def _rel(p):
+     return os.path.relpath(Path(p).resolve(), common.O)
+ 
+@@ -216,22 +230,19 @@
+         raise PreH2RunRefused("the pre-H2 recipe is named explicitly ('auto' refused)")
+     from particlegan import get_recipe
+     get_recipe(recipe_name)
+-    step_b = preh2_host.verify_v6_step_b(candidates_dir, receipt)
++    step_b = _field(candidates_dir)
+     card, card_sha, man_sha = load_card(card_path, manifest_dir, fixture_class.law)
+     bad = receipt_preh2.verify(receipt, Path(manifest_dir))
+     if bad:
+         raise PreH2RunRefused(f"the pre-H2 freeze receipt does not verify: {bad}")
+     if recipe_name not in step_b["names"]:
+-        raise PreH2RunRefused(f"recipe {recipe_name!r} is not in the v6 step-B frozen candidate set")
+-    eligible = eligible_names(card)
+-    if recipe_name not in eligible:
+-        raise PreH2RunRefused(f"recipe {recipe_name!r} is not eligible for pre-H2 (bound after t(R*))")
+-    if recipe_name not in card["observation_plan"]["field"]:
+-        raise PreH2RunRefused(f"recipe {recipe_name!r} is outside the card's PRE2 field (NOT_RUN by design)")
+-    if not step_b["census"][recipe_name] == eligible[recipe_name] == resolved_sha(recipe_name):
+-        raise PreH2RunRefused(f"recipe {recipe_name!r} resolves differently from the bound census/receipt sha")
++        raise PreH2RunRefused(f"recipe {recipe_name!r} is not in the v7 field commitment (FC candidates + r4)")
++    plan_field, r4 = _plan(step_b, card)
++    if recipe_name not in plan_field:
++        raise PreH2RunRefused(f"recipe {recipe_name!r} is outside the observation field (NOT_RUN by design)")
++    if not step_b["census"][recipe_name] == resolved_sha(recipe_name):
++        raise PreH2RunRefused(f"recipe {recipe_name!r} resolves differently from the FC census sha")
+     case = preh2_host.preh2_case(fixture_class.law)
+-    r4 = card["r4_binding"]
+     if recipe_name == r4["preset"] and host_resolved_sha(recipe_name, case) != r4.get("host_resolved_recipe_sha256"):
+         raise PreH2RunRefused("r4 resolves on the host differently from the receipt's host_resolved_recipe_sha256")
+     if common.MASTER_COMMIT_FULL != r4["commit"]:
+@@ -364,8 +375,8 @@
+     receipt = Path(receipt or (Path(preh2_dir or common.PREH2_DIR) / "FREEZE-RECEIPT.json"))
+     if cell.get("host_class") != HOST_CLASS:
+         return "INVALID", f"host_class {cell.get('host_class')!r} is not {HOST_CLASS}"
+-    if (cell.get("runner") or {}).get("source_sha256") != (card.get("host") or {}).get("runner_sha256"):
+-        return "INVALID", "runner sha256 differs from the card's"
++    if (cell.get("runner") or {}).get("source_sha256") != common.sha256_file(__file__):
++        return "INVALID", "runner sha256 is not this v7 copy's (v6 run_preh2.py + run_preh2.py.v7.diff)"
+     if (cell.get("card") or {}).get("json_sha256") != common.json_sha256(card):
+         return "INVALID", "cell card is not the frozen card"
+     try:
+@@ -378,8 +389,13 @@
+             receipt_preh2.verify(receipt, preh2_dir):
+         return "INVALID", "the pre-H2 freeze receipt does not verify or is not the cell's"
+     if cell.get("candidates_manifest_sha256") != step_b_manifest_sha256:
+-        return "INVALID", "the cell's candidates manifest is not the v6 step-B manifest"
+-    if cell.get("checkout_commit") != (card.get("r4_binding") or {}).get("commit"):
++        return "INVALID", "the cell's candidates manifest is not the v7 field commitment"
++    try:
++        field = _field(None)
++        plan_field, r4 = _plan(field, card)
++    except (PreH2RunRefused, KeyError, TypeError) as error:
++        return "INVALID", f"v7 field: {error}"
++    if cell.get("checkout_commit") != r4.get("commit"):
+         return "INVALID", "the cell did not run on the receipt's r4 commit"
+     try:
+         lines = C.entries(ledger or common.PREH2_LEDGER)
+@@ -395,17 +411,13 @@
+         return "INVALID", "the cell's recipe is not its ledger line's"
+     if not entry.get("out") or cell.get("out") != entry["out"] or _rel(cell_dir) != entry["out"]:
+         return "INVALID", "the cell is not in its ledger line's output dir"
+-    try:
+-        eligible = eligible_names(card)
+-    except PreH2RunRefused as error:
+-        return "INVALID", str(error)
++    eligible = field["census"]
+     if recipe not in eligible:
+-        return "INVALID", "recipe not eligible for pre-H2"
+-    if recipe not in (card.get("observation_plan") or {}).get("field", ()):
+-        return "INVALID", "recipe outside the card's PRE2 field"
++        return "INVALID", "recipe not in the v7 field commitment"
++    if recipe not in plan_field:
++        return "INVALID", "recipe outside the observation field"
+     if cell.get("census_sha256") != eligible[recipe]:
+-        return "INVALID", "the cell's census sha is not the eligible field's"
+-    r4 = card.get("r4_binding") or {}
++        return "INVALID", "the cell's census sha is not the FC's"
+     if recipe == r4.get("preset") and cell.get("resolved_recipe_sha256") != r4.get("host_resolved_recipe_sha256"):
+         return "INVALID", "r4 resolved recipe sha is not the receipt's host_resolved_recipe_sha256"
+     same = [e for e in lines if e.get("recipe") == recipe]

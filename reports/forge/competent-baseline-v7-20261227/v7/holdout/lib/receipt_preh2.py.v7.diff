@@ -1,0 +1,18 @@
+--- v6/preh2/receipt_preh2.py
++++ v7/holdout/lib/receipt_preh2.py
+@@ -29,11 +29,10 @@
+ from pathlib import Path
+ 
+ sys.dont_write_bytecode = True
+-V6 = Path(__file__).resolve().parents[1]
+-for _p in (V6 / "lib", V6 / "run", V6 / "controls"):
+-    if str(_p) not in sys.path:
+-        sys.path.insert(0, str(_p))
+-import common  # noqa: E402
++import common  # noqa: E402  (v7: the bound v7 common; holdout_v7.bind put it and the paths on sys.path)
++if getattr(common, "HOLDOUT_LIB", None) is None:
++    raise ImportError("v7 copy: import only after holdout_v7.bind (common has no holdout binding)")
++V6 = common.V6   # v7: the bound common's root (O/v7)
+ import preh2_chain as C  # noqa: E402
+ 
+ O = common.O

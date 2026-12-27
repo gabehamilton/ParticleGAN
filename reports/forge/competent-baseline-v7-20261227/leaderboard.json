@@ -1,0 +1,1098 @@
+{
+ "schema": "leaderboard_competent_native_baseline_v6_1",
+ "current": true,
+ "generated_by": "v6.1/board_v61.py",
+ "records": "v6.1/selection/records.json",
+ "records_sha256": "1d43cb42a2c8089d7e07f767b85883f95c11769c97d4aa7c31e2971a17f3a5c1",
+ "scope_correction": {
+  "label": "v6.1, post-observation (written after the v6 gating verdicts were seen), one rule: length-aware matched stream",
+  "post_observation": true,
+  "rule": "v6.1 length-aware matched stream: same length -> exact equality (v6); different lengths -> (a) identical host-stream source shas, (b) data-only regeneration at the reference length equals the frozen reference, (c) the same chain continued to the cell's length equals the cell's hash",
+  "licenses": "A v6.1 SELECTED makes r4 eligible to ask for H1, nothing more: H1 still needs a reviewed v6.1 entry point and a separate owner approval file. No qualification, adoption, default-recipe or competent-baseline claim.",
+  "statement_5": "Statement 5 (verbatim below) says H1 eligibility still needs 'a SELECTED outcome under the v6 rule and a separate owner approval'. v6 is INVALID, so that condition is not met. The owner decision (option B) lets a v6.1 SELECTED stand in for the v6 rule, for H1 eligibility only; the limits in `licenses` still apply.",
+  "v6": {
+   "records": "v6/selection/records.json",
+   "sha256": "da69ba892dd0a6fda1b845f37cef54fb7018871e8478c439842aab6583ac87f7",
+   "selection_digest": "ad9c31b434f4e2d14874e1484f47a5e8ceefc9afd97843268059d0458c512ba5",
+   "status": "INVALID",
+   "reasons": [
+    "r4 api-ring8-hold-exact INVALID: matched stream: batch_sequence_sha256 differs from v4/runs/api-ring8-hold-exact/t4_nash_v3_placement"
+   ]
+  },
+  "owner_decision": {
+   "path": "v6/diagnosis-r8h/OWNER-DECISION-v6.1-2026-12-19.md",
+   "sha256": "728b493bf893cdafecfd2278415f21faa6aebe7f7aec7afdddc72c1376c22fa0"
+  },
+  "cells": [
+   {
+    "identity": "api-ring8-hold-exact",
+    "candidate": "t4_nash_v3_placement_r4",
+    "v6_status": "INVALID",
+    "outcome": "CORRECTED",
+    "status": "COMPLETE",
+    "verdict": "PASS",
+    "why": null,
+    "stream": "PASS",
+    "lengths": {
+     "cell": 2400,
+     "reference": 1200
+    },
+    "conditions": {
+     "a_sources": true,
+     "b_reference_length": true,
+     "c_cell_length": true
+    }
+   }
+  ]
+ },
+ "reading_notes": {
+  "r8h": "R8H is non-gating: it never selects or rejects. Its v6.1 COMPLETE PASS comes from the post-observation rule on one seed-0 path; it is not selection evidence.",
+  "competent_field": "`selection.competent` is the ranking code's internal field (rank_v3/rank_v6): the candidates that pass the five gating identities. It is not a competent-baseline claim; the claim is the outcome line below (H1 eligibility only, and only when SELECTED)."
+ },
+ "selection": {
+  "claim": "PRE2_CONFIRMED (v6.1, scope-corrected, post-observation): eligible for H1 only. R8A, G1D, PX and PRE1 were selection tasks for r4 (deterministic replays of its dev cells, no new evidence); PRE2 is the one untouched gate. Not qualification, adoption or default-recipe evidence (owner note statement 5); H1 still needs a separate owner approval.",
+  "competent": [
+   "t4_nash_v3_placement_r4"
+  ],
+  "default_recipe": "unified_v20",
+  "eligible": 38,
+  "gating": [
+   "api-ring8-acquire-exact",
+   "api-gaussian1d-acquisition-v3",
+   "api-line1d-proxy-exact",
+   "api-line1d-preh1-exact",
+   "api-line1d-preh2-exact"
+  ],
+  "h1": "not run by v6.1: a v6.1 SELECTED lets r4 ask for H1, nothing more; H1 needs a reviewed v6.1 entry point and a separate owner approval file (the v6 H1 gate refuses v6.1 records)",
+  "headline": "PRE2_CONFIRMED (v6.1, scope-corrected, post-observation): t4_nash_v3_placement_r4 passes the five gating identities on the candidate checkout 090cfb28b (the v5 field + t4_nash_v3_placement_r4) at seed 0 (H1-eligible only; not a qualified competent baseline)",
+  "ineligible": [
+   "atlas",
+   "e22",
+   "e22_routed"
+  ],
+  "ineligible_reasons": {
+   "atlas": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR; api-line1d-proxy-exact: BLOCKED; api-line1d-preh1-exact: NOT_RUN; api-line1d-preh2-exact: NOT_RUN",
+   "e22": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR; api-line1d-proxy-exact: BLOCKED; api-line1d-preh1-exact: NOT_RUN; api-line1d-preh2-exact: NOT_RUN",
+   "e22_routed": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR; api-line1d-proxy-exact: ERROR; api-line1d-preh1-exact: NOT_RUN; api-line1d-preh2-exact: NOT_RUN"
+  },
+  "ineligible_rule": "INELIGIBLE (candidate level): a BLOCKED gating pure-atom cell whose pin failure is a declared served-law configuration (DV12/latent perturbation, routed row control, non-particle prior, output postprocessing) is outside the cohort: excluded from the competence determination and listed in the scope line, never FAIL and never undetermined. A runtime pin failure (membership, served state, serve call) stays BLOCKED and leaves competence undetermined.",
+  "licenses": "A v6.1 SELECTED makes r4 eligible to ask for H1, nothing more: H1 still needs a reviewed v6.1 entry point and a separate owner approval file. No qualification, adoption, default-recipe or competent-baseline claim.",
+  "minimax_v1": "withheld: the max over the five gating v1 includes PRE2's v1 (M7); recompute from selection/records.json candidates.<name>.v1",
+  "policy_id": "competent_baseline_v6_1",
+  "ranking_policy_id": "competent_baseline_v6",
+  "rule": "competent -> undominated -> min max_t v1 -> DEFAULT_RECIPE -> name",
+  "scope_correction": "v6.1, post-observation (written after the v6 gating verdicts were seen), one rule: length-aware matched stream",
+  "selected": "t4_nash_v3_placement_r4",
+  "selected_labels": {
+   "claim": "PRE2_CONFIRMED (v6.1, scope-corrected, post-observation): r4 passed the five gating cells and is eligible for H1 only; not qualification, adoption, default-recipe or competent-baseline evidence (owner note statement 5; Grok 1)",
+   "delta_vs_r3": {
+    "network_lr_horizon_cap": 950
+   },
+   "delta_vs_t4_nash_v3_placement": {
+    "lr_floor": 0.01,
+    "network_lr_floor": 0.01,
+    "network_lr_horizon_cap": 950
+   },
+   "dev_replay": "R8A, G1D, PX and PRE1 are deterministic replays of the r4 dev cells (weight zero in the claim); PRE2 is the only untouched gating cell (H4)",
+   "diagnostic": "DIAGNOSTIC only; never a selection input; one seed-0 path per cell; not adoption evidence",
+   "h1_scope": "H1's law is undisclosed except the uniform-component mean and sd band reported in the pre-H2 card's fairness field.",
+   "interpretation_labels": [
+    "consistent: r4 (G/D anneal capped at 950) passes all four dev selection tasks (DIAGNOSTIC; selection-contaminated; one seed-0 path; not adoption evidence)"
+   ],
+   "label_source": {
+    "placement/preh2/OWNER-DECISIONS-preh2-r4-2026-12-18.md": "1d5b69564462163539e8ec620aaff606557fb6892457b1db2ce26e8fe7a207e8",
+    "placement/r4/RESULT-dev.md": "389eb0eea43ddde1a170833ebded0b4e56ebe9969cfccd5856ea1116f3910125",
+    "placement/r4/dev/ARMS.json": "70b45ab01143c3cb04b763afdedcc6569354776e9faf931c6d17647aceb703ca",
+    "placement/r4/dev/scores/SUMMARY.json": "9e4c7209c0d7cdb80ab11dad3491ee0502b3b348c750090dcfa617025b0ab5eb"
+   },
+   "mechanism": "base-schedule change (G/D anneal horizon capped at 950); not a placement revision",
+   "never_selection_input": true,
+   "optimizer_budget": "R4 keeps the update budget (1200 / 1000), batch, sampling and check cadence but changes the base lr schedule again: G and D anneal over min(total, 950) (full lr through update 571, cosine to 1% at update 951, held at 1% after), the prior keeps r3's full-budget cosine to 1%. The integrated G/D lr is smaller than r3's (sum of multipliers 764.9 vs 962.9 on 1200-update tasks, ratio 0.794; 762.9 vs 802.5 on g1d, ratio 0.951); the prior's is r3's. Its gates are therefore not comparable to qualified t4_nash_v3-family gates and cannot fill matched comparison cells",
+   "preh2": "untouched before v6",
+   "scope_correction": "v6.1, post-observation (written after the v6 gating verdicts were seen), one rule: length-aware matched stream",
+   "selection_contaminated": {
+    "api-gaussian1d-acquisition-v3": "selection task (B-dev, v4, v2 dev, v5, r3 dev)",
+    "api-line1d-preh1-exact": "selection task observed at the v5 readout 2026-12-17 and in the r3 dev round 2026-12-17 (r4 chosen after r3's pre-H1 dev FAIL)",
+    "api-line1d-proxy-exact": "selection task: observed at the v4 readout 2026-12-16; BA (= r3) chosen on it; r3 dev 2026-12-17",
+    "api-ring8-acquire-exact": "selection task (B-dev, v4, v2 dev, v5, r3 dev)"
+   },
+   "statements": [
+    "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+    "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+    "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+    "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+   ],
+   "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02",
+   "tuning_budget": "R4 is not an untuned arm: it is r3 (= v2-dev arm BA, chosen on the proxy among at least 6 v2-dev arms) plus one schedule knob, network_lr_horizon_cap 950, chosen after observing r3's pre-H1 dev FAIL (misses at the mid-anneal checks 1000/1050). One value, no search, but set with knowledge of r3's dev trajectories on all four tasks. Every task is selection-contaminated (proxy, ring8, g1d: B-dev, v4, v2 dev, v5, r3 dev; pre-H1: v5 readout and r3 dev)"
+  },
+  "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02",
+  "status": "SELECTED",
+  "tie_break": null,
+  "tied": [
+   "t4_nash_v3_placement_r4"
+  ],
+  "undominated": [
+   "t4_nash_v3_placement_r4"
+  ]
+ },
+ "selection_digest": "5c0dd229c0a2ee83404191aaf851bcde390d4f968604cd0d9772c55c09ad091e",
+ "statements": [
+  "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+  "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+  "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+  "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+  "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+ ],
+ "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02",
+ "h1_scope": "H1's law is undisclosed except the uniform-component mean and sd band reported in the pre-H2 card's fairness field.",
+ "confirmation": {
+  "candidate": "t4_nash_v3_placement_r4",
+  "cells": {
+   "api-ring8-acquire-exact": "cell COMPLETE PASS v1=[0.0, 0.6848687675547205]",
+   "api-gaussian1d-acquisition-v3": "cell COMPLETE PASS v1=[0.0, 0.2940562050945255]",
+   "api-line1d-proxy-exact": "cell COMPLETE PASS v1=[0.0, 0.44547562244417543]",
+   "api-line1d-preh1-exact": "cell COMPLETE PASS v1=[0.0, 0.9706819813371329]",
+   "api-line1d-preh2-exact": "cell COMPLETE PASS (terminal passes 5)",
+   "api-ring8-hold-exact": "cell COMPLETE PASS v1=[0.0, 0.9228492116863901]",
+   "api-line3-shapes-exact": "cell COMPLETE FAIL (terminal passes 4) v1=[0.0, 1.1429199172966547]"
+  },
+  "labels": {
+   "claim": "PRE2_CONFIRMED (v6.1, scope-corrected, post-observation): r4 passed the five gating cells and is eligible for H1 only; not qualification, adoption, default-recipe or competent-baseline evidence (owner note statement 5; Grok 1)",
+   "delta_vs_r3": {
+    "network_lr_horizon_cap": 950
+   },
+   "delta_vs_t4_nash_v3_placement": {
+    "lr_floor": 0.01,
+    "network_lr_floor": 0.01,
+    "network_lr_horizon_cap": 950
+   },
+   "dev_replay": "R8A, G1D, PX and PRE1 are deterministic replays of the r4 dev cells (weight zero in the claim); PRE2 is the only untouched gating cell (H4)",
+   "diagnostic": "DIAGNOSTIC only; never a selection input; one seed-0 path per cell; not adoption evidence",
+   "h1_scope": "H1's law is undisclosed except the uniform-component mean and sd band reported in the pre-H2 card's fairness field.",
+   "interpretation_labels": [
+    "consistent: r4 (G/D anneal capped at 950) passes all four dev selection tasks (DIAGNOSTIC; selection-contaminated; one seed-0 path; not adoption evidence)"
+   ],
+   "label_source": {
+    "placement/preh2/OWNER-DECISIONS-preh2-r4-2026-12-18.md": "1d5b69564462163539e8ec620aaff606557fb6892457b1db2ce26e8fe7a207e8",
+    "placement/r4/RESULT-dev.md": "389eb0eea43ddde1a170833ebded0b4e56ebe9969cfccd5856ea1116f3910125",
+    "placement/r4/dev/ARMS.json": "70b45ab01143c3cb04b763afdedcc6569354776e9faf931c6d17647aceb703ca",
+    "placement/r4/dev/scores/SUMMARY.json": "9e4c7209c0d7cdb80ab11dad3491ee0502b3b348c750090dcfa617025b0ab5eb"
+   },
+   "mechanism": "base-schedule change (G/D anneal horizon capped at 950); not a placement revision",
+   "never_selection_input": true,
+   "optimizer_budget": "R4 keeps the update budget (1200 / 1000), batch, sampling and check cadence but changes the base lr schedule again: G and D anneal over min(total, 950) (full lr through update 571, cosine to 1% at update 951, held at 1% after), the prior keeps r3's full-budget cosine to 1%. The integrated G/D lr is smaller than r3's (sum of multipliers 764.9 vs 962.9 on 1200-update tasks, ratio 0.794; 762.9 vs 802.5 on g1d, ratio 0.951); the prior's is r3's. Its gates are therefore not comparable to qualified t4_nash_v3-family gates and cannot fill matched comparison cells",
+   "preh2": "untouched before v6",
+   "scope_correction": "v6.1, post-observation (written after the v6 gating verdicts were seen), one rule: length-aware matched stream",
+   "selection_contaminated": {
+    "api-gaussian1d-acquisition-v3": "selection task (B-dev, v4, v2 dev, v5, r3 dev)",
+    "api-line1d-preh1-exact": "selection task observed at the v5 readout 2026-12-17 and in the r3 dev round 2026-12-17 (r4 chosen after r3's pre-H1 dev FAIL)",
+    "api-line1d-proxy-exact": "selection task: observed at the v4 readout 2026-12-16; BA (= r3) chosen on it; r3 dev 2026-12-17",
+    "api-ring8-acquire-exact": "selection task (B-dev, v4, v2 dev, v5, r3 dev)"
+   },
+   "statements": [
+    "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+    "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+    "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+    "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+   ],
+   "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02",
+   "tuning_budget": "R4 is not an untuned arm: it is r3 (= v2-dev arm BA, chosen on the proxy among at least 6 v2-dev arms) plus one schedule knob, network_lr_horizon_cap 950, chosen after observing r3's pre-H1 dev FAIL (misses at the mid-anneal checks 1000/1050). One value, no search, but set with knowledge of r3's dev trajectories on all four tasks. Every task is selection-contaminated (proxy, ring8, g1d: B-dev, v4, v2 dev, v5, r3 dev; pre-H1: v5 readout and r3 dev)"
+  },
+  "statements": [
+   "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+   "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+   "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+   "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+   "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+  ],
+  "replay_note": "R8A, G1D, PX and PRE1 were selection tasks for r4; its v6 cells there are deterministic replays of the bound dev cells (dev replay) and add no new evidence. PRE2 is the one untouched gate.",
+  "dev_replay": {
+   "api-gaussian1d-acquisition-v3": "EQUAL",
+   "api-line1d-preh1-exact": "EQUAL",
+   "api-line1d-proxy-exact": "EQUAL",
+   "api-ring8-acquire-exact": "EQUAL"
+  }
+ },
+ "calibration": [
+  {
+   "candidate": "t4_nash_v3_placement_v2",
+   "role": "calibration only, no selection value (owner note statement 4); integrity shared (L9)",
+   "status": "COMPLETE",
+   "verdict": "FAIL",
+   "statements": [
+    "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+    "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+    "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+    "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+   ],
+   "labels": {
+    "delta_vs_t4_nash_v3_placement": {
+     "placement_lr_hold": 0.1,
+     "placement_radial_centred": true
+    },
+    "hold": 0.1,
+    "label_source": {
+     "note": "diagnostic, never a selection input",
+     "path": "placement/v2/dev/scores/SUMMARY.json",
+     "sha256": "12fcbda7dccb9ba5bc0e881faf0172d7e35e721754d747ea0033f592f38de9bf"
+    },
+    "mechanism": "placement_target_table (fit mode), r2: fit-lr hold + centred radial step",
+    "mechanism_status": "dev gates passed, mechanism unconfirmed (M1 falsified), diagnostic",
+    "optimizer_budget": "base + 16/update",
+    "placement_revision": "r2",
+    "placement_schema": 2,
+    "preh1": "no recorded observation before v5; barrier residual: the orchestrator read the law (BARRIER-LOG 1, 4)",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "selection_contaminated": {
+     "api-gaussian1d-acquisition-v3": [
+      "B-dev (3 configs)",
+      "v4",
+      "V2P",
+      "V2G",
+      "CF"
+     ],
+     "api-line1d-proxy-exact": [
+      "v4",
+      "V2P",
+      "V2G",
+      "BA",
+      "DW",
+      "CF"
+     ],
+     "api-ring8-acquire-exact": [
+      "B-dev (15 configs)",
+      "v4",
+      "V2P",
+      "V2G",
+      "CF"
+     ]
+    },
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02",
+    "tuning": "2 hold values chosen near nominal parity estimates"
+   }
+  },
+  {
+   "candidate": "t4_nash_v3_placement",
+   "role": "calibration only, no selection value (owner note statement 4); integrity shared (L9)",
+   "status": "COMPLETE",
+   "verdict": "FAIL",
+   "statements": [
+    "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+    "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+    "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+    "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+   ],
+   "labels": {
+    "mechanism": "placement_target_table (fit mode)",
+    "note": "labels are carried on the board and in every claim about this candidate (owner D1)",
+    "optimizer_budget": "base + 16 steps/update",
+    "preh1_role": "reference: calibration only, no selection value",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "selection_contaminated": "ring8 (15 configs), g1d (3 configs)",
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02"
+   }
+  },
+  {
+   "candidate": "t4_nash_v3",
+   "role": "calibration only, no selection value (owner note statement 4); integrity shared (L9)",
+   "status": "COMPLETE",
+   "verdict": "FAIL",
+   "statements": [
+    "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+    "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+    "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+    "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+   ],
+   "labels": {
+    "preh1_role": "reference: calibration only, no selection value",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02"
+   }
+  },
+  {
+   "candidate": "unified_v20",
+   "role": "calibration only, no selection value (owner note statement 4); integrity shared (L9)",
+   "status": "COMPLETE",
+   "verdict": "FAIL",
+   "statements": [
+    "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+    "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+    "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+    "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+   ],
+   "labels": {
+    "preh1_role": "reference: calibration only, no selection value",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02"
+   }
+  }
+ ],
+ "calibration_note": "Availability dependence (review M3/L-3): no reference verdict is read for r4, but r4's PRE2 prefix and cap-acted controls compare against the t4_nash_v3_placement reference cell, which runs after r4. If that cell is missing or unreadable, r4's PRE2 cell is INVALID (not a FAIL), and any INVALID reference cell makes the whole result INVALID (L9).",
+ "field": [
+  {
+   "candidate": "atlas",
+   "competent": "INELIGIBLE",
+   "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR; api-line1d-proxy-exact: BLOCKED; api-line1d-preh1-exact: NOT_RUN; api-line1d-preh2-exact: NOT_RUN",
+   "cells": {
+    "G1D": "ERROR",
+    "PRE1": "INELIGIBLE (B-1)",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "BLOCKED",
+    "H1": "NOT_RUN",
+    "R8A": "BLOCKED",
+    "R8H": "BLOCKED"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "axiom",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "axiom_v6",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "axiom_v7",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "bcap",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "bcap_adam",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "bispf",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "bispf_optimized",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "cond_fiber",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "e22",
+   "competent": "INELIGIBLE",
+   "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (DV12/latent perturbation (continuous_policy='dv12')); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR; api-line1d-proxy-exact: BLOCKED; api-line1d-preh1-exact: NOT_RUN; api-line1d-preh2-exact: NOT_RUN",
+   "cells": {
+    "G1D": "ERROR",
+    "PRE1": "INELIGIBLE (B-1)",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "BLOCKED",
+    "H1": "NOT_RUN",
+    "R8A": "BLOCKED",
+    "R8H": "BLOCKED"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "e22_routed",
+   "competent": "INELIGIBLE",
+   "competent_reason": "INELIGIBLE: api-ring8-acquire-exact BLOCKED on a declared served-law configuration (routed row control (row_policy='routed_paired'), master refused to build the host); outside the pure-atom cohort, excluded from the competence determination; other gating cells (not counted): api-gaussian1d-acquisition-v3: ERROR; api-line1d-proxy-exact: ERROR; api-line1d-preh1-exact: NOT_RUN; api-line1d-preh2-exact: NOT_RUN",
+   "cells": {
+    "G1D": "ERROR",
+    "PRE1": "INELIGIBLE (B-1)",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "ERROR",
+    "H1": "NOT_RUN",
+    "R8A": "BLOCKED",
+    "R8H": "BLOCKED"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "empf",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "halloween",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "k3p",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "ka2",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "minimal",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "rgdt",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "rhbi",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "rhbi_optimized",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "t1_coupling",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "t1_prior",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "t2_secant",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "t4_arch",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "t4_nash",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "t4_nash_v3",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact, api-line1d-preh1-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "COMPLETE",
+    "PRE2": "calibration only",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": {
+    "preh1_role": "reference: calibration only, no selection value",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02"
+   }
+  },
+  {
+   "candidate": "t4_nash_v3_placement",
+   "competent": false,
+   "competent_reason": "FAIL on api-line1d-proxy-exact, api-line1d-preh1-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "COMPLETE",
+    "PRE2": "calibration only",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": {
+    "mechanism": "placement_target_table (fit mode)",
+    "note": "labels are carried on the board and in every claim about this candidate (owner D1)",
+    "optimizer_budget": "base + 16 steps/update",
+    "preh1_role": "reference: calibration only, no selection value",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "selection_contaminated": "ring8 (15 configs), g1d (3 configs)",
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02"
+   }
+  },
+  {
+   "candidate": "t4_nash_v3_placement_v2",
+   "competent": false,
+   "competent_reason": "FAIL on api-line1d-preh1-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "COMPLETE",
+    "PRE2": "calibration only",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": {
+    "delta_vs_t4_nash_v3_placement": {
+     "placement_lr_hold": 0.1,
+     "placement_radial_centred": true
+    },
+    "hold": 0.1,
+    "label_source": {
+     "note": "diagnostic, never a selection input",
+     "path": "placement/v2/dev/scores/SUMMARY.json",
+     "sha256": "12fcbda7dccb9ba5bc0e881faf0172d7e35e721754d747ea0033f592f38de9bf"
+    },
+    "mechanism": "placement_target_table (fit mode), r2: fit-lr hold + centred radial step",
+    "mechanism_status": "dev gates passed, mechanism unconfirmed (M1 falsified), diagnostic",
+    "optimizer_budget": "base + 16/update",
+    "placement_revision": "r2",
+    "placement_schema": 2,
+    "preh1": "no recorded observation before v5; barrier residual: the orchestrator read the law (BARRIER-LOG 1, 4)",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "selection_contaminated": {
+     "api-gaussian1d-acquisition-v3": [
+      "B-dev (3 configs)",
+      "v4",
+      "V2P",
+      "V2G",
+      "CF"
+     ],
+     "api-line1d-proxy-exact": [
+      "v4",
+      "V2P",
+      "V2G",
+      "BA",
+      "DW",
+      "CF"
+     ],
+     "api-ring8-acquire-exact": [
+      "B-dev (15 configs)",
+      "v4",
+      "V2P",
+      "V2G",
+      "CF"
+     ]
+    },
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02",
+    "tuning": "2 hold values chosen near nominal parity estimates"
+   }
+  },
+  {
+   "candidate": "unified",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v11",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v12",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v13",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v14",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v15",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v16",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v17",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v18",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v19",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "unified_v20",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact, api-line1d-preh1-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "COMPLETE",
+    "PRE2": "calibration only",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": {
+    "preh1_role": "reference: calibration only, no selection value",
+    "preh2_role": "calibration only, no selection value (owner note statement 4) except through harness integrity: a breach in a reference cell makes the whole v6 result INVALID (L9)",
+    "statement_4": "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+    "statements": [
+     "1. **r4 is selection-contaminated.** Its one schedule knob (`network_lr_horizon_cap` 950) was set after observing r3's pre-H1 dev FAIL, and r4 descends from v2-dev arm BA, chosen on the proxy among \u2265 6 arms. Every dev task was used for selection.",
+     "2. **Its optimizer budget is not comparable.** r4 changes the base-lr schedule (G/D integrated lr .794\u00d7 r3's on 1200-update tasks). Its gates cannot fill matched comparison cells with qualified `t4_nash_v3`-family evidence.",
+     "3. **Its dev pass was DIAGNOSTIC and narrow.** Pre-H1 passed check 1000 by 2.2% (comp_ks .020417 vs \u03c4 .020874), on one seed-0 path.",
+     "4. **The four reference recipes are calibration only, with no selection value** (`t4_nash_v3_placement_v2`, `t4_nash_v3_placement`, `t4_nash_v3`, `unified_v20`). A reference PASS or FAIL never selects or rejects anything.",
+     "5. **A pre-H2 PASS is not qualification, adoption or default-recipe evidence.** It is one fresh-law confirmation on one seed-0 path. It can make r4 eligible for H1, which still needs a SELECTED outcome under the v6 rule and a separate owner approval. A pre-H2 FAIL is a faithful numerical FAIL for r4 and licenses no retune under the r4 identity."
+    ],
+    "statements_sha256": "199231b7f0cc1f14493b3ad5bddb6a68ee210467d0755cb407b71cf33629df02"
+   }
+  },
+  {
+   "candidate": "unified_v4",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  },
+  {
+   "candidate": "wfr_core",
+   "competent": false,
+   "competent_reason": "FAIL on api-ring8-acquire-exact, api-gaussian1d-acquisition-v3, api-line1d-proxy-exact",
+   "cells": {
+    "G1D": "COMPLETE",
+    "PRE1": "NOT_RUN (plan b): already non-competent via the v4 proxy FAIL",
+    "PRE2": "NOT_RUN (by design: outside the PRE2 field, owner decision 5(b))",
+    "PX": "COMPLETE",
+    "H1": "NOT_RUN",
+    "R8A": "COMPLETE",
+    "R8H": "PREREQ_FAIL"
+   },
+   "labels": null
+  }
+ ],
+ "scope_v3": "V3 scope note: the 3 INELIGIBLE candidates (atlas, e22, e22_routed) are not counted; counting them would turn NO_COMPETENT into UNDETERMINED.",
+ "anchors": {
+  "status": "VALID",
+  "role": "fidelity gate (harness reproduces v5 on R4), not a matched-budget comparison"
+ },
+ "carried": "VALID",
+ "v5_rederivation": "EQUAL",
+ "h1": {
+  "records": "v6.1/confirmation/h1-records.json",
+  "sha256": "7b5a34019b4e3acf83b96374ee5e7a7aee80bd61f2c7d2b7d686d1bc4cd166c2",
+  "owner_approval": {
+   "path": "v6.1/owner/OWNER-APPROVAL-H1-v6.1-2026-12-19.md",
+   "sha256": "99bfa4c21621f2c6ec3884e8a2b6b42e155b1b72c364d52c00f79d8ad9904bc4"
+  },
+  "lock": {
+   "attempt": 1,
+   "checks_recorded": 25,
+   "metric_produced": true,
+   "path": "v6.1/confirmation/H1-RUN-LOCK.json",
+   "schema": "v6.1-h1-run-lock-v1",
+   "sha256": "901e3071d3d74372ffd0a23a870687e3059749ecb5d1046761797b9a5614074a",
+   "status": "COMPLETE"
+  },
+  "note": "Update: H1 has since run once under the v6.1 owner approval; see the H1 row of r4's confirmation block.",
+  "status": "COMPLETE",
+  "verdict": "FAIL",
+  "terminal_passes": 4,
+  "v1": [
+   0.0,
+   1.1429199172966547
+  ],
+  "label": "not confirmed at seed 0: H1 exact FAIL (a faithful numerical FAIL for r4; no retune under the r4 identity)",
+  "validity_problems": []
+ },
+ "superseded": []
+}
