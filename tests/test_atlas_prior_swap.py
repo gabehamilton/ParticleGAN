@@ -379,7 +379,7 @@ module = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = module
 spec.loader.exec_module(module)
 fields_atlas = module.get_recipe_fields('atlas')
-assert len(fields_atlas) == 126
+assert len(fields_atlas) == 127
 assert 'torch' not in sys.modules
 """
     res = subprocess.run([sys.executable, "-I", "-c", script, str(source)], capture_output=True, text=True)

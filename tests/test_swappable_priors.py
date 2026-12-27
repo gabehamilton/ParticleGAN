@@ -236,11 +236,11 @@ spec.loader.exec_module(module)
 
 # Resolve fields across multiple presets without torch
 fields_ka2 = module.get_recipe_fields('ka2')
-assert len(fields_ka2) == 126
+assert len(fields_ka2) == 127
 fields_bcap = module.get_recipe_fields('bcap')
-assert len(fields_bcap) == 126
+assert len(fields_bcap) == 127
 fields_bispf = module.get_recipe_fields('bispf_optimized')
-assert len(fields_bispf) == 126
+assert len(fields_bispf) == 127
 
 assert 'torch' not in sys.modules, 'torch leaked into sys.modules'
 assert 'particlegan' not in sys.modules, 'particlegan leaked into sys.modules'

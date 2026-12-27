@@ -335,6 +335,11 @@
       "goal": "misgan-bispf-research-v1",
       "current": "reports/forge/misgan-bispf/LEADERBOARD.md",
       "description": "Scoped four-mode MisGAN recovery and neural imputation study; original 100-mode tasks stay separate."
+    },
+    {
+      "goal": "control-theory-gan",
+      "current": "reports/forge/control-theory-gan-20261113/leaderboard.md",
+      "description": "Recipe-owned learning-rate control laws against bcap_adam; singular_ttur is not adopted."
     }
   ],
   "not_leaderboards": [
