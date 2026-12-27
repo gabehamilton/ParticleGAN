@@ -1527,6 +1527,8 @@ class _MisGANBaseFixture:
             unsupported.append("lr_control=stationarity")
         if recipe.generator_gradient_response != "none":
             unsupported.append("generator_gradient_response")
+        if recipe.control_law != "none":
+            unsupported.append("control_law")
         if recipe.prior_code_law != "table":
             unsupported.append("prior_code_law")
         for name, supported in (("model", "gan"), ("training_precision", "float32")):

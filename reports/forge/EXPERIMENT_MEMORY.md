@@ -2,7 +2,7 @@
 
 Read the relevant prior evidence before declaring an idea. Historical outcomes retain their original scope. Published qualification and automation snapshots are retained without replaying unavailable originals. Compact publications enter recall as display-only summaries and grant no qualification.
 
-Records: 905. Inventory coverage: complete. Unresolved import items: 7.
+Records: 907. Inventory coverage: complete. Unresolved import items: 7.
 
 ## Goal views
 
@@ -4328,6 +4328,22 @@ Corrected-source smoke matrix: two_pole FAIL, unused_token_hold PASS, ae_gan_hol
 
 [Record and receipt provenance](records/readout-2c30cecb0a3f37d001ce3b28.json) · [Original artifact retrieval](../../docs/forge-artifact-resolver.md). Original receipt availability is separate from this record.
 
+### control-law-bcap-adam-v1 · readout-2c9f0f5b8ce2709e16cf7680
+
+**Scope:** current; scientific; revision `9316177399da9df1554b77ff4a7d745218b5aebc666a26b5b8061ae5c46ec003`.
+
+The public bcap_adam preset is the matched control for singular_ttur on the counted Tier 1 tasks.
+
+**Observed:** {'FAIL': 6, 'INCOMPLETE': 2, 'PASS': 7}; wall seconds 151.858; mechanism `structural`.
+
+
+
+The matched bcap_adam control completed the CPU Tier 1 jobs that do not require CUDA. It passes two_pole, unused_token_hold, ae_gan_hold, both AE model tasks, model_vae_hard and the clock-free audit. It fails ring16, zero_tanh, model_vae_categorical and the precision Gaussians. gaussian1d_smoke and five_word_joint_smoke are INCOMPLETE on CPU.
+
+**Next:** Keep this arm as the matched control. Do not retune it and do not start a seed search.
+
+[Record and receipt provenance](records/readout-2c9f0f5b8ce2709e16cf7680.json) · [Original artifact retrieval](../../docs/forge-artifact-resolver.md). Original receipt availability is separate from this record.
+
 ### bispf-optimized-quintic-v1 · readout-322bc05e8bb593d80d65cb36
 
 **Scope:** research_diagnostic; scientific; revision `fbc1bf4bda35c195efe7830c359d1851febdbca85b4257b4415d66187ed3d248`.
@@ -4615,6 +4631,22 @@ Ordinary discriminator_stability revision-14 re-qualification reproduces all 7 c
 **Next:** Retain revision-9 qualification in technique-inventory; address ring16_acquisition and clockfree_audit_measurement_v1 in family follow-up.
 
 [Record and receipt provenance](records/readout-4f82f909f64b3d97917d6b1a.json) · [Original artifact retrieval](../../docs/forge-artifact-resolver.md). Original receipt availability is separate from this record.
+
+### control-law-singular-ttur-v1 · readout-53bd601a6b196b62bf34d523
+
+**Scope:** current; scientific; revision `57096a341bf0dbd9fc0f72b3186edf1426669c8396bd1fe9cd96f46642d23709`.
+
+control_law=singular_ttur improves counted GANTrainer gates versus the same bcap_adam recipe, without a gain search or a second seed.
+
+**Observed:** {'FAIL': 5, 'INCOMPLETE': 1}; wall seconds 88.386; mechanism `structural`.
+
+
+
+singular_ttur is not a counted-suite pass. On the CPU cohort, GANTrainer cells that ran both arms still FAIL their gates. ring16 final coverage improved (16/16 modes, HQ 0.913 vs 12/16 and 0.582) but component covariance error stayed above 0.85 (1.84 vs 2.91). zero_tanh_smoke stayed at the same miss (mean abs error 0.0069 vs the 0.005 bound; saturation 0). precision_gaussian_fp32 KS improved 0.103 to 0.086 and still failed 0.05. Hosts that do not execute GANTrainer are BLOCKED, not numerical failures. gaussian1d_smoke and five_word_joint_smoke are INCOMPLETE because those hosts require CUDA.
+
+**Next:** Stop this revision. Do not adopt singular_ttur. A CUDA rerun of gaussian1d_smoke is a different cohort, not a continuation of this CPU study.
+
+[Record and receipt provenance](records/readout-53bd601a6b196b62bf34d523.json) · [Original artifact retrieval](../../docs/forge-artifact-resolver.md). Original receipt availability is separate from this record.
 
 ### recipe-prior-refactor-r1r2-v1 · readout-5449c98aa6ac41a9138a74e6
 
@@ -6630,4 +6662,4 @@ These study and trial projections preserve recorded outcomes, unknowns and sourc
 
 ## Compilation provenance
 
-Reducer `forge-knowledge-v2`; input digest `c3c2fbb35d9943c1bcb344903a1357877990de768d018891fc3623796b37a8a3`. [Full input hashes and coverage](compilation.json). No training or image inspection occurs during compilation.
+Reducer `forge-knowledge-v2`; input digest `27a52bcc5a70a1059beb5f575fbbf190e18eacc9a171ad679e28d57230ecfc13`. [Full input hashes and coverage](compilation.json). No training or image inspection occurs during compilation.

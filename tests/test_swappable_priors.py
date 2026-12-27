@@ -209,7 +209,7 @@ def assert_nested_allclose(left, right, atol: float = 1e-6, rtol: float = 1e-5):
 
 def test_recipe_fields_exact_tuple_invariance():
     """Prior manipulators retain the frozen base schema plus explicit controls."""
-    additions = ('reg_real_weight', 'reg_fake_weight', 'joint_reconstruction_weight', 'conditional_energy_weight', 'conditional_energy_samples', 'masked_mixture_weight', 'masked_transport_weight', 'imputer_component_weight')
+    additions = ('reg_real_weight', 'reg_fake_weight', 'joint_reconstruction_weight', 'conditional_energy_weight', 'conditional_energy_samples', 'masked_mixture_weight', 'masked_transport_weight', 'imputer_component_weight', 'control_law')
     fields_dict = get_recipe_fields()
     field_names = tuple(fields_dict)
     assert len(field_names) == 118 + len(additions)

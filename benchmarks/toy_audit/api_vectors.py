@@ -979,6 +979,7 @@ class VectorFixture:
             if self.recipe.lr_control == "stationarity":
                 unsupported.append("lr_control=stationarity")
             for name, inactive in (("output_noise_mode", "fixed"), ("generator_gradient_response", "none"),
+                                    ("control_law", "none"),
                                    ("constraint_geometry_mode", "none"), ("prior_code_law", "table"),
                                    ("model", "gan"), ("training_precision", "float32"), ("encoder_mode", "none")):
                 if getattr(self.recipe, name) != inactive:

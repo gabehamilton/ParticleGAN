@@ -296,6 +296,12 @@ def task_policy_blockers(task, candidate):
         recipe = resolve_public_recipe(candidate)
     except CapabilityError as error:
         return error.blockers
+    # The law is applied only inside GANTrainer.step. Other counted hosts keep
+    # their own loops; refusing here prevents a silent no-op comparison.
+    if getattr(recipe, "control_law", "none") != "none" and task.get("adapter") not in {
+            "transfer_vector", "transfer_image"}:
+        return [f"{task.get('id', '<task>')}: control_law executes only inside GANTrainer; "
+                f"adapter {task.get('adapter')!r} cannot apply it"]
     if recipe.conditional_energy_weight:
         host = task.get("execution", {}).get("host_definition", {})
         if (task.get("adapter") != "public_api_model_toy"

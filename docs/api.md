@@ -499,6 +499,15 @@ remains caller-owned. Evaluation cannot borrow a training stream.
   its history cannot resume exactly and raise `ValueError`; use their original
   source or start a new run. Checkpoints with response `none` retain their
   existing schema and compatibility.
+  `control_law="none"` is the historical update. Any other declared law
+  (`pid`, `lead`, `lag`, `notch`, `reset_integral`, `anti_windup`, `cascade`,
+  `sliding_boundary`, `event_deadzone`, `singular_ttur`) is applied only by
+  `GANTrainer.step`: it temporarily scales the critic learning rate and the
+  generator-side network groups from the detached payoff gap, then restores
+  the scheduled rates. The latent table is not scaled. The checkpoint stores
+  the scalar controller history. A missing history cannot be reconstructed.
+  The law does not compose with `generator_gradient_response` or a continuous
+  policy. Caller-owned loops that do not implement it must reject it.
 
 For scheduled recipes, `total_steps` fixes every schedule horizon. By default it is also
 the execution bound. After restoring a checkpoint with its original bound, call

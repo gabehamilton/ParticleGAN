@@ -32,6 +32,7 @@ SEARCH_RECIPE_DEFAULTS = {
     "kappa_radial": 1.0,
     "ebi_beta": 30.0,
     "generator_gradient_response": "none",
+    "control_law": "none",
 }
 
 

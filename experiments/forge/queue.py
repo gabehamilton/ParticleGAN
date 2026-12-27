@@ -90,6 +90,10 @@ def host_capacity(*, proc_root=Path("/proc"), cgroup_root=Path("/sys/fs/cgroup")
     for row in (_optional_text(proc_root / "meminfo") or "").splitlines():
         key, value = row.split(":", 1)
         memory[key] = int(value.split()[0]) * 1024
+    if not memory.get("MemTotal") and sys.platform == "darwin" and proc_root == Path("/proc"):
+        total = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True).strip())
+        # No MemAvailable equivalent. Reserve half so the queue stays conservative.
+        memory = {"MemTotal": total, "MemAvailable": total // 2}
     if not memory.get("MemTotal"):
         raise ValueError("cannot determine physical host memory from /proc/meminfo")
     total = memory["MemTotal"]
@@ -157,7 +161,13 @@ def process_identity(pid: int) -> str | None:
         fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
         return None if fields[0] == "Z" else f"{pid}:{fields[19]}"
     except (FileNotFoundError, ProcessLookupError):
-        return None
+        if Path("/proc").exists() or sys.platform != "darwin":
+            return None
+        try:
+            start = subprocess.check_output(["ps", "-o", "lstart=", "-p", str(pid)], text=True).strip()
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            return None
+        return f"{pid}:{start}" if start else None
 
 
 def lease_held(path: Path) -> bool:

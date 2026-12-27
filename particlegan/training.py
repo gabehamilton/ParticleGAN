@@ -109,7 +109,8 @@ _ADDED_RECIPE_FIELDS = {"reg_anchor_weight": 1.0, "direct_particle_gain": True,
                         "optimizer_momentum": 0.0, "optimizer_adam_lr": None,
                         "beta2_end": None, "beta2_anneal_end": 0.2,
                         "reg_coeff_end": None, "reg_coeff_anneal_end": 0.2,
-                        "generator_gradient_response": "none"}
+                        "generator_gradient_response": "none",
+                        "control_law": "none"}
 
 
 class GANTrainer:
@@ -269,6 +270,11 @@ class GANTrainer:
         if getattr(recipe, "generator_gradient_response", "none") != "none":
             from .gradient_response import GradientCoherence
             self._gradient_response = GradientCoherence()
+        self._control = None
+        self.last_payoff_gap = None
+        if getattr(recipe, "control_law", "none") != "none":
+            from .control_law import ControlLaw
+            self._control = ControlLaw(recipe.control_law)
         self.loss = recipe.make_loss()
         self.prior_regularizer = recipe.make_prior_regularizer(
             weight=1.0 if recipe.prior_regularizer == "vicreg" or recipe.prior_reg > 0 else 0.,
@@ -484,14 +490,25 @@ class GANTrainer:
             self.policy.observe_support(latent)
             fake = self._postprocess(self.prior, self._generate(self.G, latent, sigma_out, noise, rows=indices_d))
         self.policy.observe_critic_pair(real, fake)
-        loss_d = self.loss.d_loss(critic(real), critic(fake))
+        real_logits_d = critic(real)
+        fake_logits_d = critic(fake)
+        loss_d = self.loss.d_loss(real_logits_d, fake_logits_d)
         self.penalty.collect_stats = collect_stats
         penalty = self.penalty(critic, real, fake)
         penalty_stats = self.penalty.last_stats
         loss_d = loss_d + penalty
         self.opt_d.zero_grad()
         loss_d.backward()
-        self.opt_d.step()
+        if self._control is not None:
+            critic_scale = self._control.critic_scale(real_logits_d, fake_logits_d, self.D.parameters())
+            self._control.scale_(self.opt_d, critic_scale)
+            try:
+                self.opt_d.step()
+            finally:
+                self._control.restore_()
+                self._control.applied_critic += 1
+        else:
+            self.opt_d.step()
         self.policy.after_critic_step()
 
         self.D.eval()
@@ -555,6 +572,7 @@ class GANTrainer:
                     return (self.loss.g_loss(logits, real_logits),)
             constraint_geometry_backward(loss_g, self.opt_g, (loss_gan,),
                                          protected_evaluator=protected_evaluator)
+            self.last_payoff_gap = float(fake_logits.detach().mean() - real_logits.detach().mean())
             self.policy.after_generator_backward(
                 loss_gan=loss_gan.detach(), loss_critic=(loss_d - penalty).detach())
             if self._gradient_response is not None:
@@ -576,6 +594,15 @@ class GANTrainer:
                     for group, lr in zip(self.opt_g.param_groups, saved_lrs):
                         group["lr"] = lr
                     self._gradient_response.response["applied_steps"] += 1
+            elif self._control is not None:
+                prior_ids = tuple(id(parameter) for parameter in self.prior.parameters())
+                generator_scale = self._control.generator_scale(fake_logits, real_logits, self.G.parameters())
+                self._control.scale_(self.opt_g, generator_scale, skip_ids=prior_ids)
+                try:
+                    self.opt_g.step()
+                finally:
+                    self._control.restore_()
+                    self._control.applied_generator += 1
             else:
                 self.opt_g.step()
             self.policy.after_generator_step()
@@ -694,6 +721,7 @@ class GANTrainer:
                if self.policy.reopen_guard is not None else {}),
             **({"gradient_response": self._gradient_response.state_dict()}
                if self._gradient_response is not None else {}),
+            **({"control_law": self._control.state_dict()} if self._control is not None else {}),
         })
 
     def _check_checkpoint_boundary(self):
@@ -736,6 +764,9 @@ class GANTrainer:
         if self._gradient_response is not None and isinstance(state, dict) and "gradient_response" not in state:
             raise ValueError("checkpoint lacks gradient response history; resume it with its original source "
                              "or start a new run; exact continuation cannot reconstruct omitted history")
+        if self._control is not None and isinstance(state, dict) and "control_law" not in state:
+            raise ValueError("checkpoint lacks control law history; resume it with its original source "
+                             "or start a new run; exact continuation cannot reconstruct omitted history")
         allowed = [set(expected), set(expected) - {"policy"}]
         if self.policy.loss_surprise is not None:
             allowed.extend([s - {"loss_surprise"} for s in list(allowed)])
@@ -769,6 +800,13 @@ class GANTrainer:
                           or gradient_response.packet["count"] < steps
                           or gradient_response.response["applied_steps"] < steps):
                 raise ValueError("incomplete checkpoint gradient response history")
+        control = None
+        if self._control is not None:
+            control = deepcopy(self._control)
+            control.load_state_dict(state["control_law"])
+            if steps and (control.packet["count"] < steps or control.applied_generator < steps
+                          or control.applied_critic < steps):
+                raise ValueError("incomplete checkpoint control law history")
         rates = state["initial_lrs"]
         if (not isinstance(rates, list) or len(rates) != 2
                 or any(not isinstance(a, list) or len(a) != len(b) for a, b in zip(rates, self.initial_lrs))
@@ -903,6 +941,8 @@ class GANTrainer:
                                                      completed_steps=state["completed_steps"],
                                                      anchor_started=self.policy._loss_epoch(state["optimizers"][1]))
         self._gradient_response = gradient_response
+        if control is not None:
+            self._control = control
         self.initial_lrs, self.completed_steps = deepcopy(rates), steps
         self.last_output_sigma = None if metadata is None else metadata["last_output_sigma"]
         for name, value in state["streams"].items():

@@ -1,0 +1,55 @@
+{
+  "campaign": {
+    "budget_seconds": 8000,
+    "candidate_budget_seconds": 8000,
+    "id": "control-law-bcap-adam-v1-study"
+  },
+  "candidate": "control-law-bcap-adam-v1",
+  "competing_explanation": "The matched Adam control can fail a gate the time-scale law also fails. That shared failure is not evidence that the law caused the miss.",
+  "control": {
+    "candidate_id": "control-law-singular-ttur-v1",
+    "task_map": {}
+  },
+  "falsifier": {
+    "metric": "cdf_ks",
+    "op": ">",
+    "phase": "final",
+    "task_id": "gaussian1d_smoke",
+    "threshold": 0.05
+  },
+  "hypothesis": "The public bcap_adam preset is the matched control for singular_ttur on the counted Tier 1 tasks.",
+  "id": "control-law-bcap-adam-v1-study",
+  "max_rounds": 1,
+  "prediction": {
+    "metric": "cdf_ks",
+    "op": "<=",
+    "phase": "final",
+    "task_id": "gaussian1d_smoke",
+    "threshold": 0.05
+  },
+  "prior_evidence": [
+    {
+      "identity": {
+        "record_id": "control-theory-gan-20261113-screen",
+        "law": "singular_ttur",
+        "parent": "bcap_adam"
+      },
+      "path": "reports/forge/control-theory-gan-20261113/motivation.json",
+      "selector": [],
+      "use": "motivation_only"
+    }
+  ],
+  "schema_version": 1,
+  "scope": {
+    "execution_backend": "cpu",
+    "through_tier": 1,
+    "view": "discriminator_stability"
+  },
+  "status": "ready",
+  "terminal_rules": {
+    "falsified": "stop_revision",
+    "incomplete": "request_missing_evidence",
+    "inconclusive": "stop_and_readout",
+    "prediction_observed": "review_saved_diagnostics"
+  }
+}

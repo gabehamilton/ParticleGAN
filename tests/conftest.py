@@ -51,6 +51,7 @@ def _archived_inactive_comparison_scope(module, directory):
         "bispf_gate_overrides": (),
         "prior_code_law": "table",
         "generator_gradient_response": "none",
+        "control_law": "none",
     }
     tail = '    "training_precision": "float32",\n}\n'
     assert adapted.decode().count(tail) == 1

@@ -1,0 +1,32 @@
+{
+  "api_changes": [],
+  "api_version": "forge-api-v1",
+  "changed_factors": [
+    "control_law none -> singular_ttur",
+    "Same bcap_adam preset, loss, rates, penalty, initializer and budget"
+  ],
+  "claim_contract": {
+    "sampling_law": "task_declared",
+    "schedule": "scheduled",
+    "scoring_weights": "live"
+  },
+  "execution_path": "public_trainer",
+  "guide": "EXPERIMENTATION.md",
+  "id": "control-law-singular-ttur-v1",
+  "mechanism_class": "structural",
+  "mechanism_rationale": "Singular-perturbation learning-rate law: critic rate rises with the normalized payoff gap and the generator rate falls by the reciprocal, clipped to [0.25, 4]. Gains are the declared untuned constants. The latent table is not scaled.",
+  "parent": "control-law-bcap-adam-v1",
+  "prior_art": [
+    "control-law-bcap-adam-v1"
+  ],
+  "recipe_overrides": {
+    "control_law": "singular_ttur",
+    "loss": "relativistic"
+  },
+  "recipe_preset": "bcap",
+  "requires_capabilities": [
+    "learned_locations",
+    "named_rng"
+  ],
+  "schema_version": 3
+}

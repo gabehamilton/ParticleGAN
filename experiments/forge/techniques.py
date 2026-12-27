@@ -78,6 +78,8 @@ def technique_signature(value):
         mechanisms["prior_proximal"] = "initial_position_after_base_update_v1"
     if recipe.kinetic_transport_weight > 0:
         mechanisms["kinetic_transport"] = True
+    if recipe.control_law != "none":
+        mechanisms["control_law"] = recipe.control_law
     if recipe.kinetic_transport_local_weight > 0:
         mechanisms["kinetic_transport_local"] = True
     if recipe.optimizer_smoothing:

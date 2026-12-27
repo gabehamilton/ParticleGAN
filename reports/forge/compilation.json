@@ -2,7 +2,7 @@
   "automation_digest": "49a96b59e9f3c4ce6910d091d0e0023e528cf467bbb80c829cac547a5bc9978b",
   "conflicts": [],
   "import_gap_count": 7,
-  "input_digest": "c3c2fbb35d9943c1bcb344903a1357877990de768d018891fc3623796b37a8a3",
+  "input_digest": "27a52bcc5a70a1059beb5f575fbbf190e18eacc9a171ad679e28d57230ecfc13",
   "input_hashes": {
     "configs/forge/cadence-studies/bispf-lazy-cadence-v1.json": "fc7302ac06b61fa093a39265d440545fdab176852a588c40b750be16adc1e58b",
     "configs/forge/calibration-lane-template.json": "65f10d3061aa487bb32da43bb97cb91934a25d763f6bb634f1d3316fdcc6d9e5",
@@ -684,6 +684,8 @@
     "configs/forge/ideas/bispf-v2.json": "0cf5ae7d3bb048d93ec477eebe7f6d6d2089591f6d964e76b974dee9551cdd63",
     "configs/forge/ideas/bispf-vaegan-settle-v1.json": "6c9b4b516045954408b248b8c0b7a9523b21a26d519d8e9efb213772f19b4b79",
     "configs/forge/ideas/bispf-vaegan-transport-v1.json": "af2cefcaacd69e2bc25d234e4da42fa1909add6b2774b3e6ebbb088c9eb495d3",
+    "configs/forge/ideas/control-law-bcap-adam-v1.json": "04024edd4ec656284cd6d6517d6627e8308b9787188d27032edbd71cff7a1e63",
+    "configs/forge/ideas/control-law-singular-ttur-v1.json": "d7a058ab52680cc909efbdba9e337ea3c65f8d319d4d115fc510381e9d4ee940",
     "configs/forge/ideas/e22.json": "434aac4241443ad51ccac2e3e6d620eba9e8131336ca66d1e157b9b1937aaad0",
     "configs/forge/ideas/five-word-joint-ka2-v1.json": "f2cd3809340d8aece6cb24ecde8eb863061ad290de5aa09f4fc66c73bb984118",
     "configs/forge/ideas/forge-no-critic-penalty.json": "886040c69e790fea2dbe9b2457ff174b9518e1821af581b148f4df3a7886eb1f",
@@ -951,6 +953,8 @@
     "configs/forge/studies/bispf-throughput-wide-v1-control.json": "0b28633164cd41da63011069b48f3e85afdec1e2388dcf31b466a4d0b0edf17b",
     "configs/forge/studies/bispf-v1-study.json": "af3b71016be6d0200578ec8c379b7925dd8ac326c9a97a82df62a37da10a541d",
     "configs/forge/studies/bispf-v2-study.json": "30072f221f32d36546cdec02ac3154ffba9e21a3ef2d473cb8a81f1058c0c50b",
+    "configs/forge/studies/control-law-bcap-adam-v1-study.json": "509f9929c0555d5eff3b4151443c8141aa3d5a607349302350bb18b986c5f0c1",
+    "configs/forge/studies/control-law-singular-ttur-v1-study.json": "8adf457b32fa2685c59801df6248337d064582cbb3d3d905a07732a6d4e4dba2",
     "configs/forge/studies/dcgan-performance-cloud-2e8a97a0aa84-atlas.json": "8a39b58ed2532d7ef9056db6201096105b3499cbeaea07e851ecf487d2aee29b",
     "configs/forge/studies/dcgan-performance-cloud-2e8a97a0aa84-bcap-pure.json": "16ca1166024d0348e606611347c393bae53262d68a6a44770921759fd1addebf",
     "configs/forge/studies/dcgan-performance-cloud-2e8a97a0aa84-bispf.json": "43e661c92518c5d19c20d6881253e9d30e1e5299677453036fd1dbaf0c1a5a2e",
@@ -1795,6 +1799,7 @@
     "reports/forge/records/readout-2b96c09667e7a4aef944ce96.json": "0af7ba7755b8f27c27a14a641d08c58e0269e5d43be69f50ac5418bad14e9594",
     "reports/forge/records/readout-2c2eb24207b627b2ad26ea18.json": "ea33499749feda0f3c739f23dd95ec7ea604a23ffbf3d24bf942163d3b5b08ba",
     "reports/forge/records/readout-2c30cecb0a3f37d001ce3b28.json": "0c4c6f6ac9397029799ce48198146fe95818bd3aa33a6dcff2d1a03907a7bc31",
+    "reports/forge/records/readout-2c9f0f5b8ce2709e16cf7680.json": "c68c843c07bd957a90cb2ff38f9ae4e0188b958bf090e194110a3448454b3120",
     "reports/forge/records/readout-322bc05e8bb593d80d65cb36.json": "ecd8a7b7fe6374d11d881fe483f46ab4ab1c1c41ef8778c8592bf0611a1681ac",
     "reports/forge/records/readout-3721266a32807c156725dfc8.json": "c8ef1472c7567309af305e7f43c12f409fe274859632b2870203178407e5d666",
     "reports/forge/records/readout-39165e761d4e5ea74a5a67d1.json": "9ae762ce1f546ed8387a998cde25a5e5a812cd0be95ea3386d5f3d83a93a9b47",
@@ -1813,6 +1818,7 @@
     "reports/forge/records/readout-4e04059eb9f631a2e406447e.json": "af3decb42a53d103ac179fc6eb5308296ca9e75e3a146f86fd26280a08e4b643",
     "reports/forge/records/readout-4e44570c882c7d07bbddc813.json": "542cba5a985e8cbb5a9bbeafc6b8eab4f946840e18e0ab992c7a431df09eac34",
     "reports/forge/records/readout-4f82f909f64b3d97917d6b1a.json": "f99dfffa35692b1803c30f4772ee467e3abac7a57f85127b4042a196c4c2b74b",
+    "reports/forge/records/readout-53bd601a6b196b62bf34d523.json": "efe054b5e7232bb31bf7d7e3173d9a00a21fef2c5eb64377dc521fafe214700c",
     "reports/forge/records/readout-5449c98aa6ac41a9138a74e6.json": "b1b2d44e1eac10931ea77ff90658c0a7b0d87557e041d8bc5f85d892acd24ebb",
     "reports/forge/records/readout-5470a57cf1a74abc896c8a55.json": "69122473863567137487054106e35d73a03e429ce122e2fcfa8b31381b5ab67a",
     "reports/forge/records/readout-56577544c52c17aa60639d19.json": "30208ae37e0c013ee6176244ac35155ff2007b7f2e3fd696a82d08449960b1f2",
@@ -4376,7 +4382,7 @@
   },
   "operational_lifecycle_digest": "9844d43226c3b2baf99ad27b1f3a4c32b9a6b30ad8abac68f275c54635ed3b1d",
   "output_hashes": {
-    "reports/forge/EXPERIMENT_MEMORY.md": "68f213a1a35b14c03409d6ae47850c4861fb494c0144bca813571be1da6a03d5",
+    "reports/forge/EXPERIMENT_MEMORY.md": "91bb4fd41468fd6f9981c5035e7174862f8962403b97c12303a76170421cf323",
     "reports/forge/publication-records.json": "5174449ad10c00a8d22dee09d3ef50c8fb0fc76f196d85197271ee7c0766c9d8"
   },
   "pending_readout": [
@@ -4412,7 +4418,7 @@
     "note": "Publication recall freshness grants no qualification; original evidence availability is separate.",
     "source_manifest_digest": "9cd486581bad3de9abab0b31c8bae9368d93b80454ef65a28df36b2ee2d84ba8"
   },
-  "record_count": 905,
+  "record_count": 907,
   "reducer_hashes": {
     "experiments.forge.knowledge": "b292a7036f4edd41eba184a2e3f7be60e49d821f03006b0bb76926737cbe91ae",
     "experiments.forge.publication_memory": "7e9d1e7ea3ce0e165c6df54d324ddffec8d220a0eb1e2ad268ca2d16778ad9c4"

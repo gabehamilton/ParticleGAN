@@ -287,6 +287,10 @@ class Recipe:
     # dimension (ParticlePrior.code_law). Opt-in; not part of any preset.
     prior_code_law: str = "table"
     kappa_radial: float = 1.0
+    # Discrete control law on the G/D learning-rate command. "none" is the
+    # historical trainer. Non-none laws are owned by GANTrainer and checkpointed
+    # there; caller-owned loops must reject them instead of dropping them.
+    control_law: str = "none"
 
     def __init__(self, **resolved_fields):
         declared = {field.name for field in fields(type(self))}
@@ -459,6 +463,13 @@ class Recipe:
             raise ValueError("explicit constant/exponential LR requires a scheduled recipe without a horizon cap")
         if self.generator_gradient_response not in ("none", "coherent_G_mean_v1", "coherent_G_damped_v2"):
             raise ValueError("unknown generator gradient response mode")
+        if self.control_law not in (
+                "none", "pid", "lead", "lag", "notch", "reset_integral", "anti_windup",
+                "cascade", "sliding_boundary", "event_deadzone", "singular_ttur"):
+            raise ValueError("unknown control_law")
+        if self.control_law != "none" and (
+                self.generator_gradient_response != "none" or self.continuous_policy is not None):
+            raise ValueError("control_law does not compose with gradient response or a continuous policy")
         if isinstance(self.eps, bool) or not math.isfinite(self.eps) or self.eps <= 0:
             raise ValueError("eps must be finite and positive")
         for name in ("beta2_anneal_end", "reg_coeff_anneal_end"):
@@ -746,6 +757,8 @@ class Recipe:
                 result.pop(key)
         if self.generator_gradient_response == "none":
             result.pop("generator_gradient_response", None)
+        if self.control_law == "none":
+            result.pop("control_law", None)
         return result
 
     def make_prior(self, *, manipulators=None, **overrides):

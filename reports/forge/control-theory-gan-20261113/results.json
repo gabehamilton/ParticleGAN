@@ -1,0 +1,544 @@
+{
+  "cells": [
+    {
+      "law": "none",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.67,
+      "oscillation": 0.39849624060150374,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.07022387063261704,
+        "std_ratio": 1.189037314967152,
+        "ks": 0.07119686204793024,
+        "quality": 0.3304580476476993,
+        "passed": true
+      },
+      "log": ".context/control-laws/none__gaussian.jsonl"
+    },
+    {
+      "law": "none",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.676,
+      "oscillation": 0.38596491228070173,
+      "terminal": {
+        "finite": true,
+        "left": 0.53564453125,
+        "right": 0.46435546875,
+        "ks": 0.34615592643933346,
+        "quality": 0.08653898160983337,
+        "passed": true
+      },
+      "log": ".context/control-laws/none__bimodal.jsonl"
+    },
+    {
+      "law": "none",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.596,
+      "oscillation": 0.2656641604010025,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.033180903369793624,
+        "std_ratio": 0.604773621243047,
+        "rail_frac": 0.0,
+        "ks": 0.27539805617128676,
+        "quality": 1.0853857270506602,
+        "passed": true
+      },
+      "log": ".context/control-laws/none__tanh_rail.jsonl"
+    },
+    {
+      "law": "pid",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.664,
+      "oscillation": 0.42105263157894735,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.16797363357545692,
+        "std_ratio": 0.8391209351660722,
+        "ks": 0.10737819498576784,
+        "quality": 0.43623089339515253,
+        "passed": false
+      },
+      "log": ".context/control-laws/pid__gaussian.jsonl"
+    },
+    {
+      "law": "pid",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.861,
+      "oscillation": 0.43859649122807015,
+      "terminal": {
+        "finite": true,
+        "left": 0.48046875,
+        "right": 0.5146484375,
+        "ks": 0.40544546008631255,
+        "quality": 0.10136136502157814,
+        "passed": true
+      },
+      "log": ".context/control-laws/pid__bimodal.jsonl"
+    },
+    {
+      "law": "pid",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.79,
+      "oscillation": 0.40601503759398494,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.03245057943859142,
+        "std_ratio": 0.8625200751641076,
+        "rail_frac": 0.0,
+        "ks": 0.20414969712946313,
+        "quality": 0.7472618649477483,
+        "passed": true
+      },
+      "log": ".context/control-laws/pid__tanh_rail.jsonl"
+    },
+    {
+      "law": "lead",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.735,
+      "oscillation": 0.48370927318295737,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.03450956379492709,
+        "std_ratio": 1.1451041867023612,
+        "ks": 0.09836777386165863,
+        "quality": 0.27798152435894696,
+        "passed": false
+      },
+      "log": ".context/control-laws/lead__gaussian.jsonl"
+    },
+    {
+      "law": "lead",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.789,
+      "oscillation": 0.43859649122807015,
+      "terminal": {
+        "finite": true,
+        "left": 0.48974609375,
+        "right": 0.51025390625,
+        "ks": 0.21442025024790418,
+        "quality": 0.053605062561976044,
+        "passed": true
+      },
+      "log": ".context/control-laws/lead__bimodal.jsonl"
+    },
+    {
+      "law": "lead",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.781,
+      "oscillation": 0.2656641604010025,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.0007247474975884405,
+        "std_ratio": 0.6370841569681126,
+        "rail_frac": 0.0,
+        "ks": 0.13915058970676952,
+        "quality": 0.5111257764585124,
+        "passed": true
+      },
+      "log": ".context/control-laws/lead__tanh_rail.jsonl"
+    },
+    {
+      "law": "lag",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.779,
+      "oscillation": 0.43107769423558895,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.18174868845380843,
+        "std_ratio": 0.989059439969687,
+        "ks": 0.08679619309768194,
+        "quality": 0.27948544158180333,
+        "passed": false
+      },
+      "log": ".context/control-laws/lag__gaussian.jsonl"
+    },
+    {
+      "law": "lag",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.812,
+      "oscillation": 0.2656641604010025,
+      "terminal": {
+        "finite": true,
+        "left": 0.560546875,
+        "right": 0.439453125,
+        "ks": 0.37214195351571777,
+        "quality": 0.09303548837892944,
+        "passed": true
+      },
+      "log": ".context/control-laws/lag__bimodal.jsonl"
+    },
+    {
+      "law": "lag",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.806,
+      "oscillation": 0.41102756892230574,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.02055751580628562,
+        "std_ratio": 0.6116168662141179,
+        "rail_frac": 0.0,
+        "ks": 0.24804455925982838,
+        "quality": 0.8933966406242807,
+        "passed": true
+      },
+      "log": ".context/control-laws/lag__tanh_rail.jsonl"
+    },
+    {
+      "law": "notch",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.767,
+      "oscillation": 0.3609022556390977,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.03250183972158993,
+        "std_ratio": 0.8317968046724717,
+        "ks": 0.0644546590660463,
+        "quality": 0.2651596941151645,
+        "passed": true
+      },
+      "log": ".context/control-laws/notch__gaussian.jsonl"
+    },
+    {
+      "law": "notch",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.734,
+      "oscillation": 0.41604010025062654,
+      "terminal": {
+        "finite": true,
+        "left": 0.5078125,
+        "right": 0.4921875,
+        "ks": 0.44443173900869026,
+        "quality": 0.11110793475217257,
+        "passed": true
+      },
+      "log": ".context/control-laws/notch__bimodal.jsonl"
+    },
+    {
+      "law": "notch",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.748,
+      "oscillation": 0.37092731829573933,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.03544035898521547,
+        "std_ratio": 0.668036773400956,
+        "rail_frac": 0.0,
+        "ks": 0.2396356817386781,
+        "quality": 1.0146033956529155,
+        "passed": true
+      },
+      "log": ".context/control-laws/notch__tanh_rail.jsonl"
+    },
+    {
+      "law": "reset_integral",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.799,
+      "oscillation": 0.41854636591478694,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.2590765525237657,
+        "std_ratio": 0.8454207706508652,
+        "ks": 0.13810321153015548,
+        "quality": 0.551758993403056,
+        "passed": false
+      },
+      "log": ".context/control-laws/reset_integral__gaussian.jsonl"
+    },
+    {
+      "law": "reset_integral",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.758,
+      "oscillation": 0.3659147869674185,
+      "terminal": {
+        "finite": true,
+        "left": 0.541015625,
+        "right": 0.458984375,
+        "ks": 0.26543875209232337,
+        "quality": 0.06635968802308084,
+        "passed": true
+      },
+      "log": ".context/control-laws/reset_integral__bimodal.jsonl"
+    },
+    {
+      "law": "reset_integral",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.758,
+      "oscillation": 0.40601503759398494,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.0497849963838235,
+        "std_ratio": 0.797214065510313,
+        "rail_frac": 0.0,
+        "ks": 0.30683282430922876,
+        "quality": 1.1319312135967095,
+        "passed": true
+      },
+      "log": ".context/control-laws/reset_integral__tanh_rail.jsonl"
+    },
+    {
+      "law": "anti_windup",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.793,
+      "oscillation": 0.3483709273182957,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.4480908237546828,
+        "std_ratio": 1.0241058019790563,
+        "ks": 0.16524738480107426,
+        "quality": 0.6374440105348134,
+        "passed": false
+      },
+      "log": ".context/control-laws/anti_windup__gaussian.jsonl"
+    },
+    {
+      "law": "anti_windup",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.789,
+      "oscillation": 0.20551378446115287,
+      "terminal": {
+        "finite": true,
+        "left": 0.44091796875,
+        "right": 0.55908203125,
+        "ks": 0.2336837538032038,
+        "quality": 0.05842093845080095,
+        "passed": true
+      },
+      "log": ".context/control-laws/anti_windup__bimodal.jsonl"
+    },
+    {
+      "law": "anti_windup",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.799,
+      "oscillation": 0.40100250626566414,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.012731013051234141,
+        "std_ratio": 0.5773250934165887,
+        "rail_frac": 0.0,
+        "ks": 0.2591647022725527,
+        "quality": 0.8409772719963908,
+        "passed": true
+      },
+      "log": ".context/control-laws/anti_windup__tanh_rail.jsonl"
+    },
+    {
+      "law": "cascade",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.747,
+      "oscillation": 0.3433583959899749,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.24069473964300414,
+        "std_ratio": 0.9365600690752358,
+        "ks": 0.12588060747648044,
+        "quality": 0.43001527804424877,
+        "passed": false
+      },
+      "log": ".context/control-laws/cascade__gaussian.jsonl"
+    },
+    {
+      "law": "cascade",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.774,
+      "oscillation": 0.11528822055137844,
+      "terminal": {
+        "finite": true,
+        "left": 0.6396484375,
+        "right": 0.3603515625,
+        "ks": 0.40269384564719424,
+        "quality": 0.10067346141179856,
+        "passed": true
+      },
+      "log": ".context/control-laws/cascade__bimodal.jsonl"
+    },
+    {
+      "law": "cascade",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.844,
+      "oscillation": 0.3107769423558897,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.008381515904329673,
+        "std_ratio": 0.980381408145904,
+        "rail_frac": 0.0,
+        "ks": 0.08221321637392331,
+        "quality": 0.2066007570321402,
+        "passed": true
+      },
+      "log": ".context/control-laws/cascade__tanh_rail.jsonl"
+    },
+    {
+      "law": "sliding_boundary",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.952,
+      "oscillation": 0.518796992481203,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.06539680027526629,
+        "std_ratio": 1.158081402476312,
+        "ks": 0.0746201622098594,
+        "quality": 0.29809836496143766,
+        "passed": true
+      },
+      "log": ".context/control-laws/sliding_boundary__gaussian.jsonl"
+    },
+    {
+      "law": "sliding_boundary",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.913,
+      "oscillation": 0.43107769423558895,
+      "terminal": {
+        "finite": true,
+        "left": 0.47314453125,
+        "right": 0.52392578125,
+        "ks": 0.4226916029607699,
+        "quality": 0.10567290074019248,
+        "passed": true
+      },
+      "log": ".context/control-laws/sliding_boundary__bimodal.jsonl"
+    },
+    {
+      "law": "sliding_boundary",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.754,
+      "oscillation": 0.5764411027568922,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.03697907629539254,
+        "std_ratio": 0.7591836440181233,
+        "rail_frac": 0.00146484375,
+        "ks": 0.2537432388407572,
+        "quality": 0.9582628922650407,
+        "passed": true
+      },
+      "log": ".context/control-laws/sliding_boundary__tanh_rail.jsonl"
+    },
+    {
+      "law": "event_deadzone",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.82,
+      "oscillation": 0.3558897243107769,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.14053736658206617,
+        "std_ratio": 0.8960745641041103,
+        "ks": 0.07346619574484636,
+        "quality": 0.3179289982228022,
+        "passed": true
+      },
+      "log": ".context/control-laws/event_deadzone__gaussian.jsonl"
+    },
+    {
+      "law": "event_deadzone",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.873,
+      "oscillation": 0.3408521303258145,
+      "terminal": {
+        "finite": true,
+        "left": 0.53564453125,
+        "right": 0.46435546875,
+        "ks": 0.37951521124987564,
+        "quality": 0.09487880281246891,
+        "passed": true
+      },
+      "log": ".context/control-laws/event_deadzone__bimodal.jsonl"
+    },
+    {
+      "law": "event_deadzone",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.778,
+      "oscillation": 0.2857142857142857,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.047722777281887785,
+        "std_ratio": 0.5648390725083055,
+        "rail_frac": 0.0,
+        "ks": 0.3817999387386588,
+        "quality": 1.4134955822539506,
+        "passed": true
+      },
+      "log": ".context/control-laws/event_deadzone__tanh_rail.jsonl"
+    },
+    {
+      "law": "singular_ttur",
+      "task": "gaussian",
+      "steps": 400,
+      "seconds": 0.879,
+      "oscillation": 0.41102756892230574,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.06221990289668611,
+        "std_ratio": 0.9538710506997741,
+        "ks": 0.049029773023245515,
+        "quality": 0.15737862522015755,
+        "passed": true
+      },
+      "log": ".context/control-laws/singular_ttur__gaussian.jsonl"
+    },
+    {
+      "law": "singular_ttur",
+      "task": "bimodal",
+      "steps": 400,
+      "seconds": 0.809,
+      "oscillation": 0.2506265664160401,
+      "terminal": {
+        "finite": true,
+        "left": 0.6005859375,
+        "right": 0.39892578125,
+        "ks": 0.29405837574936466,
+        "quality": 0.07351459393734117,
+        "passed": true
+      },
+      "log": ".context/control-laws/singular_ttur__bimodal.jsonl"
+    },
+    {
+      "law": "singular_ttur",
+      "task": "tanh_rail",
+      "steps": 400,
+      "seconds": 0.772,
+      "oscillation": 0.09523809523809523,
+      "terminal": {
+        "finite": true,
+        "mean_abs": 0.004690121411113024,
+        "std_ratio": 0.7323281266428295,
+        "rail_frac": 0.0,
+        "ks": 0.14900668272139195,
+        "quality": 0.4753050737174752,
+        "passed": true
+      },
+      "log": ".context/control-laws/singular_ttur__tanh_rail.jsonl"
+    }
+  ],
+  "paid_seconds": 25.81911146096536
+}

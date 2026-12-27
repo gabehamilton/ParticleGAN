@@ -150,6 +150,8 @@ def task_recipe(case, recipe_name=None, recipe=None):
         unsupported.append("row_policy")
     if recipe.prior_code_law != "table":
         unsupported.append("prior_code_law")
+    if recipe.control_law != "none":
+        unsupported.append("control_law")
     if recipe.effective_critic_formulation != "bispf":
         unsupported.append("critic_formulation")
     if unsupported:

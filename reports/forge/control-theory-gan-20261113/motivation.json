@@ -1,0 +1,10 @@
+{
+  "record_id": "control-theory-gan-20261113-screen",
+  "parent": "bcap_adam",
+  "law": "singular_ttur",
+  "seed": 0,
+  "steps": 400,
+  "mean_relative_quality": 0.588,
+  "passes": "3/3",
+  "use": "motivation_only"
+}

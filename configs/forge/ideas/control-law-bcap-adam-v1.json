@@ -1,0 +1,31 @@
+{
+  "api_changes": [],
+  "api_version": "forge-api-v1",
+  "changed_factors": [
+    "Matched public bcap_adam control: native Adam, fixed BCap, relativistic loss, constant rates",
+    "control_law remains none"
+  ],
+  "claim_contract": {
+    "sampling_law": "task_declared",
+    "schedule": "scheduled",
+    "scoring_weights": "live"
+  },
+  "execution_path": "public_trainer",
+  "guide": "EXPERIMENTATION.md",
+  "id": "control-law-bcap-adam-v1",
+  "mechanism_class": "structural",
+  "mechanism_rationale": "Matched control for the singular-perturbation screen. recipe_preset bcap resolves to public bcap_adam. No control law is enabled.",
+  "parent": "bcap-pure-adam-v2",
+  "prior_art": [
+    "bcap-pure-adam-v2"
+  ],
+  "recipe_overrides": {
+    "loss": "relativistic"
+  },
+  "recipe_preset": "bcap",
+  "requires_capabilities": [
+    "learned_locations",
+    "named_rng"
+  ],
+  "schema_version": 3
+}

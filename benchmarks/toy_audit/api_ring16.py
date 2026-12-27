@@ -674,6 +674,8 @@ class Ring16BiGANFixture:
             unsupported.append("output_noise_mode")
         if recipe.generator_gradient_response != "none":
             unsupported.append("generator_gradient_response")
+        if recipe.control_law != "none":
+            unsupported.append("control_law")
         if recipe.row_policy != "independent" or recipe.prior_code_law != "table":
             unsupported.append("prior sampling policy")
         for name, value in (("batch_size", self.batch_size), ("num_particles", self.particles), ("z_dim", self.z_dim)):
