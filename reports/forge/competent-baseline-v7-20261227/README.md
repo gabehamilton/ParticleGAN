@@ -10,4 +10,4 @@ The harness runs from there; `v7/` here is a copy without logs. This branch sits
 - [results/](results/): r4 dev, v6.1 selection and H1 reports.
 - [v7/SPEC-v7.md](v7/SPEC-v7.md), [v7/ERRATA-v7.md](v7/ERRATA-v7.md), [v7/BUILD-v7.md](v7/BUILD-v7.md): design, owner sign-off, build.
 
-Before R0: the H-host check (BUILD-v7 "Review fixes 13", item 10) and owner acceptance of ERRATA E1-E76.
+Before R0: owner acceptance of ERRATA E1-E76. The H-host check is done ([v7/H-HOST-CHECK-item10.md](v7/H-HOST-CHECK-item10.md)).
