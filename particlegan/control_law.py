@@ -323,6 +323,8 @@ class ControlLaw:
             item = packet[key]
             if type(item) not in (int, float) or not math.isfinite(item):
                 raise ValueError("invalid control law history")
+        if any(packet[key] < 0 for key in ("rms2", "d_norm", "g_norm")):
+            raise ValueError("invalid control law RMS history")
         for key in ("applied_critic", "applied_generator"):
             if type(value[key]) is not int or value[key] < 0:
                 raise ValueError("invalid control law application counter")

@@ -572,7 +572,8 @@ class GANTrainer:
                     return (self.loss.g_loss(logits, real_logits),)
             constraint_geometry_backward(loss_g, self.opt_g, (loss_gan,),
                                          protected_evaluator=protected_evaluator)
-            self.last_payoff_gap = float(fake_logits.detach().mean() - real_logits.detach().mean())
+            # A tensor, not a float: reading it is what synchronizes the device.
+            self.last_payoff_gap = fake_logits.detach().mean() - real_logits.detach().mean()
             self.policy.after_generator_backward(
                 loss_gan=loss_gan.detach(), loss_critic=(loss_d - penalty).detach())
             if self._gradient_response is not None:

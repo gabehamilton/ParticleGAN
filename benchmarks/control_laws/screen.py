@@ -166,7 +166,7 @@ def run_cell(law, task, steps, log):
             real = _sample_target(BATCH, data, task)
             other = _sample_target(BATCH, generator_data, task)
             result = trainer.step(real, generator_real=other)
-            gap = trainer.last_payoff_gap
+            gap = float(trainer.last_payoff_gap)
             if gap is not None and previous is not None and gap * previous < 0:
                 signs += 1
             if gap is not None:
@@ -240,9 +240,7 @@ def main():
     parser.add_argument("--steps", type=int, default=STEPS)
     args = parser.parse_args()
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-    report_dir = ROOT / "reports" / "forge" / "control-theory-gan-20261113"
-    report_dir.mkdir(parents=True, exist_ok=True)
-    board_path = report_dir / "leaderboard.md"
+    board_path = LOG_DIR / "leaderboard.md"  # the tracked board is the Forge comparison
     rows_path = LOG_DIR / "rows.json"
     rows = json.loads(rows_path.read_text()) if rows_path.exists() else []
     done = {(row["law"], row["task"], row["steps"]) for row in rows}

@@ -187,6 +187,14 @@ def fence_orphan_group(child: dict, directory: Path) -> bool:
     owned = process_identity(group) == child.get("process_identity")
     if not owned:
         lease = (directory / "execution.lock").resolve()
+        if sys.platform == "darwin" and not Path("/proc").exists():
+            # No /proc: ask lsof who still holds the lease, and keep the group and session test.
+            holders = subprocess.run(["lsof", "-t", str(lease)], capture_output=True, text=True).stdout.split()
+            for pid in map(int, holders):
+                try:
+                    owned = owned or os.getpgid(pid) == group == os.getsid(pid)
+                except (ProcessLookupError, PermissionError):
+                    continue
         for proc in Path("/proc").glob("[0-9]*"):
             try:
                 fields = (proc / "stat").read_text().rsplit(")", 1)[1].split()

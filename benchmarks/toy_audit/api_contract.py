@@ -153,6 +153,8 @@ def build(case, *, device="cpu", seed=DEFAULT_SEED, recipe_name=None, max_steps=
     if not isinstance(fixture.recipe, Recipe):
         raise TypeError(f"{case['id']}: recipe must be the public particlegan.Recipe")
     validate_caller_objectives(fixture.recipe, provider=case["provider"], kind=case.get("kind"))
+    if fixture.recipe.control_law != "none" and getattr(fixture, "trainer", None) is None:
+        raise UnsupportedRecipeOverrides(f"{case['id']}: control_law executes only inside GANTrainer")
     if not fixture.api_components or any(not isinstance(name, str) or not name
                                           for name in fixture.api_components):
         raise ValueError(f"{case['id']}: public API components must be identified")

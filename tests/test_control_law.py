@@ -1,5 +1,6 @@
 """Control-law formula lock, trainer continuation, and none bit-identity."""
 from copy import deepcopy
+import dataclasses
 
 import pytest
 import torch
@@ -111,3 +112,17 @@ def test_enabled_law_continues_exactly_and_rejects_missing_history(law, tmp_path
     with pytest.raises(ValueError, match="control law history"):
         restored.load_state_dict(missing)
     _equal(expected, restored.state_dict())
+
+
+def test_caller_owned_toys_and_negative_rms_history_are_refused():
+    from benchmarks.toy_audit import api_contract
+    from particlegan.control_law import ControlLaw
+
+    law = ControlLaw("lead")
+    state = law.state_dict()
+    state["packet"]["rms2"] = -1.0
+    with pytest.raises(ValueError, match="RMS history"):
+        law.load_state_dict(state)
+    case = api_contract.discover()["api-model-ae-reconstruction"]
+    with pytest.raises(api_contract.UnsupportedRecipeOverrides, match="only inside GANTrainer"):
+        api_contract.build(case, recipe=dataclasses.replace(api_contract.build(case).recipe, control_law="pid"))
