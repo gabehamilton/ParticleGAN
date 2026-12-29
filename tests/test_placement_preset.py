@@ -22,7 +22,9 @@ FLAG_ON = FIXTURES / "flag_on.json"
 FLAG_ON_V2 = FIXTURES / "flag_on_v2.json"
 FLAG_OFF_SHA256 = "b391fc52664e78bd288029c6c4477cbea22ce85ed667d837d0536f6ab96c0964"  # byte identity of FIXTURE
 BASE = "fc2311d7768d25500ad33c591963eb34fa4ad49e"
-REGENERATED = {"reports/forge/EXPERIMENT_MEMORY.md", "reports/forge/compilation.json"}  # forge compile output
+REGENERATED = {f"reports/forge/{name}" for name in (  # forge generator output
+    "EXPERIMENT_MEMORY.md", "compilation.json", "EXPERIMENTS_BY_TIER.md", "technique-inventory.md",
+    "technique-inventory.json", "test-performance.md")}
 DELTA = {"placement_weight": 1000.0, "placement_lr": 1e-2, "placement_lr_floor": .01, "placement_fit_steps": 16}
 
 
