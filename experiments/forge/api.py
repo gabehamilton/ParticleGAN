@@ -30,6 +30,10 @@ TRAINER_STREAM_BINDINGS = {
     "model_generator": ("noise", "models", "stochastic_layers"),
     "prior_noise_generator": ("noise", "prior", "gaussian"),
 }
+# Bound only when Recipe.placement_weight > 0, so flag-off stream manifests are unchanged.
+PLACEMENT_STREAM_BINDING = ("noise", "placement", "anchors")
+# Hosts whose updates run through GANTrainer.step with a plain particle/MoG table (audited).
+PLACEMENT_ADAPTERS = frozenset({"transfer_vector"})
 BUILTIN_CAPABILITIES = (
     "public_trainer", "public_components", "scalar_gan", "mog_prior", "particle_cloud", "learned_locations",
     "uniform_masses", "fixed_prior_width", "a2", "checkpoint", "named_rng", "live_sampling",
@@ -321,12 +325,33 @@ PUBLIC_TRAINER_POLICY_ADAPTERS = frozenset({
 })
 
 
+def placement_blockers(task, candidate, recipe):
+    """The placement capability runs only inside GANTrainer.step on an unmanipulated table."""
+    if not recipe.placement_weight:
+        return []
+    execution, name = task.get("execution", {}), task.get("id", "<task>")
+    # Resolve the path as task_formulation_context does: the task's declaration, else the candidate's.
+    if (task.get("adapter") not in PLACEMENT_ADAPTERS
+            or execution.get("execution_path", candidate.get("execution_path", "public_trainer")) != "public_trainer"):
+        return [f"{name}: placement executes only inside GANTrainer.step on an audited public-trainer "
+                f"vector host; adapter {task.get('adapter')!r} is not one"]
+    if (execution.get("prior", {}).get("kind") not in ("mog", "particle_cloud")
+            or (candidate.get("prior_mechanism") or {}).get("manipulators")):
+        return [f"{name}: placement requires a plain ParticlePrior or MoGParticlePrior table"]
+    if recipe.continuous_policy is not None or execution.get("continuous_policy") is not None:
+        return [f"{name}: placement places clean table rows; continuous_policy is unsupported"]
+    return []
+
+
 def task_policy_blockers(task, candidate):
     """Current Forge tasks certify clean/live component laws, not E22 controls."""
     try:
         recipe = resolve_public_recipe(candidate)
     except CapabilityError as error:
         return error.blockers
+    placement = placement_blockers(task, candidate, recipe)
+    if placement:
+        return placement
     if recipe.conditional_energy_weight:
         host = task.get("execution", {}).get("host_definition", {})
         if (task.get("adapter") not in {"public_api_model_toy", "public_api_model_toy_v2"}
@@ -855,6 +880,9 @@ class FormulationContext:
                for name, (family, component, purpose) in TRAINER_STREAM_BINDINGS.items()
                if name != "prior_noise_generator" or use_prior_noise},
             "require_latent_damping": self.recipe.latent_damping_max_rate > 0,
+            **({"placement_generator": self.streams.generator(
+                PLACEMENT_STREAM_BINDING[0], component=PLACEMENT_STREAM_BINDING[1],
+                purpose=PLACEMENT_STREAM_BINDING[2], device="cpu")} if self.recipe.placement_weight else {}),
             **self.bindings["trainer"],
         }
         if max_steps is not None:
@@ -931,6 +959,13 @@ class FormulationContext:
             stream = getattr(self._trainer, name, None)
             key = next((key for key, registered in self.streams._streams.items() if registered is stream), None)
             if key is None or key not in state["streams"]["states"] or not torch.equal(value, state["streams"]["states"][key]):
+                raise ValueError("trainer/named RNG checkpoint mismatch")
+        placement = getattr(self._trainer, "_placement", None)
+        if placement is not None and "placement" in state["trainer"]:
+            key = next((key for key, registered in self.streams._streams.items()
+                        if registered is placement.generator), None)
+            if (key is None or key not in state["streams"]["states"]
+                    or not torch.equal(state["trainer"]["placement"]["generator"], state["streams"]["states"][key])):
                 raise ValueError("trainer/named RNG checkpoint mismatch")
         self._trainer.load_state_dict(state["trainer"])
         self.streams.load_state_dict(state["streams"])
