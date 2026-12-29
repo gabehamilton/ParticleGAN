@@ -1398,6 +1398,10 @@ for the full set and the [changelog](../CHANGELOG.md) for past defaults.
 | `t4_nash_v3_placement_v2` | `t4_nash_v3_placement` with the fit-lr hold and the centred radial step ([placement revision r2](#placement-target-table)); `GANTrainer` only |
 | `t4_nash_v3_placement_r3` | `t4_nash_v3_placement` with the base G, D and prior lrs cosine-annealed to 1% ([a base-schedule change, not a placement revision](#placement-target-table)); `GANTrainer` only |
 | `t4_nash_v3_placement_r4` | `t4_nash_v3_placement_r3` with the G and D anneal capped at 950 updates ([a base-schedule change, not a placement revision](#placement-target-table)); `GANTrainer` only |
+| `t4_nash_v3_placement_r5` | `t4_nash_v3_placement_r4` with 1-D gap levels and the prior and fit lr anneals capped at 950 updates ([placement r5-r8](#placement-target-table)); `GANTrainer` only |
+| `t4_nash_v3_placement_r6` | `t4_nash_v3_placement_r5` with the best-iterate fit ([placement r5-r8](#placement-target-table)); `GANTrainer` only |
+| `t4_nash_v3_placement_r7` | `t4_nash_v3_placement_r4` with 1-D gap levels and the best-iterate fit ([placement r5-r8](#placement-target-table)); `GANTrainer` only |
+| `t4_nash_v3_placement_r8` | `t4_nash_v3_placement_r7` with the prior lr anneal capped at 950 updates ([placement r5-r8](#placement-target-table)); `GANTrainer` only |
 
 **BISPF checkpoint compatibility.** Current checkpoints store transport
 residual and data-scale moving averages and the exact thermal scale.
@@ -1435,8 +1439,12 @@ and omitted from `Recipe.to_dict`. Fields:
 last mean-shift iteration use a memory subsample of stride `max(1, count // placement_shift_rows)`),
 `placement_lr` (0 = loss mode, the term joins the base generator loss; > 0 = fit mode),
 `placement_lr_floor` (1.0), `placement_fit_steps` (1), `placement_lr_hold` (0.0; fit mode only, and when
-positive it must exceed `placement_lr_floor`) and `placement_radial_centred` (False; requires
-`placement_weight > 0`, inert in one dimension).
+positive it must exceed `placement_lr_floor`), `placement_radial_centred` (False; requires
+`placement_weight > 0`, inert in one dimension), `placement_gap_levels` (False; requires
+`placement_weight > 0`, inert in dimension >= 2), `placement_lr_horizon_cap` (None; fit mode only) and
+`placement_keep_best` (False; fit mode only). `prior_lr_horizon_cap` (None) is a base-schedule field: the prior
+multiplier of `learning_rate_scales` runs over `min(total_steps, cap)`, as `network_lr_horizon_cap` does for G and D.
+Both new caps require the cosine schedule and refuse a `continuous_policy`.
 
 `t4_nash_v3_placement` = `t4_nash_v3` + `{placement_weight: 1000.0, placement_lr: 1e-2,
 placement_lr_floor: .01, placement_fit_steps: 16}`. Declared delta vs `t4_nash_v3`:
@@ -1495,8 +1503,33 @@ base-schedule change, not a placement revision: the placement mechanism and its 
 - The cap was chosen after r3's pre-H1 dev FAIL at mid-anneal checks: one value, no search, selection-contaminated.
   The preset has no qualification of its own.
 
-**Placement revision r2.** The code revision that adds both fields (inert at their defaults) also gives every
-placement recipe a schema-2 table packet: `state_dict()["placement"]["updates"]` counts table updates and must equal
+`t4_nash_v3_placement_r5` to `_r8` add three parts to r4 (exact `to_dict()` deltas, `name` apart):
+
+| Preset | Parent | Delta |
+|---|---|---|
+| `_r5` | `_r4` | `{placement_gap_levels: true, prior_lr_horizon_cap: 950, placement_lr_horizon_cap: 950}` |
+| `_r6` | `_r5` | `{placement_keep_best: true}` |
+| `_r7` | `_r4` | `{placement_gap_levels: true, placement_keep_best: true}` |
+| `_r8` | `_r7` | `{prior_lr_horizon_cap: 950}` |
+
+- **Gap levels** (1-D outputs). A stretch is a run of the all-seen histogram holding less than half a table row of mass
+  and longer than .1 seen standard deviations. Overlapping stretches give one cut, at the longest empty interval of the
+  longest one, kept when at least 8 rows of mass lie on both sides. Segments get whole rows by largest remainder (at
+  least one each); the levels of a segment covering cdf mass `[a, b]` with `m` rows are `a + (j + .5) / m * (b - a)`.
+  The allocation is kept until the number of segments changes or a segment's mass is off by a full row. Without a cut
+  the levels are the default `(r + .5) / n`, bit for bit. No label, law or mode count enters.
+- **Lr caps.** The prior lr and the placement fit lr follow r4's G and D anneal: peak for `k <= 570`, cosine to .01 at
+  `k = 950`, then held. With `total_steps <= 950` the caps are inert.
+- **Keep-best.** After its `placement_fit_steps` Adam iterations the fit returns G and the prior rows to the iterate
+  with the lowest placement term, the start and the last one included (one extra forward; ties keep the earliest). The
+  Adam moments and step counts continue as run.
+- **Checkpoint.** A table with gap levels writes a schema-3 packet, schema 2 plus the `allocation` (rows per
+  segment); without the flag the packet stays schema 2. Each schema refuses the other.
+- The four were chosen after r4's H1 FAIL and from a target analysis of the PRE2 and rehearsal laws
+  (selection-contaminated). They have no qualification of their own.
+
+**Placement revision r2.** The code revision that adds both v2 fields (inert at their defaults) also gives every
+placement recipe a schema-2 table packet (schema 3 with gap levels): `state_dict()["placement"]["updates"]` counts table updates and must equal
 `completed_steps` on restore. Schema-1 packets, including v1 checkpoints, are refused rather than migrated.
 
 Placement executes only inside `GANTrainer.step`, in the

@@ -66,6 +66,8 @@ try:
         placement_radial_scale=2.0, placement_shifts=5, placement_shift_rows=16384,
         placement_lr=0.0, placement_lr_floor=1.0, placement_fit_steps=1,
         placement_lr_hold=0.0, placement_radial_centred=False,
+        placement_gap_levels=False, prior_lr_horizon_cap=None, placement_lr_horizon_cap=None,
+        placement_keep_best=False,
     )
 except (ImportError, ValueError):
     pass
@@ -172,7 +174,8 @@ class Recipe:
     lr_anneal_start: float = 0.6
     lr_floor: float = 0.05
     # G/D follow their own cosine over min(total, horizon cap)
-    # down to network_lr_floor; the prior keeps the full-budget cosine above.
+    # down to network_lr_floor; the prior keeps the full-budget cosine above
+    # (prior_lr_horizon_cap, below, caps its horizon the same way).
     # None means "same as lr_floor"; a None horizon cap means the full budget.
     network_lr_floor: float | None = 0.01
     network_lr_horizon_cap: int | None = 1600
@@ -242,6 +245,15 @@ class Recipe:
     # True: centre _radial on the quantized seen-data origin o = s * round(m / s) per coordinate
     # (m, s from the checkpointed moments; outputs of dimension >= 2 only). False: the v1 _radial.
     placement_radial_centred: bool = False
+    # True: 1-D outputs only (inert in dimension >= 2), every segment between gaps of the all-seen
+    # histogram gets whole table rows and its own midpoint levels. False: levels (r + .5) / n.
+    placement_gap_levels: bool = False
+    # As network_lr_horizon_cap, for the prior multiplier and for the placement fit lr (fit mode only):
+    # the cosine runs over min(total_steps, cap). None = the full budget.
+    prior_lr_horizon_cap: int | None = None
+    placement_lr_horizon_cap: int | None = None
+    # True (fit mode only): the fit returns to its iterate of lowest placement term, the start included.
+    placement_keep_best: bool = False
     # AMSGrad for every recipe optimizer (G, prior and critic). Intended for a
     # G/D LR that stays high: the Adam step then shrinks with the gradient at
     # equilibrium instead of creeping up as the second moment decays. The
@@ -825,9 +837,13 @@ class Recipe:
             object.__setattr__(self, "prior_betas", tuple(self.prior_betas))
         object.__setattr__(self, "alpha_bar", tuple(self.alpha_bar))
         object.__setattr__(self, "direct_particle_betas", tuple(float(b) for b in self.direct_particle_betas))
-        if self.network_lr_horizon_cap is not None and (
-                type(self.network_lr_horizon_cap) is not int or self.network_lr_horizon_cap <= 0):
-            raise ValueError("network_lr_horizon_cap must be a positive integer or None")
+        for key in ("network_lr_horizon_cap", "prior_lr_horizon_cap", "placement_lr_horizon_cap"):
+            cap = getattr(self, key)
+            if cap is not None and (type(cap) is not int or cap <= 0):
+                raise ValueError(f"{key} must be a positive integer or None")
+            if cap is not None and key != "network_lr_horizon_cap" and (
+                    self.lr_schedule != "cosine" or self.continuous_policy is not None):
+                raise ValueError(f"{key} requires the scheduled cosine LR (no continuous_policy)")
         if type(self.d_guard_min_steps) is not int or self.d_guard_min_steps < 0:
             raise ValueError("d_guard_min_steps must be a nonnegative integer")
         floor = self.network_lr_floor
@@ -920,10 +936,15 @@ class Recipe:
             raise ValueError("placement_lr_hold requires fit mode (placement_lr > 0); loss mode has no fit lr")
         if 0 < hold <= self.placement_lr_floor:
             raise ValueError("placement_lr_hold must exceed placement_lr_floor; otherwise it never engages")
-        if type(self.placement_radial_centred) is not bool:
-            raise ValueError("placement_radial_centred must be a boolean")
-        if self.placement_radial_centred and not self.placement_weight:
-            raise ValueError("placement_radial_centred requires placement mode (placement_weight > 0)")
+        for key in ("placement_radial_centred", "placement_gap_levels", "placement_keep_best"):
+            if type(getattr(self, key)) is not bool:
+                raise ValueError(f"{key} must be a boolean")
+        for key in ("placement_radial_centred", "placement_gap_levels"):
+            if getattr(self, key) and not self.placement_weight:
+                raise ValueError(f"{key} requires placement mode (placement_weight > 0)")
+        for key in ("placement_lr_horizon_cap", "placement_keep_best"):
+            if getattr(self, key) and not self.placement_lr:
+                raise ValueError(f"{key} requires fit mode (placement_lr > 0); loss mode has no fit")
         if self.placement_radial_scale <= 0:
             raise ValueError("placement_radial_scale must be positive")
         if self.placement_weight and self.continuous_policy is not None:
@@ -4151,6 +4172,22 @@ def get_recipe_fields(name="gan", *, trainer=None, **overrides):
     presets["t4_nash_v3_placement_r4"] = {
         **presets["t4_nash_v3_placement_r3"], "network_lr_horizon_cap": 950,
     }
+    # Placement r5. Declared delta vs t4_nash_v3_placement_r4: placement_gap_levels (1-D target levels split at
+    # the gaps of the seen data) and the prior and fit lrs annealed over min(total_steps, 950), as r4's G and D.
+    # Provenance of r5-r8: chosen after r4's H1 FAIL and from a target analysis of the PRE2 and rehearsal laws
+    # (selection-contaminated); no qualification of their own.
+    presets["t4_nash_v3_placement_r5"] = {
+        **presets["t4_nash_v3_placement_r4"], "placement_gap_levels": True,
+        "prior_lr_horizon_cap": 950, "placement_lr_horizon_cap": 950,
+    }
+    # Placement r6. Declared delta vs r5: placement_keep_best (the fit never ends above its starting term).
+    presets["t4_nash_v3_placement_r6"] = {**presets["t4_nash_v3_placement_r5"], "placement_keep_best": True}
+    # Placement r7. Declared delta vs r4: placement_gap_levels and placement_keep_best; r4's lr schedules.
+    presets["t4_nash_v3_placement_r7"] = {
+        **presets["t4_nash_v3_placement_r4"], "placement_gap_levels": True, "placement_keep_best": True,
+    }
+    # Placement r8. Declared delta vs r7: the prior lr annealed over min(total_steps, 950); the fit lr is r4's.
+    presets["t4_nash_v3_placement_r8"] = {**presets["t4_nash_v3_placement_r7"], "prior_lr_horizon_cap": 950}
     presets["unified"] = {
         **presets["bcap"],
         "critic_formulation": "unified",
@@ -4477,8 +4514,10 @@ def learning_rate_scale(step, total_steps, start=0.6, floor=0.05):
 
 
 def placement_lr_scale(recipe, completed_steps):
-    """Placement fit lr scale at a completed update: the recipe-horizon anneal held at placement_lr_hold."""
-    return max(learning_rate_scale(completed_steps, recipe.total_steps, recipe.lr_anneal_start,
+    """Placement fit lr scale at a completed update: the anneal over min(total_steps,
+    placement_lr_horizon_cap), held at placement_lr_hold."""
+    horizon = min(recipe.total_steps, recipe.placement_lr_horizon_cap or recipe.total_steps)
+    return max(learning_rate_scale(completed_steps, horizon, recipe.lr_anneal_start,
                                    recipe.placement_lr_floor), recipe.placement_lr_hold)
 
 
@@ -4487,7 +4526,7 @@ class NetworkLRTransition:
 
     The caller decides when validation has plateaued and marks the number of
     completed updates. G/D then cosine-decay to the recipe's network floor over
-    ``decay_steps``; the particle prior keeps its ordinary full-budget schedule.
+    ``decay_steps``; the particle prior keeps its ordinary schedule.
     Save this object's state alongside the optimizers for exact continuation.
     """
 
@@ -4524,9 +4563,10 @@ def learning_rate_scales(step, recipe, *, network_transition=None, controller=No
 
     Generator and critic ("network") follow ``learning_rate_scale`` over
     ``min(total_steps, network_lr_horizon_cap)`` down to ``network_lr_floor``
-    and then hold; the particle prior follows it over the full budget down to
-    ``lr_floor``. When ``network_transition`` is supplied, G/D instead hold at
-    full LR until its caller-marked plateau, then decay over its ``decay_steps``.
+    and then hold; the particle prior follows it over the full budget, or
+    ``min(total_steps, prior_lr_horizon_cap)``, down to ``lr_floor``. When
+    ``network_transition`` is supplied, G/D instead hold at full LR until its
+    caller-marked plateau, then decay over its ``decay_steps``.
     KA2's critic controller is independent of these multipliers.
 
     A continuous recipe instead reads the current scales from its matching
@@ -4569,7 +4609,8 @@ def learning_rate_scales(step, recipe, *, network_transition=None, controller=No
                                        recipe.resolved_network_lr_floor))
     else:
         raise TypeError("network_transition must be a NetworkLRTransition or None")
-    prior = learning_rate_scale(step, total, recipe.lr_anneal_start, recipe.lr_floor)
+    horizon = min(total, recipe.prior_lr_horizon_cap or total)
+    prior = learning_rate_scale(step, horizon, recipe.lr_anneal_start, recipe.lr_floor)
     return network, prior
 
 

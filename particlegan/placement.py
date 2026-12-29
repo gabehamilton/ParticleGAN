@@ -28,17 +28,23 @@ first ``rows`` prior rows (MoG: component means). The object
    joins the base generator loss; otherwise, after the base generator step, its own
    annealed Adam takes ``placement_fit_steps`` iterations on it (G and prior codes).
 
+With ``gap_levels`` (``Recipe.placement_gap_levels``; one dimension only) the levels of step (a) are split at
+the gaps of the all-seen histogram: every separated segment gets whole rows and its own midpoint levels
+(``_gap_levels``). Off (default), in higher dimensions and without a gap: (r + .5) / n.
+
 No labels, target law, mode count or task scale enters. In one dimension the
 single-direction sliced step is already exact midpoint-quantile placement, so
 step (b) is declared inactive there (folding about a centre would lose sign).
 State (memory, histograms, table, moments, anchor stream, update counter) is checkpointed.
 Schema 2 (placement revision r2) adds the update counter; schema-1 packets are refused.
+Schema 3 = schema 2 + the stored gap-level allocation, used exactly when ``gap_levels`` is on.
 """
 import math
 
 import torch
 
 SCHEMA = 2  # r2: the packet records the number of table updates; schema 1 is refused
+GAP_SCHEMA = 3  # gap_levels tables: schema 2 + the rows per segment
 
 
 def _frame(dim, count, dtype):
@@ -71,7 +77,8 @@ class PlacementTable:
     """Checkpointed placement state; see the module docstring."""
 
     def __init__(self, *, rows, memory, directions, bins, inner_steps, sliced_step, radial_step,
-                 anchors, radial_scale, shifts, shift_rows, generator, centred=False):
+                 anchors, radial_scale, shifts, shift_rows, generator, centred=False,
+                 gap_levels=False):
         if not isinstance(generator, torch.Generator) or generator.device.type != "cpu":
             raise ValueError("the placement stream must be a CPU torch.Generator")
         self.rows, self.capacity, self.directions, self.bins = rows, memory, directions, bins
@@ -79,7 +86,9 @@ class PlacementTable:
         self.anchors, self.radial_scale, self.shifts, self.shift_rows = anchors, radial_scale, shifts, shift_rows
         if type(centred) is not bool:
             raise ValueError("centred must be a boolean")
-        self.generator, self.centred = generator, centred
+        self.generator, self.centred, self.gap_levels = generator, centred, gap_levels
+        self.schema = GAP_SCHEMA if gap_levels else SCHEMA
+        self.allocation = None     # gap_levels: int64 rows per segment, left to right
         self.updates = 0           # completed table updates (one per trainer update)
         self.table = None          # (rows, dim) float64 target table
         self.memory = None         # (capacity, dim) float32 FIFO of seen rows
@@ -93,6 +102,7 @@ class PlacementTable:
     def _start(self, data, current):
         dim = current.shape[1]
         self.table = current.detach().to("cpu", torch.float64).clone()
+        self.allocation = torch.tensor([len(self.table)])
         self.memory = torch.zeros(self.capacity, dim, dtype=torch.float32)
         count = 1 if dim == 1 else self.directions
         self.frame = _frame(dim, count, torch.float64)
@@ -147,11 +157,55 @@ class PlacementTable:
         return s * torch.round(mean / s)
 
     # ---------------------------------------------------------------- table moves
+    def _segments(self):
+        """Seen-row counts (0, cuts, N) at the segment edges. A stretch is a run of the axis with less than
+        half a table row of mass, longer than .1 seen sd; overlapping stretches give one cut, at the longest
+        empty interval of the longest one, kept if both sides of it hold at least 8 table rows of mass."""
+        bins = self.hist[0].nonzero().flatten()                          # occupied bins only
+        count = self.hist[0, bins]
+        seen = count.cumsum(0)
+        total = seen[-1]
+        half = math.ceil(.5 * float(total) / len(self.table))
+        far = torch.searchsorted(bins.double(), bins + .1 * math.sqrt(self.variance()) / self.width[0], right=True)
+        before = torch.cat((seen - count, torch.full((1,), math.inf, dtype=torch.float64)))
+        first = torch.maximum(before[:-1], before[far] - half)           # first row of the bin that starts a stretch
+        starts = (first < seen).nonzero().flatten()
+        reach = torch.searchsorted(seen, seen + half).clamp(max=len(bins) - 1)
+        span, cuts = bins[reach] - bins, []
+        apart = (first[starts[1:]] - seen[starts[:-1]] >= half).nonzero().flatten() + 1
+        for group in torch.tensor_split(starts, apart) if len(starts) else ():
+            s = group[span[group].argmax()]
+            left = seen[s + bins[s:reach[s] + 1].diff().argmax()]
+            if min(left, total - left) * len(self.table) >= 8 * total:
+                cuts.append(left)
+        return torch.stack((torch.zeros_like(total), *cuts, total))
+
+    def _gap_levels(self):
+        """Level of every rank, or None without a gap. The allocation is kept until the number of segments
+        changes or a segment's mass is a full row off; then largest remainder, at least one row each."""
+        edges, n = self._segments(), len(self.table)
+        total = edges[-1]
+        mass = edges.diff() * n                                          # in rows * total: exact integers
+        if len(mass) != len(self.allocation) or bool(((mass - self.allocation * total).abs() >= total).any()):
+            rows = (mass / total).floor().clamp_min(1)
+            rest = (mass - rows * total).argsort(descending=True, stable=True)
+            rows[rest[:max(0, n - int(rows.sum()))]] += 1
+            while rows.sum() > n:                                        # single-row floors overdrew the total
+                rows[rows.argmax()] -= 1
+            self.allocation = rows.long()
+        if len(mass) == 1:
+            return None
+        edges = edges / total
+        return torch.cat([a + (torch.arange(k, dtype=torch.float64) + .5) / k * (b - a)
+                          for k, a, b in zip(self.allocation.tolist(), edges[:-1], edges[1:])])
+
     def _sliced(self):
         T = self.table
         proj = T @ self.frame                                            # (n, L)
-        rank = proj.argsort(0).argsort(0).to(torch.float64)
-        q = _hist_quantile(self.hist, self.lo, self.width, ((rank + .5) / len(T)).T)
+        rank = proj.argsort(0).argsort(0)
+        levels = self._gap_levels() if self.gap_levels and T.shape[1] == 1 else None
+        levels = (rank.to(torch.float64) + .5) / len(T) if levels is None else levels[rank]
+        q = _hist_quantile(self.hist, self.lo, self.width, levels.T)
         disp = q.T - proj
         self.table = T + self.sliced_step * T.shape[1] * (disp @ self.frame.T) / self.frame.shape[1]
 
@@ -238,11 +292,12 @@ class PlacementTable:
     # ---------------------------------------------------------------- checkpoint
     def state_dict(self):
         active = self.table is not None
-        return {"schema": SCHEMA, "generator": self.generator.get_state(),
+        return {"schema": self.schema, "generator": self.generator.get_state(),
                 "count": self.count, "cursor": self.cursor, "updates": self.updates,
                 **({"table": self.table.clone(), "memory": self.memory[:self.count].clone(),
                     "frame": self.frame.clone(), "lo": self.lo.clone(), "width": self.width.clone(),
-                    "hist": self.hist.clone(), "moments": self.moments.clone()} if active else {})}
+                    "hist": self.hist.clone(), "moments": self.moments.clone(),
+                    **({"allocation": self.allocation.clone()} if self.gap_levels else {})} if active else {})}
 
     def check_state(self, state, *, rows=None, updates=None):
         """Validate a checkpoint without mutating; ``rows`` is the trainer's placed row count and
@@ -250,8 +305,9 @@ class PlacementTable:
         if isinstance(state, dict) and state.get("schema") == 1:
             raise ValueError("placement checkpoint schema 1 predates the update counter; incompatible")
         keys = {"schema", "generator", "count", "cursor", "updates"}
-        full = keys | {"table", "memory", "frame", "lo", "width", "hist", "moments"}
-        if not isinstance(state, dict) or set(state) not in (keys, full) or state["schema"] != SCHEMA:
+        full = keys | {"table", "memory", "frame", "lo", "width", "hist", "moments"} | (
+            {"allocation"} if self.gap_levels else set())
+        if not isinstance(state, dict) or set(state) not in (keys, full) or state["schema"] != self.schema:
             raise ValueError("invalid placement checkpoint state")
         if type(state["updates"]) is not int or state["updates"] < 0 or (set(state) == full) != (state["updates"] > 0):
             raise ValueError("invalid placement update counter")
@@ -281,6 +337,9 @@ class PlacementTable:
                 or not all(torch.isfinite(state[k]).all() for k in shapes)
                 or bool((state["width"] <= 0).any()) or int(state["moments"][0]) < count):
             raise ValueError("invalid placement checkpoint tensors")
+        if self.gap_levels and (state["allocation"].dtype != torch.int64 or state["allocation"].ndim != 1
+                                or bool((state["allocation"] < 1).any()) or int(state["allocation"].sum()) != len(T)):
+            raise ValueError("invalid placement allocation")
 
     def load_state_dict(self, state):
         self.check_state(state)
@@ -292,5 +351,5 @@ class PlacementTable:
         self.table = state["table"].clone()
         self.memory = torch.zeros(self.capacity, self.table.shape[1], dtype=torch.float32)
         self.memory[:len(state["memory"])] = state["memory"]
-        for key in ("frame", "lo", "width", "hist", "moments"):
+        for key in ("frame", "lo", "width", "hist", "moments") + (("allocation",) if self.gap_levels else ()):
             setattr(self, key, state[key].clone())

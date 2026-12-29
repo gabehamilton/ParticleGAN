@@ -82,6 +82,8 @@ def technique_signature(value):
         mechanisms["kinetic_transport_local"] = True
     if recipe.placement_weight > 0:
         mechanisms["placement_target_table"] = True
+    if recipe.prior_lr_horizon_cap is not None:
+        mechanisms["prior_horizon_cap"] = True
     if recipe.rhbi_weight > 0:
         mechanisms["rhbi_transport"] = True
     if recipe.rhbi_critic_weight > 0:

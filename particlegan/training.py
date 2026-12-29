@@ -851,7 +851,7 @@ class GANTrainer:
                 radial_step=recipe.placement_radial_step, anchors=recipe.placement_anchors,
                 radial_scale=recipe.placement_radial_scale, shifts=recipe.placement_shifts,
                 shift_rows=recipe.placement_shift_rows, centred=recipe.placement_radial_centred,
-                generator=placement_generator)
+                generator=placement_generator, gap_levels=recipe.placement_gap_levels)
         self._placement_opt = None
         if recipe.placement_weight and recipe.placement_lr:
             self._placement_opt = torch.optim.Adam(self._placement_params(), lr=recipe.placement_lr)
@@ -899,24 +899,35 @@ class GANTrainer:
     def _placement_fit(self, real, real_g):
         """placement_lr > 0: after the base generator step, placement_fit_steps Adam iterations
         on the table term (table moved once per update). G's forward is called directly so the
-        base recipe's instrumentation hooks on G do not observe the fit; base gradients are kept."""
+        base recipe's instrumentation hooks on G do not observe the fit; base gradients are kept.
+        placement_keep_best: the fit then returns to its iterate of lowest term (the start and the last
+        included, ties to the earliest); the Adam state stays as run."""
         params = self._placement_opt.param_groups[0]["params"]  # the parameters bound at construction
         saved = [p.grad for p in params]
         # The recipe horizon, as for the base schedule: max_steps/extend_execution do not move it.
         scale = placement_lr_scale(self.recipe, self.completed_steps)
         for group in self._placement_opt.param_groups:
             group["lr"] = self.recipe.placement_lr * scale
-        target = first = None
-        for _ in range(self.recipe.placement_fit_steps):
-            _, codes = self._placement_codes()
-            generated = self._postprocess(self.prior, self.G.forward(codes)).flatten(1)
-            if target is None:
-                target = self._placement.update(self._placement_batches(real, real_g), generated.detach())
-            loss = self._placement_error(generated, target)
+        steps, keep = self.recipe.placement_fit_steps, self.recipe.placement_keep_best
+        target = first = best = None
+        for k in range(steps + keep):  # keep-best: one more forward scores the last iterate
+            with torch.set_grad_enabled(k < steps):
+                _, codes = self._placement_codes()
+                generated = self._postprocess(self.prior, self.G.forward(codes)).flatten(1)
+                if target is None:
+                    target = self._placement.update(self._placement_batches(real, real_g), generated.detach())
+                loss = self._placement_error(generated, target)
             first = loss.detach() if first is None else first
-            for p, g in zip(params, torch.autograd.grad(loss, params, allow_unused=True)):
-                p.grad = g
-            self._placement_opt.step()
+            if keep and (best is None or loss < best):
+                best, kept = loss.detach(), [p.detach().clone() for p in params]
+            if k < steps:
+                for p, g in zip(params, torch.autograd.grad(loss, params, allow_unused=True)):
+                    p.grad = g
+                self._placement_opt.step()
+        if keep:
+            with torch.no_grad():
+                for p, value in zip(params, kept):
+                    p.copy_(value)
         for p, g in zip(params, saved):
             p.grad = g
         return first

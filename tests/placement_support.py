@@ -53,6 +53,7 @@ PRESET = "t4_nash_v3_placement"
 PRESET_V2 = "t4_nash_v3_placement_v2"
 PRESET_R3 = "t4_nash_v3_placement_r3"  # base-schedule change, not a placement revision
 PRESET_R4 = "t4_nash_v3_placement_r4"  # r3 + G/D anneal horizon cap 950; not a placement revision
+PRESETS_R5_R8 = tuple(f"t4_nash_v3_placement_r{i}" for i in (5, 6, 7, 8))  # gap levels, lr caps, keep-best
 PLACEMENT_STREAM = ("noise", "placement", "anchors")
 
 

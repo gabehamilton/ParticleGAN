@@ -423,10 +423,12 @@ def test_placement_module_is_blind_to_the_target_law():
     source = (ROOT / "particlegan/placement.py").read_text()
     literals = {tok.string for tok in tokenize.generate_tokens(io.StringIO(source).readline)
                 if tok.type == tokenize.NUMBER}
-    assert literals <= {"0", "1", "2", "3", "4", "1.0", ".5", "1e-12", "1e-15"}, literals
+    # .1 and 8 are the declared gap rule (placement_gap_levels): .1 sd wide, 8 rows on both sides
+    assert literals <= {"0", "1", "2", "3", "4", "1.0", ".5", "1e-12", "1e-15", ".1", "8"}, literals
     numbers_3 = [tok for tok in tokenize.generate_tokens(io.StringIO(source).readline)
                  if tok.type == tokenize.NUMBER and tok.string == "3"]
-    assert len(numbers_3) == 1 and "math.sqrt(3)" in numbers_3[0].line  # the d > 2 trig frame only
+    lines_3 = [tok.line for tok in numbers_3]  # the gap packet's schema and the d > 2 trig frame only
+    assert len(lines_3) == 2 and "GAP_SCHEMA = 3" in lines_3[0] and "math.sqrt(3)" in lines_3[1]
     tree = ast.parse(source)
     imports = {alias.name for node in ast.walk(tree) if isinstance(node, (ast.Import, ast.ImportFrom))
                for alias in node.names}

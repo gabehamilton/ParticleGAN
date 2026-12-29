@@ -49,7 +49,7 @@ def _forbid(*_args: object, **_kwargs: object) -> None:
 
 def test_unified_v13_preset_and_v12_default_preserved() -> None:
     assert DEFAULT_RECIPE == "unified_v22"
-    assert len(fields(Recipe)) == 196
+    assert len(fields(Recipe)) == 200
 
     r12 = get_recipe("unified_v12")
     r13 = get_recipe("unified_v13")
