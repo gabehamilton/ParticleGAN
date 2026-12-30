@@ -1,0 +1,473 @@
+{
+ "admission": {
+  "admitted": true,
+  "attainable": true,
+  "controls": {
+   "1_witness_passes_joint_gate": true,
+   "2_nan_row_fails_validity": true,
+   "3_wrong_sha_refused": true,
+   "4_oracle_dict_refused": true,
+   "5_row_order_invariant": true,
+   "6_damage_flips_joint_gate": true,
+   "7_wrong_laws_fail_joint_gate": true,
+   "8_forbidden_fallback_refused": true,
+   "9_sampler_binding": true,
+   "all_pass": true,
+   "power_i_rank_block_fails_joint_gate": true
+  },
+  "failures": [],
+  "power_ok": true
+ },
+ "catch_map": {
+  "comp_ks<=": [
+   "shape_swap",
+   "edge_blur"
+  ],
+  "comp_w1<=": [
+   "deltas3",
+   "width0.75",
+   "width0.9",
+   "width1.1",
+   "width1.33"
+  ],
+  "mass_tv<=": [
+   "tv0.10"
+  ],
+  "min_mass_ratio>=": [
+   "collapse_k0"
+  ],
+  "mix_ks<=": [
+   "gauss_mm"
+  ],
+  "outlier_mass<=": [
+   "stray4",
+   "bridge6"
+  ]
+ },
+ "cohort": "atoms",
+ "declared_law_check": {
+  "preh2_law.DECLARED().sha256": "d8026e8a31312b85f7a91aea15ab0223d18df1ba9bfc70b68f30258dc788757c"
+ },
+ "defects": {
+  "bridge6": {
+   "constructor": "tables.line3_move",
+   "params": {
+    "moves": [
+     [
+      0,
+      3,
+      -1.99
+     ],
+     [
+      2,
+      3,
+      1.1
+     ]
+    ],
+    "require_same_cell": true
+   }
+  },
+  "collapse_k0": {
+   "constructor": "tables.line3_collapse",
+   "params": {
+    "drop": 0
+   }
+  },
+  "deltas3": {
+   "constructor": "tables.line3_deltas",
+   "params": {}
+  },
+  "edge_blur": {
+   "constructor": "tables.line3_edge_blur",
+   "params": {
+    "k": 0,
+    "s": 0.048,
+    "tol": 1e-12
+   }
+  },
+  "gauss_mm": {
+   "constructor": "tables.line3_gauss_mm",
+   "params": {}
+  },
+  "shape_swap": {
+   "constructor": "tables.line3_shape_swap",
+   "params": {
+    "components": [
+     0,
+     1
+    ]
+   }
+  },
+  "stray4": {
+   "constructor": "tables.line3_move",
+   "params": {
+    "moves": [
+     [
+      0,
+      2,
+      -3.93
+     ],
+     [
+      2,
+      2,
+      4.01
+     ]
+    ]
+   }
+  },
+  "tv0.10": {
+   "constructor": "tables.line3_tv",
+   "params": {
+    "masses": [
+     0.15,
+     0.65,
+     0.2
+    ]
+   }
+  },
+  "width0.75": {
+   "constructor": "tables.line3_width",
+   "params": {
+    "f": 0.75
+   }
+  },
+  "width0.9": {
+   "constructor": "tables.line3_width",
+   "params": {
+    "f": 0.9
+   }
+  },
+  "width1.1": {
+   "constructor": "tables.line3_width",
+   "params": {
+    "f": 1.1
+   }
+  },
+  "width1.33": {
+   "constructor": "tables.line3_width",
+   "params": {
+    "f": 1.33
+   }
+  }
+ },
+ "dim": 1,
+ "draw": {
+  "result_file": "v8/attempts/1/law-2.json",
+  "result_file_sha256": "a5eae50123b7f38c3e00d14186dd218c65c27481e0dc03ce3e77a974f94aa3b2",
+  "rule_receipt": "v8/attempts/1/commit.json",
+  "rule_receipt_sha256": "e23f4b29df81de7b9f52bc5845d1563bbfd2151e352edd09d3d79c11002e7941"
+ },
+ "evaluator": {
+  "file": "v6/lib/exact_eval.py",
+  "file_sha256": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+  "function": "exact_eval.line3_exact_metrics",
+  "guard_file": "v6/lib/preh2_law.py",
+  "guard_sha256": "3237e59d1f1b00147f7f17ae9107982163f09a6f5c249a78ac57ab4a0954a53e",
+  "guard_version": "v8-fresh-law",
+  "kwargs": {
+   "law": "v8-1-2",
+   "rows": 256
+  },
+  "version": "v3-exact-eval-1",
+  "via": "preh2_law._guarded"
+ },
+ "gates": [
+  {
+   "badness": "x",
+   "catches": [
+    "tv0.10"
+   ],
+   "class": "mass",
+   "eps_g": null,
+   "lattice": {
+    "kind": "multiples",
+    "step": 0.00390625
+   },
+   "metric": "mass_tv",
+   "op": "<="
+  },
+  {
+   "badness": "1-x",
+   "catches": [
+    "collapse_k0"
+   ],
+   "class": "mass",
+   "eps_g": null,
+   "lattice": {
+    "alloc": [
+     51,
+     141,
+     64
+    ],
+    "kind": "ratios",
+    "rows": 256
+   },
+   "metric": "min_mass_ratio",
+   "op": ">="
+  },
+  {
+   "badness": "x",
+   "catches": [
+    "deltas3",
+    "width0.75",
+    "width0.9",
+    "width1.1",
+    "width1.33"
+   ],
+   "class": "scale",
+   "eps_g": "witness",
+   "eps_g_reason": "the witness's own constructive W1 (D2)",
+   "lattice": null,
+   "metric": "comp_w1",
+   "op": "<="
+  },
+  {
+   "badness": "x",
+   "catches": [
+    "shape_swap",
+    "edge_blur"
+   ],
+   "class": "scale",
+   "eps_g": 0.00980392156862745,
+   "eps_g_reason": "1/(2n) for the 51-row smallest component table",
+   "lattice": null,
+   "metric": "comp_ks",
+   "op": "<="
+  },
+  {
+   "badness": "x",
+   "catches": [
+    "stray4",
+    "bridge6"
+   ],
+   "class": "mass",
+   "eps_g": null,
+   "lattice": {
+    "kind": "multiples",
+    "step": 0.00390625
+   },
+   "metric": "outlier_mass",
+   "op": "<="
+  },
+  {
+   "badness": "x",
+   "catches": [
+    "gauss_mm"
+   ],
+   "class": "scale",
+   "eps_g": 0.001953125,
+   "eps_g_reason": "1/(2n) for the 256-row table",
+   "lattice": null,
+   "metric": "mix_ks",
+   "op": "<="
+  }
+ ],
+ "host": {
+  "architecture": {
+   "D": {
+    "class": "lib.toy_models.SimpleMLPDiscriminator",
+    "fourier": 3,
+    "hidden_dim": 96,
+    "in_dim": 1,
+    "n_hidden": 3
+   },
+   "G": {
+    "class": "lib.toy_models.SimpleMLPGenerator",
+    "hidden_dim": 96,
+    "n_hidden": 3,
+    "out_dim": 1,
+    "z_dim": 4
+   },
+   "data_streams": "cpu torch.Generator seeds seed (critic batch) and seed+101 (generator batch)",
+   "initialization": "ring-branch order of api_vectors.VectorFixture: make_prior, G, D, then deterministic_orthogonal_(G, seed), (prior, seed+2), (D, seed+1)",
+   "prior": "recipe.make_prior(generator=Generator.manual_seed(seed), init_std=.5); 256 rows, z_dim 4",
+   "trainer": "GANTrainer(recipe, G, D, prior=prior, seed=seed, max_steps=execution_steps, serial_backward=True, optimizer_options={'foreach': False, 'fused': False})"
+  },
+  "architecture_source": "equal to v4/declarations/api-line3-shapes-exact.json host.architecture and host.case resources (asserted when this card was written; nothing else of H1 read)",
+  "case": {
+   "batch_size": 128,
+   "default_steps": 1200,
+   "eval_samples": 4096,
+   "evaluation_observations": 24,
+   "id": "api-line1d-preh2-exact",
+   "kind": "line1d_preh2",
+   "label_on_fail": "exact FAIL at seed 0 (pre-H2)",
+   "label_on_pass": "exact sustained PASS at seed 0 (pre-H2)",
+   "law_sha256": "706544a60a73e88c859e3cbdad5d1a7251dfdbac5dba5daa4eb1ab8ad6eeeda7",
+   "particles": 256,
+   "profile": {
+    "init_std": 0.5
+   },
+   "protocol_seed": 0,
+   "role": "gating selection identity (pre-registered pre-H2 1-D table)",
+   "terminal_observations": 5,
+   "z_dim": 4
+  },
+  "host_class": "preh2_host.PreH2Fixture",
+  "module": "v6/lib/preh2_host.py",
+  "module_sha256": "76e491412825945ede7377d64b0ef6d97e9f524bbee94d36716357b26679e46d",
+  "observation_ledger": "v6/logs/preh2-observations.jsonl",
+  "recipe_rule": "named explicitly with --recipe; eligible (the v5 frozen set or r4) and in the v6 step-B frozen set; the resolved recipe is executed exactly",
+  "runner": "v8/bench.py",
+  "runner_sha256": "99a4a4139607aae324eb8a107768137b5085be89bc3687dcd09f6150cdb58d8b"
+ },
+ "id": "api-line1d-preh2-exact",
+ "information_barrier": {
+  "rule": "the law is seeded by the external timestamp over commit.json"
+ },
+ "law": {
+  "allocation": [
+   51,
+   141,
+   64
+  ],
+  "boundaries": [
+   -1.7,
+   1.0
+  ],
+  "cells": "c0=(-inf,b0), ck=[b_{k-1},b_k), c_last=[b_last,inf)",
+  "components": [
+   {
+    "a": -2.78,
+    "b": -2.3,
+    "kind": "uniform"
+   },
+   {
+    "a": -0.16,
+    "b": 0.16,
+    "kind": "laplace"
+   },
+   {
+    "a": 2.01,
+    "b": 0.2,
+    "kind": "normal"
+   }
+  ],
+  "cores": [
+   [
+    -2.8,
+    -2.28
+   ],
+   [
+    -1.12,
+    0.8
+   ],
+   [
+    1.21,
+    2.81
+   ]
+  ],
+  "family": "line3",
+  "formula": ".20 U[-2.78, -2.30] + .55 Laplace(-0.16, b=0.16) + .25 N(2.01, 0.20^2)",
+  "mass_reference": "allocation a_k/256 = [51, 141, 64] (never the raw masses)",
+  "masses": [
+   0.2,
+   0.55,
+   0.25
+  ],
+  "name": "v8-1-2",
+  "rows": 256,
+  "sampler": "u=rand(n), v=rand(n), g=randn(n) float32; component by u vs cumsum(masses); normal a+b*g, uniform a+(b-a)*v, laplace a-b*sign(v-.5)*log(max(1-2|v-.5|,2**-24)); float64 arithmetic, float32 output (n,1)",
+  "sampler_call": "line3_law.sample_line3(n, generator, law=<this law>): u = rand(n), v = rand(n), g = randn(n) float32 in this order; component by u against cumsum(masses)"
+ },
+ "rows": 256,
+ "schema": "competent-baseline-v6-identity-card-v1",
+ "structural": [],
+ "thresholds": {
+  "admission_failures": [],
+  "admitted": true,
+  "branch": "exact",
+  "derivation_sha256": "c12e48b5ae415b7fba2ac5bb76505b9144d198f69066679f6c3a24992472a1ff",
+  "gates": {
+   "comp_ks<=": {
+    "L": 0.009804165830799572,
+    "U": 0.04173497709573448,
+    "badness": "x",
+    "binding_defect": "edge_blur",
+    "cls": "scale",
+    "digits": 6,
+    "op_badness": "<=",
+    "raw_threshold": 0.0202281,
+    "tau": 0.0202281,
+    "zero": 0.009804165830799572
+   },
+   "comp_w1<=": {
+    "L": 0.024202172519729916,
+    "U": 0.08770130313685863,
+    "badness": "x",
+    "binding_defect": "width1.1",
+    "cls": "scale",
+    "digits": 6,
+    "op_badness": "<=",
+    "raw_threshold": 0.0460713,
+    "tau": 0.0460713,
+    "zero": 0.024202172519729916
+   },
+   "mass_tv<=": {
+    "L": 0.0,
+    "U": 0.09765625,
+    "badness": "x",
+    "binding_defect": "tv0.10",
+    "cls": "mass",
+    "digits": 6,
+    "op_badness": "<=",
+    "raw_threshold": 0.0488281,
+    "tau": 0.0488281,
+    "zero": 0.0
+   },
+   "min_mass_ratio>=": {
+    "L": 0.0,
+    "U": 1.0,
+    "badness": "1-x",
+    "binding_defect": "collapse_k0",
+    "cls": "mass",
+    "digits": 6,
+    "op_badness": "<=",
+    "raw_threshold": 0.501773,
+    "tau": 0.498227,
+    "zero": 0.0
+   },
+   "mix_ks<=": {
+    "L": 0.0019604072380341453,
+    "U": 0.16543721936794167,
+    "badness": "x",
+    "binding_defect": "gauss_mm",
+    "cls": "scale",
+    "digits": 6,
+    "op_badness": "<=",
+    "raw_threshold": 0.018009,
+    "tau": 0.018009,
+    "zero": 0.0019604072380341453
+   },
+   "outlier_mass<=": {
+    "L": 0.0,
+    "U": 0.015625,
+    "badness": "x",
+    "binding_defect": "stray4",
+    "cls": "mass",
+    "digits": 6,
+    "op_badness": "<=",
+    "raw_threshold": 0.00585938,
+    "tau": 0.00585938,
+    "zero": 0.0
+   }
+  },
+  "rule": "gap_v3_typed_canonical_witness"
+ },
+ "validity": [
+  "rows==256",
+  "sum_w==1",
+  "finite"
+ ],
+ "verdict_rule": "exact sustained PASS at the last 5 of 24 checks (D4)",
+ "witness": {
+  "constructor": "tables.line3_witness",
+  "params": {}
+ },
+ "witness_code_sha256": {
+  "v6/lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+  "v6/lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+  "v6/lib/preh2_law.py": "3237e59d1f1b00147f7f17ae9107982163f09a6f5c249a78ac57ab4a0954a53e",
+  "v6/lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522"
+ }
+}

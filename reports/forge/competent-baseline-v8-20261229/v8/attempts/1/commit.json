@@ -1,0 +1,1072 @@
+{
+ "arms": [
+  {
+   "commit": "413e8037d26ab7c9db28bf396c7c4961e57d0e46",
+   "created": "2026-12-29T19:15:17Z",
+   "delta": {
+    "placement_gap_levels": true,
+    "placement_lr_horizon_cap": 950,
+    "prior_lr_horizon_cap": 950
+   },
+   "fields": {
+    "alpha_bar": [
+     1.0,
+     0.9,
+     0.5,
+     0.05,
+     0.0001
+    ],
+    "amsgrad": false,
+    "batch_size": 2048,
+    "betas": [
+     0.0,
+     0.999
+    ],
+    "birth_death_feature_scale": "none",
+    "birth_death_isolation": false,
+    "birth_death_space": "data",
+    "conditioning": "scalar",
+    "continuous_policy": null,
+    "critic_formulation": "t4_nash_v3",
+    "critic_payoff_damping": true,
+    "critic_r1_real": true,
+    "d_guard_min_steps": 200,
+    "d_guard_ratio": 0.0,
+    "d_lr_mult": 1.25,
+    "direct_particle_betas": [
+     0.0,
+     0.9
+    ],
+    "direct_particle_gain": false,
+    "distance_reduction": "sum",
+    "ebi_beta": 8.0,
+    "ema_decay": 0.0,
+    "encoder_mode": "none",
+    "input_noise_anneal_end": 0.1,
+    "input_noise_std": 0.0,
+    "latent_damping_max_rate": 0.0,
+    "lr": 0.0135,
+    "lr_anneal_start": 0.6,
+    "lr_control": "mobility",
+    "lr_floor": 0.01,
+    "model": "gan",
+    "name": "t4_nash_v3_placement_r5",
+    "network_lr_floor": 0.01,
+    "network_lr_horizon_cap": 950,
+    "num_classes": null,
+    "num_particles": 20000,
+    "observation_sigma": 0.03,
+    "output_noise_mode": "fixed",
+    "output_noise_std": 0.0,
+    "output_noise_warmup": 0.0,
+    "particle_birth_death": false,
+    "placement_fit_steps": 16,
+    "placement_gap_levels": true,
+    "placement_lr": 0.01,
+    "placement_lr_floor": 0.01,
+    "placement_lr_horizon_cap": 950,
+    "placement_weight": 1000.0,
+    "prior_betas": null,
+    "prior_kind": "particles",
+    "prior_lr_horizon_cap": 950,
+    "prior_lr_mult": 2.6,
+    "prior_reg": 0.01,
+    "prior_regularizer": "empf",
+    "reconstruction_weight": 1.0,
+    "reg_anchor_min_decay": 0.9,
+    "reg_anchor_weight": 0.0,
+    "reg_coeff": 1.0,
+    "reg_every": 1,
+    "reg_kappa": 1.0,
+    "reopen_anchor": "hold",
+    "reopen_signal": "data",
+    "routing_temperature": 0.25,
+    "row_evidence_exclude": true,
+    "row_evidence_gate": false,
+    "row_evidence_hold": true,
+    "row_evidence_hot": true,
+    "row_evidence_null": "theory",
+    "row_policy": "independent",
+    "serve_average": 0.0,
+    "sigma_rel": 0.0,
+    "standardize": true,
+    "table_release_rule": "any",
+    "total_steps": 7000,
+    "training_precision": "bf16_channels_last",
+    "ucd_target": "class",
+    "ucd_weight": 0.02,
+    "z_dim": 2
+   },
+   "nameless_sha256": "84281ba846b7a5fbe090c23b92b3ee7eb5495a856ee06608eff7c16e1f8f28a6",
+   "parent": "t4_nash_v3_placement_r4",
+   "recipe": "t4_nash_v3_placement_r5",
+   "scores": {
+    "G1D": "PASS",
+    "PRE1": "PASS",
+    "PRE2": "PASS",
+    "PX": "PASS",
+    "R8A": "PASS",
+    "R8H": "PASS"
+   },
+   "sha256": "704188484e420bf5fc3a1765cfa1d4b8c4aa3aefb5465d8ebd3962fb09e49420",
+   "source_sha256": "db40e674b8262af799df9191c7f31e6ca0c9225c175f78fb4c184e7888ec76ee"
+  }
+ ],
+ "attempt": 1,
+ "changed_since_port": [
+  "configs/forge/tasks/mixed_derivative_r1r2.json",
+  "docs/api.md",
+  "experiments/forge/boundaries.py",
+  "experiments/forge/planning.py",
+  "particlegan/placement.py",
+  "particlegan/recipes.py",
+  "particlegan/training.py",
+  "reports/forge/EXPERIMENTS_BY_TIER.md",
+  "reports/forge/EXPERIMENT_MEMORY.md",
+  "reports/forge/compilation.json",
+  "reports/forge/technique-inventory.json",
+  "reports/forge/technique-inventory.md",
+  "reports/forge/test-performance.md",
+  "tests/conftest.py",
+  "tests/placement_support.py",
+  "tests/test_atlas_prior_swap.py",
+  "tests/test_axiom_integration.py",
+  "tests/test_axiom_v7_integration.py",
+  "tests/test_bcap_compatibility_adapter.py",
+  "tests/test_forge_configuration_search.py",
+  "tests/test_forge_hostprofiles.py",
+  "tests/test_law4_energy.py",
+  "tests/test_loss_surprise.py",
+  "tests/test_minimal.py",
+  "tests/test_nash_v3.py",
+  "tests/test_placement.py",
+  "tests/test_placement_preset.py",
+  "tests/test_placement_r3.py",
+  "tests/test_placement_r4.py",
+  "tests/test_placement_r5.py",
+  "tests/test_r4_ablation_razor.py",
+  "tests/test_swappable_priors.py",
+  "tests/test_t4_nash.py",
+  "tests/test_unified_bytegan.py",
+  "tests/test_unified_v11.py",
+  "tests/test_unified_v12.py",
+  "tests/test_unified_v14_prior_invariance.py",
+  "tests/test_unified_v18_scaffold.py",
+  "tests/test_unified_v4.py",
+  "tests/test_wfr_core.py"
+ ],
+ "commit": "413e8037d26ab7c9db28bf396c7c4961e57d0e46",
+ "delta": {
+  "placement_gap_levels": true,
+  "placement_lr_horizon_cap": 950,
+  "prior_lr_horizon_cap": 950
+ },
+ "dev": {
+  "G1D": {
+   "batch_sequence_sha256": "50a52e62d839c513df1b49fcfae45ccd62bce8b186f9a5469550caf710551b84",
+   "label": "PASS",
+   "reason": null,
+   "receipt_sha256": "8d05ba063ee169692e4a983801a9393df54269d58e32cd9ab440f8802dc140ff",
+   "terminal_passes": 5,
+   "worst": [
+    0.2869903837189416,
+    "std_ratio>="
+   ]
+  },
+  "PRE1": {
+   "batch_sequence_sha256": "c720e317ba979f7ef564841af60df24d005d4c17187dc9bc0a0c51d6ebe5d1c7",
+   "label": "PASS",
+   "reason": null,
+   "receipt_sha256": "c07a9eda731b19989806fc45930bb90000b3ccf39749c8939112f9ee5db6166a",
+   "terminal_passes": 5,
+   "worst": [
+    0.4618573091307829,
+    "comp_ks<="
+   ]
+  },
+  "PRE2": {
+   "batch_sequence_sha256": "71c1b8cd9da7e775f5821e31dd8d5581684b88f9619ac2556dd47f205d0de40a",
+   "label": "PASS",
+   "reason": null,
+   "receipt_sha256": "9f3639f2fbc89c8417acc2ff608faed507b5a14d36eed21d2d31925c148d428c",
+   "terminal_passes": 5,
+   "worst": [
+    0.48755040818137735,
+    "comp_ks<="
+   ]
+  },
+  "PX": {
+   "batch_sequence_sha256": "41977b6b660c3aaf21800fbef71b6732d482ecbf823ff711b17f4350e3f1718a",
+   "label": "PASS",
+   "reason": null,
+   "receipt_sha256": "46c95fb3da33c81f584f1efcdfdbafafdab9256dd8406fd2128bf7b3e55ca39f",
+   "terminal_passes": 5,
+   "worst": [
+    0.31650887607798855,
+    "mix_ks<="
+   ]
+  },
+  "R8A": {
+   "batch_sequence_sha256": "07e514b7718d3cb9f0a6cb79c47b591ca0a01257f4f8e5322eb71cb72b043398",
+   "label": "PASS",
+   "reason": null,
+   "receipt_sha256": "dee379cd60834472ca1b32a0a4fc2f4988809a110cdaff1dad1326dbcdf6ec00",
+   "terminal_passes": 5,
+   "worst": [
+    0.6413136882627568,
+    "max_radial_ks<="
+   ]
+  },
+  "R8H": {
+   "batch_sequence_sha256": "4ae73096c07a57c9c2dd7701273f2b4137dfd86254f1af1a87e98245c2b873b0",
+   "label": "PASS",
+   "reason": null,
+   "receipt_sha256": "3ac50fe58d22e47c2c4db6a7bc5d0373e03604a04217d0b5e9f3bd4698d32f72",
+   "terminal_passes": 5,
+   "worst": [
+    0.49744029261169215,
+    "max_radial_ks<="
+   ]
+  }
+ },
+ "earlier_attempts": [],
+ "harness": {
+  "v4/declarations/api-line1d-proxy-exact.json": "5535d6364131df8754cf3c0343bc17ce641df234892b251b787e32740df8f6f9",
+  "v5/lib/preh1_draw.py": "aac8648f216cff2c51bebb1becd12e7874171d26290c6af83a6e9619c042264d",
+  "v5/preh1/api-line1d-preh1-exact.json": "7702dc2eaa9457ac24a9cf55b5b14aa83d43fe505d2f76834bd347f654e94e5a",
+  "v6/controls/capacity.py": "fa68cd4cdb9737122a46fa8342d51bd816d9451e7dac793399b73946f91d288e",
+  "v6/declarations/api-gaussian1d-acquisition-v3.json": "1d3acd79726defb2f7ecad29e23b6fd8d8ca218aa7d2a29b278d2f22197e02ea",
+  "v6/declarations/api-ring8-acquire-exact.json": "379a0b39f4f47ef3e4402fd76670f88188af139a1b9e524e4edbf5ade39a030b",
+  "v6/declarations/api-ring8-hold-exact.json": "8f20b213b110da0005990f8947518bce8cb5ca5c52887f9531cf26753a05c130",
+  "v6/harness/lib/board_v3.py": "e845436766bcb4351658695e468548d41dc904152e54c1d38527c804e8a0ffe7",
+  "v6/harness/lib/board_v6.py": "8db3fe500189a80ff647d6cb8c1061225eb54d7df6f5bc01ba8667cb53430c1c",
+  "v6/harness/lib/preh1_host.py": "9c81c6f0cd143c3f81078850bf0f3787fc2e7c95df78360d64678726411b0ec5",
+  "v6/harness/lib/preh1_law.py": "f148580e442c06f4879aecb30851489e5aee2d0802774dcfb0adb38d804ce2b0",
+  "v6/harness/lib/preh1_receipt_check.py": "c87cab39ba059815cae0cdf77f8b0efa70d40430181cdfc6533becf2cba0c822",
+  "v6/harness/lib/proxy_host.py": "8d8143d4f37d7550d6b402d9f1b811fc892a0105513f7f6ed4699cfad7c1c053",
+  "v6/harness/lib/proxy_law.py": "8b50fe9065e42ad451c3fb2ea13f8ed80aafd72de9a0eb5e8e94b8fa8b7e8930",
+  "v6/harness/lib/rank_v3.py": "e24ff8738b6abc02fb23e94c512521148b7a6a8597741e046ebe655705775f3b",
+  "v6/harness/lib/rank_v5.py": "358cddf813aadba2aaf22c350ffca761c9207d63ff2707b438f5760f78034863",
+  "v6/harness/lib/rank_v6.py": "14a7e625e80b92394c4a46dd73a0777e7e7aec58ce6ccf70989384259d0b5424",
+  "v6/harness/lib/score_cells.py": "44b85b93952d350228d42efe505e0367e8b92c4845148d9b49350d2fc72334ce",
+  "v6/harness/lib/score_cells_v6.py": "8e7be59897be26fad368a9806a60c81195699bb329c869e1c48901275b04aa8b",
+  "v6/harness/lib/tap.py": "60680b549a6cdbefebdf3393a17d0609c8d23fbb2b7e2d4822346e6459d6f0ef",
+  "v6/harness/lib/v6_layout.py": "05d4f5653888c01c6116ab67c1ed999b80ca8577936f187682f828def642e8e3",
+  "v6/harness/run/exec_v6.py": "95a9dc11d6a044879381e34ef8031cc0aa0eb1b40d60f4108dc523b11dc8b476",
+  "v6/harness/run/h1_v6.py": "1a8620efedf2cbbbaedc8095a3db90c18158ab8d6798509acc6151a78babf5cd",
+  "v6/harness/run/run_exact_vector.py": "b432d2e7481e1f56ccb5a0a774eb31748410b0f2e08e87ee8fbeabc0b3e105f0",
+  "v6/harness/run/run_g1d_v3.py": "2fb3c853a078068628d1f3fb43b9415d6a1dfcf96cb96e1679c2bdfb32c590eb",
+  "v6/harness/run/run_h1.py": "fad57531569c20385cfaf072ddb2e83c8c729f22a255bc776549c0e1901586bf",
+  "v6/harness/run/run_preh1.py": "b61425aa54e9b82b66e6822e4b6631001790a92bdf8ed9fc89be2d8a7107ac4b",
+  "v6/harness/run/run_preh1_v6.py": "6888b9ce6958fe9e75b8f20571290fff072bf7cb05c90eeebc3efbdcd39e201c",
+  "v6/harness/run/run_proxy.py": "2985fd0ac6f12374d1204904c7b4cf92161731046f2471f98642058b002b7115",
+  "v6/harness/run/run_proxy_v6.py": "fb03fe9799c1e1f42ad0e28e1fb3c7538d9570207a40bd7e57b97a10c1bbc580",
+  "v6/lib/common.py": "2f1cbed7d941b43d8e4c1dad2944b155eda3a114d754d4965f46441fef40452f",
+  "v6/lib/exact_eval.py": "921a7adcd593c31d7e717062623791d48e1af71c349374f0b54045f08923948e",
+  "v6/lib/gap_v3.py": "057b3fd59deb62dde1cb68dae1a840f02002c6574f7c247b00b3dc2e56076e94",
+  "v6/lib/h1_host.py": "87d8a19691464dfb4fbaf745987f1a1a390269cdc2a40a97a9f184900c130bc7",
+  "v6/lib/line3_law.py": "ae32576284aabe146a5525543b49348afa8010a4301e1ced9b5ed8bb7fc513d9",
+  "v6/lib/preh2_beacon.py": "ff0e47df1435057ae69c3726f8830c2c6be5c843957c4f66c79119fa900c020c",
+  "v6/lib/preh2_bls_verify.py": "029878d62d5a2c041df8abf79dfa3f6007444681c5968eb1ae58fc1f451f0b24",
+  "v6/lib/preh2_chain.py": "d367aa2eb54c79aea845cd97235fe87741e59bdb6ea0f87de4414ae9f55c5ca4",
+  "v6/lib/preh2_draw.py": "79b616ffe4a85275b65155e59d0fa5af26197bc4834ed6d0a84c6e6865e02267",
+  "v6/lib/preh2_host.py": "76e491412825945ede7377d64b0ef6d97e9f524bbee94d36716357b26679e46d",
+  "v6/lib/preh2_law.py": "3237e59d1f1b00147f7f17ae9107982163f09a6f5c249a78ac57ab4a0954a53e",
+  "v6/lib/preh2_tsa.py": "c4d97bf76d39f8bdb33997ccd4d35fe3217642d9dbf5469ff48c117cd23362c3",
+  "v6/lib/served_pins.py": "99b327f4688300d87e00fc34c9cd59a87ab3161a7aa056e539e69134dcc19363",
+  "v6/lib/tables.py": "8cef1393c15b7942b89bbc919fa6f6a7bde9814b2fdb52ba2a76fb2019a95522",
+  "v6/preh2/admit_preh2.py": "e6f33317f8c308cf8d9d49275b7a349327bac61f15b9300e8d6457af4124cd7f",
+  "v6/preh2/api-line1d-preh2-exact.json": "e3b586a3d4fbc675e3a9df7355793d6cd8bf1950209826d0ebc385b6d909872a",
+  "v6/preh2/declare_preh2.py": "15a3d78f424956684e3990573a3b47ce110200697f30de885f9fff71284679b5",
+  "v6/preh2/receipt_preh2.py": "b955375b24900109bca21c49f720ee2a84e3d5fc92f4d5ca50049cbc52f05097",
+  "v6/py.txt": "3aa09ed8145ab9e9218cbfcc50f6f87aeb4dc958e6966f260c8e36faf8c97a98",
+  "v6/run/run_preh2.py": "2258ebd81c48d55d9faf0e91481c74530ecc39937dcd76a3cb49fd5673a6d671",
+  "v7/declarations/stream-refs.json": "a94009569c9218216583e976034dfcfae88f527cc3d79714756b3ccb1040ed6e",
+  "v7/declarations/tsa-ca-digicert-trusted-root-g4.pem": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+  "v8/bench.py": "99a4a4139607aae324eb8a107768137b5085be89bc3687dcd09f6150cdb58d8b",
+  "v8/test_bench.py": "95c047418de711ef020abc256e4a93ad26fcc124d1178bd7724eaf7ec5c95d12",
+  "v8/v8.sh": "647b3e455f6880d47584aeea65f885997061ad4f416a97abe81d5417504edac2"
+ },
+ "host_sha256": {
+  "G1D": "5a8678b90cde0d09692b2a36776c7dadc68c70b1275b956ca52ead32aefc4721",
+  "PRE1": "5a7161716817638da2415567194649ef864ebdd950df205216b8f41f948e47b6",
+  "PRE2": "5a7161716817638da2415567194649ef864ebdd950df205216b8f41f948e47b6",
+  "PX": "5a7161716817638da2415567194649ef864ebdd950df205216b8f41f948e47b6",
+  "R8A": "5a7161716817638da2415567194649ef864ebdd950df205216b8f41f948e47b6",
+  "R8H": "c687d2ef5dff1e2c765a6db909ea7bb4a0dd21500a801ecc93177ffc029459b2"
+ },
+ "nameless_sha256": "84281ba846b7a5fbe090c23b92b3ee7eb5495a856ee06608eff7c16e1f8f28a6",
+ "parent": "t4_nash_v3_placement_r4",
+ "port_commit": "4e86fdbb29fba44d1eec6f7a9cf63a3275486afa",
+ "practice": {
+  "A": {
+   "laws": [
+    {
+     "formula": ".25 Laplace(-2.22, b=0.23) + .55 N(0.43, 0.15^2) + .20 U[2.19, 3.58]",
+     "law_sha256": "db0ec2ac62bc2529a619c84b26d1a7f1a1844d895f68e5c39f3f71c6fe58642f",
+     "name": "v8-A-1",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".25 U[-3.22, -2.77] + .45 N(-0.96, 0.24^2) + .30 Laplace(2.30, b=0.19)",
+     "law_sha256": "4916c9b74af92724facbf02fd31675e5d702c7ab6f55df59f7573bfe710cafc5",
+     "name": "v8-A-2",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".20 U[-3.41, -2.16] + .35 Laplace(-0.43, b=0.21) + .45 N(2.79, 0.20^2)",
+     "law_sha256": "038fd815838510eed2d4af65709c4241ff2fa54d4e9215d1c11b79efb29486ca",
+     "name": "v8-A-3",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".30 N(-2.33, 0.16^2) + .45 Laplace(-0.22, b=0.17) + .25 U[1.29, 2.33]",
+     "law_sha256": "6e70d55958a381d1069489b16544a50305a7bc79550d914dcc6e7ffd76db9212",
+     "name": "v8-A-4",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".20 U[-2.72, -1.16] + .55 N(0.29, 0.20^2) + .25 Laplace(2.58, b=0.16)",
+     "law_sha256": "fd376dbc0d9d4a1a80d8e18bfda22447465b5286a76212d30eacab72ac76b0cf",
+     "name": "v8-A-5",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".30 Laplace(-2.58, b=0.16) + .45 N(-0.31, 0.14^2) + .25 U[0.77, 2.16]",
+     "law_sha256": "58d53bc076a9da6eb278d9cd4fe5cf228d4e1e206d5c33693807441c8662db91",
+     "name": "v8-A-6",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".35 U[-2.44, -1.92] + .40 N(-0.60, 0.16^2) + .25 Laplace(2.15, b=0.17)",
+     "law_sha256": "c42956a9ee0e7e7176143c9675a135b18a826ffbe2d5ac855179674a2ae2651d",
+     "name": "v8-A-7",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".40 U[-2.40, -1.98] + .35 N(-0.58, 0.12^2) + .25 Laplace(2.10, b=0.25)",
+     "law_sha256": "882e68c3e7ada87f63ef289eb009a6d1c9e774b53d9dc9f7e441872782063fd7",
+     "name": "v8-A-8",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".35 Laplace(-2.64, b=0.16) + .25 N(0.40, 0.22^2) + .40 U[1.95, 3.51]",
+     "law_sha256": "b142d5109cc01fa8c50a0fa28696cf35ebe4bb2ba1c9abec08664a15c0043340",
+     "name": "v8-A-9",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".35 Laplace(-1.82, b=0.16) + .20 N(0.47, 0.14^2) + .45 U[1.50, 1.98]",
+     "law_sha256": "7f6dcb6eedb475986ef253a0cc1e778a8fe0d9523365242e79f05a74dd53a7af",
+     "name": "v8-A-10",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".35 U[-3.43, -2.98] + .20 N(-1.44, 0.27^2) + .45 Laplace(2.08, b=0.21)",
+     "law_sha256": "34e29383f43c9f94b5e7e89e5ff660182eedf68a514a630c9c4b2c323b1777b8",
+     "name": "v8-A-11",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".25 Laplace(-2.23, b=0.21) + .35 N(0.57, 0.16^2) + .40 U[1.94, 2.39]",
+     "law_sha256": "99a7fee8cabe45dd67793ededa639e19f76b55c55b314adfe8c9746afc01a4e7",
+     "name": "v8-A-12",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".30 U[-2.98, -1.73] + .45 N(-0.59, 0.13^2) + .25 Laplace(2.02, b=0.25)",
+     "law_sha256": "94287b1d147f79d2406c32ef683af503216c3fd4ed9bb900307883d04afce74f",
+     "name": "v8-A-13",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".20 N(-2.52, 0.27^2) + .55 Laplace(-0.06, b=0.14) + .25 U[1.77, 2.25]",
+     "law_sha256": "a987c0b7aec92e1ca707e591ed80b8c593cda86f823d7233b8a01edc12312380",
+     "name": "v8-A-14",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".45 U[-3.04, -2.52] + .20 Laplace(-0.49, b=0.23) + .35 N(2.60, 0.18^2)",
+     "law_sha256": "a41d4aaadf5df2d6b039953dd768519dd145a64d3ec787ca6a9e850f97d95212",
+     "name": "v8-A-15",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".25 U[-2.21, -1.79] + .55 Laplace(0.16, b=0.13) + .20 N(2.06, 0.18^2)",
+     "law_sha256": "6a92cb9dd08d0b74c2e732f9056c9b5344c4d9f2126b3130190f3a7238c94ca8",
+     "name": "v8-A-16",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".40 N(-2.54, 0.22^2) + .25 Laplace(-0.05, b=0.17) + .35 U[2.00, 3.56]",
+     "law_sha256": "0b2808392861e1885cd9a01726fea5eb23210f3519ae28a00a0c36b115ec1dad",
+     "name": "v8-A-17",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".55 U[-3.27, -1.88] + .25 N(-0.95, 0.12^2) + .20 Laplace(2.02, b=0.23)",
+     "law_sha256": "da1534466c723b86fa62a38dbb09c40354936882837d50babdc13874772f3d09",
+     "name": "v8-A-18",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".20 U[-2.87, -1.31] + .55 Laplace(0.03, b=0.11) + .25 N(2.37, 0.14^2)",
+     "law_sha256": "acf4b377ed09ad2cf510c013de6edb01d89e360e4a442a14ed64ecee0b648172",
+     "name": "v8-A-19",
+     "status": "ADMITTED"
+    },
+    {
+     "formula": ".45 U[-3.57, -2.18] + .20 N(-0.54, 0.20^2) + .35 Laplace(2.29, b=0.21)",
+     "law_sha256": "90bff96fcb16d5bfe2adceadb1cc649ed369859597f83bb3a1e5ebd11c6114ad",
+     "name": "v8-A-20",
+     "status": "ADMITTED"
+    }
+   ],
+   "runs": [
+    {
+     "commit": "413e8037d26ab7c9db28bf396c7c4961e57d0e46",
+     "laws": [
+      {
+       "batch_sequence_sha256": "4fed51c8c3628c446a968a0c92702bfa5ae15251c3c3d11da1455a5987eb93f9",
+       "label": "PASS",
+       "law": "v8-A-1",
+       "law_sha256": "db0ec2ac62bc2529a619c84b26d1a7f1a1844d895f68e5c39f3f71c6fe58642f",
+       "reason": null,
+       "receipt_sha256": "533c17affbe8925197e268e72aaa4c3b0b91110f4be0283895438aaae35c63cd",
+       "terminal_passes": 5,
+       "worst": [
+        0.5842375493015072,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "7f8a3e3b450cdc26f81fd2a80376dd71e8e46e9dd6f0e8447a392b57be868873",
+       "label": "FAIL",
+       "law": "v8-A-2",
+       "law_sha256": "4916c9b74af92724facbf02fd31675e5d702c7ab6f55df59f7573bfe710cafc5",
+       "reason": null,
+       "receipt_sha256": "7021791250f1dc0f05862c7c2e3e4fcacafb8e52e0924e4f0b86956b78c424a3",
+       "terminal_passes": 3,
+       "worst": [
+        1.1199391599598212,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "34be60fbf6c7e65faacb7960518820753dfa543d47eefa08ec287b4a59c7645f",
+       "label": "FAIL",
+       "law": "v8-A-3",
+       "law_sha256": "038fd815838510eed2d4af65709c4241ff2fa54d4e9215d1c11b79efb29486ca",
+       "reason": null,
+       "receipt_sha256": "7e56df4f3daffd34e2463ecd6dfb6f1e84bc3383ea2b015e42c205a38395e3ac",
+       "terminal_passes": 0,
+       "worst": [
+        1.1338118029903337,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "6ed8ab97978dce2122b4d6e1d7e3440ba7c425d92b03524d62ef006908190389",
+       "label": "PASS",
+       "law": "v8-A-4",
+       "law_sha256": "6e70d55958a381d1069489b16544a50305a7bc79550d914dcc6e7ffd76db9212",
+       "reason": null,
+       "receipt_sha256": "d802b7ab32853048af150d2995a5954215edda05910b814cea209c942513ede2",
+       "terminal_passes": 5,
+       "worst": [
+        0.8235113047421457,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "b658fb24b4e6ec4829e8b914a02e71e71f63bda79e6632ab9035b93c2a1251a4",
+       "label": "FAIL",
+       "law": "v8-A-5",
+       "law_sha256": "fd376dbc0d9d4a1a80d8e18bfda22447465b5286a76212d30eacab72ac76b0cf",
+       "reason": null,
+       "receipt_sha256": "8dc7843099194c87d1d66643908dc82f0a3ea976f419aa985b13b5b7c6529bcc",
+       "terminal_passes": 1,
+       "worst": [
+        1.0947670633991176,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "78ac60c2a2c1432994c4d58957c9454462544ca2fcd186d58dfa0f25139608f2",
+       "label": "PASS",
+       "law": "v8-A-6",
+       "law_sha256": "58d53bc076a9da6eb278d9cd4fe5cf228d4e1e206d5c33693807441c8662db91",
+       "reason": null,
+       "receipt_sha256": "88236736b9ae44d4744794b090adbaa20ba4eeb171540ae9697f055d221cf788",
+       "terminal_passes": 5,
+       "worst": [
+        0.5802062829100542,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "9f0a0fdaa2ad50131f1223ad485d2c8c1cf236b77e52d1fc198bb8b1158baddc",
+       "label": "FAIL",
+       "law": "v8-A-7",
+       "law_sha256": "c42956a9ee0e7e7176143c9675a135b18a826ffbe2d5ac855179674a2ae2651d",
+       "reason": null,
+       "receipt_sha256": "6dca321d9797e7254cbeeb1147beb9d84c8b57c6f4ffb227c1ad7bfc0a3b44de",
+       "terminal_passes": 4,
+       "worst": [
+        1.1657865687477316,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "ad5740ca1ac6018a007f2eede506e8850637947560f9994849b3bf130b19b84e",
+       "label": "PASS",
+       "law": "v8-A-8",
+       "law_sha256": "882e68c3e7ada87f63ef289eb009a6d1c9e774b53d9dc9f7e441872782063fd7",
+       "reason": null,
+       "receipt_sha256": "adc46d6b05502592b759f628a57a98ef076b362da0506f085e7b259203c0505e",
+       "terminal_passes": 5,
+       "worst": [
+        0.9442331349374132,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "304a1206ea75f2f62ebd75161fd4c51a32782055a5a43a4f71075b5d262d5e6f",
+       "label": "FAIL",
+       "law": "v8-A-9",
+       "law_sha256": "b142d5109cc01fa8c50a0fa28696cf35ebe4bb2ba1c9abec08664a15c0043340",
+       "reason": null,
+       "receipt_sha256": "76b12e01711c987b069a7c539d4e3f11173b8bd0acacbad0164838ef26a224c7",
+       "terminal_passes": 4,
+       "worst": [
+        1.4063576501517114,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "9b6d67dfda6f20f9db12014bd9b955750117070f3c9c022b55d1a91d28cdc2f6",
+       "label": "FAIL",
+       "law": "v8-A-10",
+       "law_sha256": "7f6dcb6eedb475986ef253a0cc1e778a8fe0d9523365242e79f05a74dd53a7af",
+       "reason": null,
+       "receipt_sha256": "0c89ca9869998ba7365edc5245ca6cffca4f2d0237b47c84836c8f69a59b2ecf",
+       "terminal_passes": 4,
+       "worst": [
+        1.1676598618738552,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "05a2e184ff1556353f982ebd7096528472a0c07cc119a7b6f9bab1d5e9b134d7",
+       "label": "PASS",
+       "law": "v8-A-11",
+       "law_sha256": "34e29383f43c9f94b5e7e89e5ff660182eedf68a514a630c9c4b2c323b1777b8",
+       "reason": null,
+       "receipt_sha256": "dabdb97de303b0d09cd65ab24d564ffb24786b6b00a202ef52830957ff7fe78c",
+       "terminal_passes": 5,
+       "worst": [
+        0.9164851019598043,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "aedc361ef831e9444171371066d056ab63dd6ee19a8aaeb8a2db0e78493aa0b3",
+       "label": "FAIL",
+       "law": "v8-A-12",
+       "law_sha256": "99a7fee8cabe45dd67793ededa639e19f76b55c55b314adfe8c9746afc01a4e7",
+       "reason": null,
+       "receipt_sha256": "1fe651d63cc259e43649617946df5af146e00c9fb573d24ba91819f3f3ae9024",
+       "terminal_passes": 3,
+       "worst": [
+        1.19894958588922,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "ad92e3d6bb029cb5998a03c76c23333811a81998021e8cb758411e16554ceaad",
+       "label": "PASS",
+       "law": "v8-A-13",
+       "law_sha256": "94287b1d147f79d2406c32ef683af503216c3fd4ed9bb900307883d04afce74f",
+       "reason": null,
+       "receipt_sha256": "cecea9801d9c30767113975fb5724b4e2dd4f261e3a8601f1a33453f9730f7e0",
+       "terminal_passes": 5,
+       "worst": [
+        0.7623497289234163,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "94a2cb191f1af68fa0f88e5914f835387dd8c806bc8cdce2a61f892018c92210",
+       "label": "FAIL",
+       "law": "v8-A-14",
+       "law_sha256": "a987c0b7aec92e1ca707e591ed80b8c593cda86f823d7233b8a01edc12312380",
+       "reason": null,
+       "receipt_sha256": "43d1c6154456eb9fcc0f46604446e886b59f77ca14966ae9b2b3272b9fb46f74",
+       "terminal_passes": 4,
+       "worst": [
+        1.0256705030125322,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "2964115a5b3c07a49c352a56f9ddbe6cd8819b6f2d02e04758f9ae152a851843",
+       "label": "FAIL",
+       "law": "v8-A-15",
+       "law_sha256": "a41d4aaadf5df2d6b039953dd768519dd145a64d3ec787ca6a9e850f97d95212",
+       "reason": null,
+       "receipt_sha256": "a292c6111ff8e1e019d6b23b199488b79388723629e37d473ddca472c4d4ec98",
+       "terminal_passes": 4,
+       "worst": [
+        1.0390825656660274,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "ba49be5dd4c9ad17e4a6c0fc8d8acfe92f8d3998b446fbdbb64ea83c856203dc",
+       "label": "PASS",
+       "law": "v8-A-16",
+       "law_sha256": "6a92cb9dd08d0b74c2e732f9056c9b5344c4d9f2126b3130190f3a7238c94ca8",
+       "reason": null,
+       "receipt_sha256": "4e381cfad2684a90893d79d9caf90ced1f79e51498be4e95ed8f389a703480e9",
+       "terminal_passes": 5,
+       "worst": [
+        0.8624653354421769,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "df024fd4e9ac1d2597a2b98945c743f3371bab1b8ae887c67c78bd1834efbf55",
+       "label": "PASS",
+       "law": "v8-A-17",
+       "law_sha256": "0b2808392861e1885cd9a01726fea5eb23210f3519ae28a00a0c36b115ec1dad",
+       "reason": null,
+       "receipt_sha256": "62bb2055d9e65fcf33ce6e119c69455237d36725b8b37ea350c6882721efb19c",
+       "terminal_passes": 5,
+       "worst": [
+        0.9294301571089708,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "40069642569f01fe87abbdd2d5aa7dd1c929f035684ec06ab00aa5df782544a5",
+       "label": "PASS",
+       "law": "v8-A-18",
+       "law_sha256": "da1534466c723b86fa62a38dbb09c40354936882837d50babdc13874772f3d09",
+       "reason": null,
+       "receipt_sha256": "794784c3becd07ddeea087ac6402cfe57cd5730b48477f693dfec6e0f7512224",
+       "terminal_passes": 5,
+       "worst": [
+        0.7707187926550362,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "5655989e9a837efe98b22a62fc6d2658149c7799b6b7b191d1e1769ddb954ae4",
+       "label": "FAIL",
+       "law": "v8-A-19",
+       "law_sha256": "acf4b377ed09ad2cf510c013de6edb01d89e360e4a442a14ed64ecee0b648172",
+       "reason": null,
+       "receipt_sha256": "28da0555b2adce69c81cf7a5906e417b1151da5797d0dfa2f5f65b04e870c647",
+       "terminal_passes": 0,
+       "worst": [
+        1.082915522178337,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "1c93eaae7c8056d5e68dc9e9cd89cc78e0ca91daa0fe9ec2481019648f02d2a2",
+       "label": "PASS",
+       "law": "v8-A-20",
+       "law_sha256": "90bff96fcb16d5bfe2adceadb1cc649ed369859597f83bb3a1e5ebd11c6114ad",
+       "reason": null,
+       "receipt_sha256": "1dc4964439c59b37d357f708b90192fa2d13c06ba0a279eb8c7acc18e34aeefc",
+       "terminal_passes": 5,
+       "worst": [
+        0.9062175705498515,
+        "comp_ks<="
+       ]
+      }
+     ],
+     "nameless_sha256": "84298c12fe48e1950e3c47a91a935cfbfcb810b303ee5d52fc9a86968e3ec912",
+     "recipe": "t4_nash_v3_placement_r4",
+     "recipe_sha256": "a4b7500d7000692324d7bbdbdedc1e53b3a584a856b7f2e44d65d5c873100990",
+     "set": "A"
+    },
+    {
+     "commit": "413e8037d26ab7c9db28bf396c7c4961e57d0e46",
+     "laws": [
+      {
+       "batch_sequence_sha256": "4fed51c8c3628c446a968a0c92702bfa5ae15251c3c3d11da1455a5987eb93f9",
+       "label": "PASS",
+       "law": "v8-A-1",
+       "law_sha256": "db0ec2ac62bc2529a619c84b26d1a7f1a1844d895f68e5c39f3f71c6fe58642f",
+       "reason": null,
+       "receipt_sha256": "353446e011f962adea240bf1b3b44802f43b9671ecbb96a8b29166654f4a9e61",
+       "terminal_passes": 5,
+       "worst": [
+        0.3086201727158908,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "7f8a3e3b450cdc26f81fd2a80376dd71e8e46e9dd6f0e8447a392b57be868873",
+       "label": "PASS",
+       "law": "v8-A-2",
+       "law_sha256": "4916c9b74af92724facbf02fd31675e5d702c7ab6f55df59f7573bfe710cafc5",
+       "reason": null,
+       "receipt_sha256": "129a65a7890c3574aa07a2e30c552c041c43c9347d43dab224dc062a3620ac10",
+       "terminal_passes": 5,
+       "worst": [
+        0.5332883093167725,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "34be60fbf6c7e65faacb7960518820753dfa543d47eefa08ec287b4a59c7645f",
+       "label": "PASS",
+       "law": "v8-A-3",
+       "law_sha256": "038fd815838510eed2d4af65709c4241ff2fa54d4e9215d1c11b79efb29486ca",
+       "reason": null,
+       "receipt_sha256": "b704974b9c0555547e9e695d3fe65ee781ea4351731687d8a68871d32888dad2",
+       "terminal_passes": 5,
+       "worst": [
+        0.5634487797911731,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "6ed8ab97978dce2122b4d6e1d7e3440ba7c425d92b03524d62ef006908190389",
+       "label": "PASS",
+       "law": "v8-A-4",
+       "law_sha256": "6e70d55958a381d1069489b16544a50305a7bc79550d914dcc6e7ffd76db9212",
+       "reason": null,
+       "receipt_sha256": "2dddbf97c2ee6256638058409b5644622adf5bd838107029a1b32d6d495577af",
+       "terminal_passes": 5,
+       "worst": [
+        0.34540555137094064,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "b658fb24b4e6ec4829e8b914a02e71e71f63bda79e6632ab9035b93c2a1251a4",
+       "label": "PASS",
+       "law": "v8-A-5",
+       "law_sha256": "fd376dbc0d9d4a1a80d8e18bfda22447465b5286a76212d30eacab72ac76b0cf",
+       "reason": null,
+       "receipt_sha256": "20d8b8402e7b003a760080dc7c60e083aa72f2e77b8d6158a24c930ac3187438",
+       "terminal_passes": 5,
+       "worst": [
+        0.6198260635297909,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "78ac60c2a2c1432994c4d58957c9454462544ca2fcd186d58dfa0f25139608f2",
+       "label": "PASS",
+       "law": "v8-A-6",
+       "law_sha256": "58d53bc076a9da6eb278d9cd4fe5cf228d4e1e206d5c33693807441c8662db91",
+       "reason": null,
+       "receipt_sha256": "85249c08df6d3368dac47156d551e00d0784e58eb92407930d296de6c752d375",
+       "terminal_passes": 5,
+       "worst": [
+        0.3014719768152198,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "9f0a0fdaa2ad50131f1223ad485d2c8c1cf236b77e52d1fc198bb8b1158baddc",
+       "label": "FAIL",
+       "law": "v8-A-7",
+       "law_sha256": "c42956a9ee0e7e7176143c9675a135b18a826ffbe2d5ac855179674a2ae2651d",
+       "reason": null,
+       "receipt_sha256": "ad0b46b243abf9bc1f21f571ecda2fa9bcc5f099fac971fa9e56e776300985ee",
+       "terminal_passes": 4,
+       "worst": [
+        1.3222976859629054,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "ad5740ca1ac6018a007f2eede506e8850637947560f9994849b3bf130b19b84e",
+       "label": "PASS",
+       "law": "v8-A-8",
+       "law_sha256": "882e68c3e7ada87f63ef289eb009a6d1c9e774b53d9dc9f7e441872782063fd7",
+       "reason": null,
+       "receipt_sha256": "6ab08636513b2cbd795c863a3677576042c67b0cc1fc6f9c9c682f7111415ea2",
+       "terminal_passes": 5,
+       "worst": [
+        0.9606785330155531,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "304a1206ea75f2f62ebd75161fd4c51a32782055a5a43a4f71075b5d262d5e6f",
+       "label": "PASS",
+       "law": "v8-A-9",
+       "law_sha256": "b142d5109cc01fa8c50a0fa28696cf35ebe4bb2ba1c9abec08664a15c0043340",
+       "reason": null,
+       "receipt_sha256": "eb8ed7d77917d5842305aa1ce066cc3f30671e63aab9a20375099f3b5faf596f",
+       "terminal_passes": 5,
+       "worst": [
+        0.42856132575674205,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "9b6d67dfda6f20f9db12014bd9b955750117070f3c9c022b55d1a91d28cdc2f6",
+       "label": "PASS",
+       "law": "v8-A-10",
+       "law_sha256": "7f6dcb6eedb475986ef253a0cc1e778a8fe0d9523365242e79f05a74dd53a7af",
+       "reason": null,
+       "receipt_sha256": "564a17278e1b51a509071d53fd6395605344bd84e61c9e8e06699f9a383d83d7",
+       "terminal_passes": 5,
+       "worst": [
+        0.5795533830500139,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "05a2e184ff1556353f982ebd7096528472a0c07cc119a7b6f9bab1d5e9b134d7",
+       "label": "PASS",
+       "law": "v8-A-11",
+       "law_sha256": "34e29383f43c9f94b5e7e89e5ff660182eedf68a514a630c9c4b2c323b1777b8",
+       "reason": null,
+       "receipt_sha256": "67694a5579b6feb6cd9056c2642a019a6578e6aa70de7afe97dd2cc3d136d4a5",
+       "terminal_passes": 5,
+       "worst": [
+        0.4769544322377951,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "aedc361ef831e9444171371066d056ab63dd6ee19a8aaeb8a2db0e78493aa0b3",
+       "label": "PASS",
+       "law": "v8-A-12",
+       "law_sha256": "99a7fee8cabe45dd67793ededa639e19f76b55c55b314adfe8c9746afc01a4e7",
+       "reason": null,
+       "receipt_sha256": "dcb28d8dacb9f094ade81c245e470c8bae98bd0c2bbde65c673031ad08e070cf",
+       "terminal_passes": 5,
+       "worst": [
+        0.8486101028174884,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "ad92e3d6bb029cb5998a03c76c23333811a81998021e8cb758411e16554ceaad",
+       "label": "PASS",
+       "law": "v8-A-13",
+       "law_sha256": "94287b1d147f79d2406c32ef683af503216c3fd4ed9bb900307883d04afce74f",
+       "reason": null,
+       "receipt_sha256": "85224601a27b657470d75bd399c39c0c8e21c1a7598a0c30261f807f3fc3355e",
+       "terminal_passes": 5,
+       "worst": [
+        0.3343664498225037,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "94a2cb191f1af68fa0f88e5914f835387dd8c806bc8cdce2a61f892018c92210",
+       "label": "PASS",
+       "law": "v8-A-14",
+       "law_sha256": "a987c0b7aec92e1ca707e591ed80b8c593cda86f823d7233b8a01edc12312380",
+       "reason": null,
+       "receipt_sha256": "b8da992c9cd11a499b9c2466ec25cddabb42bdcb9eed3b0702394d42440208a7",
+       "terminal_passes": 5,
+       "worst": [
+        0.49370996370086384,
+        "mix_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "2964115a5b3c07a49c352a56f9ddbe6cd8819b6f2d02e04758f9ae152a851843",
+       "label": "PASS",
+       "law": "v8-A-15",
+       "law_sha256": "a41d4aaadf5df2d6b039953dd768519dd145a64d3ec787ca6a9e850f97d95212",
+       "reason": null,
+       "receipt_sha256": "cdf9f8b0dadbc693f0d5ea0449600077e4a3c56984b788a14e6997c18e01a68e",
+       "terminal_passes": 5,
+       "worst": [
+        0.5287005371136092,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "ba49be5dd4c9ad17e4a6c0fc8d8acfe92f8d3998b446fbdbb64ea83c856203dc",
+       "label": "PASS",
+       "law": "v8-A-16",
+       "law_sha256": "6a92cb9dd08d0b74c2e732f9056c9b5344c4d9f2126b3130190f3a7238c94ca8",
+       "reason": null,
+       "receipt_sha256": "490f18b1a8d39e6ed5cef8e59cb423c8029b1c6e38d813fee1a155a49322a3b4",
+       "terminal_passes": 5,
+       "worst": [
+        0.38029932984670806,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "df024fd4e9ac1d2597a2b98945c743f3371bab1b8ae887c67c78bd1834efbf55",
+       "label": "PASS",
+       "law": "v8-A-17",
+       "law_sha256": "0b2808392861e1885cd9a01726fea5eb23210f3519ae28a00a0c36b115ec1dad",
+       "reason": null,
+       "receipt_sha256": "2ad6902215eb5d98e0eb17a0301f7e7efdd6288fac22b04ecef73b2ffc4377d8",
+       "terminal_passes": 5,
+       "worst": [
+        0.5069449150036883,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "40069642569f01fe87abbdd2d5aa7dd1c929f035684ec06ab00aa5df782544a5",
+       "label": "PASS",
+       "law": "v8-A-18",
+       "law_sha256": "da1534466c723b86fa62a38dbb09c40354936882837d50babdc13874772f3d09",
+       "reason": null,
+       "receipt_sha256": "2a2c471616379c848b8d02f5cbeb9f090921910504d438c27dc87f6442cfcef2",
+       "terminal_passes": 5,
+       "worst": [
+        0.5655601749287563,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "5655989e9a837efe98b22a62fc6d2658149c7799b6b7b191d1e1769ddb954ae4",
+       "label": "PASS",
+       "law": "v8-A-19",
+       "law_sha256": "acf4b377ed09ad2cf510c013de6edb01d89e360e4a442a14ed64ecee0b648172",
+       "reason": null,
+       "receipt_sha256": "21ebf32ea664097cd50c6dc0f2b08f78009e3eb39bcaa36d64a8636433a980c6",
+       "terminal_passes": 5,
+       "worst": [
+        0.5734178749317802,
+        "comp_ks<="
+       ]
+      },
+      {
+       "batch_sequence_sha256": "1c93eaae7c8056d5e68dc9e9cd89cc78e0ca91daa0fe9ec2481019648f02d2a2",
+       "label": "PASS",
+       "law": "v8-A-20",
+       "law_sha256": "90bff96fcb16d5bfe2adceadb1cc649ed369859597f83bb3a1e5ebd11c6114ad",
+       "reason": null,
+       "receipt_sha256": "f27df867ed2637a5d0413175086435b088f7bfbd99674852573e73d99c3da008",
+       "terminal_passes": 5,
+       "worst": [
+        0.38806531681668455,
+        "comp_ks<="
+       ]
+      }
+     ],
+     "nameless_sha256": "84281ba846b7a5fbe090c23b92b3ee7eb5495a856ee06608eff7c16e1f8f28a6",
+     "recipe": "t4_nash_v3_placement_r5",
+     "recipe_sha256": "704188484e420bf5fc3a1765cfa1d4b8c4aa3aefb5465d8ebd3962fb09e49420",
+     "set": "A"
+    }
+   ]
+  },
+  "B": {
+   "laws": [],
+   "runs": []
+  }
+ },
+ "protocol": "## 1. Claim (CONFIRMED allows exactly this text) and limits\n> Attempt n. Recipe X (sha) on code commit C was fixed at time T, before any of its three holdout laws existed: the laws are seeded by the external\n> timestamp over that commitment. At seed 0, X had passed all six dev tasks, which were used to choose it. It then passed all three fresh laws under\n> the unchanged gates. The n-1 earlier attempts and all m dev recipes are listed.\n\nIf X was run on practice laws, this follows \"which were used to choose it.\":\n> Public-seed practice laws of the same rule were also used: X passed a of 20 (set s). Every practice run is listed. Practice is not confirmation.\n\n**Runs that are not practice.** On 2026-12-29, before any commitment, an audit ran the attempt path with r5 under a local test CA. r5 passed the three\nthrowaway laws it drew; they were deleted, and they changed no recipe or decision. The same audit repeated r5's 20 set A cells bit for bit to look at\nupdates between the checks: averaged over check timing, r5 would pass about 17.4 of 20.\n\nIt does not show: superiority over another recipe, behaviour at other seeds, transfer outside this three-component 1-D law family, a known error rate,\ndefault adoption, or Forge calibration (goal condition 4 stays open). Threat model, unchanged: an honest designer who makes mistakes. Asking for\nseveral timestamps and keeping one, or running arms outside `v8/`, is not defended; it is stated here.\n\n**Seal disclosure.** While the v8 recipes were planned, one agent opened `v5/lib/preh1_draw.py`, whose header states H1's component order and mass\nset. It reports seeing no H1 score. The recipes that followed place 1-D target rows around gaps in the seen data. The owner allowed this on\n2026-12-29, because the case for it also stands on PRE2, a rehearsal law and all 30 mass orders. H1 is not a v8 test. Agents do not open\n`v5/lib/preh1_draw.py` or `v6/lib/preh2_draw.py` again; code still imports them.\n\n## 2. Protocol\n**Step 0. Rehearse (agent, once per port).** Three checks, all with r4 (`t4_nash_v3_placement_r4`):\n- `replay`: run r4's six dev cells. Served tables or draws, batch sequence, initial models and recipe must equal the archived `v6/runs` cells. This\n  tests the port, hosts, driver and wiring together. About 13 min in parallel.\n- `test_bench.py` passes. This includes re-scoring archived FAIL cells as FAIL.\n- `rehearse`: a full attempt with r4 on a fixed synthetic seed and a local test timestamp, written to `v8/rehearsal/`.\n\nIf the replay differs, repeat it on the old checkout. Equal there: the port changed the numbers, stop and ask the owner. Unequal: fix the driver.\n\n**Step 1. Dev (agent).** A recipe is a named preset committed in the campaign worktree. `dev X --parent P` writes `arm.json` (name, parent, computed\ndelta, recipe sha, code commit) and then runs R8A, G1D, PX, PRE1, PRE2 and R8H at seed 0. Any recipe that passes all six may be put forward. Every\nrecipe with an `arm.json` is counted and printed; at most 12 (owner decision 2, kept). r4 is for step 0 and as the practice\nreference only.\n\n**Step 1b. Practice (agent, optional).** Law i of set s (A, B) has seed sha256(\"competent-baseline/v8/practice-s|i\"), i = 1, 2, ..., under the step 4\nrule and admission, excluding only H1, proxy, pre-H1, PRE2 and mirrors. A set is its first 20 admitted laws; refused indices are listed, never\nreplaced. `practice X s` runs X on all 20 at seed 0; X has six dev PASSes, or is r4 as a reference. A recipe designed or chosen after set A results\nuses set B; so each set takes one candidate, and r4 runs on A only. Practice laws do not exclude holdout laws and change no verdict. commit.json and\nthe page list every practice law and result. The agent asks for the step 2 yes at 17 of 20 or better; this is advice, not a gate.\n\n**Step 2. Yes (owner, in chat).** One yes for one named recipe. It covers the timestamp, the draw and the three runs.\n\n**Step 3. Commit (agent).** `commit X` writes `attempts/n/commit.json`, then gets one RFC 3161 token over its sha256 (`commit.tsr`). commit.json\nholds: attempt number; recipe name, delta and sha; code commit and source sha; files changed since the port; sha256 of every harness file and card\nused; library versions; the six dev verdicts and receipt shas; the list of all arms; all earlier attempts with their laws and outcomes; the text of\nsections 1-4. The command refuses when:\n- a dev cell is missing, was run with another recipe sha or code commit, or is not PASS when re-scored now from its stored tables;\n- the recipe is r4, which already failed H1 (goal-closure rule);\n- an earlier attempt is unfinished, or the attempt numbers have a gap. So a drawn attempt is always run to its end before the next one;\n- the diff since the port touches a task host (`benchmarks/`, `lib/`, `experiments/forge/state.py`);\n- this recipe already has a holdout FAIL. The resolved recipe fields are compared without the name, so a rename does not help.\n\n**Step 4. Draw and admit (agent, `holdout n`).** First the token must verify against the pinned DigiCert CA, so a rehearsal token cannot be used.\nAdmission never sees the recipe. `seed_i = sha256(sha256(commit.json) || sha256(commit.tsr) || byte i)`, i = 1, 2, 3. Each law\ncomes from the existing rule `preh2-law-draw-v1`. It must differ from H1, proxy, pre-H1, PRE2, every law of earlier attempts, the laws already drawn\nin this attempt, and all their mirrors. Each law then gets the existing v6 admission: 12 defects caught, wrong laws, NaN, damaged table, forbidden\nevaluator, sampler and power controls, attainability. Writes `law-i.json` and `card-i.json`. If any law is NO_LAW or NOT_ADMITTED, the attempt\nis labelled BLOCKED and no candidate cell runs. There is no redraw inside an attempt.\n\n**Step 5. Run (same command).** The driver refuses unless recipe sha, code commit, clean tree and harness shas still equal commit.json. X then runs\nonce on each law, always all three, even after a FAIL.\n\n**Step 6. Publish (same command).** `page` rebuilds `O/leaderboard.{md,json}` from the files on disk: claim or non-claim, attempt number, every\nattempt including unfinished ones, every law, every cell label, every arm. The current v6.1 page is first copied byte for byte to `superseded/`.\n\n**Trying again** means a new commitment, a new token and three new laws. After a FAIL it also means a different recipe.\n\n## 3. Labels\n| Cell | Meaning |\n|---|---|\n| PASS / FAIL | scored from the stored tables of a full-budget run. FAIL includes a run whose served output became non-finite (DIVERGED) |\n| BLOCKED | the host refuses this recipe, R8H's acquire prerequisite failed, or the law was not drawn or not admitted |\n| ERROR / INCOMPLETE | the run raised / there is no finished cell (not run, or killed) |\n| INVALID | wrong recipe, budget, data stream, initial models or table hash, or named in `invalid.json` |\n\nAn attempt is CONFIRMED (PASS on all three laws), FAIL (FAIL on any law; the recipe is finished) or NOT CONFIRMED (anything else, printed with its\ncell labels; neither a pass nor a fail). There is no deadline: an unrun attempt stays listed as not confirmed.\n\n## 4. Fixed science (unchanged)\nSeed 0 only. Gates, thresholds, 24 checks, last-5 sustained rule, G1D robust bound (LCB >= .90), budgets (1200; G1D 1000; R8H 2400), hosts, evaluators\nand initializer are the v6 ones. The host adds no repair. Dev cells must match the batch sequence and initial models in\n`v7/declarations/stream-refs.json`. Fresh laws use the same host as PRE2, so they must match PRE2's initial models; their batch hash is recorded only,\nbecause no recipes are compared there.\n\n",
+ "recipe": "t4_nash_v3_placement_r5",
+ "recipe_fields": {
+  "alpha_bar": [
+   1.0,
+   0.9,
+   0.5,
+   0.05,
+   0.0001
+  ],
+  "amsgrad": false,
+  "batch_size": 2048,
+  "betas": [
+   0.0,
+   0.999
+  ],
+  "birth_death_feature_scale": "none",
+  "birth_death_isolation": false,
+  "birth_death_space": "data",
+  "conditioning": "scalar",
+  "continuous_policy": null,
+  "critic_formulation": "t4_nash_v3",
+  "critic_payoff_damping": true,
+  "critic_r1_real": true,
+  "d_guard_min_steps": 200,
+  "d_guard_ratio": 0.0,
+  "d_lr_mult": 1.25,
+  "direct_particle_betas": [
+   0.0,
+   0.9
+  ],
+  "direct_particle_gain": false,
+  "distance_reduction": "sum",
+  "ebi_beta": 8.0,
+  "ema_decay": 0.0,
+  "encoder_mode": "none",
+  "input_noise_anneal_end": 0.1,
+  "input_noise_std": 0.0,
+  "latent_damping_max_rate": 0.0,
+  "lr": 0.0135,
+  "lr_anneal_start": 0.6,
+  "lr_control": "mobility",
+  "lr_floor": 0.01,
+  "model": "gan",
+  "name": "t4_nash_v3_placement_r5",
+  "network_lr_floor": 0.01,
+  "network_lr_horizon_cap": 950,
+  "num_classes": null,
+  "num_particles": 20000,
+  "observation_sigma": 0.03,
+  "output_noise_mode": "fixed",
+  "output_noise_std": 0.0,
+  "output_noise_warmup": 0.0,
+  "particle_birth_death": false,
+  "placement_fit_steps": 16,
+  "placement_gap_levels": true,
+  "placement_lr": 0.01,
+  "placement_lr_floor": 0.01,
+  "placement_lr_horizon_cap": 950,
+  "placement_weight": 1000.0,
+  "prior_betas": null,
+  "prior_kind": "particles",
+  "prior_lr_horizon_cap": 950,
+  "prior_lr_mult": 2.6,
+  "prior_reg": 0.01,
+  "prior_regularizer": "empf",
+  "reconstruction_weight": 1.0,
+  "reg_anchor_min_decay": 0.9,
+  "reg_anchor_weight": 0.0,
+  "reg_coeff": 1.0,
+  "reg_every": 1,
+  "reg_kappa": 1.0,
+  "reopen_anchor": "hold",
+  "reopen_signal": "data",
+  "routing_temperature": 0.25,
+  "row_evidence_exclude": true,
+  "row_evidence_gate": false,
+  "row_evidence_hold": true,
+  "row_evidence_hot": true,
+  "row_evidence_null": "theory",
+  "row_policy": "independent",
+  "serve_average": 0.0,
+  "sigma_rel": 0.0,
+  "standardize": true,
+  "table_release_rule": "any",
+  "total_steps": 7000,
+  "training_precision": "bf16_channels_last",
+  "ucd_target": "class",
+  "ucd_weight": 0.02,
+  "z_dim": 2
+ },
+ "recipe_sha256": "704188484e420bf5fc3a1765cfa1d4b8c4aa3aefb5465d8ebd3962fb09e49420",
+ "schema": "v8-commit-v1",
+ "source_sha256": "db40e674b8262af799df9191c7f31e6ca0c9225c175f78fb4c184e7888ec76ee",
+ "versions": {
+  "machine": "arm64",
+  "numpy": "2.5.5",
+  "python": "3.12.0",
+  "scipy": "1.18.1",
+  "torch": "2.15.0"
+ }
+}

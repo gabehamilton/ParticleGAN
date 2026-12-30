@@ -1,0 +1,13 @@
+{
+ "commit": "4e86fdbb29fba44d1eec6f7a9cf63a3275486afa",
+ "differences": {
+  "G1D": [],
+  "PRE1": [],
+  "PRE2": [],
+  "PX": [],
+  "R8A": [],
+  "R8H": []
+ },
+ "equal": true,
+ "recipe": "t4_nash_v3_placement_r4"
+}

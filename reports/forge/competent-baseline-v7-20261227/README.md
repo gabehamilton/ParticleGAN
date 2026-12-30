@@ -1,5 +1,7 @@
 # Competent baseline: v7 workstream (snapshot 2026-12-27)
 
+**Superseded by [v8](../competent-baseline-v8-20261229/README.md) on 2026-12-29; v7 was never run.** The text below is as written.
+
 State: **no competent baseline yet.** `t4_nash_v3_placement_r4` passed the five selection gates and failed the H1
 confirmation (4/5). v7 is built (460 itests) and **nothing has been run**.
 

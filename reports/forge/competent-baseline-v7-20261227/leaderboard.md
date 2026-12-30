@@ -1,3 +1,8 @@
+<!-- superseded-banner: generated -->
+> **Superseded — historical record.** Current status: [competent-baseline v8](../competent-baseline-v8-20261229/leaderboard.md);
+> techniques: [technique-inventory.md](../technique-inventory.md). Results below are preserved as recorded; statements about
+> the "current" page describe the time of writing.
+
 # Leaderboard: competent native baseline, policy v6.1 (current page; scope-corrected, post-observation)
 
 ## Scope correction (policy v6.1; post-observation)

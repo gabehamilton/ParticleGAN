@@ -1,0 +1,44 @@
+{
+ "law-1": {
+  "batch_sequence_sha256": "b527dc3f6ba451695d3ae8f66a3b15feb9542fa8bf2155ea74a266a82bb01edb",
+  "formula": ".25 U[-3.42, -2.38] + .35 Laplace(-0.34, b=0.21) + .40 N(2.77, 0.18^2)",
+  "label": "PASS",
+  "law": "v8-1-1",
+  "law_sha256": "d548349210e759ef52abc38c9f39c3b111aa0526ee0df51ac14a14bd2f7bb032",
+  "reason": null,
+  "receipt_sha256": "02e83423cdaf918ab26d715dd521d59f644c097cce83d204d8519e5cb86026c0",
+  "terminal_passes": 5,
+  "worst": [
+   0.4841051734771806,
+   "comp_ks<="
+  ]
+ },
+ "law-2": {
+  "batch_sequence_sha256": "ca38e29f042b0d1083cafb170af74f0d2582913c2193b8458386fbd915021450",
+  "formula": ".20 U[-2.78, -2.30] + .55 Laplace(-0.16, b=0.16) + .25 N(2.01, 0.20^2)",
+  "label": "PASS",
+  "law": "v8-1-2",
+  "law_sha256": "d8026e8a31312b85f7a91aea15ab0223d18df1ba9bfc70b68f30258dc788757c",
+  "reason": null,
+  "receipt_sha256": "ed2a76482108952c7ea5847e4c93beca6c05501c06d3ef9038fd7ecbfd297d11",
+  "terminal_passes": 5,
+  "worst": [
+   0.5652320698579701,
+   "comp_ks<="
+  ]
+ },
+ "law-3": {
+  "batch_sequence_sha256": "f2c0b7149832d2646193d8372204eb9cdab8d6f9ee7474334438cafd3a150abd",
+  "formula": ".25 Laplace(-1.75, b=0.25) + .30 N(0.75, 0.12^2) + .45 U[2.26, 2.95]",
+  "label": "PASS",
+  "law": "v8-1-3",
+  "law_sha256": "7d7c9cb63cbcc326ab6440777a3c283a63c73598b1c37c45ac8d063d53d18afd",
+  "reason": null,
+  "receipt_sha256": "061189af1d5583ffe1d8138d0568357921fcbb23f1a9b15570323846790d40fd",
+  "terminal_passes": 5,
+  "worst": [
+   0.5492313368281068,
+   "comp_ks<="
+  ]
+ }
+}

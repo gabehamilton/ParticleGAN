@@ -1,0 +1,19 @@
+{
+ "card_sha256": "cc3610012abc2ae114a0f2a52ecf02afc853c0271fca261295dac95522cd2f72",
+ "default_steps": 1200,
+ "diverged_step": null,
+ "identity": "api-line1d-preh2-exact",
+ "law": "v8-1-2",
+ "law_sha256": "706544a60a73e88c859e3cbdad5d1a7251dfdbac5dba5daa4eb1ab8ad6eeeda7",
+ "master_commit": "413e8037d",
+ "reason": null,
+ "receipt_sha256": "ed2a76482108952c7ea5847e4c93beca6c05501c06d3ef9038fd7ecbfd297d11",
+ "recipe_requested": "t4_nash_v3_placement_r5",
+ "schema": "v8-line1d-cell-v1",
+ "seed": 0,
+ "status": "COMPLETE",
+ "tap_files_sha256": {
+  "exact-tables.npz": "0f3418ebb6a6af2b9a6bf6f214f8cbfb9b8da42e9a09b4e72cd3bd49e15dc5c2",
+  "exact-tap.json": "17bb587f1730a4452809bec0b2a88bb6c384f9b1bf7d233c5a42f9f7c9106a7f"
+ }
+}

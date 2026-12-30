@@ -1,0 +1,209 @@
+{
+ "catalog": {
+  "allocation": [
+   90,
+   64,
+   102
+  ],
+  "catch_map": {
+   "comp_ks<=": [
+    "shape_swap",
+    "edge_blur"
+   ],
+   "comp_w1<=": [
+    "deltas3",
+    "width0.75",
+    "width0.9",
+    "width1.1",
+    "width1.33"
+   ],
+   "mass_tv<=": [
+    "tv0.10"
+   ],
+   "min_mass_ratio>=": [
+    "collapse_k1"
+   ],
+   "mix_ks<=": [
+    "gauss_mm"
+   ],
+   "outlier_mass<=": [
+    "stray4",
+    "bridge6"
+   ]
+  },
+  "comp_ks_eps_g": 0.0078125,
+  "damage_x": -4.6,
+  "defects": {
+   "bridge6": {
+    "constructor": "tables.line3_move",
+    "params": {
+     "moves": [
+      [
+       0,
+       3,
+       -1.38
+      ],
+      [
+       2,
+       3,
+       1.76
+      ]
+     ],
+     "require_same_cell": true
+    }
+   },
+   "collapse_k1": {
+    "constructor": "tables.line3_collapse",
+    "params": {
+     "drop": 1
+    }
+   },
+   "deltas3": {
+    "constructor": "tables.line3_deltas",
+    "params": {}
+   },
+   "edge_blur": {
+    "constructor": "tables.line3_edge_blur",
+    "params": {
+     "k": 2,
+     "s": 0.156,
+     "tol": 1e-12
+    }
+   },
+   "gauss_mm": {
+    "constructor": "tables.line3_gauss_mm",
+    "params": {}
+   },
+   "shape_swap": {
+    "constructor": "tables.line3_shape_swap",
+    "params": {
+     "components": [
+      0,
+      2
+     ]
+    }
+   },
+   "stray4": {
+    "constructor": "tables.line3_move",
+    "params": {
+     "moves": [
+      [
+       0,
+       2,
+       -4.9
+      ],
+      [
+       2,
+       2,
+       7.23
+      ]
+     ]
+    }
+   },
+   "tv0.10": {
+    "constructor": "tables.line3_tv",
+    "params": {
+     "masses": [
+      0.3,
+      0.2,
+      0.5
+     ]
+    }
+   },
+   "width0.75": {
+    "constructor": "tables.line3_width",
+    "params": {
+     "f": 0.75
+    }
+   },
+   "width0.9": {
+    "constructor": "tables.line3_width",
+    "params": {
+     "f": 0.9
+    }
+   },
+   "width1.1": {
+    "constructor": "tables.line3_width",
+    "params": {
+     "f": 1.1
+    }
+   },
+   "width1.33": {
+    "constructor": "tables.line3_width",
+    "params": {
+     "f": 1.33
+    }
+   }
+  },
+  "witness": {
+   "constructor": "tables.line3_witness",
+   "params": {}
+  }
+ },
+ "excluded": [
+  "h1",
+  "h1_mirror",
+  "pre2",
+  "pre2_mirror",
+  "preh1",
+  "preh1_mirror",
+  "proxy",
+  "proxy_mirror"
+ ],
+ "formula": ".35 Laplace(-2.64, b=0.16) + .25 N(0.40, 0.22^2) + .40 U[1.95, 3.51]",
+ "law_sha256": "b142d5109cc01fa8c50a0fa28696cf35ebe4bb2ba1c9abec08664a15c0043340",
+ "name": "v8-A-9",
+ "rejected_counts": {
+  "admissible": 1,
+  "distinct": 11,
+  "span": 6,
+  "widths": 2
+ },
+ "rule": "preh2-law-draw-v1",
+ "seed": "6e540a107d3cbbf036e16b9d4ab9e9973ae5755b66b182d6865fba8da18bc62d",
+ "spec": {
+  "boundaries_c": [
+   -108,
+   160
+  ],
+  "cores_c": [
+   [
+    -360,
+    -168
+   ],
+   [
+    -48,
+    128
+   ],
+   [
+    193,
+    353
+   ]
+  ],
+  "families": [
+   "laplace",
+   "normal",
+   "uniform"
+  ],
+  "masses_pct": [
+   35,
+   25,
+   40
+  ],
+  "params_c": [
+   [
+    -264,
+    16
+   ],
+   [
+    40,
+    22
+   ],
+   [
+    195,
+    351
+   ]
+  ]
+ },
+ "status": "ACCEPTED"
+}
