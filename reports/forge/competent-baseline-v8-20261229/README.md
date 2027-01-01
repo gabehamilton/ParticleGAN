@@ -2,7 +2,8 @@
 
 **CONFIRMED.** `t4_nash_v3_placement_r5` passed six of six dev tasks, then three of three fresh laws whose seeds did not
 exist when the recipe was fixed (timestamp 2026-12-29T21:04:13Z). Goal conditions 1-3 are met.
-**Condition 4, Forge calibration, is open, so the goal is not closed.**
+**Condition 4, Forge calibration, is BLOCKED (not met, not failed, not waived), so the goal is not closed:**
+[why, and the error rates from saved runs](goal/GOAL-CONDITION-4-BLOCKED-2026-12-31.md).
 
 Recipe: branch `gabehamilton/placement-on-master`, commit `413e8037d` (upstream 0.20.1 plus the placement port).
 r5 = r4 plus gap levels, with the prior and placement-fit learning-rate horizons capped at 950.
@@ -20,7 +21,7 @@ One planning agent opened a sealed file; see "Seal disclosure" in the protocol.
 - [leaderboard.md](leaderboard.md): the one current board. [v8/PROTOCOL.md](v8/PROTOCOL.md): claim, steps, labels.
 - [v8/attempts/1/](v8/attempts/1/): commitment, timestamp token, laws, cards, per-check scores, run receipts.
 - [v8/practice/A/](v8/practice/A/), [v8/dev/](v8/dev/): practice laws and scores; dev scores; the r4 replay on the port.
-- [goal/](goal/): the goal-closing rule, its token and its amendment.
+- [goal/](goal/): the goal-closing rule, its token, its amendment and the condition 4 note.
 
 Check the timestamp from this folder:
 
